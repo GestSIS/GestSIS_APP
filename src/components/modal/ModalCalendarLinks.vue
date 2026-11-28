@@ -60,11 +60,11 @@ const regenerate = async (sisKey) => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Mon agenda</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Mon agenda</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>
         Abonnez votre calendrier (Google, Outlook, Apple, ...) pour recevoir automatiquement vos
         exercices et séances.
@@ -73,9 +73,9 @@ const regenerate = async (sisKey) => {
         </a>
       </p>
 
-      <div v-if="loading" class="text-center py-3">Chargement...</div>
+      <div v-if="loading" class="text-center py-5">Chargement...</div>
       <template v-else>
-        <div v-for="link in links" :key="link.sis_key" class="mb-3">
+        <div v-for="link in links" :key="link.sis_key" class="mb-5">
           <label class="form-label">{{ sisName(link.sis_key) }}</label>
           <div class="input-group">
             <input
@@ -86,14 +86,14 @@ const regenerate = async (sisKey) => {
               aria-label="Copier dans le presse-papier"
             />
             <a
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               :href="webcalUrl(link.url)"
               title="S'abonner directement (ouvre l'app calendrier)"
             >
               <font-awesome-icon :icon="['far', 'calendar-alt']" />
             </a>
             <button
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               type="button"
               title="Copier"
               @click="copyToClipboard(link.url)"
@@ -101,7 +101,7 @@ const regenerate = async (sisKey) => {
               <font-awesome-icon :icon="['far', 'clipboard']" />
             </button>
             <button
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               type="button"
               title="Régénérer"
               @click="confirmingSisKey = link.sis_key"
@@ -109,32 +109,34 @@ const regenerate = async (sisKey) => {
               <font-awesome-icon :icon="['fas', 'rotate']" />
             </button>
           </div>
-          <div v-if="confirmingSisKey === link.sis_key" class="alert alert-warning mt-2 p-2">
-            Régénérer ce lien cassera l'abonnement existant dans votre calendrier. Continuer ?
-            <div class="mt-2">
-              <button
-                class="btn btn-sm btn-warning me-2"
-                type="button"
-                :disabled="isSubmitting"
-                @click="regenerate(link.sis_key)"
-              >
-                Régénérer
-              </button>
-              <button
-                class="btn btn-sm btn-secondary"
-                type="button"
-                @click="confirmingSisKey = null"
-              >
-                Annuler
-              </button>
+          <div v-if="confirmingSisKey === link.sis_key" class="alert theme-warning mt-3 p-3">
+            <div class="flex-grow-1">
+              Régénérer ce lien cassera l'abonnement existant dans votre calendrier. Continuer ?
+              <div class="mt-3">
+                <button
+                  class="btn-sm btn-solid theme-warning me-3"
+                  type="button"
+                  :disabled="isSubmitting"
+                  @click="regenerate(link.sis_key)"
+                >
+                  Régénérer
+                </button>
+                <button
+                  class="btn-sm btn-solid theme-secondary"
+                  type="button"
+                  @click="confirmingSisKey = null"
+                >
+                  Annuler
+                </button>
+              </div>
             </div>
           </div>
         </div>
-        <p v-if="!links.length" class="text-muted">Aucun agenda disponible.</p>
+        <p v-if="!links.length" class="fg-secondary">Aucun agenda disponible.</p>
       </template>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
     </div>
   </div>
 </template>

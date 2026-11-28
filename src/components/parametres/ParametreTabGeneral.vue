@@ -138,21 +138,21 @@ const saveLogo = async () => {
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="General">
         <template #header>
           <button
             :disabled="isSubmitting"
             v-if="hasConfigGeneralPermission"
             type="button"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             @click="save()"
           >
             Enregister
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
+          <div>
             <label for="nom">Nom du SIS</label>
             <input
               id="nom"
@@ -163,7 +163,7 @@ const saveLogo = async () => {
               :disabled="!hasConfigGeneralPermission"
             />
           </div>
-          <div class="row mb-3">
+          <div class="row">
             <div class="col-8">
               <label for="district">District</label>
               <input
@@ -187,7 +187,7 @@ const saveLogo = async () => {
               />
             </div>
           </div>
-          <div class="row mb-3">
+          <div class="row">
             <div class="col-8">
               <label for="rue">Rue</label>
               <input
@@ -213,7 +213,6 @@ const saveLogo = async () => {
           </div>
           <base-select
             v-model="sisParam.localite_id"
-            class="mb-3"
             label="Localité"
             :formatter="formatLocalite"
             :options="localites"
@@ -222,14 +221,13 @@ const saveLogo = async () => {
           />
           <base-select
             v-model="sisParam.sapeur_id"
-            class="mb-3"
             label="Commandant"
             display-key="nom_prenom"
             :options="sapeurs"
             :select-class="{ 'is-invalid': errors['sapeur_id'] }"
             :disabled="!hasConfigGeneralPermission"
           />
-          <div class="row mb-3">
+          <div class="row">
             <div class="col-6">
               <label for="telephone">Téléphone</label>
               <input
@@ -253,7 +251,7 @@ const saveLogo = async () => {
               />
             </div>
           </div>
-          <div class="row mb-3">
+          <div class="row">
             <div class="col-6">
               <label for="iban">Iban</label>
               <input
@@ -281,11 +279,11 @@ const saveLogo = async () => {
       </base-card>
       <base-card title="Listes de diffusion">
         <template #body>
-          <div v-for="liste in listes" :key="liste.id" class="mb-2">
+          <div v-for="liste in listes" :key="liste.id" class="mb-3">
             <h5>{{ liste.designation }}</h5>
             <div class="input-group">
               <div
-                class="form-control"
+                class="form-control d-flex flex-wrap align-items-center gap-3"
                 :class="{
                   'is-invalid': contacts.filter((c) => c.liste == liste.id).length === 0,
                 }"
@@ -296,22 +294,24 @@ const saveLogo = async () => {
                 <span
                   v-for="c in contacts.filter((c) => c.liste == liste.id)"
                   :key="c.id"
-                  class="badge text-bg-primary me-2"
+                  class="chip theme-primary"
                 >
                   {{ c.email }}
-                  <span
+                  <button
                     v-if="hasConfigGeneralPermission"
-                    class="badge text-bg-danger m-1"
+                    type="button"
+                    class="chip-dismiss"
+                    :aria-label="`Retirer ${c.email}`"
                     @click="removeContact(c)"
                   >
                     <font-awesome-icon :icon="['fas', 'x']" />
-                  </span>
+                  </button>
                 </span>
               </div>
               <button
                 v-if="hasConfigGeneralPermission"
                 aria-label="Ajouter un contact"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="addContact(liste)"
               >
                 <font-awesome-icon :icon="['fas', 'plus']" />
@@ -321,16 +321,18 @@ const saveLogo = async () => {
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="Logo">
         <template v-if="hasConfigGeneralPermission" #body>
           <div class="input-group">
             <input type="file" class="form-control" @change="onFileChange" />
-            <button :disabled="isSubmitting" class="btn btn-primary" @click="saveLogo">save</button>
+            <button :disabled="isSubmitting" class="btn-solid theme-primary" @click="saveLogo">
+              save
+            </button>
           </div>
         </template>
         <template #default>
-          <div class="card-body d-flex justify-content-center">
+          <div class="card-body d-flex flex-row justify-content-center">
             <div v-if="loadingLogo" class="spinner-border" role="status">
               <span class="visually-hidden">Chargement...</span>
             </div>
@@ -348,7 +350,7 @@ const saveLogo = async () => {
           <button
             v-if="hasConfigGeneralPermission"
             type="button"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             @click="updateLocalitesSis()"
           >
             Modifier
@@ -364,7 +366,7 @@ const saveLogo = async () => {
       </base-card>
     </div>
 
-    <!-- <div class="col-sm-12 col-xl-6">
+    <!-- <div class="sm:col-12 xl:col-6">
       <div class="card">
         <div class="card-header d-flex justify-content-between">
           <h3 class="card-title">TODO:</h3>

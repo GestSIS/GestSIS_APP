@@ -65,14 +65,14 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} un matériel type</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} un matériel type</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="designation">Désignation</label>
             <input
               id="designation"
@@ -86,7 +86,7 @@ const save = async () => {
           <base-select
             v-model="activeItem.type"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             label="Type"
             :options="[
               { id: 0, designation: 'Standard' },
@@ -98,9 +98,9 @@ const save = async () => {
             v-model="activeItem.materiel_categorie_id"
             :class="{ 'is-invalid': errors['materiel_categorie_id'] }"
             label="Catégorie"
-            class="mb-3"
+            class="mb-5"
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="fournisseur">Fournisseur</label>
             <input
               id="fournisseur"
@@ -110,7 +110,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['fournisseur'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="numero_fournisseur">Numéro d'article fournisseur</label>
             <input
               id="numero_fournisseur"
@@ -120,7 +120,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['numero_fournisseur'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="prix">Prix</label>
             <input
               id="prix"
@@ -130,7 +130,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['prix'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="reparateur">Réparateur</label>
             <input
               id="reparateur"
@@ -152,9 +152,9 @@ const save = async () => {
           </div>
         </div>
         <div class="col-6">
-          <base-checkbox v-model="activeItem.statut" class="mb-3" label="Actif" />
-          <legend class="w-auto px-2 fs-6 mb-2">Propriétés</legend>
-          <fieldset class="border rounded p-3 mb-3">
+          <base-checkbox v-model="activeItem.statut" class="mb-5" label="Actif" />
+          <legend class="w-auto px-3 fs-md mb-3">Propriétés</legend>
+          <fieldset class="border rounded p-5 mb-5">
             <base-checkbox
               v-if="activeItem.type !== 3"
               v-model="activeItem.est_attribuable"
@@ -169,10 +169,10 @@ const save = async () => {
             <base-checkbox
               v-if="activeItem.type !== 3"
               v-model="activeItem.est_numerote"
-              :class="activeItem.est_numerote ? 'mb-3' : 'mb-0'"
+              :class="activeItem.est_numerote ? 'mb-5' : 'mb-0'"
               label="Est numéroté"
             />
-            <div v-if="activeItem.est_numerote" class="mb-3">
+            <div v-if="activeItem.est_numerote" class="mb-5">
               <label for="designation">Préfix (numérotation)</label>
               <input
                 id="prefix"
@@ -185,9 +185,9 @@ const save = async () => {
             <base-checkbox v-model="activeItem.est_perimable" class="mb-0" label="Est périmable" />
           </fieldset>
           <template v-if="activeItem.type === 1">
-            <legend class="w-auto px-2 fs-6 mb-2">Tuyau</legend>
-            <fieldset class="border rounded p-3">
-              <div class="mb-3">
+            <legend class="w-auto px-3 fs-md mb-3">Tuyau</legend>
+            <fieldset class="border rounded p-5">
+              <div class="mb-5">
                 <label for="longeur">Longeur (m)</label>
                 <input
                   id="longeur"
@@ -202,7 +202,7 @@ const save = async () => {
               <base-select
                 v-model="activeItem.tuyau.tuyau_diametre_id"
                 label="Diamètre"
-                class="mb-3"
+                class="mb-5"
                 :options="diametreStore.liste"
                 display-key="diametre"
                 :required="true"
@@ -220,9 +220,9 @@ const save = async () => {
             </fieldset>
           </template>
           <template v-if="activeItem.a_batterie">
-            <legend class="w-auto px-2 fs-6 mb-2">Batterie</legend>
-            <fieldset class="border rounded p-3">
-              <div class="mb-3">
+            <legend class="w-auto px-3 fs-md mb-3">Batterie</legend>
+            <fieldset class="border rounded p-5">
+              <div class="mb-5">
                 <label for="nombre">Nombre</label>
                 <input
                   id="nombre"
@@ -247,9 +247,9 @@ const save = async () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ activeItem.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

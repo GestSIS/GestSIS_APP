@@ -50,21 +50,21 @@ const splittedLabel = (label) => (label ?? "").split("\n");
 
 <template>
   <div v-if="!buttonStyle">
-    <div v-for="option in options" :key="option.value" class="form-check">
+    <div v-for="option in options" :key="option.value" class="form-field">
       <input
         :id="optionId(option.value)"
         v-model="model"
-        class="form-check-input"
+        class="radio"
         type="radio"
         :name="uuid"
         :value="option.value"
         :disabled="option.disabled"
       />
-      <label v-if="!advancedLabel" class="form-check-label" :for="optionId(option.value)">
+      <label v-if="!advancedLabel" :for="optionId(option.value)">
         {{ option.label }}
-        <span class="badge pill-rounded bg-danger" v-if="option.badge">{{ option.badge }}</span>
+        <span class="badge pill-rounded theme-danger" v-if="option.badge">{{ option.badge }}</span>
       </label>
-      <label v-else class="form-check-label" :for="optionId(option.value)">
+      <label v-else :for="optionId(option.value)">
         <template v-for="(l, i) in splittedLabel(option.label)" :key="i">
           {{ l }}<br v-if="i != splittedLabel(option.label).length - 1" />
         </template>
@@ -78,25 +78,22 @@ const splittedLabel = (label) => (label ?? "").split("\n");
     role="group"
     :aria-label="label"
   >
-    <template v-for="option in options" :key="option.value">
+    <label
+      v-for="option in options"
+      :key="option.value"
+      class="btn-check btn-outline"
+      :class="`theme-${option.color || 'primary'}`"
+    >
       <input
-        :id="optionId(option.value)"
         v-model="model"
         type="radio"
-        class="btn-check"
         autocomplete="off"
         :name="uuid"
         :value="option.value"
         :disabled="option.disabled"
       />
-      <label
-        class="btn"
-        :class="`btn-outline-${option.color || 'primary'}`"
-        :for="optionId(option.value)"
-      >
-        {{ option.label }}
-        <span class="badge pill-rounded bg-danger" v-if="option.badge">{{ option.badge }}</span>
-      </label>
-    </template>
+      {{ option.label }}
+      <span class="badge pill-rounded theme-danger" v-if="option.badge">{{ option.badge }}</span>
+    </label>
   </div>
 </template>

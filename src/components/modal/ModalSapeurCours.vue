@@ -102,12 +102,12 @@ const dateChange = () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Saisie d'un cours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Saisie d'un cours</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="cours-date">Date du cours</label>
         <input
           id="cours-date"
@@ -122,13 +122,13 @@ const dateChange = () => {
       <base-select
         v-model="form.cours_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         label="Cours"
         :class="{ 'is-invalid': errors['cours_id'] }"
         :disabled="!addMode"
         :options="filteredCours"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="duree">Durée</label>
         <div class="input-group">
           <input
@@ -145,7 +145,7 @@ const dateChange = () => {
       <base-select
         v-model="form.localite_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['localite_id'] }"
         label="Localité"
         :options="localites"
@@ -154,29 +154,29 @@ const dateChange = () => {
         v-if="addMode"
         v-model="form.precedent_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         label="Cours précédent"
         base-option="-"
         base-value="0"
         :options="cours"
       />
-      <div v-if="addMode" class="mb-3">
+      <div v-if="addMode" class="mb-5">
         <label>Grade</label>
       </div>
       <div v-if="addMode" class="row">
-        <div class="col-md-8">
+        <div class="md:col-8">
           <base-select
             v-model="form.grade_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['grade_id'] }"
             base-option="-"
             base-value="0"
             :options="grades"
           />
         </div>
-        <div class="col-md-4">
-          <div class="mb-3">
+        <div class="md:col-4">
+          <div class="mb-5">
             <input
               v-model="form.date_grade"
               type="date"
@@ -187,15 +187,15 @@ const dateChange = () => {
         </div>
       </div>
 
-      <div v-if="addMode" class="mb-3">
+      <div v-if="addMode" class="mb-5">
         <label>Fonction</label>
       </div>
       <div v-if="addMode" class="row">
-        <div class="col-md-8">
+        <div class="md:col-8">
           <base-select
             v-model="form.fonction_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :select-class="{ 'is-invalid': errors['fonction_id'] }"
             base-option="-"
             base-value="0"
@@ -203,8 +203,8 @@ const dateChange = () => {
             :options="fonctions"
           />
         </div>
-        <div class="col-md-4">
-          <div class="mb-3">
+        <div class="md:col-4">
+          <div class="mb-5">
             <input
               v-model="form.date_fonction"
               type="date"
@@ -214,15 +214,15 @@ const dateChange = () => {
           </div>
         </div>
       </div>
-      <div v-if="addMode" class="mb-3">
+      <div v-if="addMode" class="mb-5">
         <label>Fonction remplacé</label>
       </div>
       <div v-if="addMode" class="row">
-        <div class="col-md-8">
+        <div class="md:col-8">
           <base-select
             v-model="form.fonction_sapeur_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['fonction_sapeur_id'] }"
             base-option="-"
             base-value="0"
@@ -236,9 +236,9 @@ const dateChange = () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ addMode ? "Ajouter" : "Modifier" }}
       </button>
     </div>

@@ -253,14 +253,14 @@ const heuresParSapeur = computed(() => {
 </script>
 
 <template>
-  <div class="col-sm-12 col-md-12 col-xl-12">
+  <div class="sm:col-12 md:col-12 xl:col-12">
     <base-card title="Présences">
       <template #header>
-        <div class="d-flex align-items-center gap-2">
+        <div class="d-flex align-items-center gap-3">
           <button
             v-if="showValiderButton"
             type="button"
-            class="btn btn-sm btn-primary"
+            class="btn-sm btn-solid theme-primary"
             title="Valider cette intervention"
             @click="validerIntervention"
           >
@@ -270,7 +270,7 @@ const heuresParSapeur = computed(() => {
           <button
             v-if="showDevaliderButton"
             type="button"
-            class="btn btn-sm btn-outline-warning"
+            class="btn-sm btn-outline theme-warning"
             title="Repasser l'intervention en attente de validation"
             @click="devaliderIntervention"
           >
@@ -279,7 +279,7 @@ const heuresParSapeur = computed(() => {
           </button>
           <button
             type="button"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             :disabled="dataInter.statut > INTERVENTION_STATUT.VALIDEE"
             @click="addPresences"
           >
@@ -288,10 +288,10 @@ const heuresParSapeur = computed(() => {
         </div>
       </template>
       <template #body>
-        <div class="mb-2">
-          <span class="badge bg-secondary me-2">Intervention</span>
-          <span class="badge bg-primary me-2">Entretien</span>
-          <span class="badge bg-success me-2">Piquet</span>
+        <div class="mb-3">
+          <span class="badge theme-secondary me-3">Intervention</span>
+          <span class="badge theme-primary me-3">Entretien</span>
+          <span class="badge theme-success me-3">Piquet</span>
         </div>
         <div ref="wrapper" class="overflow-x-scroll overflow-y-visible position-relative">
           <table class="table table-sm table-bordered">
@@ -300,15 +300,15 @@ const heuresParSapeur = computed(() => {
                 <th rowspan="2">Sapeurs</th>
                 <th rowspan="2">Quittance</th>
                 <th rowspan="2" class="text-end">Durée</th>
-                <th v-for="(col, i) in columns" :key="i" colspan="4" class="text-center ps-3 pe-3">
+                <th v-for="(col, i) in columns" :key="i" colspan="4" class="text-center ps-5 pe-5">
                   {{ col }}h
                 </th>
               </tr>
               <tr>
-                <th v-for="(col, i) in columns" :key="'1' + i" class="ps-3 pe-3"></th>
-                <th v-for="(col, i) in columns" :key="'2' + i" class="ps-3 pe-3"></th>
-                <th v-for="(col, i) in columns" :key="'3' + i" class="ps-3 pe-3"></th>
-                <th v-for="(col, i) in columns" :key="'4' + i" class="ps-3 pe-3"></th>
+                <th v-for="(col, i) in columns" :key="'1' + i" class="ps-5 pe-5"></th>
+                <th v-for="(col, i) in columns" :key="'2' + i" class="ps-5 pe-5"></th>
+                <th v-for="(col, i) in columns" :key="'3' + i" class="ps-5 pe-5"></th>
+                <th v-for="(col, i) in columns" :key="'4' + i" class="ps-5 pe-5"></th>
               </tr>
             </thead>
             <tbody v-if="sortedSapeurs.length <= 0">
@@ -320,7 +320,7 @@ const heuresParSapeur = computed(() => {
               <tr>
                 <th class="ms-0 ps-1">
                   <button
-                    class="btn btn-link border-0"
+                    class="btn-link border-0"
                     :title="toggles[s.id] ? 'Masquer le détail' : 'Afficher le détail'"
                     @click="expandSap(s.id)"
                   >
@@ -340,12 +340,12 @@ const heuresParSapeur = computed(() => {
                     :id="s.id"
                     type="checkbox"
                     :disabled="!hasEditPermission"
-                    class="form-check-input"
+                    class="check"
                     aria-label="Quittance"
                     :checked="quittances.filter((q) => q.sapeur_id === parseInt(s.id)).length === 1"
                     @click="(e) => editQuittance(e, s.id)"
                   />
-                  <label class="form-check-label" :for="s.id"></label>
+                  <label :for="s.id"></label>
                 </td>
                 <td class="text-end">{{ heuresParSapeur[s.id] }} h</td>
                 <td
@@ -356,16 +356,14 @@ const heuresParSapeur = computed(() => {
                     'bg-primary': computedPresences[s.id][i] === 2,
                     'bg-success': computedPresences[s.id][i] === 3,
                   }"
-                  class="ps-3 pe-3"
+                  class="ps-5 pe-5"
                 ></td>
               </tr>
               <template v-if="toggles[s.id]">
                 <tr
                   v-for="p in sortedPresences(s.id)"
                   :key="p.id"
-                  :class="{
-                    'alert-success': !!p.piquet === true,
-                  }"
+                  :class="{ 'theme-success': !!p.piquet === true }"
                 >
                   <td :colspan="3 + columns.length * 4">
                     {{ formatDatePresence(p.debut) }} -
@@ -374,7 +372,7 @@ const heuresParSapeur = computed(() => {
                       v-if="hasEditPermission"
                       type="button"
                       title="Modifier"
-                      class="btn btn-outline-primary border-0 ms-2"
+                      class="btn-outline theme-primary border-0 ms-3"
                       :disabled="dataInter.statut > INTERVENTION_STATUT.VALIDEE"
                       @click="editPresence(p)"
                     >
@@ -384,7 +382,7 @@ const heuresParSapeur = computed(() => {
                       v-if="hasEditPermission"
                       type="button"
                       title="Supprimer"
-                      class="btn btn-outline-danger border-0"
+                      class="btn-outline theme-danger border-0"
                       :disabled="dataInter.statut > INTERVENTION_STATUT.VALIDEE || isSubmitting"
                       @click="removePresence(p.id)"
                     >
@@ -399,13 +397,15 @@ const heuresParSapeur = computed(() => {
                 <th :colspan="3 + 4 * columns.length">
                   Nombre sapeurs : {{ sortedSapeurs.length }} &nbsp;|&nbsp; Total heures :
                   {{ totalHeures }}h &nbsp;|&nbsp;
-                  <span class="badge bg-secondary me-2">
+                  <span class="badge theme-secondary me-3">
                     Intervention {{ heuresParType[1].toFixed(2) }} h
                   </span>
-                  <span class="badge bg-primary me-2">
+                  <span class="badge theme-primary me-3">
                     Entretien {{ heuresParType[2].toFixed(2) }} h
                   </span>
-                  <span class="badge bg-success">Piquet {{ heuresParType[3].toFixed(2) }} h</span>
+                  <span class="badge theme-success"
+                    >Piquet {{ heuresParType[3].toFixed(2) }} h</span
+                  >
                 </th>
               </tr>
             </tfoot>

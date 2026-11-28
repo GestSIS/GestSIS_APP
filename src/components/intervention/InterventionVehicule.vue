@@ -66,13 +66,13 @@ const fields = [
     title: "Présent",
     key: "id",
     slot: "check",
-    columnClass: "ps-4",
+    columnClass: "ps-7",
   },
 ];
 </script>
 
 <template>
-  <div class="col-xs-12 col-lg-6">
+  <div class="col-12 lg:col-6">
     <base-card title="Véhicules">
       <template #body-table>
         <base-table
@@ -87,10 +87,10 @@ const fields = [
               v-model="selected[rowData.id]"
               :disabled="!hasEditPermission || isSubmitting"
               type="checkbox"
-              class="form-check-input"
+              class="check"
               @change="editVehicule(rowData.id)"
             />
-            <label class="form-check-label" :for="'v-' + rowData.id"></label>
+            <label :for="'v-' + rowData.id"></label>
           </template>
         </base-table>
       </template>

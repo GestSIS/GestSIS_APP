@@ -67,12 +67,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Démarrer un inventaire</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Démarrer un inventaire</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         L'inventaire couvre l'emplacement choisi et tous ses sous-emplacements actifs.
       </p>
       <select-emplacement
@@ -81,10 +81,10 @@ const save = async () => {
         :filtre="(e) => !!e.statut"
         label="Emplacement"
       />
-      <div v-if="errors['emplacement_id']" class="text-danger small mt-1">
+      <div v-if="errors['emplacement_id']" class="fg-danger small mt-1">
         {{ errors["emplacement_id"][0] }}
       </div>
-      <div class="mb-3 mt-3">
+      <div class="mb-5 mt-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -99,7 +99,7 @@ const save = async () => {
           {{ errors["designation"][0] }}
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="date">Date</label>
         <input
           id="date"
@@ -113,11 +113,11 @@ const save = async () => {
         <div v-if="errors['date']" class="invalid-feedback">{{ errors["date"][0] }}</div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
       <button
         type="submit"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="isSubmitting || !form.emplacement_id || form.designation.trim() === ''"
       >
         Démarrer

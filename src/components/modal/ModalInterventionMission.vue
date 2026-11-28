@@ -79,12 +79,12 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter une mission</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter une mission</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="debut">Début</label>
         <input
           id="debut"
@@ -94,7 +94,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['missions.0.debut'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <base-autocomplete
           v-model="form.titre"
           :items="listMissions.map((m) => m.titre)"
@@ -102,7 +102,7 @@ const save = async () => {
           title="Titre"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label class="form-label d-block">Responsable</label>
         <base-radio
           v-model="responsableMode"
@@ -115,12 +115,12 @@ const save = async () => {
       <base-select
         v-if="responsableMode == 'sapeur_id'"
         v-model="form.sapeur_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['missions.0.sapeur_id'] }"
         display-key="nom_prenom"
         :options="listeSapeurs"
       />
-      <div v-if="responsableMode == 'sapeur'" class="mb-3">
+      <div v-if="responsableMode == 'sapeur'" class="mb-5">
         <input
           v-model="form.sapeur"
           type="text"
@@ -128,7 +128,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['missions.0.sapeur'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="fin">Quittance</label>
         <input
           id="fin"
@@ -140,7 +140,7 @@ const save = async () => {
         <!-- :min="form.debut2 || min"
         :max="max"-->
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="resume">Résumé</label>
         <textarea
           id="resume"
@@ -150,9 +150,14 @@ const save = async () => {
         ></textarea>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="save()"
+      >
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

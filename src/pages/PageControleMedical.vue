@@ -180,30 +180,34 @@ const validite = (duree) => {
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'controles-medicaux' }">Controles médicaux</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'controles-medicaux' }"
+                >Controles médicaux</router-link
+              >
             </li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
             <li class="breadcrumb-item active" aria-current="page">
-              {{ breadcrumbFinal }}
+              <span class="breadcrumb-link active">{{ breadcrumbFinal }}</span>
             </li>
           </ol>
         </nav>
       </div>
     </div>
     <div class="row">
-      <div class="col-lg-4 col-12">
+      <div class="lg:col-4 col-12">
         <base-card title="Infos">
           <template #header>
             <button
               :disabled="isSubmitting"
               v-if="hasEditPermission"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="save"
             >
               {{ modeAjout ? "Ajouter" : "Enregistrer" }}
@@ -211,7 +215,7 @@ const validite = (duree) => {
           </template>
           <template #body>
             <fieldset :disabled="!hasEditPermission">
-              <div v-if="!modeAjout" class="mb-3">
+              <div v-if="!modeAjout" class="mb-5">
                 <label for="m-exe-des">Sapeur</label>
                 <input
                   id="m-exe-des"
@@ -226,7 +230,7 @@ const validite = (duree) => {
               <base-select
                 v-else
                 v-model="controleMedical.sapeur_id"
-                class="mb-3"
+                class="mb-5"
                 :class="{ 'is-invalid': errors['sapeur_id'] }"
                 label="Sapeur"
                 display-key="nom_prenom"
@@ -235,7 +239,7 @@ const validite = (duree) => {
               />
               <base-select
                 v-model="controleMedical.medecin_id"
-                class="mb-3"
+                class="mb-5"
                 :class="{ 'is-invalid': errors['medecin_id'] }"
                 label="Médecin"
                 :options="medecins"
@@ -243,17 +247,17 @@ const validite = (duree) => {
               />
               <base-select
                 v-model="controleMedical.controle_medical_type_id"
-                class="mb-3"
+                class="mb-5"
                 :class="{ 'is-invalid': errors['controle_medical_type_id'] }"
                 label="Type"
                 :options="controleTypes"
               />
-              <div class="mb-3">
+              <div class="mb-5">
                 <base-checkbox v-model="controleMedical.accepter" label="Accepté" />
               </div>
               <div class="row">
-                <div class="col-12" :class="{ 'col-xl-6': expirable }">
-                  <div class="mb-3">
+                <div class="col-12" :class="{ 'xl:col-6': expirable }">
+                  <div class="mb-5">
                     <label for="m-exe-date-consultation">Consultation</label>
                     <div class="input-group input-group-sm">
                       <div class="input-group-text">
@@ -270,23 +274,23 @@ const validite = (duree) => {
                     </div>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
+                <div v-if="expirable" class="col-4 xl:d-none">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(1)">+1</button>
+                    <button class="btn-solid theme-primary" @click="validite(1)">+1</button>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
+                <div v-if="expirable" class="col-4 xl:d-none">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(3)">+3</button>
+                    <button class="btn-solid theme-primary" @click="validite(3)">+3</button>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
+                <div v-if="expirable" class="col-4 xl:d-none">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(5)">+5</button>
+                    <button class="btn-solid theme-primary" @click="validite(5)">+5</button>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-12 col-xl-6">
-                  <div class="mb-3">
+                <div v-if="expirable" class="col-12 xl:col-6">
+                  <div class="mb-5">
                     <label for="m-exe-date-validite">Validité</label>
                     <div class="input-group input-group-sm">
                       <div class="input-group-text">
@@ -303,23 +307,23 @@ const validite = (duree) => {
                     </div>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
+                <div v-if="expirable" class="col-4 d-none xl:d-block">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(1)">+1</button>
+                    <button class="btn-solid theme-primary" @click="validite(1)">+1</button>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
+                <div v-if="expirable" class="col-4 d-none xl:d-block">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(3)">+3</button>
+                    <button class="btn-solid theme-primary" @click="validite(3)">+3</button>
                   </div>
                 </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
+                <div v-if="expirable" class="col-4 d-none xl:d-block">
                   <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(5)">+5</button>
+                    <button class="btn-solid theme-primary" @click="validite(5)">+5</button>
                   </div>
                 </div>
               </div>
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="m-sap-communication">Désignation</label>
                 <textarea
                   id="m-sap-communication"
@@ -333,40 +337,42 @@ const validite = (duree) => {
             </fieldset>
           </template>
         </base-card>
-        <div class="alert alert-info mt-2" role="alert">
-          <strong><em>Contrôle médical type, remarque :</em></strong>
-          <template
-            v-if="
-              !controleTypes?.find((t) => t.id == controleMedical.controle_medical_type_id)
-                ?.remarque
-            "
-          >
-            Aucune remarque
-          </template>
-          <template
-            v-for="(elem, i) in (
-              controleTypes?.find((t) => t.id == controleMedical.controle_medical_type_id)
-                ?.remarque ?? ''
-            ).split('\n')"
-            :key="i"
-          >
-            <br />
-            {{ elem }}
-          </template>
+        <div class="alert theme-info mt-3" role="alert">
+          <div class="flex-grow-1">
+            <strong><em>Contrôle médical type, remarque :</em></strong>
+            <template
+              v-if="
+                !controleTypes?.find((t) => t.id == controleMedical.controle_medical_type_id)
+                  ?.remarque
+              "
+            >
+              Aucune remarque
+            </template>
+            <template
+              v-for="(elem, i) in (
+                controleTypes?.find((t) => t.id == controleMedical.controle_medical_type_id)
+                  ?.remarque ?? ''
+              ).split('\n')"
+              :key="i"
+            >
+              <br />
+              {{ elem }}
+            </template>
+          </div>
         </div>
       </div>
-      <div v-if="controleMedical.id" class="col-lg-8 col-12">
-        <base-card title="Document" header-class="">
+      <div v-if="controleMedical.id" class="lg:col-8 col-12">
+        <base-card title="Document" header-class="flex-column">
           <template #header>
             <div v-if="controleMedical.filename">
               {{ controleMedical.filename }}
-              <button class="btn btn-outline-primary ms-2" @click="downloadJustificatif()">
+              <button class="btn-outline theme-primary ms-3" @click="downloadJustificatif()">
                 Download
               </button>
               <button
                 :disabled="isSubmitting"
                 v-if="hasEditPermission"
-                class="btn btn-outline-primary ms-2"
+                class="btn-outline theme-primary ms-3"
                 @click="removeJustificatif()"
               >
                 Supprimer
@@ -374,7 +380,7 @@ const validite = (duree) => {
             </div>
           </template>
           <template v-if="!controleMedical.filename && hasEditPermission" #body>
-            <div class="input-group input-group-sm mb-3">
+            <div class="input-group input-group-sm mb-5">
               <p class="w-100">Aucun document</p>
               <input
                 ref="file-justificatif"
@@ -385,7 +391,7 @@ const validite = (duree) => {
               />
               <button
                 v-if="!controleMedical.filename"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 :disabled="isSubmitting || !file"
                 @click="ajoutJustificatif"
               >

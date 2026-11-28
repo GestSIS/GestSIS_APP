@@ -175,7 +175,7 @@ const onRowClass = (dataItem, isSelected) => {
   }
 
   if ((dataItem.validite && Date.parse(dataItem.validite) < new Date()) || !dataItem.accepter) {
-    return "table-danger";
+    return "theme-danger";
   }
 };
 const onAnneeFilter = (setFilter, key, value) => {
@@ -220,20 +220,23 @@ const fields = [
   >
     <div class="container-fluid">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="sm:col-6">
           <nav aria-label="breadcrumb">
-            <ol class="breadcrumb m-3">
+            <ol class="breadcrumb m-5">
               <li class="breadcrumb-item">
-                <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+                <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
               </li>
-              <li class="breadcrumb-item active" aria-current="page">Contrôles Medicaux</li>
+              <li class="breadcrumb-divider" aria-hidden="true"></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <span class="breadcrumb-link active">Contrôles Medicaux</span>
+              </li>
             </ol>
           </nav>
         </div>
       </div>
       <div class="row">
-        <div class="col-md-3">
-          <base-card title="Actions" body-class="d-grid gap-2">
+        <div class="md:col-3">
+          <base-card title="Actions" body-class="d-grid gap-3">
             <template #body>
               <router-link
                 v-if="hasEditPermission"
@@ -241,7 +244,7 @@ const fields = [
                 custom
                 :to="{ name: 'controle-medical', params: { id: 'ajout' } }"
               >
-                <button class="btn btn-outline-primary" @click="navigate">
+                <button class="btn-outline theme-primary" @click="navigate">
                   Ajouter un contrôle
                 </button>
               </router-link>
@@ -250,14 +253,18 @@ const fields = [
                 custom
                 :to="'/controles-medicaux/' + selectedItem?.id"
               >
-                <button :disabled="!selectedItem" class="btn btn-outline-primary" @click="navigate">
+                <button
+                  :disabled="!selectedItem"
+                  class="btn-outline theme-primary"
+                  @click="navigate"
+                >
                   {{ hasEditPermission ? "Modifier" : "Voir" }}
                 </button>
               </router-link>
               <div class="row">
                 <div class="col-6">
                   <button
-                    class="btn btn-outline-primary col-12"
+                    class="btn-outline theme-primary col-12"
                     :disabled="isSubmitting"
                     @click="sms(filteredData)"
                   >
@@ -265,7 +272,7 @@ const fields = [
                   </button>
                 </div>
                 <div class="col-6">
-                  <button class="btn btn-outline-primary col-12" @click="email(filteredData)">
+                  <button class="btn-outline theme-primary col-12" @click="email(filteredData)">
                     Email
                   </button>
                 </div>
@@ -273,12 +280,12 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-3">
-          <base-card title="Impressions" body-class="d-grid gap-2">
+        <div class="md:col-3">
+          <base-card title="Impressions" body-class="d-grid gap-3">
             <template #body>
               <button
                 :disabled="!selectedItem?.filename"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="downloadJustificatif(selectedItem)"
               >
                 Justificatif
@@ -286,31 +293,31 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-6">
+        <div class="md:col-6">
           <base-card title="Filtres">
             <template #body>
               <div class="row">
-                <div class="col-md-12 mb-2">
+                <div class="md:col-12 mb-3">
                   <base-checkbox v-model="latest" label="Derniers contrôles de chaque sapeurs" />
                 </div>
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   base-option="<Type>"
                   :options="filteredTypes"
                   :model-value="filters.controle_medical_type_id"
                   @update:model-value="(v) => setFilter('controle_medical_type_id', v)"
                 />
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   base-option="<Médecin>"
                   :options="filteredMedecins"
                   :model-value="filters.medecin_id"
                   @update:model-value="(v) => setFilter('medecin_id', v)"
                 />
               </div>
-              <div class="row mt-2">
+              <div class="row mt-3">
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   base-option="<Année de consultation>"
                   :options="
                     [...filteredAnneesConsultation].map((annee) => ({
@@ -322,7 +329,7 @@ const fields = [
                   @update:model-value="(v) => onAnneeFilter(setFilter, 'consultation', v)"
                 />
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   base-option="<Année de validité>"
                   :options="
                     [...filteredAnneesExpiration].map((annee) => ({
@@ -333,8 +340,10 @@ const fields = [
                   :model-value="filters.validite"
                   @update:model-value="(v) => onAnneeFilter(setFilter, 'validite', v)"
                 />
-                <div v-if="canReset" class="col-md-6 mt-2">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-6 mt-3">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </template>
@@ -342,7 +351,7 @@ const fields = [
         </div>
       </div>
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <base-card title="Liste des contrôles médicaux">
             <template #body-table>
               <base-table
@@ -359,7 +368,7 @@ const fields = [
                   <button
                     v-if="rowData.filename"
                     aria-label="Télécharger le justificatif"
-                    class="btn"
+                    class="btn-sm btn"
                     @click="downloadJustificatif(rowData)"
                   >
                     <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -377,7 +386,7 @@ const fields = [
                   >
                     <button
                       aria-label="Modifier"
-                      class="btn btn-outline-primary border-0"
+                      class="btn-sm btn-outline theme-primary border-0"
                       @click="navigate"
                     >
                       <font-awesome-icon :icon="['far', 'edit']" />
@@ -388,7 +397,7 @@ const fields = [
                     :disabled="isSubmitting"
                     v-if="hasEditPermission"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimer(rowData)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />

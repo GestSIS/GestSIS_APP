@@ -124,7 +124,7 @@ const supprimer = (article) =>
     </template>
 
     <template #emplacement="{ rowData }">
-      <div v-if="rowData.sapeur_id" class="badge bg-primary">
+      <div v-if="rowData.sapeur_id" class="badge theme-primary">
         {{ rowData.sapeur }}
       </div>
       <div v-else>
@@ -141,9 +141,9 @@ const supprimer = (article) =>
       <span
         class="badge"
         :class="{
-          'bg-danger': statutAffiche(rowData) === 'danger',
-          'bg-warning text-dark': statutAffiche(rowData) === 'warning',
-          'bg-secondary': !statutAffiche(rowData),
+          'theme-danger': statutAffiche(rowData) === 'danger',
+          'theme-warning': statutAffiche(rowData) === 'warning',
+          'theme-secondary': !statutAffiche(rowData),
         }"
       >
         {{ rowData.nb_executions }}
@@ -154,15 +154,15 @@ const supprimer = (article) =>
       <span v-if="derniereExecution(rowData)">
         {{ derniereExecution(rowData).toLocaleDateString("fr-CH") }}
       </span>
-      <span v-else class="text-muted">Jamais</span>
+      <span v-else class="fg-secondary">Jamais</span>
     </template>
 
     <template #prochainControle="{ rowData }">
       <template v-if="controle.recurrence_type === 'PERIODIQUE'">
         <span
           :class="{
-            'text-danger': statutAffiche(rowData) === 'danger',
-            'text-warning': statutAffiche(rowData) === 'warning',
+            'fg-danger': statutAffiche(rowData) === 'danger',
+            'fg-warning': statutAffiche(rowData) === 'warning',
           }"
         >
           <font-awesome-icon
@@ -190,7 +190,7 @@ const supprimer = (article) =>
     <template #actions="{ rowData }">
       <button
         title="Info"
-        class="btn btn-outline-secondary border-0"
+        class="btn-sm btn-outline theme-secondary border-0"
         @click="infoMateriel(rowData)"
       >
         <font-awesome-icon :icon="['fas', 'info-circle']" />
@@ -198,7 +198,7 @@ const supprimer = (article) =>
       <button
         v-if="hasEditPermission && rowData.type?.est_attribuable && rowData.sapeur_id === null"
         title="Attribuer"
-        class="btn btn-outline-primary border-0"
+        class="btn-sm btn-outline theme-primary border-0"
         @click="attribuerMateriel(rowData)"
       >
         <font-awesome-icon :icon="['fas', 'person-circle-plus']" />
@@ -206,7 +206,7 @@ const supprimer = (article) =>
       <button
         v-if="hasControlePermission"
         title="Contrôler"
-        class="btn btn-outline-success border-0"
+        class="btn-sm btn-outline theme-success border-0"
         @click="controlerMateriel(rowData)"
       >
         <font-awesome-icon :icon="['far', 'clipboard']" />
@@ -214,7 +214,7 @@ const supprimer = (article) =>
       <button
         v-if="hasEditPermission"
         title="Supprimer"
-        class="btn btn-outline-danger border-0"
+        class="btn-sm btn-outline theme-danger border-0"
         @click="supprimer(rowData)"
       >
         <font-awesome-icon :icon="['far', 'trash-alt']" />

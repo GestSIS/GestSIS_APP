@@ -61,14 +61,14 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajout d'un rôle à un utilisateur</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajout d'un rôle à un utilisateur</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <base-select
         v-model="form.user_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['user_id'] }"
         :options="users"
         display-key="name"
@@ -76,16 +76,18 @@ const save = async () => {
       />
       <base-select
         v-model="form.role_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['role_id'] }"
         :options="roles"
         display-key="designation"
         label="Rôle"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Enregistrer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Enregistrer
+      </button>
     </div>
   </form>
 </template>

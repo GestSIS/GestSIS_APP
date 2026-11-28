@@ -111,7 +111,7 @@ const downloadJustificatif = (exercice) => {
     "Erreur lors du chargement du justificatif",
   );
 };
-const onRowClass = (dataItem) => (dataItem.statut == EXERCICE_STATUT.ANNULE ? "table-danger" : "");
+const onRowClass = (dataItem) => (dataItem.statut == EXERCICE_STATUT.ANNULE ? "theme-danger" : "");
 
 const fields = [
   { title: "Date", key: "date", type: Date },
@@ -134,10 +134,15 @@ const fields = [
 <template>
   <base-card title="Mes exercices">
     <template #header>
-      <button v-if="excuseParams?.actif" type="button" class="btn btn-primary" @click="addExcuse">
+      <button
+        v-if="excuseParams?.actif"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="addExcuse"
+      >
         S'excuser
       </button>
-      <button type="button" class="btn btn-primary" @click="exportIcs">
+      <button type="button" class="btn-solid theme-primary" @click="exportIcs">
         Télécharger fichier <em>iCalendrier</em>
       </button>
     </template>
@@ -156,18 +161,18 @@ const fields = [
           <div class="text-center">
             <span
               v-if="rowData.excuse_type_id && rowData.excuse_type_id !== true"
-              class="badge rounded-pill text-bg-primary"
+              class="badge rounded-pill theme-primary"
               :class="{
-                'text-bg-danger': rowData.excuse_statut == -1,
-                'text-bg-secondary': rowData.excuse_statut == 0,
-                'text-bg-success': rowData.excuse_statut == 1,
+                'theme-danger': rowData.excuse_statut == -1,
+                'theme-secondary': rowData.excuse_statut == 0,
+                'theme-success': rowData.excuse_statut == 1,
               }"
               >{{ rowData?.excuse }}</span
             >
             <button
               v-if="rowData.justificatif_filename"
               aria-label="Télécharger le justificatif"
-              class="btn"
+              class="btn-sm btn"
               @click="downloadJustificatif(rowData)"
             >
               <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -180,7 +185,7 @@ const fields = [
                 rowData.statut != EXERCICE_STATUT.ANNULE
               "
               aria-label="Ajouter une excuse"
-              class="btn btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               @click="addExcuse(rowData)"
             >
               <font-awesome-icon :icon="['fas', 'plus']" />
@@ -193,7 +198,7 @@ const fields = [
                 rowData.excuse_type_id &&
                 rowData.statut != EXERCICE_STATUT.ANNULE
               "
-              class="btn btn-outline-danger border-0"
+              class="btn-sm btn-outline theme-danger border-0"
               @click="removeExcuse(rowData)"
             >
               <font-awesome-icon :icon="['far', 'trash-alt']" />

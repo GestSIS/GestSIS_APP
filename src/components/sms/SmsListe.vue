@@ -1,5 +1,6 @@
 <script setup>
 import { computed } from "vue";
+import { formatPhoneNumber } from "../../tools/formatters";
 
 const { sms, loading, showExercice } = defineProps({
   sms: {
@@ -66,28 +67,28 @@ const fields = computed(() => [
     <template #exercice="{ rowData }">
       <router-link
         v-if="rowData.exercice_id"
-        class="badge bg-primary text-decoration-none"
+        class="chip theme-primary"
         :to="{ name: 'exercice-details', params: { id: rowData.exercice_id } }"
       >
         <font-awesome-icon :icon="['fas', 'calendar-alt']" class="me-1" />
         {{ new Date(rowData.exercice.date).toLocaleDateString("fr-CH") }}
-        {{ rowData.exercice.categorie?.designation ?? "" }}
-        <br />
         {{ rowData.exercice.designation }}
       </router-link>
     </template>
     <template #numeros="{ rowData }">
-      <template v-for="n in rowData.sms_numeros" :key="n.id">
-        <router-link
-          v-if="n.sapeur"
-          class="badge bg-primary text-decoration-none me-1"
-          v-tooltip.bottom="n.numero"
-          :to="{ name: 'sapeur-details', params: { id: n.sapeur_id } }"
-        >
-          <font-awesome-icon :icon="['fas', 'user']" class="me-1" />{{ destinataireLabel(n) }}
-        </router-link>
-        <span v-else class="badge bg-secondary me-1">{{ n.numero }}</span>
-      </template>
+      <div class="d-flex flex-wrap gap-2">
+        <template v-for="n in rowData.sms_numeros" :key="n.id">
+          <router-link
+            v-if="n.sapeur"
+            class="chip theme-primary"
+            v-tooltip.bottom="formatPhoneNumber(n.numero)"
+            :to="{ name: 'sapeur-details', params: { id: n.sapeur_id } }"
+          >
+            <font-awesome-icon :icon="['fas', 'user']" />{{ destinataireLabel(n) }}
+          </router-link>
+          <span v-else class="chip theme-secondary">{{ formatPhoneNumber(n.numero) }}</span>
+        </template>
+      </div>
     </template>
   </base-table>
 </template>

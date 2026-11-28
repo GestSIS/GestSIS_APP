@@ -63,12 +63,12 @@ const selectedSapeurId = computed({
 
 <template>
   <!-- Mobile : select unique, recherche intégrée sur le nom. -->
-  <div class="d-md-none mb-2 d-flex gap-2">
+  <div class="md:d-none mb-3 d-flex gap-3">
     <router-link
       v-if="hasSapeurEditPermission"
       aria-label="Modifier"
       :to="{ name: 'sapeur-details', params: { id: id ?? 0 } }"
-      class="btn btn-sm btn-outline-primary flex-shrink-0"
+      class="btn-sm btn-outline theme-primary flex-shrink-0"
     >
       <font-awesome-icon :icon="['far', 'edit']" />
     </router-link>
@@ -88,7 +88,7 @@ const selectedSapeurId = computed({
               :key="item.value"
               :value="item.value"
               :label="item.label"
-              :class="{ 'text-danger': !item.actif }"
+              :class="{ 'fg-danger': !item.actif }"
             >
               <font-awesome-icon
                 v-if="!item.actif"
@@ -104,13 +104,13 @@ const selectedSapeurId = computed({
   </div>
 
   <!-- Desktop : liste complète avec recherche externe. -->
-  <div class="d-none d-md-block">
-    <div class="input-group mb-2">
+  <div class="d-none md:d-block">
+    <div class="input-group mb-3">
       <router-link
         v-if="hasSapeurEditPermission"
         aria-label="Modifier"
         :to="{ name: 'sapeur-details', params: { id: id ?? 0 } }"
-        class="btn btn-sm btn-outline-primary"
+        class="btn-sm btn-outline theme-primary"
       >
         <font-awesome-icon :icon="['far', 'edit']" />
       </router-link>
@@ -147,14 +147,14 @@ const selectedSapeurId = computed({
             role="link"
             :class="{
               active: isExactActive,
-              'bg-danger-subtle': !item.actif && !isExactActive,
+              'bg-subtle-danger': !item.actif && !isExactActive,
             }"
             @click="navigate"
           >
             <font-awesome-icon
               v-if="!item.actif"
               v-tooltip.bottom="'Inactif'"
-              class="text-danger"
+              class="fg-danger"
               :icon="['fas', 'triangle-exclamation']"
             />{{ item.nom_prenom }}
           </a>

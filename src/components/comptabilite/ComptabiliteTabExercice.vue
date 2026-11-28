@@ -129,8 +129,8 @@ const onRowClass = (dataItem, isSelected) => {
     [EXERCICE_STATUT.ANNULE]: "", //'Annulé',
     [EXERCICE_STATUT.A_SAISIR]: "", //'A saisir',
     [EXERCICE_STATUT.A_VALIDER]: "", //'En attente de validation',
-    [EXERCICE_STATUT.VALIDE]: "table-warning", //'Validé',
-    [EXERCICE_STATUT.IMPUTE]: "table-success", //'Imputé'
+    [EXERCICE_STATUT.VALIDE]: "theme-warning", //'Validé',
+    [EXERCICE_STATUT.IMPUTE]: "theme-success", //'Imputé'
   };
   return statutsClass[dataItem.statut];
 };
@@ -239,12 +239,12 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-md-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 md:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
             <button
               v-if="!selectedItem || selectedItem?.statut == EXERCICE_STATUT.VALIDE"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!selectedItem"
               @click="imputer(selectedItem.id)"
             >
@@ -253,13 +253,13 @@ const fields = [
             <button
               :disabled="isSubmitting"
               v-if="selectedItem?.statut == EXERCICE_STATUT.IMPUTE"
-              class="btn btn-outline-danger"
+              class="btn-outline theme-danger"
               @click="annulerImputer(selectedItem.id)"
             >
               Annuler l'imputation
             </button>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="selectedItem?.statut != EXERCICE_STATUT.IMPUTE"
               @click="genererDecompteExercice(selectedItem.id, selectedItem.designation)"
             >
@@ -268,27 +268,27 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-8 col-xl-9">
+      <div class="col-12 md:col-8 xl:col-9">
         <base-card title="Filtres">
           <template #body>
             <form>
               <div class="row">
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   base-option="&lt;Localité&gt;"
                   :options="filteredLocalites"
                   :model-value="filters.localite_id"
                   @update:model-value="(value) => setFilter('localite_id', value)"
                 />
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   base-option="&lt;Catégorie&gt;"
                   :options="filteredCategories"
                   :model-value="filters.exercice_categorie_id"
                   @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
                 />
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   base-option="&lt;Statut&gt;"
                   :options="[
                     { id: '3', designation: 'Validé' },
@@ -297,15 +297,17 @@ const fields = [
                   :model-value="filters.statut"
                   @update:model-value="(value) => setFilter('statut', value)"
                 />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </form>
           </template>
         </base-card>
       </div>
-      <div class="col-sm-12 col-xl-12">
+      <div class="sm:col-12 xl:col-12">
         <base-card title="Exercices">
           <template #body-table>
             <base-table
@@ -329,14 +331,14 @@ const fields = [
                 <button
                   v-if="hasEditPermission && rowData.statut === EXERCICE_STATUT.VALIDE"
                   aria-label="Imputer"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   @click="imputer(rowData.id)"
                 >
                   <font-awesome-icon :icon="['fas', 'file-invoice-dollar']" />
                 </button>
                 <button
                   v-if="hasEditPermission && rowData.statut === EXERCICE_STATUT.IMPUTE"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   title="Décompte sapeur"
                   :disabled="!rowData.aPayer"
                   @click="genererDecompteExercice(rowData.id, rowData.designation)"

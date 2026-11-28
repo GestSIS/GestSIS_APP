@@ -5,7 +5,7 @@ const activeSapeur = defineModel();
 <template>
   <base-card title="Informations bancaires">
     <template #body>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="f-sap-nom">IBAN</label>
         <input
           id="f-sap-nom"

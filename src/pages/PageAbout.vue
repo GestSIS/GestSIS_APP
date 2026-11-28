@@ -26,19 +26,22 @@ if (latestReadIndex < 0) {
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">A propos</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">A propos</span>
+            </li>
           </ol>
         </nav>
       </div>
     </div>
     <div class="row">
-      <div class="col-md-8">
+      <div class="md:col-8">
         <base-card title="Notes de mise à jour">
           <template #body>
             <div
@@ -49,7 +52,7 @@ if (latestReadIndex < 0) {
             >
               <h5>
                 {{ date }} - {{ app }}
-                <span v-if="i < nbNew" class="badge bg-danger">Nouveau</span>
+                <span v-if="i < nbNew" class="badge theme-danger">Nouveau</span>
               </h5>
               <ul>
                 <li v-for="(change, j) in changes" :key="j">
@@ -59,11 +62,13 @@ if (latestReadIndex < 0) {
                 </li>
               </ul>
             </div>
-            <button v-if="!all" class="btn btn-primary" @click="all = true">Tout afficher</button>
+            <button v-if="!all" class="btn-solid theme-primary" @click="all = true">
+              Tout afficher
+            </button>
           </template>
         </base-card>
       </div>
-      <div class="col-md-4">
+      <div class="md:col-4">
         <base-card title="A propos">
           <template #body>
             <h1>GestSIS</h1>

@@ -92,27 +92,30 @@ const fields = [
   >
     <div class="container-fluid">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="sm:col-6">
           <nav aria-label="breadcrumb">
-            <ol class="breadcrumb m-3">
+            <ol class="breadcrumb m-5">
               <li class="breadcrumb-item">
-                <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+                <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
               </li>
-              <li class="breadcrumb-item active" aria-current="page">Cours</li>
+              <li class="breadcrumb-divider" aria-hidden="true"></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <span class="breadcrumb-link active">Cours</span>
+              </li>
             </ol>
           </nav>
         </div>
-        <div class="col-sm-6 d-flex justify-content-end">
+        <div class="sm:col-6 d-flex justify-content-end">
           <exercice-comptable />
         </div>
       </div>
       <div class="row">
-        <div class="col-md-3">
+        <div class="md:col-3">
           <base-card title="Actions" body-class="d-grid gap-1">
             <template #body>
               <button
                 v-if="hasEditPermission"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="createCoursMultiple"
               >
                 Ajouter un cours
@@ -120,19 +123,19 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-9">
+        <div class="md:col-9">
           <base-card title="Filtres">
             <template #body>
               <div class="row">
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="<Cours>"
                   :options="filteredCoursTypes"
                   :model-value="filters.cours_id"
                   @update:model-value="(value) => setFilter('cours_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   display-key="nom_prenom"
                   base-option="<Sapeur>"
                   :options="filteredSapeurs"
@@ -140,14 +143,16 @@ const fields = [
                   @update:model-value="(value) => setFilter('sapeur_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="<Localité>"
                   :options="filteredLocalites"
                   :model-value="filters.localite_id"
                   @update:model-value="(value) => setFilter('localite_id', value)"
                 />
-                <div v-if="canReset" class="col-md-4 mb-1">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4 mb-1">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </template>
@@ -155,7 +160,7 @@ const fields = [
         </div>
       </div>
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <base-card>
             <template #body-table>
               <base-table

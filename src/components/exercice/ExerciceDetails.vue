@@ -33,40 +33,40 @@ onMounted(() =>
 </script>
 
 <template>
-  <div class="p-2 d-flex">
-    <div class="me-3">
+  <div class="p-3 d-flex">
+    <div class="me-5">
       Convoqué
-      <span class="badge" :class="{ 'bg-primary': convoque, 'bg-secondary': !convoque }">{{
+      <span class="badge" :class="{ 'theme-primary': convoque, 'theme-secondary': !convoque }">{{
         convoque
       }}</span>
     </div>
-    <div class="me-3">
+    <div class="me-5">
       Présent
-      <span class="badge" :class="{ 'bg-success': present, 'bg-secondary': !present }">{{
+      <span class="badge" :class="{ 'theme-success': present, 'theme-secondary': !present }">{{
         present
       }}</span>
     </div>
-    <div class="me-3">
+    <div class="me-5">
       Remplacé
-      <span class="badge" :class="{ 'bg-success': remplace, 'bg-secondary': !remplace }">{{
+      <span class="badge" :class="{ 'theme-success': remplace, 'theme-secondary': !remplace }">{{
         remplace
       }}</span>
     </div>
-    <div class="me-3">
+    <div class="me-5">
       Absent
-      <span class="badge" :class="{ 'bg-warning': absent, 'bg-secondary': !absent }">{{
+      <span class="badge" :class="{ 'theme-warning': absent, 'theme-secondary': !absent }">{{
         absent
       }}</span>
     </div>
-    <div class="me-3">
+    <div class="me-5">
       Excusé
-      <span class="badge" :class="{ 'bg-warning': excuse, 'bg-secondary': !excuse }">{{
+      <span class="badge" :class="{ 'theme-warning': excuse, 'theme-secondary': !excuse }">{{
         excuse
       }}</span>
     </div>
-    <div class="me-3">
+    <div class="me-5">
       Amende
-      <span class="badge" :class="{ 'bg-danger': amende, 'bg-secondary': !amende }">{{
+      <span class="badge" :class="{ 'theme-danger': amende, 'theme-secondary': !amende }">{{
         amende
       }}</span>
     </div>

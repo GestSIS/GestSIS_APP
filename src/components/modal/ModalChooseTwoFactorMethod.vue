@@ -54,37 +54,41 @@ const chooseWebauthn = () =>
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ excludeMethods.length ? "Ajouter une méthode" : "Activer la double authentification" }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         Choisissez comment confirmer votre identité à la connexion, en plus de votre mot de passe.
       </p>
-      <div v-if="data?.error" class="alert alert-danger">{{ data.error }}</div>
+      <div v-if="data?.error" class="alert theme-danger">
+        <div class="flex-grow-1">
+          {{ data.error }}
+        </div>
+      </div>
       <button
         v-if="!excludeMethods.includes('totp')"
         type="button"
-        class="btn btn-outline-primary w-100 mb-2 text-start"
+        class="btn-outline theme-primary w-100 mb-3 text-start"
         @click="chooseTotp"
       >
         <strong>Application d'authentification</strong>
-        <div class="small text-body-secondary">
+        <div class="small fg-secondary">
           Google Authenticator, Authy, … — un code à 6 chiffres généré sur votre téléphone.
         </div>
       </button>
       <button
         type="button"
-        class="btn btn-outline-primary w-100 text-start"
+        class="btn-outline theme-primary w-100 text-start"
         @click="chooseWebauthn"
       >
         <strong>{{
           webauthnAlreadyActive ? "Ajouter une clé supplémentaire" : "Clé de sécurité ou biométrie"
         }}</strong>
-        <div class="small text-body-secondary">
+        <div class="small fg-secondary">
           <template v-if="webauthnAlreadyActive">
             Une clé de secours, à garder dans un endroit différent de la première.
           </template>

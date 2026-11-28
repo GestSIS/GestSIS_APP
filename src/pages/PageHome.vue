@@ -261,36 +261,42 @@ const formatDateCourte = (date) =>
     : "";
 
 // Ajouté mais pas convoqué : simple information, mis en évidence pour ne pas le confondre avec une convocation.
-const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
+const onRowClass = (rowData) => (rowData.convoque ? "" : "theme-warning");
 </script>
 
 <template>
   <div class="container">
-    <div class="row text-muted">
-      <div class="col-12 mt-3">
+    <div class="row fg-secondary">
+      <div class="col-12 mt-5">
         <p>Bienvenue {{ authStore.user?.name }}</p>
       </div>
       <div v-if="!validated" class="col-12">
-        <div class="alert alert-warning" role="alert">
-          Attention, votre compte n'est pas encore validé, veuillez cliquer sur le lien reçu dans
-          votre boîte mail pour activer votre compte.
-          <br />
-          <button class="btn btn-secondary mt-2" :disabled="disableCounter > 0" @click="refresh">
-            Rafraichir
-            <em v-if="disableCounter > 0">[Réessayer dans {{ disableCounter }} s]</em>
-          </button>
-          <button
-            class="btn btn-secondary mt-2 ms-2"
-            :disabled="disableCounter > 0"
-            @click="resend"
-          >
-            Renvoyer l'email
-            <em v-if="resendCounter > 0">[Réessayer dans {{ resendCounter }} s]</em>
-          </button>
+        <div class="alert theme-warning" role="alert">
+          <div class="flex-grow-1">
+            Attention, votre compte n'est pas encore validé, veuillez cliquer sur le lien reçu dans
+            votre boîte mail pour activer votre compte.
+            <br />
+            <button
+              class="btn-solid theme-secondary mt-3"
+              :disabled="disableCounter > 0"
+              @click="refresh"
+            >
+              Rafraichir
+              <em v-if="disableCounter > 0">[Réessayer dans {{ disableCounter }} s]</em>
+            </button>
+            <button
+              class="btn-solid theme-secondary mt-3 ms-3"
+              :disabled="disableCounter > 0"
+              @click="resend"
+            >
+              Renvoyer l'email
+              <em v-if="resendCounter > 0">[Réessayer dans {{ resendCounter }} s]</em>
+            </button>
+          </div>
         </div>
       </div>
 
-      <base-card v-if="availableSisListe.length <= 0" class="col-md-3 col-sm-6 col-xs-12">
+      <base-card v-if="availableSisListe.length <= 0" class="md:col-3 sm:col-6 col-12">
         <div class="align-vertical">
           <p v-if="!validated">
             Vous devez valider votre compte afin de pouvoir obtenir des droits depuis votre SIS.
@@ -300,24 +306,28 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
       </base-card>
     </div>
     <div v-if="peutSExcuser" class="row">
-      <div class="col-12 mb-3">
-        <button title="S'excuser pour un exercice" class="btn btn-primary p-3" @click="addExcuse()">
+      <div class="col-12 mb-5">
+        <button
+          title="S'excuser pour un exercice"
+          class="btn-solid theme-primary p-5"
+          @click="addExcuse()"
+        >
           S'excuser<br /><em>pour 1 événement</em>
         </button>
-        <!-- <button class="btn btn-primary p-3 ms-2">Signaler une absence<br /><em>plusieurs jours</em></button> -->
+        <!-- <button class="btn-solid theme-primary p-5 ms-3">Signaler une absence<br /><em>plusieurs jours</em></button> -->
       </div>
     </div>
     <div v-if="isSapeur" class="row">
       <div class="col-12">
         <base-card
-          header-class="d-flex flex-column flex-sm-row justify-content-between align-items-start align-items-sm-center gap-2"
-          body-class="table-responsive p-0 d-none d-md-block"
+          header-class="d-flex flex-column sm:flex-row justify-content-between align-items-start sm:align-items-center gap-3"
+          body-class="table-responsive p-0 d-none md:d-block"
         >
           <template #header>
-            <h2 class="fs-4 mb-0">Vos prochaines convocations</h2>
+            <h2 class="fs-xl mb-0">Vos prochaines convocations</h2>
             <button
               title="S'abonner à mon agenda"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               type="button"
               @click="showModal('ModalCalendarLinks')"
             >
@@ -336,23 +346,23 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
               no-data="Aucun exercice à venir"
             >
               <template #pour-info="{ rowData }">
-                <span v-if="!rowData.convoque" class="badge text-bg-warning">Pour info</span>
+                <span v-if="!rowData.convoque" class="badge theme-warning">Pour info</span>
               </template>
               <template #excuse="{ rowData }">
                 <span
                   v-if="rowData.excuse_type_id"
-                  class="badge rounded-pill text-bg-primary"
+                  class="badge rounded-pill theme-primary"
                   :class="{
-                    'text-bg-danger': rowData.excuse_statut == -1,
-                    'text-bg-secondary': rowData.excuse_statut == 0,
-                    'text-bg-success': rowData.excuse_statut == 1,
+                    'theme-danger': rowData.excuse_statut == -1,
+                    'theme-secondary': rowData.excuse_statut == 0,
+                    'theme-success': rowData.excuse_statut == 1,
                   }"
                   >{{ rowData.excuse }}</span
                 >
                 <button
                   v-if="rowData.justificatif_filename"
                   title="Télécharger le justificatif"
-                  class="btn btn-link"
+                  class="btn-link"
                   @click="downloadJustificatif(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -366,7 +376,7 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                     rowData.statut != EXERCICE_STATUT.ANNULE
                   "
                   title="Saisir une excuse pour cet exercice"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   @click="addExcuse(rowData)"
                 >
                   <font-awesome-icon :icon="['fas', 'plus']" />
@@ -379,7 +389,7 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                     rowData.statut != EXERCICE_STATUT.ANNULE
                   "
                   title="Supprimer l'excuse pour cet exercice"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   @click="removeExcuse(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -389,52 +399,52 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
           </template>
           <template #default>
             <!-- Mobile : liste de cartes plutôt qu'un tableau exigu -->
-            <div class="card-body p-0 d-md-none">
-              <div v-if="prochainesConvocationsLoading" class="p-3 d-flex justify-content-center">
+            <div class="card-body p-0 md:d-none">
+              <div v-if="prochainesConvocationsLoading" class="p-5 d-flex justify-content-center">
                 <div class="spinner-border" role="status">
                   <span class="visually-hidden">Chargement...</span>
                 </div>
               </div>
-              <p v-else-if="!convocationsAVenir.length" class="p-3 mb-0 text-muted">
+              <p v-else-if="!convocationsAVenir.length" class="p-5 mb-0 fg-secondary">
                 Aucun exercice à venir
               </p>
-              <div v-else class="d-flex flex-column gap-2 p-2">
+              <div v-else class="d-flex flex-column gap-3 p-3">
                 <div
                   v-for="exercice in convocationsAVenir"
                   :key="exercice.sis_key + '-' + exercice.exercice_id"
-                  class="border rounded-3 p-3"
-                  :class="exercice.convoque ? 'bg-body' : 'border-warning-subtle bg-warning-subtle'"
+                  class="border rounded-5 p-5"
+                  :class="exercice.convoque ? 'bg-body' : 'border-subtle-warning bg-subtle-warning'"
                 >
-                  <span v-if="exercice.categorie" class="badge text-bg-secondary">{{
+                  <span v-if="exercice.categorie" class="badge theme-secondary">{{
                     exercice.categorie
                   }}</span>
-                  <span v-if="!exercice.convoque" class="badge text-bg-warning ms-2 mb-2"
+                  <span v-if="!exercice.convoque" class="badge theme-warning ms-3 mb-3"
                     >Pour info</span
                   >
                   <div
                     v-if="exercice.sis_nom && sapeurDansPlusieursSis"
-                    class="small text-uppercase text-muted fw-semibold"
+                    class="small text-uppercase fg-secondary fw-semibold"
                   >
                     {{ exercice.sis_nom }}
                   </div>
                   <div class="fw-bold mt-1">
                     <font-awesome-icon :icon="['far', 'calendar-alt']" />
                     {{ formatDateCourte(exercice.date) }}
-                    <span v-if="exercice.heure" class="text-muted fw-normal">
+                    <span v-if="exercice.heure" class="fg-secondary fw-normal">
                       {{ exercice.heure.slice(0, 5) }}
                     </span>
-                    <font-awesome-icon :icon="['fas', 'location-dot']" class="ms-2" />
-                    <span v-if="exercice.localite || exercice.lieu" class="text-muted fw-normal">
+                    <font-awesome-icon :icon="['fas', 'location-dot']" class="ms-3" />
+                    <span v-if="exercice.localite || exercice.lieu" class="fg-secondary fw-normal">
                       {{ [exercice.localite, exercice.lieu].filter(Boolean).join(" · ") }}
                     </span>
                   </div>
                   <div
                     v-if="exercice.designation || exercice.categorie"
-                    class="d-flex align-items-center gap-2 mt-1"
+                    class="d-flex align-items-center gap-3 mt-1"
                   >
                     <span v-if="exercice.designation">{{ exercice.designation }}</span>
                   </div>
-                  <div v-if="exercice.communications" class="small text-muted mt-1">
+                  <div v-if="exercice.communications" class="small fg-secondary mt-1">
                     {{ exercice.communications }}
                   </div>
                   <div
@@ -444,28 +454,28 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                       peutAjouterExcuse(exercice) ||
                       peutRetirerExcuse(exercice)
                     "
-                    class="mt-2 pt-2 border-top"
+                    class="mt-3 pt-3 border-top"
                   >
                     <div
                       v-if="exercice.excuse_type_id || exercice.justificatif_filename"
-                      class="mb-2"
+                      class="mb-3"
                     >
-                      <div class="d-flex align-items-center flex-wrap gap-2">
-                        <span class="small text-muted mb-1">Excusé :</span>
+                      <div class="d-flex align-items-center flex-wrap gap-3">
+                        <span class="small fg-secondary mb-1">Excusé :</span>
                         <span
                           v-if="exercice.excuse_type_id"
-                          class="badge rounded-pill text-bg-primary"
+                          class="badge rounded-pill theme-primary"
                           :class="{
-                            'text-bg-danger': exercice.excuse_statut == -1,
-                            'text-bg-secondary': exercice.excuse_statut == 0,
-                            'text-bg-success': exercice.excuse_statut == 1,
+                            'theme-danger': exercice.excuse_statut == -1,
+                            'theme-secondary': exercice.excuse_statut == 0,
+                            'theme-success': exercice.excuse_statut == 1,
                           }"
                           >{{ exercice.excuse }}</span
                         >
                         <button
                           v-if="exercice.justificatif_filename"
                           title="Télécharger le justificatif"
-                          class="btn btn-sm btn-link p-0 text-decoration-none"
+                          class="btn-sm btn-link p-0 text-decoration-none"
                           @click="downloadJustificatif(exercice)"
                         >
                           <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -476,7 +486,7 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                     <button
                       v-if="peutAjouterExcuse(exercice)"
                       title="Saisir une excuse pour cet exercice"
-                      class="btn btn-sm btn-outline-primary"
+                      class="btn-sm btn-outline theme-primary"
                       @click="addExcuse(exercice)"
                     >
                       <font-awesome-icon :icon="['fas', 'plus']" /> S'excuser
@@ -485,7 +495,7 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                       :disabled="isSubmitting"
                       v-else-if="peutRetirerExcuse(exercice)"
                       title="Supprimer l'excuse pour cet exercice"
-                      class="btn btn-sm btn-outline-danger"
+                      class="btn-sm btn-outline theme-danger"
                       @click="removeExcuse(exercice)"
                     >
                       <font-awesome-icon :icon="['far', 'trash-alt']" /> Retirer

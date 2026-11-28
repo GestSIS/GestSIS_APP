@@ -59,11 +59,11 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Restaurer</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Restaurer</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p v-if="estVehicule">Le véhicule et son emplacement seront réactivés.</p>
       <template v-else>
         <p>Choisissez l'emplacement dans lequel remettre l'article.</p>
@@ -73,17 +73,17 @@ const save = async () => {
           :filtre="(e) => !!e.statut"
           label="Emplacement"
         />
-        <div v-if="erreurEmplacement" class="text-danger small mt-1">
+        <div v-if="erreurEmplacement" class="fg-danger small mt-1">
           {{ erreurEmplacement }}
         </div>
       </template>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
       <button
         :disabled="isSubmitting || (!estVehicule && !emplacementId)"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         @click="save"
       >
         Restaurer

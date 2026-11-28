@@ -32,12 +32,12 @@ const sectionIds = computed(() =>
 
 <template>
   <div class="row">
-    <div class="col-xl-3 col-lg-4 col-12">
+    <div class="xl:col-3 lg:col-4 col-12">
       <navigation-inventaire :selection-id="selectionId" />
     </div>
-    <div class="col-xl-6 col-lg-8 col-12">
+    <div class="xl:col-6 lg:col-8 col-12">
       <saisie-inventaire v-if="modifiable" :selection-id="selectionId" />
-      <p v-if="sectionIds.length === 0" class="text-body-secondary">
+      <p v-if="sectionIds.length === 0" class="fg-secondary">
         Aucun matériel dans cet emplacement.
       </p>
       <table-lignes-inventaire
@@ -47,7 +47,7 @@ const sectionIds = computed(() =>
         :modifiable="modifiable"
       />
     </div>
-    <div class="col-xl-3 col-12">
+    <div class="xl:col-3 col-12">
       <ecarts-inventaire />
     </div>
   </div>

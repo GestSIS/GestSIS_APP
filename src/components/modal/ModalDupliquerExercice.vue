@@ -46,16 +46,16 @@ const duplicate = async () => {
 
 <template>
   <form @submit.prevent="duplicate">
-    <div class="modal-header">
-      <h5 class="modal-title">Dupliquer l'exercice</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Dupliquer l'exercice</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>
         Une copie de <strong>{{ data.designation }}</strong> est créée à la date choisie. Les
         présences, excuses et travaux ne sont pas copiés.
       </p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-dup-exe-date">Date</label>
         <input
           id="m-dup-exe-date"
@@ -68,7 +68,7 @@ const duplicate = async () => {
           :class="{ 'is-invalid': errors['date'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-dup-exe-des">Désignation</label>
         <input
           id="m-dup-exe-des"
@@ -79,22 +79,24 @@ const duplicate = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <div class="form-check form-switch">
-        <input
-          id="m-dup-exe-sapeurs"
-          v-model="form.garder_sapeurs"
-          class="form-check-input"
-          type="checkbox"
-          role="switch"
-        />
-        <label class="form-check-label" for="m-dup-exe-sapeurs">
-          Garder les sapeurs convoqués
-        </label>
+      <div class="form-field">
+        <div class="switch">
+          <input
+            role="switch"
+            switch
+            id="m-dup-exe-sapeurs"
+            v-model="form.garder_sapeurs"
+            type="checkbox"
+          />
+        </div>
+        <label for="m-dup-exe-sapeurs"> Garder les sapeurs convoqués </label>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting">Dupliquer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
+        Dupliquer
+      </button>
     </div>
   </form>
 </template>

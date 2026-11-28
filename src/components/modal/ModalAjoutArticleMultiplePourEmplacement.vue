@@ -72,13 +72,13 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter du matériel</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter du matériel</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <article-creation
             v-model="activeAttribution.articles"
             :article-types="materielTypeStore.liste"
@@ -86,9 +86,11 @@ const save = async () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Ajouter</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Ajouter
+      </button>
     </div>
   </form>
 </template>

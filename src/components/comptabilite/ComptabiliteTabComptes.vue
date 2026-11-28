@@ -115,25 +115,28 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <div class="col-12 sm:col-6 lg:col-4 xl:col-3">
         <base-card title="Impressions" body-class="d-grid gap-1">
           <template #body>
-            <button class="btn btn-outline-primary" @click="justificatifIndividuel(activeCompteId)">
+            <button
+              class="btn-outline theme-primary"
+              @click="justificatifIndividuel(activeCompteId)"
+            >
               Justificatif du compte
             </button>
-            <button class="btn btn-outline-primary" @click="justificatifComplet">
+            <button class="btn-outline theme-primary" @click="justificatifComplet">
               Justificatif complet
             </button>
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-8 col-xl-6">
+      <div class="col-12 md:col-8 xl:col-6">
         <base-card title="Filtres">
           <template #body>
             <form>
               <div class="row">
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   display-key="nom_prenom"
                   base-option="&lt;Sapeur&gt;"
                   :options="filteredSapeurs"
@@ -141,14 +144,16 @@ const fields = [
                   @update:model-value="(value) => setFilter('sapeur_id', value)"
                 />
                 <base-select
-                  class="col-md-6"
+                  class="md:col-6"
                   base-option="&lt;Type&gt;"
                   :options="ecritureTypeOptions"
                   :model-value="filters.type"
                   @update:model-value="(value) => setFilter('type', value)"
                 />
-                <div v-if="canReset" class="col-md-6 mt-1">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-6 mt-1">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </form>
@@ -163,15 +168,14 @@ const fields = [
               <base-dropdown
                 v-if="comptes.length"
                 ref="dropdown"
-                button-class="ms-1 btn btn-outline-secondary dropdown-toggle"
-                menu-class="dropdown-menu"
+                button-class="ms-1 btn-outline theme-secondary"
                 :title="formatCompte(comptes.find((f) => f.id == activeCompteId))"
               >
                 <template #default>
                   <button
                     v-for="c in comptes"
                     :key="c.id"
-                    class="dropdown-item"
+                    class="menu-item"
                     :class="{ active: activeCompteId == c.id }"
                     type="button"
                     @click="selectCompte(c.id)"

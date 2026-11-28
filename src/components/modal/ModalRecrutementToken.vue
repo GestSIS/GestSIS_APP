@@ -88,22 +88,24 @@ const copyToClipboard = (value) => copy(value, "Lien copié dans le presse-papie
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Lien d'inscription des recrues</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Lien d'inscription des recrues</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div v-if="chargement" class="text-center py-3">Chargement…</div>
+    <div class="dialog-body">
+      <div v-if="chargement" class="text-center py-5">Chargement…</div>
       <template v-else>
-        <p class="text-muted">
+        <p class="fg-secondary">
           Partagez ce lien ou ce QR code aux futures recrues pour qu'elles saisissent elles-mêmes
           leurs informations personnelles.
         </p>
-        <div v-if="!lien && expireAt" class="alert alert-info">
-          Un jeton est actif (expire le {{ new Date(expireAt).toLocaleString() }}), mais son lien ne
-          peut être ré-affiché — générez-en un nouveau si besoin.
+        <div v-if="!lien && expireAt" class="alert theme-info">
+          <div class="flex-grow-1">
+            Un jeton est actif (expire le {{ new Date(expireAt).toLocaleString() }}), mais son lien
+            ne peut être ré-affiché — générez-en un nouveau si besoin.
+          </div>
         </div>
-        <div v-if="!lien" class="mb-3">
+        <div v-if="!lien" class="mb-5">
           <label for="fin-validite">Valide jusqu'au (max {{ DUREE_MAX_JOURS }} jours)</label>
           <input
             id="fin-validite"
@@ -116,13 +118,13 @@ const copyToClipboard = (value) => copy(value, "Lien copié dans le presse-papie
             :class="{ 'is-invalid': errors['expire_at'] }"
           />
         </div>
-        <div v-if="lien" class="text-center mb-3">
-          <img :src="qrCodeDataUrl" alt="QR code d'inscription" class="img-fluid mb-2" />
-          <div class="input-group input-group-sm mb-2">
+        <div v-if="lien" class="text-center mb-5">
+          <img :src="qrCodeDataUrl" alt="QR code d'inscription" class="img-fluid mb-3" />
+          <div class="input-group input-group-sm mb-3">
             <input :value="lien" type="text" class="form-control form-control-sm" readonly />
             <button
               type="button"
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               title="Copier dans le presse-papier"
               @click="copyToClipboard(lien)"
             >
@@ -132,28 +134,33 @@ const copyToClipboard = (value) => copy(value, "Lien copié dans le presse-papie
               :href="lien"
               target="_blank"
               rel="noopener noreferrer"
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               title="Ouvrir le lien dans un nouvel onglet"
             >
               <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
             </a>
           </div>
-          <p class="text-muted mb-0">Valide jusqu'au {{ new Date(expireAt).toLocaleString() }}</p>
+          <p class="fg-secondary mb-0">Valide jusqu'au {{ new Date(expireAt).toLocaleString() }}</p>
         </div>
       </template>
     </div>
-    <div class="modal-footer">
+    <div class="dialog-footer">
       <button
         type="button"
-        class="btn btn-outline-danger me-auto"
+        class="btn-outline theme-danger me-auto"
         :class="{ invisible: !expireAt }"
         :disabled="isSubmitting"
         @click="invalider"
       >
         Invalider le lien actif
       </button>
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="generer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="generer"
+      >
         {{ lien || expireAt ? "Regénérer" : "Générer" }}
       </button>
     </div>

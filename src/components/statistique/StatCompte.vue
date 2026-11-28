@@ -50,14 +50,14 @@ const filteredData = computed(() => {
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats comptes">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input id="switch-compte" v-model="allCompte" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="switch-compte"
-            >Afficher les comptes sans écriture</label
-          >
+        <div class="form-field align-items-center">
+          <div class="switch">
+            <input role="switch" switch id="switch-compte" v-model="allCompte" type="checkbox" />
+          </div>
+          <label for="switch-compte">Afficher les comptes sans écriture</label>
         </div>
       </template>
       <template #body-table>

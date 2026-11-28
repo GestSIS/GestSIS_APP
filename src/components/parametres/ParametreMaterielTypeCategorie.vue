@@ -138,10 +138,10 @@ const fields = [
   <base-card title="Catégories et type de matériel">
     <template #header>
       <div>
-        <button type="button" class="btn btn-primary me-2" @click="ajoutCategorie">
+        <button type="button" class="btn-solid theme-primary me-3" @click="ajoutCategorie">
           Ajouter une catégorie
         </button>
-        <button type="button" class="btn btn-primary" :selectable="true" @click="ajoutType">
+        <button type="button" class="btn-solid theme-primary" :selectable="true" @click="ajoutType">
           Ajouter un type de matériel
         </button>
       </div>
@@ -167,12 +167,12 @@ const fields = [
             />
             <font-awesome-icon
               v-if="!rowData.estCategorie"
-              class="me-2"
+              class="me-3"
               :icon="['fas', rowData.tag]"
             />
             <tag-couleur
               v-if="rowData.estCategorie"
-              class="ms-2"
+              class="ms-3"
               :couleur="indexedCouleurs[rowData.couleur_id]"
             >
               {{ rowData.designation }}
@@ -190,7 +190,7 @@ const fields = [
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="update(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -199,7 +199,7 @@ const fields = [
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="remove(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

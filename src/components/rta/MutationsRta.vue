@@ -248,36 +248,42 @@ const mutate = async () => {
 </script>
 
 <template>
-  <div v-if="loadError" class="alert alert-danger" role="alert">
-    {{ loadError }}
+  <div v-if="loadError" class="alert theme-danger" role="alert">
+    <div class="flex-grow-1">
+      {{ loadError }}
+    </div>
   </div>
   <base-card title="Mutations" body-class="pb-0">
     <template #body>
-      <div class="row g-3 align-items-center mb-3">
-        <div class="alert alert-primary" role="alert">
-          La nouvelle intégration avec GestionRTA-Jura ne nécessite plus d'identifiants. Vous pouvez
-          désormais choisir qui est autorisé à effectuer des mutations RTA dans
-          <em>configurations > droits et rôles</em>. Vous verrez ainsi un nouveau groupe de
-          permissions spécifique pour le RTA.
+      <div class="row g-5 align-items-center mb-5">
+        <div class="alert theme-primary" role="alert">
+          <div class="flex-grow-1">
+            La nouvelle intégration avec GestionRTA-Jura ne nécessite plus d'identifiants. Vous
+            pouvez désormais choisir qui est autorisé à effectuer des mutations RTA dans
+            <em>configurations > droits et rôles</em>. Vous verrez ainsi un nouveau groupe de
+            permissions spécifique pour le RTA.
+          </div>
         </div>
-        <div v-if="sapeursSansNumero.length" class="alert alert-warning" role="alert">
-          <p class="mb-1">
-            Les sapeurs suivants font partie d'un groupe RTA mais n'ont aucun numéro de téléphone.
-            Ils ne sont ainsi pas alarmables par le CET et seront retirés de la base RTA lors du
-            transfert :
-          </p>
-          <ul class="mb-0">
-            <li v-for="s in sapeursSansNumero" :key="s.sapeur_id">
-              <router-link :to="{ name: 'sapeur-details', params: { id: s.sapeur_id } }">
-                {{ s.nom_prenom }}
-              </router-link>
-            </li>
-          </ul>
+        <div v-if="sapeursSansNumero.length" class="alert theme-warning" role="alert">
+          <div class="flex-grow-1">
+            <p class="mb-1">
+              Les sapeurs suivants font partie d'un groupe RTA mais n'ont aucun numéro de téléphone.
+              Ils ne sont ainsi pas alarmables par le CET et seront retirés de la base RTA lors du
+              transfert :
+            </p>
+            <ul class="mb-0">
+              <li v-for="s in sapeursSansNumero" :key="s.sapeur_id">
+                <router-link :to="{ name: 'sapeur-details', params: { id: s.sapeur_id } }">
+                  {{ s.nom_prenom }}
+                </router-link>
+              </li>
+            </ul>
+          </div>
         </div>
         <button
           :disabled="isSubmitting"
           type="button"
-          class="col-auto btn btn-primary"
+          class="col-auto btn-solid theme-primary"
           @click="mutate"
         >
           Transfert RTA
@@ -286,7 +292,7 @@ const mutate = async () => {
           href="https://gestionrta-jura.ch"
           target="_blank"
           rel="noopener noreferrer"
-          class="col-auto btn btn-link"
+          class="col-auto btn-link"
           @click="mutate"
         >
           gestionrta-jura.ch
@@ -302,12 +308,12 @@ const mutate = async () => {
                 id="select-all"
                 checked
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :false-value="true"
                 :true-value="false"
                 @change="switchAll"
               />
-              <label class="form-check-label" for="select-all"></label>
+              <label for="select-all"></label>
             </th>
             <th>Nom Prénom</th>
             <th>Date de naissance</th>
@@ -329,8 +335,8 @@ const mutate = async () => {
             v-for="e in mutations"
             :key="e.sapeur_id"
             :class="{
-              'table-success': e.statut == 'ajoute',
-              'table-danger': e.statut == 'supprime',
+              'theme-success': e.statut == 'ajoute',
+              'theme-danger': e.statut == 'supprime',
             }"
           >
             <td class="text-center">
@@ -338,54 +344,34 @@ const mutate = async () => {
                 :id="'select-' + e.sapeur_id"
                 v-model="unselected[e.sapeur_id]"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :false-value="true"
                 :true-value="false"
               />
-              <label class="form-check-label" :for="'select-' + e.sapeur_id"></label>
+              <label :for="'select-' + e.sapeur_id"></label>
             </td>
-            <td
-              :class="{
-                'text-warning': e.changements.nom || e.changements.prenom,
-              }"
-            >
+            <td :class="{ 'fg-warning': e.changements.nom || e.changements.prenom }">
               {{ e.nom_prenom }}
-              <span v-if="e.sansNumero" class="badge text-bg-danger ms-1">Sans numéro</span>
+              <span v-if="e.sansNumero" class="badge theme-danger ms-1">Sans numéro</span>
             </td>
-            <td
-              :class="{
-                'text-warning': e.changements.date_naissance,
-              }"
-            >
+            <td :class="{ 'fg-warning': e.changements.date_naissance }">
               {{ new Date(e.date_naissance).toLocaleDateString("fr-CH") }}
             </td>
-            <td
-              :class="{
-                'text-warning': e.changements.localite,
-              }"
-            >
+            <td :class="{ 'fg-warning': e.changements.localite }">
               {{ e.localite }}
             </td>
-            <td
-              :class="{
-                'text-warning': e.changements.adresse,
-              }"
-            >
+            <td :class="{ 'fg-warning': e.changements.adresse }">
               {{ e.adresse }}
             </td>
-            <td
-              :class="{
-                'text-warning': e.changements.fonction,
-              }"
-            >
+            <td :class="{ 'fg-warning': e.changements.fonction }">
               {{ e.fonction }}
             </td>
             <td
               v-for="(n, i) in (e.changements?.numeros ?? e.numeros).slice(0, maxNbNumero)"
               :key="'n-' + n + '-' + i"
               :class="{
-                'text-success': e.statut == 'modifie' && n.added,
-                'text-danger': e.statut == 'modifie' && n.removed,
+                'fg-success': e.statut == 'modifie' && n.added,
+                'fg-danger': e.statut == 'modifie' && n.removed,
               }"
             >
               {{ n.numero }}
@@ -398,11 +384,9 @@ const mutate = async () => {
               v-for="g in e.groupes"
               :key="'g-' + g.no"
               :class="{
-                'text-success': e.statut == 'modifie' && e.changements.groupesAjoute.includes(g.no),
-                'text-warning':
-                  e.statut == 'modifie' && e.changements.groupesModifie.includes(g.no),
-                'text-danger':
-                  e.statut == 'modifie' && e.changements.groupesSupprime.includes(g.no),
+                'fg-success': e.statut == 'modifie' && e.changements.groupesAjoute.includes(g.no),
+                'fg-warning': e.statut == 'modifie' && e.changements.groupesModifie.includes(g.no),
+                'fg-danger': e.statut == 'modifie' && e.changements.groupesSupprime.includes(g.no),
               }"
             >
               {{ g.no }}

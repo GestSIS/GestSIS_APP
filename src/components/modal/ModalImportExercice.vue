@@ -146,11 +146,11 @@ const fieldsStep2 = [
 
 <template>
   <form @submit.prevent="importer">
-    <div class="modal-header">
-      <h5 class="modal-title">Importer des exercices depuis un autre exercice comptable</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Importer des exercices depuis un autre exercice comptable</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <multi-step
         :steps="['Choix de l\'exercice comptable', 'Ajustement temporel', 'Modifications finales']"
         :active-index="phase - 1"
@@ -165,7 +165,7 @@ const fieldsStep2 = [
               base-option="<Sélectionnez un exercice comptable>"
               :base-value="null"
               :required="true"
-              class="mb-3"
+              class="mb-5"
               label="Exercice source"
               @change="(id) => selectExerciceComptable(id)"
             />
@@ -183,7 +183,7 @@ const fieldsStep2 = [
               type="number"
               label="Décalage en jours"
               :required="true"
-              class="mb-3"
+              class="mb-5"
             />
           </div>
           <div class="col-12">
@@ -259,7 +259,7 @@ const fieldsStep2 = [
                   <button
                     aria-label="Supprimer"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-outline theme-danger border-0"
                     @click="supprimerExercice(i)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -268,7 +268,7 @@ const fieldsStep2 = [
               </tr>
               <tr>
                 <td colspan="7">
-                  <button type="button" class="btn btn-outline-primary" @click="ajouterExercice">
+                  <button type="button" class="btn-outline theme-primary" @click="ajouterExercice">
                     Ajouter <font-awesome-icon :icon="['far', 'plus-square']" />
                   </button>
                 </td>
@@ -278,15 +278,15 @@ const fieldsStep2 = [
         </div>
       </template>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button v-if="phase > 1" type="button" class="btn btn-outline-primary" @click="phase -= 1">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button v-if="phase > 1" type="button" class="btn-outline theme-primary" @click="phase -= 1">
         Précédent
       </button>
       <button
         v-if="phase === 1"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="!form.exerciceComptableId || form.exercices.length === 0"
         @click="phase += 1"
       >
@@ -295,12 +295,12 @@ const fieldsStep2 = [
       <button
         v-else-if="phase === 2"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         @click="validerDecalage"
       >
         Suivant
       </button>
-      <button v-else type="submit" class="btn btn-primary" :disabled="isSubmitting">
+      <button v-else type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
         Importer
       </button>
     </div>

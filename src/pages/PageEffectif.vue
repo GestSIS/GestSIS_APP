@@ -227,22 +227,25 @@ const fields = [
   >
     <div class="container-fluid">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="sm:col-6">
           <nav aria-label="breadcrumb">
-            <ol class="breadcrumb m-3">
+            <ol class="breadcrumb m-5">
               <li class="breadcrumb-item">
-                <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+                <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
               </li>
-              <li class="breadcrumb-item active" aria-current="page">Effectif</li>
+              <li class="breadcrumb-divider" aria-hidden="true"></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <span class="breadcrumb-link active">Effectif</span>
+              </li>
             </ol>
           </nav>
         </div>
       </div>
       <div class="row">
-        <div class="col-md-3">
-          <base-card title="Actions" body-class="d-grid gap-2">
+        <div class="md:col-3">
+          <base-card title="Actions" body-class="d-grid gap-3">
             <template #body>
-              <button class="btn btn-outline-primary" @click="vcard(filteredData)">
+              <button class="btn-outline theme-primary" @click="vcard(filteredData)">
                 VCard tous
               </button>
               <a
@@ -254,12 +257,12 @@ const fields = [
                     .filter((s) => s && s != null)
                     .join(';')
                 "
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 >Email groupé</a
               >
               <button
                 v-if="hasExerciceModificationPermission"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="sms(filteredData)"
               >
                 SMS
@@ -267,28 +270,30 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-3">
-          <base-card title="Impression" body-class="d-grid gap-2">
+        <div class="md:col-3">
+          <base-card title="Impression" body-class="d-grid gap-3">
             <template #body>
-              <button class="btn btn-outline-primary" @click="listeFssp">Liste FSSP</button>
-              <button class="btn btn-outline-primary" @click="listeFoad">Liste FOAD</button>
-              <button class="btn btn-outline-primary" @click="trombinoscope">Trombinoscope</button>
+              <button class="btn-outline theme-primary" @click="listeFssp">Liste FSSP</button>
+              <button class="btn-outline theme-primary" @click="listeFoad">Liste FOAD</button>
+              <button class="btn-outline theme-primary" @click="trombinoscope">
+                Trombinoscope
+              </button>
             </template>
           </base-card>
         </div>
-        <div class="col-md-6">
+        <div class="md:col-6">
           <base-card title="Filtres">
             <template #body>
               <div class="row">
                 <base-select
-                  class="col-md-6 mb-1"
+                  class="md:col-6 mb-1"
                   :options="filteredLocalites"
                   base-option="<Localité>"
                   :model-value="filters.localite_id"
                   @update:model-value="(value) => setFilter('localite_id', value)"
                 />
                 <base-select
-                  class="col-md-6 mb-1"
+                  class="md:col-6 mb-1"
                   :options="filteredFonctions"
                   display-key="nom"
                   base-option="<Fonction>"
@@ -305,21 +310,21 @@ const fields = [
                   "
                 />
                 <base-select
-                  class="col-md-6 mb-1"
+                  class="md:col-6 mb-1"
                   :options="civilites"
                   base-option="<Civilité>"
                   :model-value="filters.civilite_id"
                   @update:model-value="(value) => setFilter('civilite_id', value)"
                 />
                 <base-select
-                  class="col-md-6 mb-1"
+                  class="md:col-6 mb-1"
                   :options="filteredGrades"
                   base-option="<Grade>"
                   :model-value="filters.grade_id"
                   @update:model-value="(value) => setFilter('grade_id', value)"
                 />
                 <base-select
-                  class="col-md-6 mb-1"
+                  class="md:col-6 mb-1"
                   :options="filteredGroupes"
                   display-key="label"
                   base-option="<Groupe>"
@@ -334,8 +339,10 @@ const fields = [
                       )
                   "
                 />
-                <div v-if="canReset" class="col-md-6">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-6">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </template>
@@ -343,7 +350,7 @@ const fields = [
         </div>
       </div>
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <base-card>
             <template #body-table>
               <base-table
@@ -364,10 +371,10 @@ const fields = [
                   </tr>
                 </template>
                 <template v-for="n in 3" :key="n" #[`tel_${n}`]="{ value, rowData }">
-                  <input type="checkbox" class="form-check-input" :checked="value" disabled />
+                  <input type="checkbox" class="check" :checked="value" disabled />
                   <a
                     v-if="rowData[`tel_${n}`]"
-                    class="d-inline-block text-reset text-decoration-none"
+                    class="d-inline-block fg-reset text-decoration-none"
                     :href="telHref(rowData[`tel_${n}`])"
                     >{{ rowData[`tel_${n}`] }}</a
                   >
@@ -381,18 +388,21 @@ const fields = [
                   >
                     <button
                       aria-label="Modifier"
-                      class="btn btn-outline-primary border-0"
+                      class="btn-sm btn-outline theme-primary border-0"
                       @click="navigate"
                     >
                       <font-awesome-icon :icon="['far', 'edit']" />
                     </button>
                   </router-link>
-                  <a class="btn btn-outline-primary border-0" :href="'mailto:' + rowData.email">
+                  <a
+                    class="btn-sm btn-outline theme-primary border-0"
+                    :href="'mailto:' + rowData.email"
+                  >
                     <font-awesome-icon :icon="['fas', 'envelope']" />
                   </a>
                   <button
                     aria-label="Exporter la vCard"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="vcard([rowData])"
                   >
                     <font-awesome-icon :icon="['far', 'address-card']" />

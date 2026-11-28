@@ -36,12 +36,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une catégorie d'exercice</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} une catégorie d'exercice</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="tri">Tri</label>
         <input
           id="tri"
@@ -52,7 +52,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['tri'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -63,7 +63,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="duree_base">Durée standard</label>
         <input
           id="duree_base"
@@ -74,33 +74,28 @@ const save = async () => {
           :class="{ 'is-invalid': errors['duree_base'] }"
         />
       </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="amendable-modal"
-            v-model="form.amendable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="amendable-modal">Amendable</label>
+      <div class="mb-5">
+        <div class="form-field">
+          <input id="amendable-modal" v-model="form.amendable" type="checkbox" class="check" />
+          <label for="amendable-modal">Amendable</label>
         </div>
       </div>
-      <div class="mb-3">
-        <div class="form-check">
+      <div class="mb-5">
+        <div class="form-field">
           <input
             id="status-modal"
             v-model="form.statut"
             type="checkbox"
-            class="form-check-input"
+            class="check"
             :true-value="1"
           />
-          <label class="form-check-label" for="status-modal">Actif</label>
+          <label for="status-modal">Actif</label>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

@@ -58,12 +58,12 @@ const save = () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ data ? "Modifier" : "Ajouter" }} une photo</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ data ? "Modifier" : "Ajouter" }} une photo</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <div class="input-group input-group-sm">
           <input
             id="photoAjout"
@@ -86,9 +86,9 @@ const save = () => {
         :default-size="defaultSize"
       ></cropper>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="!img">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="!img">
         {{ data ? "Modifier" : "Ajouter" }}
       </button>
     </div>

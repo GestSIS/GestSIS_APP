@@ -55,12 +55,12 @@ const breadcrumbFinal = computed(() =>
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <base-breadcrumb :items="[{ label: 'Exercices', to: { name: 'exercices' } }]">
           {{ breadcrumbFinal }}
         </base-breadcrumb>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end align-items-center gap-3">
+      <div class="sm:col-6 d-flex justify-content-end align-items-center gap-5">
         <record-navigation
           v-if="!newMode"
           filter-id="exercices"
@@ -71,7 +71,7 @@ const breadcrumbFinal = computed(() =>
       </div>
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-navigation-tab
           v-if="!newMode"
           :routes="[
@@ -97,7 +97,7 @@ const breadcrumbFinal = computed(() =>
         />
 
         <div id="nav-tabContent" class="tab-content">
-          <div class="tab-pane fade show active mb-3" role="tabpanel">
+          <div class="tab-pane fade show active mb-5" role="tabpanel">
             <router-view />
           </div>
         </div>

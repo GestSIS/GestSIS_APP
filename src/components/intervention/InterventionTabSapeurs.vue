@@ -27,20 +27,22 @@ const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION
 
 <template>
   <div class="row">
-    <div class="col-xs-12 col-md-12">
+    <div class="col-12 md:col-12">
       <div
         v-if="
           !dismissedWarning && dataInter.statut > INTERVENTION_STATUT.VALIDEE && hasEditPermission
         "
-        class="alert alert-dismissible alert-warning"
+        class="alert theme-warning"
       >
+        <div class="flex-grow-1">
+          Intervention déjà imputée, impossible de modifier les présences.
+        </div>
         <button
           aria-label="Fermer"
           type="button"
           class="btn-close"
           @click="dismissedWarning = true"
         ></button>
-        Intervention déjà imputée, impossible de modifier les présences.
       </div>
     </div>
     <InterventionGroupe :id="id" />

@@ -12,40 +12,24 @@ const loadCours = coursStore.fetchCours();
 const loadGrade = gradeStore.fetchGrades();
 
 await Promise.all([loadFonction, loadCours, loadGrade]);
+
+const links = [
+  { texte: "Cours", to: { name: "param-sapeur-cours" } },
+  { texte: "Fonctions", to: { name: "param-sapeur-fonction" } },
+  { texte: "Grades", to: { name: "param-sapeur-grade" } },
+];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres sapeurs">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-sapeur-cours' }"
-              >Cours</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-sapeur-fonction' }"
-              >Fonctions</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-sapeur-grade' }"
-              >Grades</router-link
-            >
-          </nav>
+          <base-navigation-list :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <router-view />
     </div>
   </div>

@@ -38,12 +38,12 @@ const computedData = computed(() => {
     );
     const fait = etats.filter((e) => e !== "todo").length;
     const complet = etats.length > 0 && fait === etats.length;
-    let point = complet ? "var(--bs-success)" : "var(--bs-gray-400)";
-    if (etats.includes("plus")) point = "var(--bs-primary)";
-    if (etats.includes("manq")) point = "var(--bs-danger)";
+    let point = complet ? "var(--success-base)" : "var(--gray-400)";
+    if (etats.includes("plus")) point = "var(--primary-base)";
+    if (etats.includes("manq")) point = "var(--danger-base)";
     return {
       compte: `${fait}/${etats.length}`,
-      compteClass: { "text-danger": etats.includes("manq"), "text-success": complet },
+      compteClass: { "fg-danger": etats.includes("manq"), "fg-success": complet },
       point,
     };
   };
@@ -77,7 +77,7 @@ const routeNoeud = (noeudId) => ({
       <router-link
         v-if="inventaireStore.noeuds.length > 1 && selectionId !== inventaireStore.racine.id"
         :to="routeNoeud(inventaireStore.racine.id)"
-        class="btn btn-outline-secondary btn-sm"
+        class="btn-outline theme-secondary btn-sm"
       >
         Tout afficher
       </router-link>
@@ -110,8 +110,8 @@ const routeNoeud = (noeudId) => ({
           ></span>
           <router-link
             :to="routeNoeud(noeud.id)"
-            class="btn btn-sm flex-grow-1 d-flex align-items-center gap-2 text-start border-0 py-2"
-            :class="{ 'bg-primary-subtle': selectionId === noeud.id }"
+            class="btn btn-sm flex-grow-1 d-flex align-items-center gap-3 text-start border-0 py-3"
+            :class="{ 'bg-subtle-primary': selectionId === noeud.id }"
             :aria-current="selectionId === noeud.id ? 'true' : undefined"
           >
             <span class="flex-grow-1">

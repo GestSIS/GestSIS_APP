@@ -125,7 +125,7 @@ const onRowClass = (dataItem, isSelected) => {
     return;
   }
 
-  return dataItem?.statut == TRAVAIL_STATUT.IMPUTE ? "table-success" : "table-warning";
+  return dataItem?.statut == TRAVAIL_STATUT.IMPUTE ? "theme-success" : "theme-warning";
 };
 
 const detailRowOptions = {
@@ -186,12 +186,12 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-md-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 md:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
             <button
               v-if="!selectedItem || selectedItem?.statut == TRAVAIL_STATUT.ACCEPTE"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="isSubmitting || selectedItem?.statut != TRAVAIL_STATUT.ACCEPTE"
               @click="imputer(selectedId)"
             >
@@ -200,17 +200,17 @@ const fields = [
             <button
               :disabled="isSubmitting"
               v-if="selectedItem?.statut == TRAVAIL_STATUT.IMPUTE"
-              class="btn btn-outline-danger"
+              class="btn-outline theme-danger"
               @click="annulerImputer(selectedId)"
             >
               Annuler l'imputation du travail
             </button>
-            <button class="btn btn-outline-primary" :disabled="isSubmitting" @click="imputer()">
+            <button class="btn-outline theme-primary" :disabled="isSubmitting" @click="imputer()">
               Tout imputer
             </button>
             <!-- <button :disabled="isSubmitting"
             v-if="selectedItem?.ecritures?.length"
-            class="btn btn-outline-danger"
+            class="btn-outline theme-danger"
             @click="annulerImputer()"
           >
             Annuler toutes les imputations
@@ -218,13 +218,13 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-8 col-xl-9">
+      <div class="col-12 md:col-8 xl:col-9">
         <base-card title="Filtres">
           <template #body>
             <form>
               <div class="row">
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   display-key="nom_prenom"
                   base-option="&lt;Sapeur&gt;"
                   :options="filteredSapeurs"
@@ -232,28 +232,30 @@ const fields = [
                   @update:model-value="(value) => setFilter('sapeur_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   :options="filteredTravailTypes"
                   base-option="<Type>"
                   :model-value="filters.travail_type_id"
                   @update:model-value="(value) => setFilter('travail_type_id', value)"
                 />
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   base-option="<Statut>"
                   :options="travailStatutOptions"
                   :model-value="filters.statut"
                   @update:model-value="(value) => setFilter('statut', value)"
                 />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </form>
           </template>
         </base-card>
       </div>
-      <div class="col-sm-12 col-xl-12">
+      <div class="sm:col-12 xl:col-12">
         <base-card title="Fiches de travails">
           <template #body-table>
             <base-table
@@ -277,7 +279,7 @@ const fields = [
                 <button
                   :disabled="isSubmitting"
                   v-if="hasEditPermission && rowData.statut == TRAVAIL_STATUT.IMPUTE"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   title="Annuler imputation"
                   @click="annulerImputer(rowData.id)"
                 >
@@ -285,7 +287,7 @@ const fields = [
                 </button>
                 <button
                   v-if="hasEditPermission && rowData.statut == TRAVAIL_STATUT.ACCEPTE"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   :disabled="isSubmitting"
                   title="Imputer travail"
                   @click="imputer(rowData.id)"

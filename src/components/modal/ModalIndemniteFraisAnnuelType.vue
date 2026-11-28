@@ -41,16 +41,16 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ form.id ? "Modifier" : "Ajouter" }}
         {{ form.type == "frais" ? "un frais annuel" : "une indemnité annuelle" }}
         type
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -64,7 +64,7 @@ const save = async () => {
       <base-select
         v-model="form.type"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['type'] }"
         label="Type"
         :options="[
@@ -75,7 +75,7 @@ const save = async () => {
       <base-select
         v-model="form.compte_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['compte_id'] }"
         label="Compte"
         display-key="label"
@@ -84,26 +84,21 @@ const save = async () => {
       <base-select
         v-model="form.ecriture_categorie_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
         label="Catégorie comptable"
         :options="categories"
       />
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="fonction-actif-modal"
-            v-model="form.cumulable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="fonction-actif-modal">Cumulable</label>
+      <div class="mb-5">
+        <div class="form-field">
+          <input id="fonction-actif-modal" v-model="form.cumulable" type="checkbox" class="check" />
+          <label for="fonction-actif-modal">Cumulable</label>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

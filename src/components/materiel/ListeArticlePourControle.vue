@@ -124,7 +124,7 @@ const nouveauControle = () =>
       <button
         v-if="hasControlePermission"
         type="button"
-        class="btn btn-primary btn-sm"
+        class="btn-solid theme-primary btn-sm"
         @click="nouveauControle"
       >
         <font-awesome-icon :icon="['fas', 'plus']" class="me-1" />
@@ -132,7 +132,7 @@ const nouveauControle = () =>
       </button>
     </template>
     <template #body-table>
-      <div v-if="materielTypeIds.length === 0" class="text-muted p-3">
+      <div v-if="materielTypeIds.length === 0" class="fg-secondary p-5">
         Aucun type de matériel associé à ce contrôle
       </div>
       <table-article-pour-controle

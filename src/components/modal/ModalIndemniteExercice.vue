@@ -198,21 +198,16 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ form.id ? "Modifier" : "Ajouter" }} une indemnité pour exercice
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
-        <div
-          :class="{
-            'col-6': form.par_fonction,
-            'col-12': !form.par_fonction,
-          }"
-        >
-          <div class="mb-3">
+        <div :class="{ 'col-6': form.par_fonction, 'col-12': !form.par_fonction }">
+          <div class="mb-5">
             <label for="designation">Désignation</label>
             <input
               id="designation"
@@ -226,13 +221,13 @@ const save = async () => {
           <base-select
             v-model="form.type_unite_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['type_unite_id'] }"
             label="Unité"
             display-key="unite"
             :options="unites"
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <table class="table table-sm">
               <thead>
                 <tr>
@@ -268,7 +263,7 @@ const save = async () => {
                     <select
                       v-model="base[i].compte_id"
                       required
-                      class="form-select form-select-sm"
+                      class="form-control form-control-sm"
                       :class="{ 'is-invalid': errors['base-compte' + i] }"
                     >
                       <option v-for="c in comptes" :key="c.id" :value="c.id">
@@ -280,7 +275,7 @@ const save = async () => {
                     <button
                       aria-label="Supprimer"
                       type="button"
-                      class="btn btn-outline-danger border-0"
+                      class="btn-outline theme-danger border-0"
                       @click="supprimerType(i)"
                     >
                       <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -289,7 +284,7 @@ const save = async () => {
                 </tr>
                 <tr>
                   <td :colspan="base.length > 1 ? 6 : 5">
-                    <button type="button" class="btn btn-outline-primary" @click="ajoutType()">
+                    <button type="button" class="btn-outline theme-primary" @click="ajoutType()">
                       Ajouter
                       <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
                     </button>
@@ -298,21 +293,21 @@ const save = async () => {
               </tbody>
             </table>
           </div>
-          <div class="mb-3">
-            <div class="form-check">
+          <div class="mb-5">
+            <div class="form-field">
               <input
                 id="par-fonction-modal"
                 v-model="form.par_fonction"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
               />
-              <label class="form-check-label" for="par-fonction-modal">Par fonction</label>
+              <label for="par-fonction-modal">Par fonction</label>
             </div>
           </div>
 
           <base-select
             v-model="form.ecriture_categorie_id"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
             label="Catégorie comptable"
             :options="categories"
@@ -328,7 +323,7 @@ const save = async () => {
                   <button
                     aria-label="Supprimer"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-outline theme-danger border-0"
                     @click="supprimerTypePourFonction(i)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -351,7 +346,7 @@ const save = async () => {
                   <button
                     aria-label="Ajouter un type"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-outline theme-primary border-0"
                     @click="ajoutTypePourFonction()"
                   >
                     <font-awesome-icon size="2x" :icon="['far', 'plus-square']" />
@@ -364,7 +359,7 @@ const save = async () => {
                   <select
                     id="compte"
                     v-model="columns[i].compte_id"
-                    class="form-select form-select-sm"
+                    class="form-control form-control-sm"
                     :class="{ 'is-invalid': errors['column-compte' + i] }"
                   >
                     <option v-for="c in comptes" :key="c.id" :value="c.id">
@@ -385,9 +380,7 @@ const save = async () => {
                 <td v-for="(column, i) in columns" :key="i">
                   <input
                     class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['column-tarif' + i + '-' + f.id],
-                    }"
+                    :class="{ 'is-invalid': errors['column-tarif' + i + '-' + f.id] }"
                     type="text"
                     :value="columns[i].fonctions[f.id] || 0.0"
                     @change="(e) => (columns[i].fonctions[f.id] = e.target.value)"
@@ -399,9 +392,9 @@ const save = async () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

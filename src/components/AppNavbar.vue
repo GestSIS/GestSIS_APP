@@ -48,73 +48,73 @@ const quitterImpersonation = async () => {
 </script>
 
 <template>
-  <div v-if="authStore.impersonating" class="bg-warning text-black text-center py-1 d-print-none">
+  <div v-if="authStore.impersonating" class="bg-warning fg-black text-center py-1 print:d-none">
     Vous êtes connecté en tant que <strong>{{ authStore.user?.name }}</strong> (usurpation)
-    <button type="button" class="btn btn-sm btn-dark ms-2" @click="quitterImpersonation">
+    <button type="button" class="btn-sm btn-solid theme-inverse ms-3" @click="quitterImpersonation">
       Quitter
     </button>
   </div>
   <nav
     aria-label="Barre supérieure"
-    class="navbar navbar-expand border-bottom border-left justify-content-between d-print-none"
-    :class="theme === 'dark' ? 'bg-dark' : 'bg-body-tertiary'"
+    class="navbar navbar-expand border-bottom px-5 print:d-none"
+    :class="theme === 'dark' ? 'bg-chrome' : 'bg-2'"
   >
-    <ul class="navbar-nav">
-      <li class="nav-item position-relative me-2 ms-4">
+    <ul class="navbar-nav align-items-center">
+      <li v-if="!noSidebar" class="nav-item">
         <button
-          v-if="!noSidebar"
+          type="button"
           aria-label="Afficher ou masquer le menu"
-          class="btn btn-sm btn-outline-secondary"
+          class="btn-sm btn-icon btn-outline theme-secondary"
           @click="$emit('toggleSidebar')"
         >
           <font-awesome-icon :icon="['fas', 'bars']" />
         </button>
       </li>
-      <li v-if="isAdmin" class="nav-item position-relative me-2">
+      <li v-if="isAdmin" class="nav-item">
         <router-link v-slot="{ navigate }" :to="{ name: 'admin-organisations' }" custom>
-          <button class="btn btn-sm btn-link" @click="clickInfo(navigate)">Admin</button>
+          <button type="button" class="nav-link" @click="clickInfo(navigate)">Admin</button>
         </router-link>
       </li>
     </ul>
-    <ul class="navbar-nav me-2">
-      <li class="position-relative me-2">
+    <ul class="navbar-nav align-items-center ms-auto">
+      <li class="nav-item">
         <button
           type="button"
-          class="btn btn-sm btn-link nav-link pt-0 pb-0"
+          class="nav-link"
           :title="theme === 'dark' ? 'Passer en mode clair' : 'Passer en mode sombre'"
           @click="toggleTheme"
         >
           <font-awesome-icon :icon="['fas', theme === 'dark' ? 'sun' : 'moon']" />
         </button>
       </li>
-      <li class="position-relative me-2">
+      <li class="nav-item">
         <a
           aria-label="GestSIS sur GitHub (nouvel onglet)"
           href="https://github.com/GestSIS"
           target="_blank"
           rel="noopener noreferrer"
-          class="btn btn-sm btn-link nav-link pt-0 pb-0"
+          class="nav-link"
         >
           <font-awesome-icon :icon="['brands', 'github']" />
         </a>
       </li>
-      <li class="position-relative me-2">
+      <li class="nav-item">
         <a
           aria-label="Documentation (nouvel onglet)"
           :href="DOC_URL"
           target="_blank"
-          class="btn btn-sm btn-link nav-link pt-0 pb-0"
+          class="nav-link"
         >
           <font-awesome-icon :icon="['far', 'question-circle']" />
         </a>
       </li>
       <router-link v-slot="{ navigate }" :to="{ name: 'about' }" custom>
-        <li class="position-relative me-2">
-          <button class="btn btn-sm btn-link nav-link pt-0 pb-0" @click="clickInfo(navigate)">
+        <li class="nav-item">
+          <button type="button" class="nav-link position-relative" @click="clickInfo(navigate)">
             <font-awesome-icon :icon="['fas', 'bell']" />
             <span
               v-if="showNotif"
-              class="position-absolute translate-middle p-1 bg-danger rounded-circle"
+              class="position-absolute top-0 start-100 translate-middle p-1 bg-danger rounded-circle"
             >
               <span class="visually-hidden">nouveautés disponibles</span>
             </span>
@@ -124,18 +124,31 @@ const quitterImpersonation = async () => {
       <base-dropdown
         ref="dropdown"
         tag="li"
-        button-class="btn btn-sm btn-link nav-link pt-0 pb-0"
-        menu-class="dropdown-menu-end"
+        class="nav-item"
+        button-class="nav-link"
+        menu-class="menu-end"
       >
         <template #title>
           <font-awesome-icon :icon="['fas', 'user']" />
         </template>
         <template #default>
-          <button class="dropdown-item" @click="parametres">Paramètres</button>
-          <div class="dropdown-divider" />
-          <button class="dropdown-item" @click="logout">Déconnexion</button>
+          <button class="menu-item" @click="parametres">Paramètres</button>
+          <div class="menu-divider" />
+          <button class="menu-item" @click="logout">Déconnexion</button>
         </template>
       </base-dropdown>
     </ul>
   </nav>
 </template>
+
+<style scoped>
+/* Bootstrap 6 impose une hauteur minimale de 3.5rem et des nav-links de 38px :
+   plus compact, comme en v5 (liens alignés sur le bouton btn-sm de 32px). */
+.navbar {
+  --navbar-min-height: auto;
+  --navbar-padding-y: 0.375rem;
+}
+.navbar-nav {
+  --nav-link-padding-y: 0.25rem;
+}
+</style>

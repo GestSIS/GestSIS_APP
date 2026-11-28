@@ -129,11 +129,11 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une indemnité pour cours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} une indemnité pour cours</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
         <div
           :class="{
@@ -141,7 +141,7 @@ const save = async () => {
             'col-12': !form.par_fonction,
           }"
         >
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="designation">Désignation</label>
             <input
               id="designation"
@@ -152,7 +152,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['designation'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <table class="table table-sm">
               <thead>
                 <tr>
@@ -210,7 +210,7 @@ const save = async () => {
                     <button
                       aria-label="Supprimer"
                       type="button"
-                      class="btn btn-outline-danger border-0"
+                      class="btn-outline theme-danger border-0"
                       @click="supprimerType(i)"
                     >
                       <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -219,7 +219,7 @@ const save = async () => {
                 </tr>
                 <tr>
                   <td :colspan="base.length > 1 ? 6 : 5">
-                    <button type="button" class="btn btn-outline-primary" @click="ajoutType()">
+                    <button type="button" class="btn-outline theme-primary" @click="ajoutType()">
                       Ajouter
                       <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
                     </button>
@@ -230,7 +230,7 @@ const save = async () => {
           </div>
           <base-select
             v-model="form.ecriture_categorie_id"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
             :options="categories"
             label="Catégorie comptable"
@@ -238,9 +238,9 @@ const save = async () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

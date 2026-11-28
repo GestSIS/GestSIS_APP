@@ -60,17 +60,14 @@ const valider = () => showModal({ component: "ModalValiderInventaire", size: 1 }
 <template>
   <base-card>
     <template #body>
-      <div class="d-flex flex-wrap align-items-center gap-3">
+      <div class="d-flex flex-wrap align-items-center gap-5">
         <div class="flex-grow-1">
-          <span
-            class="badge me-2"
-            :class="computedData.valide ? 'text-bg-success' : 'text-bg-info'"
-          >
+          <span class="badge me-3" :class="computedData.valide ? 'theme-success' : 'theme-info'">
             {{ computedData.valide ? "Validé" : "En cours" }}
           </span>
-          <chemin-emplacement :etapes="computedData.etapes" class="fs-6" />
+          <chemin-emplacement :etapes="computedData.etapes" class="fs-md" />
           <h4 class="mt-1 mb-0">{{ computedData.inventaire.designation }}</h4>
-          <div class="small text-body-secondary">
+          <div class="small fg-secondary">
             Inventaire du {{ formatDate(computedData.inventaire.date) }} · démarré le
             {{ formatDateTime(computedData.inventaire.created_at) }} par
             {{ computedData.demarrePar }} · {{ computedData.sousEmplacements }} sous-emplacement{{
@@ -89,7 +86,7 @@ const valider = () => showModal({ component: "ModalValiderInventaire", size: 1 }
               <strong>{{ computedData.fait }} / {{ computedData.total }}</strong>
               {{ computedData.libelle }}
             </span>
-            <span class="text-body-secondary">
+            <span class="fg-secondary">
               {{ computedData.total - computedData.fait }} {{ computedData.reste }}
             </span>
           </div>
@@ -109,7 +106,7 @@ const valider = () => showModal({ component: "ModalValiderInventaire", size: 1 }
             ></div>
           </div>
         </div>
-        <button v-if="modifiable" type="button" class="btn btn-primary" @click="valider">
+        <button v-if="modifiable" type="button" class="btn-solid theme-primary" @click="valider">
           Terminer et vérifier les écarts
         </button>
       </div>

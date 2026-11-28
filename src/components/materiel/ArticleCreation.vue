@@ -115,7 +115,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour les véhicules'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -129,7 +129,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour les véhicules'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -143,7 +143,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour les véhicules'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -155,7 +155,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour les emplacements'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -168,7 +168,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour les emplacements'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -184,7 +184,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Matériel non numéroté'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -201,17 +201,17 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Matériel unique'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
         <td v-if="afficherColoneNumero">
-          <div class="form-check">
+          <div class="form-field">
             <input
               v-if="indexedTypes[item.materiel_type_id]?.est_numerote"
               v-model="item.est_etiquete"
               type="checkbox"
-              class="form-check-input"
+              class="check"
             />
           </div>
         </td>
@@ -225,7 +225,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Taille unique'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -240,7 +240,7 @@ const addEmptyLine = () => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Uniquement pour le matériel périmable'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -254,7 +254,7 @@ const addEmptyLine = () => {
           <button
             aria-label="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-outline theme-danger border-0"
             @click="articles.splice(index, 1)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -276,7 +276,7 @@ const addEmptyLine = () => {
           <button
             aria-label="Ajouter une ligne"
             type="button"
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             @click="addEmptyLine"
           >
             <font-awesome-icon :icon="['fas', 'plus']" />

@@ -44,12 +44,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} Utilisateur</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} Utilisateur</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="m-user-name">Nom</label>
         <input
           id="m-user-name"
@@ -62,7 +62,7 @@ const save = async () => {
           min="1"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-user-email">Email</label>
         <input
           id="m-user-email"
@@ -74,17 +74,17 @@ const save = async () => {
           required
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <input
           id="user-admin"
           v-model="form.admin"
           name="user-admin"
           type="checkbox"
-          class="form-check-input"
+          class="check"
         />
         <label for="user-admin" class="ms-1">Admin</label>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-user-pending-deactivation">pending_deactivation_at</label>
         <input
           id="m-user-pending-deactivation"
@@ -96,7 +96,7 @@ const save = async () => {
           name="pending_deactivation_at"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-user-disabled-at">disabled_at</label>
         <input
           id="m-user-disabled-at"
@@ -109,11 +109,11 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
-      <button type="button" class="btn btn-outline-secondary" @click="closeModal">Annuler</button>
+      <button type="button" class="btn-outline theme-secondary" @click="closeModal">Annuler</button>
     </div>
   </form>
 </template>

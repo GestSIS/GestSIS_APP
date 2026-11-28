@@ -99,14 +99,14 @@ const revocationLabel = (jeton) =>
 
 const rowClass = (jeton) => {
   if (jeton.revoked_at) {
-    return "table-secondary";
+    return "theme-secondary";
   }
   if (new Date(jeton.expires_at) < new Date()) {
-    return "table-danger";
+    return "theme-danger";
   }
   // Si expiration dans moins de 7 jours
   if (new Date(jeton.expires_at) - new Date() <= 7 * 24 * 3600 * 1000) {
-    return "table-warning";
+    return "theme-warning";
   }
 };
 
@@ -258,72 +258,42 @@ const fields = [
   { title: "Statut", key: "revoked_at", slot: "statut" },
   { title: "Actions", slot: "actions" },
 ];
+
+const links = [
+  { texte: "Mot de passe", value: "password" },
+  { texte: "Double authentification", value: "2fa" },
+  { texte: "Sessions actives", value: "sessions" },
+  { texte: "Permissions", value: "permissions" },
+  { texte: "Jetons d'API", value: "api-tokens" },
+];
 </script>
 
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">Paramètres utilisateur</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">Paramètres utilisateur</span>
+            </li>
           </ol>
         </nav>
       </div>
     </div>
     <div class="row">
-      <div class="col-sm-12 col-xl-3">
+      <div class="sm:col-12 xl:col-3">
         <base-card title="Paramètres">
           <template #default>
-            <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-              <a
-                class="nav-link"
-                :class="{ active: tab === 'password' }"
-                href="#"
-                role="tab"
-                @click.prevent="tab = 'password'"
-                >Mot de passe</a
-              >
-              <a
-                class="nav-link"
-                :class="{ active: tab === '2fa' }"
-                href="#"
-                role="tab"
-                @click.prevent="tab = '2fa'"
-                >Double authentification</a
-              >
-              <a
-                class="nav-link"
-                :class="{ active: tab === 'sessions' }"
-                href="#"
-                role="tab"
-                @click.prevent="tab = 'sessions'"
-                >Sessions actives</a
-              >
-              <a
-                class="nav-link"
-                :class="{ active: tab === 'permissions' }"
-                href="#"
-                role="tab"
-                @click.prevent="tab = 'permissions'"
-                >Permissions</a
-              >
-              <a
-                class="nav-link"
-                :class="{ active: tab === 'api-tokens' }"
-                href="#"
-                role="tab"
-                @click.prevent="tab = 'api-tokens'"
-                >Jetons d'API</a
-              >
-            </nav>
+            <base-navigation-list v-model="tab" :links="links" />
           </template>
         </base-card>
       </div>
-      <div class="col-sm-12 col-xl-9">
+      <div class="sm:col-12 xl:col-9">
         <form v-if="tab == 'password'" @submit.prevent="changerMotDePasse">
           <!-- Tells password managers which saved account this password belongs to -->
           <input
@@ -336,7 +306,7 @@ const fields = [
           />
           <base-card title="Changer mon mot de passe">
             <template #body>
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="old-password">Ancien mot de passe</label>
                 <input
                   id="old-password"
@@ -348,7 +318,7 @@ const fields = [
                   class="form-control form-control-sm"
                 />
               </div>
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="new-password">Nouveau mot de passe</label>
                 <input
                   id="new-password"
@@ -367,7 +337,7 @@ const fields = [
                 <div v-else class="form-text">{{ PASSWORD_HINT }}</div>
               </div>
 
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="new-password-repeated">Répéter le nouveau mot de passe</label>
                 <input
                   id="new-password-repeated"
@@ -384,7 +354,7 @@ const fields = [
                   Mot de passe différent
                 </div>
               </div>
-              <div v-if="isTotpEnabled" class="mb-3">
+              <div v-if="isTotpEnabled" class="mb-5">
                 <label for="password-change-code"
                   >Code de votre application d'authentification</label
                 >
@@ -399,21 +369,21 @@ const fields = [
                   class="form-control form-control-sm"
                 />
               </div>
-              <button type="submit" class="btn btn-primary">Changer</button>
+              <button type="submit" class="btn-solid theme-primary">Changer</button>
             </template>
           </base-card>
         </form>
 
         <base-card title="Recharger mes permissions" v-if="tab == 'permissions'">
           <template #body>
-            <button class="btn btn-primary" @click="refreshTokens">Charger</button>
+            <button class="btn-solid theme-primary" @click="refreshTokens">Charger</button>
           </template>
         </base-card>
 
         <base-card title="Jetons d'APIs" v-if="tab == 'api-tokens'">
           <template #header>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!isTwoFactorEnabled"
               @click="ajouter"
             >
@@ -421,11 +391,11 @@ const fields = [
             </button>
           </template>
           <template #default>
-            <p class="text-body-secondary px-3 pt-3 mb-0">
+            <p class="fg-secondary px-5 pt-5 mb-0">
               Des jetons pour accéder à l'API de GestSIS depuis un script ou une intégration externe
               — pas pour se connecter à l'application elle-même.
             </p>
-            <p v-if="!isTwoFactorEnabled" class="text-body-secondary px-3 pt-2 mb-0">
+            <p v-if="!isTwoFactorEnabled" class="fg-secondary px-5 pt-3 mb-0">
               Activez la double authentification (onglet « Double authentification ») pour pouvoir
               créer un jeton.
             </p>
@@ -441,24 +411,24 @@ const fields = [
                 <template #statut="{ rowData }">
                   <span
                     v-if="rowData.revoked_at"
-                    class="badge bg-danger"
+                    class="badge theme-danger"
                     :title="revocationLabel(rowData)"
                   >
                     {{ revocationLabel(rowData) }}
                   </span>
                   <span
                     v-else-if="new Date(rowData.expires_at) < new Date()"
-                    class="badge bg-secondary"
+                    class="badge theme-secondary"
                   >
                     Expiré
                   </span>
-                  <span v-else class="badge bg-success">Actif</span>
+                  <span v-else class="badge theme-success">Actif</span>
                 </template>
                 <template #actions="{ rowData }">
                   <button
                     aria-label="Supprimer"
                     :disabled="isSubmitting"
-                    class="btn btn-sm btn-outline-danger"
+                    class="btn-sm btn-outline theme-danger"
                     @click="deleteApiToken(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -471,50 +441,53 @@ const fields = [
 
         <base-card title="Double authentification" v-if="tab == '2fa'">
           <template #body>
-            <p class="text-body-secondary">
+            <p class="fg-secondary">
               La double authentification ajoute une étape de vérification à la connexion, en plus de
               votre mot de passe : même si quelqu'un devine ou vole votre mot de passe, il ne pourra
               pas se connecter sans cette seconde preuve d'identité.
             </p>
             <p>
               Statut :
-              <span v-if="isTwoFactorEnabled" class="badge bg-success">Activé</span>
-              <span v-else class="badge bg-secondary">Désactivé</span>
+              <span v-if="isTwoFactorEnabled" class="badge theme-success">Activé</span>
+              <span v-else class="badge theme-secondary">Désactivé</span>
             </p>
 
             <button
               v-if="!isTwoFactorEnabled"
-              class="btn btn-primary"
+              class="btn-solid theme-primary"
               @click="openChooseMethodModal"
             >
               Activer
             </button>
 
             <template v-else>
-              <ul class="list-group mb-3">
+              <ul class="list-group mb-5">
                 <li
                   v-if="isTotpEnabled"
                   class="list-group-item d-flex justify-content-between align-items-center"
                 >
                   <div>
                     <strong>Application d'authentification</strong>
-                    <div class="small text-body-secondary">
+                    <div class="small fg-secondary">
                       Code à 6 chiffres généré par votre téléphone
                     </div>
                   </div>
-                  <button class="btn btn-sm btn-outline-danger" @click="openDisableTotpModal">
+                  <button class="btn-sm btn-outline theme-danger" @click="openDisableTotpModal">
                     Désactiver
                   </button>
                 </li>
                 <li v-if="isWebauthnEnabled" class="list-group-item">
-                  <div class="d-flex justify-content-between align-items-center mb-2">
+                  <div class="d-flex justify-content-between align-items-center mb-3">
                     <div>
                       <strong>Clés de sécurité</strong>
-                      <div class="small text-body-secondary">
+                      <div class="small fg-secondary">
                         Clé USB, Touch ID, Windows Hello, passkey, …
                       </div>
                     </div>
-                    <button class="btn btn-sm btn-outline-primary" @click="openAddWebauthnKeyModal">
+                    <button
+                      class="btn-sm btn-outline theme-primary"
+                      @click="openAddWebauthnKeyModal"
+                    >
                       Ajouter une clé
                     </button>
                   </div>
@@ -529,7 +502,7 @@ const fields = [
                       <button
                         aria-label="Supprimer"
                         type="button"
-                        class="btn btn-sm btn-outline-danger"
+                        class="btn-sm btn-outline theme-danger"
                         @click="deleteWebauthnKey(rowData)"
                       >
                         <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -541,12 +514,12 @@ const fields = [
 
               <button
                 v-if="!hasBothMethods"
-                class="btn btn-outline-primary me-2"
+                class="btn-outline theme-primary me-3"
                 @click="openChooseMethodModal"
               >
                 Ajouter un second moyen d'authentification
               </button>
-              <button class="btn btn-outline-secondary" @click="openRegenerateRecoveryCodesModal">
+              <button class="btn-outline theme-secondary" @click="openRegenerateRecoveryCodesModal">
                 Régénérer les codes de secours
               </button>
             </template>
@@ -555,7 +528,7 @@ const fields = [
 
         <base-card title="Sessions actives" v-if="tab == 'sessions'">
           <template #default>
-            <p class="text-body-secondary px-3 pt-3 mb-0">
+            <p class="fg-secondary px-5 pt-5 mb-0">
               Les appareils sur lesquels votre compte est resté connecté. Déconnectez-en un si vous
               ne le reconnaissez pas ou s'il s'agit d'un poste public.
             </p>
@@ -569,7 +542,7 @@ const fields = [
               >
                 <template #appareil="{ rowData }">
                   {{ rowData.user_agent }}
-                  <span v-if="rowData.current" class="badge bg-primary ms-1">Cet appareil</span>
+                  <span v-if="rowData.current" class="badge theme-primary ms-1">Cet appareil</span>
                 </template>
                 <template #actions="{ rowData }">
                   <!-- Session courante : se déconnecter via le menu, pas depuis cette liste. -->
@@ -577,7 +550,7 @@ const fields = [
                     v-if="!rowData.current"
                     aria-label="Supprimer"
                     type="button"
-                    class="btn btn-sm btn-outline-danger"
+                    class="btn-sm btn-outline theme-danger"
                     :disabled="isSubmitting"
                     @click="deleteSession(rowData)"
                   >

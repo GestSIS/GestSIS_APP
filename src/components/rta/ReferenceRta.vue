@@ -155,8 +155,12 @@ const nbGroupes = computed(() => {
 </script>
 
 <template>
-  <div v-if="loadError" class="card-body pb-0 mb-3">
-    <div class="alert alert-danger mb-0" role="alert">{{ loadError }}</div>
+  <div v-if="loadError" class="card-body pb-0 mb-5">
+    <div class="alert theme-danger mb-0" role="alert">
+      <div class="flex-grow-1">
+        {{ loadError }}
+      </div>
+    </div>
   </div>
   <base-card title="Référence RTA">
     <template #body-table>
@@ -180,41 +184,41 @@ const nbGroupes = computed(() => {
             v-for="e in mutations"
             :key="e.sapeur_id"
             :class="{
-              'table-success': e.statut == 'ajoute',
-              'table-danger': e.statut == 'supprime',
+              'theme-success': e.statut == 'ajoute',
+              'theme-danger': e.statut == 'supprime',
             }"
           >
             <td
               :class="{
-                'text-warning': e.changements.nom || e.changements.prenom,
+                'fg-warning': e.changements.nom || e.changements.prenom,
               }"
             >
               {{ e.nom_prenom }}
             </td>
             <td
               :class="{
-                'text-warning': e.changements.date_naissance,
+                'fg-warning': e.changements.date_naissance,
               }"
             >
               {{ new Date(e.date_naissance).toLocaleDateString("fr-CH") }}
             </td>
             <td
               :class="{
-                'text-warning': e.changements.localite,
+                'fg-warning': e.changements.localite,
               }"
             >
               {{ e.localite }}
             </td>
             <td
               :class="{
-                'text-warning': e.changements.adresse,
+                'fg-warning': e.changements.adresse,
               }"
             >
               {{ e.adresse }}
             </td>
             <td
               :class="{
-                'text-warning': e.changements.fonction,
+                'fg-warning': e.changements.fonction,
               }"
             >
               {{ e.fonction }}
@@ -223,9 +227,9 @@ const nbGroupes = computed(() => {
               v-for="(n, i) in e.numeros.slice(0, maxNbNumero)"
               :key="'n-' + n + '-' + i"
               :class="{
-                'text-success':
+                'fg-success':
                   e.statut == 'modifie' && e.changements.numerosAjoute.includes(n.numero),
-                'text-danger':
+                'fg-danger':
                   e.statut == 'modifie' && e.changements.numerosSupprime.includes(n.numero),
               }"
             >
@@ -236,11 +240,9 @@ const nbGroupes = computed(() => {
               v-for="g in e.groupes"
               :key="'g-' + g.no"
               :class="{
-                'text-success': e.statut == 'modifie' && e.changements.groupesAjoute.includes(g.no),
-                'text-warning':
-                  e.statut == 'modifie' && e.changements.groupesModifie.includes(g.no),
-                'text-danger':
-                  e.statut == 'modifie' && e.changements.groupesSupprime.includes(g.no),
+                'fg-success': e.statut == 'modifie' && e.changements.groupesAjoute.includes(g.no),
+                'fg-warning': e.statut == 'modifie' && e.changements.groupesModifie.includes(g.no),
+                'fg-danger': e.statut == 'modifie' && e.changements.groupesSupprime.includes(g.no),
               }"
             >
               {{ g.no }}

@@ -64,7 +64,7 @@ const supprimer = (article) =>
 <template>
   <base-card title="Nombre de contrôles dépassé / en préavis">
     <template #header>
-      <router-link :to="{ name: 'materiel-controles' }" class="btn btn-outline-primary btn-sm">
+      <router-link :to="{ name: 'materiel-controles' }" class="btn-outline theme-primary btn-sm">
         Voir les contrôles
       </router-link>
     </template>
@@ -79,10 +79,10 @@ const supprimer = (article) =>
         no-data="Aucun contrôle en attente"
       >
         <template #statutGlobal="{ rowData }">
-          <span v-if="rowData.compte.depasse" class="badge bg-danger me-1">
+          <span v-if="rowData.compte.depasse" class="badge theme-danger me-1">
             {{ rowData.compte.depasse }} dépassé(s)
           </span>
-          <span v-if="rowData.compte.preavis" class="badge bg-warning text-dark me-1">
+          <span v-if="rowData.compte.preavis" class="badge theme-warning me-1">
             {{ rowData.compte.preavis }} en préavis
           </span>
         </template>
@@ -90,7 +90,7 @@ const supprimer = (article) =>
         <template #actions="{ rowData }">
           <router-link
             title="Ouvrir le contrôle"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'materiel-controles-details', params: { id: rowData.controle_id } }"
           >
             <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
@@ -110,7 +110,7 @@ const supprimer = (article) =>
             <template #nbExecutions="{ rowData: article }">
               <span
                 class="badge"
-                :class="article.statut === 'danger' ? 'bg-danger' : 'bg-warning text-dark'"
+                :class="article.statut === 'danger' ? 'theme-danger' : 'theme-warning'"
               >
                 {{ article.nb_executions }} / {{ article.nb_execution_max }}
               </span>
@@ -119,7 +119,7 @@ const supprimer = (article) =>
               <button
                 v-if="hasControlePermission"
                 title="Contrôler"
-                class="btn btn-outline-success border-0"
+                class="btn-sm btn-sm btn-outline theme-success border-0"
                 @click="controler(article, rowData.controle_id)"
               >
                 <font-awesome-icon :icon="['far', 'clipboard']" />
@@ -127,7 +127,7 @@ const supprimer = (article) =>
               <button
                 v-if="hasEditPermission"
                 title="Supprimer"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-sm btn-outline theme-danger border-0"
                 @click="supprimer(article)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

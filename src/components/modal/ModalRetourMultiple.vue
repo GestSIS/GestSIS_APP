@@ -122,13 +122,13 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Retour de matériel</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Retour de matériel</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
-        <div class="col-6 mb-3">
+        <div class="col-6 mb-5">
           <label for="date">Date du retour</label>
           <input
             id="date"
@@ -141,7 +141,7 @@ const save = async () => {
             :class="{ 'is-invalid': errors['attributions.0.date'] }"
           />
         </div>
-        <div v-if="!emplacementsMultiples" class="col-6 mb-3">
+        <div v-if="!emplacementsMultiples" class="col-6 mb-5">
           <select-emplacement
             v-model="emplacement_id"
             label="Emplacement"
@@ -151,18 +151,18 @@ const save = async () => {
             {{ errors["emplacement"][0] }}
           </div>
         </div>
-        <div class="col-md-12 mb-3">
-          <div class="form-check form-switch">
-            <input
-              id="switch-mode-retour"
-              v-model="emplacementsMultiples"
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label" for="switch-mode-retour"
-              >Retourner à plusieurs emplacements différents
-            </label>
+        <div class="md:col-12 mb-5">
+          <div class="form-field">
+            <div class="switch">
+              <input
+                role="switch"
+                switch
+                id="switch-mode-retour"
+                v-model="emplacementsMultiples"
+                type="checkbox"
+              />
+            </div>
+            <label for="switch-mode-retour">Retourner à plusieurs emplacements différents </label>
           </div>
         </div>
       </div>
@@ -172,7 +172,7 @@ const save = async () => {
             <th>
               <input
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :checked="allSelected"
                 @change="toggleAll($event.target.checked)"
               />
@@ -188,10 +188,10 @@ const save = async () => {
           <tr
             v-for="article in data"
             :key="article.id"
-            :class="{ 'table-primary': selected[article.id] }"
+            :class="{ 'theme-primary': selected[article.id] }"
           >
             <td>
-              <input v-model="selected[article.id]" type="checkbox" class="form-check-input" />
+              <input v-model="selected[article.id]" type="checkbox" class="check" />
             </td>
             <td>{{ article.numero }}</td>
             <td>{{ indexedTypes[article.materiel_type_id]?.designation }}</td>
@@ -210,9 +210,11 @@ const save = async () => {
         {{ errors["emplacement"][0] }}
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Valider</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Valider
+      </button>
     </div>
   </form>
 </template>

@@ -115,14 +115,16 @@ const selectedFichierId = computed({
 </script>
 
 <template>
-  <div v-if="loadError" class="alert alert-danger" role="alert">
-    {{ loadError }}
+  <div v-if="loadError" class="alert theme-danger" role="alert">
+    <div class="flex-grow-1">
+      {{ loadError }}
+    </div>
   </div>
   <div class="row">
-    <div class="col-12 col-md-3">
+    <div class="col-12 md:col-3">
       <!-- Mobile : select unique à plat, recherche intégrée sur le libellé
       complet (chemin du fichier), même approche que la navigation matériel. -->
-      <div data-assembled-select class="d-md-none mb-2">
+      <div data-assembled-select class="md:d-none mb-3">
         <select-root v-model="selectedFichierId" searchable clearable>
           <select-trigger>
             <select-value placeholder="Sélectionnez un fichier">
@@ -161,7 +163,7 @@ const selectedFichierId = computed({
       </div>
 
       <!-- Desktop : arbre complet. -->
-      <div class="d-none d-md-block">
+      <div class="d-none md:d-block">
         <base-card title="GestSIS">
           <template #body-table>
             <editable-tree
@@ -173,7 +175,7 @@ const selectedFichierId = computed({
             >
               <template #default="{ node }">
                 <button
-                  class="btn btn-sm btn-outline-primary border-0 ms-auto ps-1 pe-1"
+                  class="btn-sm btn-outline theme-primary border-0 ms-auto ps-1 pe-1"
                   type="button"
                   aria-label="Télécharger le fichier"
                   @click.stop="telechargerFichier(node.data)"
@@ -186,7 +188,7 @@ const selectedFichierId = computed({
         </base-card>
       </div>
     </div>
-    <div class="col-12 col-md-9">
+    <div class="col-12 md:col-9">
       <base-card>
         <template v-if="selectedFichier.metadata" #header>
           <div>
@@ -198,7 +200,7 @@ const selectedFichierId = computed({
             }}</em>
           </div>
           <button
-            class="btn btn-sm btn-primary"
+            class="btn-sm btn-solid theme-primary"
             @click="telechargerFichier(selectedFichier.metadata)"
           >
             <font-awesome-icon :icon="['fas', 'download']" />
@@ -208,8 +210,10 @@ const selectedFichierId = computed({
         <template #body>
           <div v-if="!selectedFichier.metadata">Sélectionnez un fichier</div>
           <div v-else-if="previewLoading">Chargement...</div>
-          <div v-else-if="previewError" class="alert alert-danger mb-0" role="alert">
-            {{ previewError }}
+          <div v-else-if="previewError" class="alert theme-danger mb-0" role="alert">
+            <div class="flex-grow-1">
+              {{ previewError }}
+            </div>
           </div>
           <pdf-viewer
             v-else-if="isPdf(selectedFichier.metadata)"

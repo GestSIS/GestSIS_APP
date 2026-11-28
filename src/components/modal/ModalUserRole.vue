@@ -34,33 +34,35 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         Modification des rôles de <em>{{ form.name }}</em>
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label>Rôles</label>
-        <div v-for="role in roles" :key="role.id" class="form-check">
+        <div v-for="role in roles" :key="role.id" class="form-field">
           <input
             :id="'r' + role.id"
             v-model="form.roles"
             type="checkbox"
-            class="form-check-input"
+            class="check"
             :value="role.id"
           />
-          <label class="form-check-label" :for="'r' + role.id">{{ role.nom }}</label>
+          <label :for="'r' + role.id">{{ role.nom }}</label>
         </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['roles'] }">
           {{ errors["roles"] }}
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Enregistrer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Enregistrer
+      </button>
     </div>
   </form>
 </template>

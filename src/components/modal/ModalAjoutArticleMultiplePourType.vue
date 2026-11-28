@@ -191,14 +191,16 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter du matériel : {{ type?.designation ?? data.typePropose }}</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">
+        Ajouter du matériel : {{ type?.designation ?? data.typePropose }}
+      </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div
         v-if="lignesFixes && !data.materielTypeId"
-        class="d-flex flex-wrap gap-2 align-items-end mb-2"
+        class="d-flex flex-wrap gap-3 align-items-end mb-3"
       >
         <div class="flex-grow-1">
           <base-select
@@ -212,14 +214,14 @@ const save = async () => {
         <button
           v-if="peutCreerType"
           type="button"
-          class="btn btn-outline-primary btn-sm"
+          class="btn-outline theme-primary btn-sm"
           @click="creerType"
         >
           <font-awesome-icon :icon="['fas', 'plus']" class="me-1" />
           Créer un nouveau type
         </button>
       </div>
-      <p v-if="data.typePropose && !data.materielTypeId" class="small text-body-secondary">
+      <p v-if="data.typePropose && !data.materielTypeId" class="small fg-secondary">
         Type proposé par le sapeur : « {{ data.typePropose }} »
       </p>
       <template v-if="type">
@@ -227,20 +229,20 @@ const save = async () => {
           :model-value="emplacementParDefaut"
           :label="plusieursEmplacements ? 'Emplacement par défaut' : 'Emplacement'"
           :required="!plusieursEmplacements"
-          class="mb-2"
+          class="mb-3"
           @update:model-value="changerEmplacementParDefaut"
         />
-        <div class="form-check form-switch mb-3">
-          <input
-            id="switch-plusieurs-emplacements"
-            v-model="plusieursEmplacements"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="switch-plusieurs-emplacements">
-            Répartir dans plusieurs emplacements
-          </label>
+        <div class="form-field mb-5">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="switch-plusieurs-emplacements"
+              v-model="plusieursEmplacements"
+              type="checkbox"
+            />
+          </div>
+          <label for="switch-plusieurs-emplacements"> Répartir dans plusieurs emplacements </label>
         </div>
         <table class="table table-sm">
           <thead>
@@ -284,8 +286,8 @@ const save = async () => {
                   />
                 </td>
                 <td>
-                  <div class="form-check">
-                    <input v-model="item.est_etiquete" type="checkbox" class="form-check-input" />
+                  <div class="form-field">
+                    <input v-model="item.est_etiquete" type="checkbox" class="check" />
                   </div>
                 </td>
               </template>
@@ -319,7 +321,7 @@ const save = async () => {
               <td v-if="!lignesFixes">
                 <button
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   title="Supprimer la ligne"
                   @click="supprimerLigne(index)"
                 >
@@ -333,7 +335,7 @@ const save = async () => {
               <td colspan="100" class="text-end">
                 <button
                   type="button"
-                  class="btn btn-outline-primary"
+                  class="btn-outline theme-primary"
                   title="Ajouter une ligne"
                   @click="ajouterLigne"
                 >
@@ -345,9 +347,9 @@ const save = async () => {
         </table>
       </template>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting || !type" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting || !type" type="submit" class="btn-solid theme-primary">
         Ajouter
       </button>
     </div>

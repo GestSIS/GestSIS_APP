@@ -86,7 +86,7 @@ const fields = computed(() => [
       <button
         aria-label="Supprimer"
         type="button"
-        class="btn btn-outline-danger border-0"
+        class="btn-sm btn-outline theme-danger border-0"
         @click="retirer(rowData._key)"
       >
         <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -95,7 +95,7 @@ const fields = computed(() => [
     <template #foot="{ colspan }">
       <tr>
         <td :colspan="colspan">
-          <button type="button" class="btn btn-outline-primary" @click="ajouter()">
+          <button type="button" class="btn-sm btn-outline theme-primary" @click="ajouter()">
             Ajouter
             <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
           </button>

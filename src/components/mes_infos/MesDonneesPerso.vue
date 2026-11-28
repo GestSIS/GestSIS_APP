@@ -17,12 +17,12 @@ const civilites = computed(() => baseDataStore.civilites);
     <template #body>
       <base-select
         v-model="model.civilite_id"
-        class="mb-3"
+        class="mb-5"
         label="Civilité"
         disabled
         :options="civilites"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-nom">Nom</label>
         <input
           id="m-sap-nom"
@@ -34,7 +34,7 @@ const civilites = computed(() => baseDataStore.civilites);
           name="nom"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-prenom">Prénom</label>
         <input
           id="m-sap-prenom"
@@ -46,7 +46,7 @@ const civilites = computed(() => baseDataStore.civilites);
           name="prenom"
         />
       </div>
-      <div class="row mb-3">
+      <div class="row mb-5">
         <div class="col-8">
           <label for="m-sap-rue">Rue</label>
           <input
@@ -72,14 +72,14 @@ const civilites = computed(() => baseDataStore.civilites);
       </div>
       <base-select
         v-model="model.localite_id"
-        class="mb-3"
+        class="mb-5"
         label="Localité"
         :required="true"
         disabled
         :options="localites"
       />
       <div class="row">
-        <div class="mb-3 col-6">
+        <div class="mb-5 col-6">
           <label for="m-sap-avs">N° AVS</label>
           <input
             id="m-sap-avs"
@@ -90,7 +90,7 @@ const civilites = computed(() => baseDataStore.civilites);
             name="no_avs"
           />
         </div>
-        <div class="mb-3 col-6">
+        <div class="mb-5 col-6">
           <label for="m-sap-cotisation_avs">Cotisation AVS</label>
           <font-awesome-icon
             v-tooltip.bottom="
@@ -99,21 +99,21 @@ const civilites = computed(() => baseDataStore.civilites);
             class="ms-1"
             :icon="['far', 'question-circle']"
           />
-          <div class="form-check text-center col-6">
+          <div class="form-field text-center col-6">
             <input
               id="m-sap-cotisation_avs"
               v-model="model.cotisation_avs"
               type="checkbox"
               disabled
-              class="form-check-input"
+              class="check"
             />
-            <label class="form-check-label" for="m-sap-cotisation_avs"></label>
+            <label for="m-sap-cotisation_avs"></label>
           </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-email">Email</label>
-        <div class="input-group input-group-sm mb-3">
+        <div class="input-group input-group-sm mb-5">
           <div class="input-group-text">
             <font-awesome-icon icon="envelope" />
           </div>
@@ -127,7 +127,7 @@ const civilites = computed(() => baseDataStore.civilites);
           />
         </div>
       </div>
-      <div v-if="model.statut_sapeur !== STATUT.JAMAIS" class="row mb-3">
+      <div v-if="model.statut_sapeur !== STATUT.JAMAIS" class="row mb-5">
         <div class="col-6">
           <label for="m-sap-date-naissance">Date de naissance</label>
           <div class="input-group input-group-sm">
@@ -162,7 +162,7 @@ const civilites = computed(() => baseDataStore.civilites);
           />
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-remarques">Remarques</label>
         <textarea
           id="m-sap-remarques"

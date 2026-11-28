@@ -31,12 +31,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un téléphone</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un téléphone</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="tri">Tri</label>
         <input
           id="tri"
@@ -47,7 +47,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['tri'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="nom">Nom</label>
         <input
           id="nom"
@@ -58,7 +58,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['nom'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="numero">Numéro</label>
         <input
           id="numero"
@@ -70,9 +70,9 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

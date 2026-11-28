@@ -25,10 +25,10 @@ defineEmits(["close"]);
 </script>
 
 <template>
-  <aside id="sidebar" class="bg-dark text-white p-3">
+  <aside id="sidebar" class="bg-chrome fg-white p-5">
     <router-link
       :to="{ name: 'accueil' }"
-      class="sidebar-header ps-3 pe-3 d-block text-white text-decoration-none"
+      class="sidebar-header ps-5 pe-5 d-block fg-white text-decoration-none"
     >
       <img alt="logo" src="../assets/logo.svg" class="logo text-center" />
       <h2 class="brand-text m-0 text-center">GestSIS</h2>
@@ -36,23 +36,21 @@ defineEmits(["close"]);
     <sis-selection />
     <hr />
 
-    <nav class="menu-options mt-2" aria-label="Menu principal">
-      <ul class="nav nav-pills nav-sidebar flex-column">
-        <li v-for="link in filteredLinks" :key="link.nom" class="nav-item">
-          <router-link
-            :to="link.to"
-            class="nav-link text-white"
-            active-class="active"
-            :class="{
-              active: (link?.active ?? (() => false))($route),
-            }"
-            @click="$emit('close')"
-          >
-            <font-awesome-icon :icon="link.icon" class="sidebar-icon" />
-            <span class="ms-3">{{ link.nom }}</span>
-          </router-link>
-        </li>
-      </ul>
+    <nav class="menu-options mt-3 nav flex-column" aria-label="Menu principal">
+      <router-link
+        v-for="link in filteredLinks"
+        :key="link.nom"
+        :to="link.to"
+        class="nav-link text-start"
+        active-class="active"
+        :class="{
+          active: (link?.active ?? (() => false))($route),
+        }"
+        @click="$emit('close')"
+      >
+        <font-awesome-icon :icon="link.icon" class="sidebar-icon" />
+        <span class="ms-5">{{ link.nom }}</span>
+      </router-link>
     </nav>
   </aside>
 </template>
@@ -70,16 +68,29 @@ defineEmits(["close"]);
 
 aside {
   overflow: scroll;
-  border-right: 1px solid var(--bs-border-color-translucent);
+  border-right: 1px solid var(--border-color-translucent);
 }
 
-ul li a:hover {
-  color: var(--bs-primary) !important;
-  background: #fff;
+/* Menu vertical façon nav-pills de Bootstrap 5 (en v6, .nav-pills est un contrôle
+   segmenté) : liens pleine largeur (étirés par la colonne flex) alignés à gauche,
+   actif sur fond primaire, survol sur fond blanc. Les couleurs passent par les tokens de .nav-link et non par une
+   classe utilitaire (fg-white), qui écraserait la couleur de survol. */
+.menu-options {
+  --nav-gap: 0;
+  --nav-link-gap: 0;
+  --nav-link-justify: flex-start;
+  --nav-link-padding-x: 1rem;
+  --nav-link-padding-y: 0.5rem;
+  --nav-link-border-width: 0;
+  --nav-link-color: var(--white);
+  --nav-link-hover-color: var(--primary-base);
+  --nav-link-hover-bg: var(--white);
+  --nav-link-active-color: var(--white);
+  --nav-link-active-bg: var(--primary-base);
 }
 
-ul li a.active:hover {
-  color: white !important;
+.menu-options .nav-link {
+  border-radius: var(--radius-4);
 }
 
 /* Mobile/tablette : sidebar en offcanvas par-dessus le contenu */

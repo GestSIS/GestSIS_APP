@@ -5,10 +5,10 @@ import ParametreExcuseType from "./ParametreExcuseType.vue";
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-4 col-md-6">
+    <div class="sm:col-12 xl:col-4 md:col-6">
       <parametre-excuse />
     </div>
-    <div class="col-sm-12 col-xl-5 col-md-6">
+    <div class="sm:col-12 xl:col-5 md:col-6">
       <parametre-excuse-type />
     </div>
   </div>

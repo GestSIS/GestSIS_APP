@@ -63,7 +63,7 @@ const fields = [
         <template #logo="{ rowData }">
           <font-awesome-icon
             v-if="rowData.type.toLowerCase().includes('118')"
-            class="text-danger"
+            class="fg-danger"
             style="font-size: 1.7em"
             :icon="['fab', 'gripfire']"
           />

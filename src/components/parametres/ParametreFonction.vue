@@ -42,7 +42,7 @@ const deleteFonction = async (fonction) => {
 <template>
   <base-card title="Fonctions">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutFonction()">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutFonction()">
         Ajouter une fonction
       </button>
     </template>
@@ -57,7 +57,7 @@ const deleteFonction = async (fonction) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateFonction(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -66,7 +66,7 @@ const deleteFonction = async (fonction) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteFonction(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

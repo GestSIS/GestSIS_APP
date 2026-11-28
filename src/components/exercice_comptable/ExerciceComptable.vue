@@ -29,21 +29,21 @@ const selectExercice = (id) => {
     <base-dropdown
       ref="dropdown"
       :title="activeExerciceComptable?.annee?.toString()"
-      menu-class="dropdown-menu-end"
-      button-class="ms-1 btn btn-outline-secondary"
+      menu-class="menu-end"
+      button-class="ms-1 btn-outline theme-secondary"
     >
       <template #default>
         <button
           v-for="e in listeExerciceComptable"
           :key="e.id"
-          class="dropdown-item"
+          class="menu-item"
           :class="{ active: activeExerciceComptable?.id === e.id }"
           :type="activeExerciceComptable?.annee"
           @click="selectExercice(e.id)"
         >
           {{ e.annee }}
         </button>
-        <div v-if="hasConfigPermission" class="dropdown-divider"></div>
+        <div v-if="hasConfigPermission" class="menu-divider"></div>
         <router-link
           v-if="hasConfigPermission"
           v-slot="{ navigate }"
@@ -52,7 +52,7 @@ const selectExercice = (id) => {
           }"
           custom
         >
-          <button class="dropdown-item" @click="navigate">Paramètres</button>
+          <button class="menu-item" @click="navigate">Paramètres</button>
         </router-link>
       </template>
     </base-dropdown>

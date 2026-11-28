@@ -36,11 +36,11 @@ const estSapeur = computed(() => sapeur.value.statut_sapeur !== STATUT.JAMAIS);
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <mes-donnees-perso v-model="sapeur" />
       <mes-donnees-bancaires v-model="sapeur" />
     </div>
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <mes-references-professionelles v-if="estSapeur" v-model="sapeur" />
 
       <mes-telephones v-model="sapeur.telephones" :est-sapeur="estSapeur" />
@@ -50,7 +50,7 @@ const estSapeur = computed(() => sapeur.value.statut_sapeur !== STATUT.JAMAIS);
           <form role="form">
             <base-select
               v-model="sapeur.fonction_id"
-              class="mb-3"
+              class="mb-5"
               label="Fonction principale"
               display-key="nom"
               :options="fonctions"
@@ -58,18 +58,18 @@ const estSapeur = computed(() => sapeur.value.statut_sapeur !== STATUT.JAMAIS);
             />
             <base-select
               v-model="sapeur.grade_id"
-              class="mb-3"
+              class="mb-5"
               label="Grade actuel"
               :options="grades"
               disabled
             />
-            <div class="mb-3 form-check">
+            <div class="mb-5 form-field">
               <input
                 id="actif"
                 :checked="sapeur.statut_sapeur === STATUT.ACTIF"
                 type="checkbox"
                 name="actif"
-                class="form-check-input"
+                class="check"
                 disabled
               />
               <label for="actif">Actif</label>

@@ -122,14 +122,14 @@ const fields = computed(() => [
       <button
         :disabled="isSubmitting"
         v-if="hasEditPermission"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         @click.prevent="saveTelephones"
       >
         Enregistrer
       </button>
     </template>
     <template #body-table>
-      <div v-if="loading" class="p-3 d-flex justify-content-center">
+      <div v-if="loading" class="p-5 d-flex justify-content-center">
         <div class="spinner-border" role="status">
           <span class="visually-hidden">Chargement...</span>
         </div>
@@ -173,7 +173,7 @@ const fields = computed(() => [
         <template #type="{ rowData }">
           <select
             v-model="rowData.telephone_type_id"
-            class="form-select form-select-sm"
+            class="form-control form-control-sm"
             :disabled="!hasEditPermission"
           >
             <option v-for="telType in telephoneTypes" :key="telType.id" :value="telType.id">
@@ -185,7 +185,7 @@ const fields = computed(() => [
           <input
             v-model="rowData.rta"
             type="checkbox"
-            class="form-check-input"
+            class="check"
             :disabled="!hasEditPermission"
           />
         </template>
@@ -193,7 +193,7 @@ const fields = computed(() => [
           <button
             aria-label="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             required
             @click="removeTelephone(rowData)"
           >
@@ -204,7 +204,7 @@ const fields = computed(() => [
       <button
         v-if="hasEditPermission"
         type="button"
-        class="btn btn-outline-primary"
+        class="btn-outline theme-primary"
         :disabled="telephonesData.length >= 3"
         @click="addTelephone()"
       >

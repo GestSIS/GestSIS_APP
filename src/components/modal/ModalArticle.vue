@@ -139,17 +139,17 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un article</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un article</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <base-select
         v-model="form.materiel_type_id"
         :required="true"
         placeholder="<Sélectionnez un type de matériel>"
         :disabled="form.id && !type?.est_emplacement"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['materiel_type_id'] }"
         label="Matériel type"
         display-key="designation"
@@ -157,22 +157,22 @@ const save = async () => {
       />
       <div
         v-if="!form.id && (typePropose || peutCreerType)"
-        class="d-flex flex-wrap gap-2 align-items-center mb-3"
+        class="d-flex flex-wrap gap-3 align-items-center mb-5"
       >
-        <span v-if="typePropose" class="small text-body-secondary flex-grow-1">
+        <span v-if="typePropose" class="small fg-secondary flex-grow-1">
           Type proposé par le sapeur : « {{ typePropose }} »
         </span>
         <button
           v-if="peutCreerType"
           type="button"
-          class="btn btn-outline-primary btn-sm"
+          class="btn-outline theme-primary btn-sm"
           @click="creerType"
         >
           <font-awesome-icon :icon="['fas', 'plus']" class="me-1" />
           Créer un nouveau type
         </button>
       </div>
-      <div v-if="!form.id && type && !type.est_numerote" class="mb-3">
+      <div v-if="!form.id && type && !type.est_numerote" class="mb-5">
         <label for="quantite">Quantité</label>
         <input
           id="quantite"
@@ -191,14 +191,14 @@ const save = async () => {
         v-model="form.emplacement_id"
         :required="!form.sapeur_id"
         label="Emplacement"
-        class="mb-3"
+        class="mb-5"
       />
 
       <div v-if="type && type.est_emplacement" class="row">
         <div class="col-6">
-          <legend class="w-auto px-2 fs-6 mb-2">Véhicule</legend>
-          <fieldset class="border rounded p-3 h-100">
-            <div class="mb-3">
+          <legend class="w-auto px-3 fs-md mb-3">Véhicule</legend>
+          <fieldset class="border rounded p-5 h-100">
+            <div class="mb-5">
               <label for="designation">Désignation</label>
               <input
                 id="designation"
@@ -211,10 +211,10 @@ const save = async () => {
             </div>
             <base-checkbox
               v-model="form.disponible_intervention"
-              class="mb-3"
+              class="mb-5"
               label="Disponible en intervention"
             />
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="immatriculation">Immatriculation</label>
               <input
                 id="immatriculation"
@@ -224,7 +224,7 @@ const save = async () => {
                 :class="{ 'is-invalid': errors['immatriculation'] }"
               />
             </div>
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="chassis">Chassis</label>
               <input
                 id="chassis"
@@ -236,10 +236,10 @@ const save = async () => {
             </div>
             <base-checkbox
               v-model="form.est_etiquete"
-              class="mb-3"
+              class="mb-5"
               label="Est étiquetté correctement"
             />
-            <div v-if="type.est_numerote" class="mb-3">
+            <div v-if="type.est_numerote" class="mb-5">
               <label for="numero">Numéro</label>
               <input
                 id="numero"
@@ -250,7 +250,7 @@ const save = async () => {
                 :class="{ 'is-invalid': errors['numero'] }"
               />
             </div>
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="achat">Achat</label>
               <input
                 id="achat"
@@ -273,23 +273,23 @@ const save = async () => {
           </fieldset>
         </div>
         <div class="col-6">
-          <legend class="w-auto px-2 fs-6 mb-2">Emplacement</legend>
-          <fieldset class="border rounded p-3 h-100">
+          <legend class="w-auto px-3 fs-md mb-3">Emplacement</legend>
+          <fieldset class="border rounded p-5 h-100">
             <select-emplacement
               v-model="form.emplacementRepresentee.parent_id"
               :emplacement-id-to-ignore="form.emplacementRepresentee.id ?? -1"
               :emplacement-racine="true"
               label="Où sera garé ce véhicule"
-              class="mb-3"
+              class="mb-5"
             />
             <select-couleur
               v-model="form.emplacementRepresentee.couleur_id"
               label="Couleur de l'emplacement"
-              class="mb-3"
+              class="mb-5"
             />
             <base-checkbox
               v-model="form.emplacementRepresentee.est_etiquete"
-              class="mb-3"
+              class="mb-5"
               label="Emplacement étiqueté"
             />
             <base-checkbox
@@ -302,7 +302,7 @@ const save = async () => {
       </div>
 
       <template v-else>
-        <div v-if="type && form.emplacement_id" class="mb-3">
+        <div v-if="type && form.emplacement_id" class="mb-5">
           <label for="compartiment">Compartiment</label>
           <input
             id="compartiment"
@@ -314,10 +314,10 @@ const save = async () => {
         </div>
         <base-checkbox
           v-model="form.est_etiquete"
-          class="mb-3"
+          class="mb-5"
           label="Est étiquetté correctement"
         />
-        <div v-if="type && type.est_numerote" class="mb-3">
+        <div v-if="type && type.est_numerote" class="mb-5">
           <label for="numero">Numéro</label>
           <input
             id="numero"
@@ -328,7 +328,7 @@ const save = async () => {
             :class="{ 'is-invalid': errors['numero'] }"
           />
         </div>
-        <div v-if="type && type.est_taillee" class="mb-3">
+        <div v-if="type && type.est_taillee" class="mb-5">
           <label for="taille">Taille</label>
           <input
             id="taille"
@@ -338,7 +338,7 @@ const save = async () => {
             :class="{ 'is-invalid': errors['taille'] }"
           />
         </div>
-        <div v-if="type && type.est_perimable" class="mb-3">
+        <div v-if="type && type.est_perimable" class="mb-5">
           <label for="date_peremption" class="form-label">Péremption</label>
           <input
             id="date_peremption"
@@ -349,7 +349,7 @@ const save = async () => {
             :class="{ 'is-invalid': errors['date_peremption'] }"
           />
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="achat">Achat</label>
           <input
             id="achat"
@@ -359,7 +359,7 @@ const save = async () => {
             :class="{ 'is-invalid': errors['achat'] }"
           />
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="remarque">Remarque</label>
           <input
             id="remarque"
@@ -371,9 +371,9 @@ const save = async () => {
         </div>
       </template>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

@@ -51,7 +51,9 @@ const deleteGrade = async (grade) => {
 <template>
   <base-card title="Grades">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutGrade()">Ajouter un grade</button>
+      <button type="button" class="btn-solid theme-primary" @click="ajoutGrade()">
+        Ajouter un grade
+      </button>
     </template>
     <template #body-table>
       <base-table :data="listeGrade" :fields="fields" no-data="Aucun grade" :selectable="true">
@@ -59,7 +61,7 @@ const deleteGrade = async (grade) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateGrade(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -68,7 +70,7 @@ const deleteGrade = async (grade) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteGrade(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

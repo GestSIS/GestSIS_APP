@@ -39,22 +39,22 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form?.id ? "Modifier" : "Ajouter" }} une absence</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form?.id ? "Modifier" : "Ajouter" }} une absence</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <base-select
         v-model="form.sapeur_id"
         :required="true"
         :disabled="form?.id"
         placeholder="<sapeur>"
-        class="mb-3"
+        class="mb-5"
         label="Sapeur"
         display-key="nom_prenom"
         :options="sapeurs"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="cours-date">Départ</label>
         <input
           id="debut"
@@ -67,7 +67,7 @@ const save = async () => {
         />
         <div v-if="errors['debut']" class="invalid-feedback">Date invalide</div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="cours-date">Retour</label>
         <input
           id="cours-date"
@@ -81,9 +81,9 @@ const save = async () => {
         <div v-if="errors['fin']" class="invalid-feedback">Date invalide</div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form?.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

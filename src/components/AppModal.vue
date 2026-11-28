@@ -21,7 +21,7 @@ const modal = useModalStore();
 
 // Accessibilité : la modale ouverte reçoit le focus, le garde (Tab boucle à
 // l'intérieur, le reste de la page est rendu `inert`) et le rend à l'élément qui
-// l'a ouverte à la fermeture. Son nom accessible est le `.modal-title` du contenu.
+// l'a ouverte à la fermeture. Son nom accessible est le `.dialog-title` du contenu.
 const racine = useTemplateRef("racine");
 const dialogue = useTemplateRef("dialogue");
 const confirmation = useTemplateRef("confirmation");
@@ -76,7 +76,7 @@ watch(
 // lorsqu'une modale en remplace une autre sans fermeture.
 const contenuPret = () => {
   chargement.value = false;
-  const titre = dialogue.value?.querySelector(".modal-title");
+  const titre = dialogue.value?.querySelector(".dialog-title");
   if (titre && !titre.id) {
     titre.id = "app-modal-titre";
   }
@@ -118,7 +118,7 @@ const modifiee = ref(false);
 const confirmationVisible = ref(false);
 const boutonRester = useTemplateRef("bouton-rester");
 const BOUTONS_SORTIE =
-  ".modal-header .btn-close, .modal-footer .btn-secondary, .modal-footer .btn-outline-secondary";
+  ".dialog-header .btn-close, .dialog-footer .theme-secondary:is(.btn-solid, .btn-outline)";
 // Bouton de sortie cliqué, à relancer si l'utilisateur confirme : chaque modale
 // garde ainsi sa propre façon de se fermer.
 let boutonEnAttente = null;
@@ -195,13 +195,25 @@ onUnmounted(() => {
 
 <template>
   <div ref="racine">
-    <!-- Modal -->
-    <div
+    <!-- Modale : <dialog> ouvert en non modal (attribut open, pas showModal()) pour rester
+         hors du top layer, sinon les popovers téléportés dans <body> (vue3-select-component,
+         floating-vue) passeraient dessous. Focus, inert et fond restent gérés ici. -->
+    <div v-if="modal.visible" class="app-modal-fond"></div>
+    <dialog
       v-if="modal.visible"
       ref="dialogue"
-      class="modal fade show d-block"
+      open
+      class="dialog dialog-nonmodal dialog-scrollable"
+      :class="
+        {
+          [-1]: 'dialog-sm',
+          0: '', // Default
+          1: 'dialog-lg',
+          2: 'dialog-xl',
+          3: 'dialog-pleine-largeur',
+        }[modal.size]
+      "
       tabindex="-1"
-      role="dialog"
       aria-modal="true"
       :aria-labelledby="titreId"
       :aria-busy="chargement"
@@ -210,72 +222,75 @@ onUnmounted(() => {
       @input.capture="modifiee = true"
       @change.capture="modifiee = true"
     >
-      <div
-        class="modal-dialog modal-dialog-scrollable"
-        :class="
-          {
-            [-1]: 'modal-sm',
-            0: '', // Default
-            1: 'modal-lg',
-            2: 'modal-xl',
-            3: 'modal-pleine-largeur',
-          }[modal.size]
-        "
-        role="document"
-      >
-        <suspense @pending="chargement = true" @resolve="contenuPret">
-          <component
-            :is="components[modal.component]"
-            :callback="modal.callback"
-            :data="modal.data"
-            class="modal-content"
-          ></component>
-          <template #fallback>
-            <div class="modal-content">
-              <div class="modal-body d-flex justify-content-center" role="status">
-                <div class="spinner-border" aria-hidden="true"></div>
-                <span class="visually-hidden">Chargement…</span>
-              </div>
-            </div>
-          </template>
-        </suspense>
-      </div>
-    </div>
-    <!-- Overlay -->
-    <div v-if="modal.visible" id="modal-overlay" class="modal-backdrop fade show"></div>
+      <suspense @pending="chargement = true" @resolve="contenuPret">
+        <component
+          :is="components[modal.component]"
+          :callback="modal.callback"
+          :data="modal.data"
+          class="app-modal-contenu"
+        ></component>
+        <template #fallback>
+          <div class="dialog-body d-flex justify-content-center" role="status">
+            <div class="spinner-border" aria-hidden="true"></div>
+            <span class="visually-hidden">Chargement…</span>
+          </div>
+        </template>
+      </suspense>
+    </dialog>
     <!-- Confirmation au-dessus de la modale, qui reste affichée pour ne pas perdre la saisie
          (le store n'affiche qu'une modale à la fois : modal.confirm() la remplacerait). -->
     <template v-if="confirmationVisible">
-      <div class="modal-backdrop fade show" style="z-index: 1060"></div>
-      <div
+      <div class="app-modal-fond app-modal-fond-confirmation"></div>
+      <dialog
         ref="confirmation"
-        class="modal fade show d-block"
-        style="z-index: 1065"
+        open
+        class="dialog dialog-nonmodal dialog-sm app-modal-confirmation"
         tabindex="-1"
         role="alertdialog"
         aria-modal="true"
         aria-labelledby="app-modal-confirmation-titre"
         aria-describedby="app-modal-confirmation-texte"
       >
-        <div class="modal-dialog modal-sm">
-          <div class="modal-content">
-            <div class="modal-header">
-              <h5 id="app-modal-confirmation-titre" class="modal-title">
-                Quitter sans enregistrer ?
-              </h5>
-            </div>
-            <div id="app-modal-confirmation-texte" class="modal-body">
-              Les informations saisies seront perdues.
-            </div>
-            <div class="modal-footer">
-              <button type="button" class="btn btn-outline-danger" @click="quitter">Quitter</button>
-              <button ref="bouton-rester" type="button" class="btn btn-primary" @click="rester">
-                Continuer la saisie
-              </button>
-            </div>
-          </div>
+        <div class="dialog-header">
+          <h5 id="app-modal-confirmation-titre" class="dialog-title">Quitter sans enregistrer ?</h5>
         </div>
-      </div>
+        <div id="app-modal-confirmation-texte" class="dialog-body">
+          Les informations saisies seront perdues.
+        </div>
+        <div class="dialog-footer">
+          <button type="button" class="btn-outline theme-danger" @click="quitter">Quitter</button>
+          <button ref="bouton-rester" type="button" class="btn-solid theme-primary" @click="rester">
+            Continuer la saisie
+          </button>
+        </div>
+      </dialog>
     </template>
   </div>
 </template>
+
+<style scoped>
+/* Fond des modales : .modal-backdrop n'existe plus en Bootstrap 6 (::backdrop natif,
+   réservé aux <dialog> ouverts avec showModal()). */
+.app-modal-fond {
+  position: fixed;
+  inset: 0;
+  z-index: calc(var(--z-dialog) - 1);
+  background-color: var(--dialog-backdrop-bg, rgb(0 0 0 / 50%));
+}
+
+.app-modal-fond-confirmation {
+  z-index: 1060;
+}
+
+.app-modal-confirmation {
+  z-index: 1065;
+}
+
+/* Le composant de la modale s'intercale entre le <dialog> et ses dialog-header/body/footer :
+   il reprend la colonne flex du dialog pour que seul dialog-body défile. */
+.app-modal-contenu {
+  display: flex;
+  flex-direction: column;
+  min-height: 0;
+}
+</style>

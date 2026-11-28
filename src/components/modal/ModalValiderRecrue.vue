@@ -28,13 +28,13 @@ const submit = async () => {
 
 <template>
   <form @submit.prevent="submit">
-    <div class="modal-header">
-      <h5 class="modal-title">Valider la recrue</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Valider la recrue</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>La recrue devient un sapeur actif à partir de la date d'incorporation choisie.</p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="incorporation">Date d'incorporation</label>
         <input
           id="incorporation"
@@ -46,9 +46,9 @@ const submit = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button type="submit" class="btn btn-primary">Valider</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button type="submit" class="btn-solid theme-primary">Valider</button>
     </div>
   </form>
 </template>

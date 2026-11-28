@@ -39,24 +39,27 @@ const select = () => {
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">Publipostage</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">Publipostage</span>
+            </li>
           </ol>
         </nav>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end">
+      <div class="sm:col-6 d-flex justify-content-end">
         <exercice-comptable />
       </div>
     </div>
-    <base-card title="Publipostage" class="col-sm-6">
+    <base-card title="Publipostage" class="sm:col-6">
       <template #body>
         <h5>Sélection des sapeurs</h5>
-        <div class="input-group mb-3">
+        <div class="input-group mb-5">
           <input
             type="text"
             disabled
@@ -68,16 +71,16 @@ const select = () => {
             "
             @click="select"
           />
-          <button class="btn btn-outline-primary" @click="select">Sélection</button>
+          <button class="btn-outline theme-primary" @click="select">Sélection</button>
           <button
             v-if="sapeurIds.length > 0"
-            class="btn btn-outline-danger"
+            class="btn-outline theme-danger"
             @click="resetSelection"
           >
             Réinitialiser
           </button>
         </div>
-        <button class="btn btn-primary mb-2" @click="publipostage">
+        <button class="btn-solid theme-primary mb-3" @click="publipostage">
           <font-awesome-icon :icon="['fas', 'download']" /> Fichier Excel
         </button>
       </template>

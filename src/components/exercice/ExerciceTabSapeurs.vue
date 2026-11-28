@@ -441,10 +441,10 @@ const statuts = [
 </script>
 
 <template>
-  <div
-    v-if="!dismissedWarning && canEditAbsence && !canEditPresence"
-    class="alert alert-dismissible alert-warning"
-  >
+  <div v-if="!dismissedWarning && canEditAbsence && !canEditPresence" class="alert theme-warning">
+    <div class="flex-grow-1">
+      Exercice déjà imputé, uniquement possible de modifier le type d'absence et la mise à l'amende.
+    </div>
     <button
       aria-label="Fermer"
       type="button"
@@ -452,14 +452,13 @@ const statuts = [
       data-bs-dismiss="alert"
       @click="dismissedWarning = true"
     ></button>
-    Exercice déjà imputé, uniquement possible de modifier le type d'absence et la mise à l'amende.
   </div>
   <div class="row">
-    <div v-if="hasPresencePermission" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+    <div v-if="hasPresencePermission" class="col-12 sm:col-6 lg:col-4 xl:col-3">
       <base-card title="Actions" body-class="d-grid gap-1">
         <template #body>
           <button
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :disabled="!canEditPresence"
             @click="manageSapeurs"
           >
@@ -468,14 +467,14 @@ const statuts = [
         </template>
       </base-card>
     </div>
-    <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+    <div class="col-12 sm:col-6 lg:col-4 xl:col-3">
       <base-card title="Impressions" body-class="d-grid gap-1">
         <template #body>
-          <button class="btn btn-outline-primary" @click="listePresences">
+          <button class="btn-outline theme-primary" @click="listePresences">
             <font-awesome-icon :icon="['far', 'file-pdf']" class="me-1" />
             Liste de présence
           </button>
-          <button class="btn btn-outline-primary" @click="listeAppel">
+          <button class="btn-outline theme-primary" @click="listeAppel">
             <font-awesome-icon :icon="['far', 'file-pdf']" class="me-1" />
             Liste d'appel
           </button>
@@ -483,7 +482,7 @@ const statuts = [
       </base-card>
     </div>
     <div class="col-12">
-      <base-card title="Présences" header-class="d-flex flex-wrap align-items-center gap-2">
+      <base-card title="Présences" header-class="d-flex flex-wrap align-items-center gap-3">
         <template #header>
           <base-checkbox
             v-if="hasPresencePermission"
@@ -493,18 +492,18 @@ const statuts = [
             :disabled="!canEditPresence"
             @update:model-value="selectAllConvoque"
           />
-          <div class="ms-md-auto d-flex flex-wrap align-items-center gap-2">
+          <div class="md:ms-auto d-flex flex-wrap align-items-center gap-3">
             <status-badge :status="statutActuel" />
             <span
               v-if="activeExerciceData.statut == EXERCICE_STATUT.A_SAISIR && nbConvoques > 0"
-              class="text-muted small"
+              class="fg-secondary small"
             >
               {{ nbConvoques - nbConvoquesSansPresence }}/{{ nbConvoques }} présences saisies
             </span>
             <button
               v-if="showValidateButton"
               class="btn btn-sm"
-              :class="canValidate ? 'btn-primary' : 'btn-outline-primary'"
+              :class="canValidate ? 'btn-solid theme-primary' : 'btn-outline theme-primary'"
               :disabled="!canValidate || isSubmitting"
               :title="
                 canValidate
@@ -519,7 +518,7 @@ const statuts = [
             <button
               :disabled="isSubmitting"
               v-if="showDevaliderButton"
-              class="btn btn-sm btn-outline-warning"
+              class="btn-sm btn-outline theme-warning"
               title="Repasser l'exercice en attente de validation"
               @click="devalider"
             >
@@ -534,12 +533,12 @@ const statuts = [
             :loading="loading"
             :fields="fields"
             :data="presences"
-            :row-class="(row) => (!row.actif ? 'table-danger' : '')"
+            :row-class="(row) => (!row.actif ? 'theme-danger' : '')"
             no-data="Aucun sapeur"
             hide-download
           >
             <template #convoque="{ rowData: sap }">
-              <!-- base-checkbox enveloppe l'input dans un <div class="form-check">
+              <!-- base-checkbox enveloppe l'input dans un <div class="form-field">
                    (bloc, positionnement flottant Bootstrap) : contrairement à un
                    <input> brut, `text-align: center` sur le <td> ne le centre pas.
                    Un conteneur flex le fait explicitement. -->
@@ -572,12 +571,12 @@ const statuts = [
             <template #excuse="{ rowData: sap }">
               <span
                 v-if="sap.excuse_type_id && sap.excuse_type_id !== true"
-                class="badge rounded-pill text-bg-primary"
+                class="badge rounded-pill theme-primary"
                 :class="{
-                  'text-bg-danger': sap.excuse_statut == -2,
-                  'text-bg-warning': sap.excuse_statut == -1,
-                  'text-bg-secondary': sap.excuse_statut == 0,
-                  'text-bg-success': sap.excuse_statut == 1,
+                  'theme-danger': sap.excuse_statut == -2,
+                  'theme-warning': sap.excuse_statut == -1,
+                  'theme-secondary': sap.excuse_statut == 0,
+                  'theme-success': sap.excuse_statut == 1,
                 }"
                 @click="detailExcuse(sap)"
                 >{{ excusesTypes.find((e) => e.id == sap.excuse_type_id)?.designation }}</span
@@ -585,7 +584,7 @@ const statuts = [
               <button
                 v-if="sap.justificatif_path"
                 aria-label="Télécharger le justificatif"
-                class="btn"
+                class="btn-sm btn"
                 @click="downloadJustificatif(sap)"
               >
                 <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -593,7 +592,7 @@ const statuts = [
               <button
                 v-if="!sap.excuse_type_id"
                 aria-label="Ajouter une excuse"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 :disabled="!hasPresencePermission"
                 @click="addExcuse(sap)"
               >
@@ -602,7 +601,7 @@ const statuts = [
               <button
                 v-else
                 aria-label="Supprimer"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 :disabled="!hasPresencePermission || isSubmitting"
                 @click="removeExcuse(sap)"
               >
@@ -613,12 +612,12 @@ const statuts = [
             <template #statut="{ rowData: sap }">
               <span
                 v-if="sap.absent"
-                class="badge rounded-pill text-bg-primary"
+                class="badge rounded-pill theme-primary"
                 :class="{
-                  'text-bg-danger': sap.excuse_statut == -2,
-                  'text-bg-warning': sap.excuse_statut == -1,
-                  'text-bg-secondary': sap.excuse_statut == 0,
-                  'text-bg-success': sap.excuse_statut == 1,
+                  'theme-danger': sap.excuse_statut == -2,
+                  'theme-warning': sap.excuse_statut == -1,
+                  'theme-secondary': sap.excuse_statut == 0,
+                  'theme-success': sap.excuse_statut == 1,
                 }"
                 @click="detailExcuse(sap)"
                 >{{ statuts.find((s) => s.id == sap.excuse_statut)?.designation }}</span
@@ -630,11 +629,11 @@ const statuts = [
                 <th>Nb sapeurs : {{ data.length }}</th>
                 <th class="text-center">{{ data.filter((s) => s.convoque).length }}</th>
                 <th class="text-center presence-totaux">
-                  <span class="text-success"
+                  <span class="fg-success"
                     >{{ data.filter((s) => s.present).length }} présents</span
                   >
-                  <span class="text-danger">{{ data.filter((s) => s.absent).length }} absents</span>
-                  <span class="text-warning"
+                  <span class="fg-danger">{{ data.filter((s) => s.absent).length }} absents</span>
+                  <span class="fg-warning"
                     >{{ data.filter((s) => s.remplace).length }} remplacés</span
                   >
                 </th>
@@ -657,7 +656,7 @@ const statuts = [
   position: sticky;
   top: 0;
   z-index: 12;
-  background-color: var(--bs-table-bg);
+  background-color: var(--table-bg);
 }
 
 .presence-totaux {

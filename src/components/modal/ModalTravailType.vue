@@ -109,12 +109,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un travail type</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un travail type</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -127,14 +127,14 @@ const save = async () => {
       </div>
       <base-select
         v-model="form.type_unite_id"
-        class="mb-3"
+        class="mb-5"
         :required="true"
         :class="{ 'is-invalid': errors['type_unite_id'] }"
         label="Unité"
         display-key="unite"
         :options="unites"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <table class="table table-sm">
           <thead>
             <tr>
@@ -188,7 +188,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   @click="supprimerType(i)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -197,7 +197,7 @@ const save = async () => {
             </tr>
             <tr>
               <td :colspan="base.length > 1 ? 5 : 4">
-                <button type="button" class="btn btn-outline-primary" @click="ajoutType()">
+                <button type="button" class="btn-outline theme-primary" @click="ajoutType()">
                   Ajouter
                   <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
                 </button>
@@ -209,13 +209,13 @@ const save = async () => {
       <base-select
         v-model="form.ecriture_categorie_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
         :options="categories"
         label="Catégorie comptable"
       />
-      <fieldset class="mb-3">
-        <legend class="form-label fs-6 mb-1">Lien avec un événement</legend>
+      <fieldset class="mb-5">
+        <legend class="form-label fs-md mb-1">Lien avec un événement</legend>
         <base-checkbox v-model="form.lien_intervention" label="Liable à une intervention" />
         <base-checkbox v-model="form.lien_exercice" label="Liable à un exercice" />
         <base-checkbox
@@ -224,11 +224,11 @@ const save = async () => {
           label="Lien obligatoire"
         />
       </fieldset>
-      <base-checkbox v-model="form.actif" class="mb-3" label="Actif" />
+      <base-checkbox v-model="form.actif" class="mb-5" label="Actif" />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

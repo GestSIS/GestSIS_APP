@@ -54,46 +54,46 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         Ajouter un {{ form.nature === NATURE_MUTATION.SAPEUR ? "sapeur" : "civil" }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
-        <div class="form-check form-check-inline">
+    <div class="dialog-body">
+      <div class="mb-5">
+        <div class="form-field d-inline-flex align-items-center me-5">
           <input
             id="inlineRadio1"
             v-model="form.nature"
-            class="form-check-input"
+            class="radio"
             type="radio"
             name="inlineRadioOptions"
             :value="NATURE_MUTATION.SAPEUR"
           />
-          <label class="form-check-label" for="inlineRadio1">Sapeur</label>
+          <label for="inlineRadio1">Sapeur</label>
         </div>
-        <div class="form-check form-check-inline">
+        <div class="form-field d-inline-flex align-items-center me-5">
           <input
             id="inlineRadio2"
             v-model="form.nature"
-            class="form-check-input"
+            class="radio"
             type="radio"
             name="inlineRadioOptions"
             :value="NATURE_MUTATION.CIVIL"
           />
-          <label class="form-check-label" for="inlineRadio2">Civil</label>
+          <label for="inlineRadio2">Civil</label>
         </div>
       </div>
       <base-select
         v-model="form.civilite_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['civilite_id'] }"
         label="Civilité"
         :options="civilites"
       />
-      <div class="mb-3 row">
+      <div class="mb-5 row">
         <div class="col-6">
           <label for="m-sap-nom">Nom</label>
           <input
@@ -119,7 +119,7 @@ const save = async () => {
           />
         </div>
       </div>
-      <div class="mb-3 row">
+      <div class="mb-5 row">
         <base-select
           v-model="form.localite_id"
           :required="true"
@@ -151,7 +151,7 @@ const save = async () => {
           />
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-avs">N° AVS</label>
         <input
           id="m-sap-avs"
@@ -162,10 +162,10 @@ const save = async () => {
           name="no_avs"
         />
       </div>
-      <div class="mb-3 row">
+      <div class="mb-5 row">
         <div class="col-6">
           <label for="m-sap-email">Email</label>
-          <div class="input-group input-group-sm mb-3">
+          <div class="input-group input-group-sm mb-5">
             <div class="input-group-text">
               <font-awesome-icon icon="envelope" />
             </div>
@@ -181,7 +181,7 @@ const save = async () => {
         </div>
         <div class="col-6">
           <label for="m-sap-iban">Iban</label>
-          <div class="input-group input-group-sm mb-3">
+          <div class="input-group input-group-sm mb-5">
             <div class="input-group-text">
               <font-awesome-icon :icon="['fas', 'building-columns']" />
             </div>
@@ -196,7 +196,7 @@ const save = async () => {
           </div>
         </div>
       </div>
-      <div v-if="form.nature === NATURE_MUTATION.SAPEUR" class="row mb-3">
+      <div v-if="form.nature === NATURE_MUTATION.SAPEUR" class="row mb-5">
         <div class="col-6">
           <label for="m-sap-date-naissance">Date de naissance</label>
           <div class="input-group input-group-sm">
@@ -231,9 +231,9 @@ const save = async () => {
         </div>
       </div>
       <!-- Début de la mutation sapeur ou civile créée avec la personne -->
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-incorporation">Date incorporation</label>
-        <div class="input-group input-group-sm mb-3">
+        <div class="input-group input-group-sm mb-5">
           <div class="input-group-text">
             <font-awesome-icon :icon="['far', 'calendar-alt']" />
           </div>
@@ -247,7 +247,7 @@ const save = async () => {
           />
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-remarques">Remarques</label>
         <textarea
           id="m-sap-remarques"
@@ -259,9 +259,13 @@ const save = async () => {
         ></textarea>
       </div>
     </div>
-    <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Ajouter</button>
-      <button type="button" class="btn btn-outline-secondary" @click="closeModal()">Annuler</button>
+    <div class="dialog-footer">
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Ajouter
+      </button>
+      <button type="button" class="btn-outline theme-secondary" @click="closeModal()">
+        Annuler
+      </button>
     </div>
   </form>
 </template>

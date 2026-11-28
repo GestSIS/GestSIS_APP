@@ -130,12 +130,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajout d'un cours à plusieurs sapeurs</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajout d'un cours à plusieurs sapeurs</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="cours-date">Date du cours</label>
         <input
           id="cours-date"
@@ -150,12 +150,12 @@ const save = async () => {
       <base-select
         v-model="form.cours_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         label="Cours"
         :class="{ 'is-invalid': errors['cours_id'] }"
         :options="filteredCours"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="duree">Durée</label>
         <div class="input-group">
           <input
@@ -172,7 +172,7 @@ const save = async () => {
       <base-select
         v-model="form.localite_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['localite_id'] }"
         label="Localité"
         :options="localites"
@@ -180,29 +180,29 @@ const save = async () => {
       <base-select
         v-model="form.precedent_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         label="Cours précédent"
         base-option="-"
         base-value="0"
         :options="cours"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label>Grade</label>
       </div>
       <div class="row">
-        <div class="col-md-8">
+        <div class="md:col-8">
           <base-select
             v-model="form.grade_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['grade_id'] }"
             base-option="-"
             base-value="0"
             :options="grades"
           />
         </div>
-        <div class="col-md-4">
-          <div class="mb-3">
+        <div class="md:col-4">
+          <div class="mb-5">
             <input
               v-model="form.date_grade"
               type="date"
@@ -213,15 +213,15 @@ const save = async () => {
         </div>
       </div>
 
-      <div class="mb-3">
+      <div class="mb-5">
         <label>Fonction</label>
       </div>
       <div class="row">
-        <div class="col-md-8">
+        <div class="md:col-8">
           <base-select
             v-model="form.fonction_id"
             :required="true"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['fonction_id'] }"
             base-option="-"
             base-value="0"
@@ -229,8 +229,8 @@ const save = async () => {
             :options="fonctions"
           />
         </div>
-        <div class="col-md-4">
-          <div class="mb-3">
+        <div class="md:col-4">
+          <div class="mb-5">
             <input
               v-model="form.date_fonction"
               type="date"
@@ -241,7 +241,7 @@ const save = async () => {
         </div>
       </div>
 
-      <div class="mb-3">
+      <div class="mb-5">
         <table class="table table-sm">
           <thead>
             <tr>
@@ -268,7 +268,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   :disabled="form.sapeurs.length <= 1"
                   @click="supprimerSapeur(i)"
                 >
@@ -278,7 +278,7 @@ const save = async () => {
             </tr>
             <tr>
               <td colspan="2">
-                <button type="button" class="btn btn-outline-primary" @click="ajoutSapeur()">
+                <button type="button" class="btn-outline theme-primary" @click="ajoutSapeur()">
                   Ajouter
                   <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
                 </button>
@@ -288,9 +288,11 @@ const save = async () => {
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting">Ajouter</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
+        Ajouter
+      </button>
     </div>
   </form>
 </template>

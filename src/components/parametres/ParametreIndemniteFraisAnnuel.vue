@@ -152,9 +152,11 @@ const deleteFonction = async (type, fonction) => {
 <template>
   <base-card title="Frais &amp; indemnités annuels">
     <template #header>
-      <div class="form-check form-switch mb-2">
-        <input id="switch" v-model="detailsTypes" type="checkbox" class="form-check-input" />
-        <label class="form-check-label" for="switch">Afficher les détails</label>
+      <div class="form-field mb-3">
+        <div class="switch">
+          <input role="switch" switch id="switch" v-model="detailsTypes" type="checkbox" />
+        </div>
+        <label for="switch">Afficher les détails</label>
       </div>
     </template>
     <template #body-table>
@@ -167,7 +169,7 @@ const deleteFonction = async (type, fonction) => {
               <button
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-outline theme-primary border-0"
                 @click="updateType(type)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -176,7 +178,7 @@ const deleteFonction = async (type, fonction) => {
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-outline theme-danger border-0"
                 @click="deleteType(type)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -186,7 +188,7 @@ const deleteFonction = async (type, fonction) => {
               <button
                 aria-label="Ajouter un type"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-outline theme-primary border-0"
                 @click="ajoutType()"
               >
                 <font-awesome-icon size="2x" :icon="['far', 'plus-square']" />
@@ -214,13 +216,13 @@ const deleteFonction = async (type, fonction) => {
           <tr>
             <th>Cumulable</th>
             <td v-for="type in typesAnnuel" :key="type.id" class="text-center">
-              <input type="checkbox" class="form-check-input" :checked="type.cumulable" disabled />
+              <input type="checkbox" class="check" :checked="type.cumulable" disabled />
             </td>
           </tr>
         </thead>
         <tbody>
           <tr v-for="fonction in fonctions" :key="fonction.id">
-            <td :class="{ 'text-danger': !fonction.actif }">
+            <td :class="{ 'fg-danger': !fonction.actif }">
               <font-awesome-icon
                 v-if="!fonction.actif"
                 v-tooltip.bottom="
@@ -240,7 +242,7 @@ const deleteFonction = async (type, fonction) => {
                 v-if="!type.fonctions.find((f) => f.fonction_id == fonction.id)"
                 aria-label="Ajouter une fonction"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-outline theme-primary border-0"
                 @click="addFonction(type, fonction)"
               >
                 <font-awesome-icon :icon="['far', 'plus-square']" />
@@ -249,7 +251,7 @@ const deleteFonction = async (type, fonction) => {
                 v-if="type.fonctions.find((f) => f.fonction_id == fonction.id)"
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-outline theme-primary border-0"
                 @click="updateFonction(type, fonction)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -258,7 +260,7 @@ const deleteFonction = async (type, fonction) => {
                 v-if="type.fonctions.find((f) => f.fonction_id == fonction.id)"
                 aria-label="Supprimer"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-outline theme-danger border-0"
                 :disabled="isSubmitting"
                 @click="deleteFonction(type, fonction)"
               >

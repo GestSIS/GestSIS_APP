@@ -113,7 +113,7 @@ if (route.query?.confirm) {
 <template>
   <div class="centered">
     <form v-if="step === 'form'" class="text-center form-signin d-grid" @submit.prevent="register">
-      <h1 class="h3 mb-3">Veuillez-vous enregistrer</h1>
+      <h1 class="h3 mb-5">Veuillez-vous enregistrer</h1>
       <label for="inputName" class="visually-hidden">Nom Prénom</label>
       <input
         id="inputName"
@@ -152,7 +152,7 @@ if (route.query?.confirm) {
         :class="{ 'is-invalid': errors.password }"
       />
       <div v-if="errors.password" class="invalid-feedback">{{ errors.password.join(" ") }}</div>
-      <div v-else class="form-text text-start mb-2">{{ PASSWORD_HINT }}</div>
+      <div v-else class="form-text text-start mb-3">{{ PASSWORD_HINT }}</div>
       <label for="inputPasswordConfirmation" class="visually-hidden">Confirmation</label>
       <input
         id="inputPasswordConfirmation"
@@ -169,13 +169,13 @@ if (route.query?.confirm) {
       <div v-if="errors.password_confirmation" class="invalid-feedback">
         {{ errors.password_confirmation.join(" ") }}
       </div>
-      <div v-if="errors.message" class="invalid-feedback d-block mt-2">{{ errors.message }}</div>
-      <button class="btn btn-lg btn-primary mt-3" type="submit" :disabled="submitting">
+      <div v-if="errors.message" class="invalid-feedback d-block mt-3">{{ errors.message }}</div>
+      <button class="btn-lg btn-solid theme-primary mt-5" type="submit" :disabled="submitting">
         {{ submitting ? "Création…" : "Créer un compte" }}
       </button>
-      <p class="mt-5 mb-3 text-muted">© GestSIS {{ new Date().getFullYear() }}</p>
+      <p class="mt-12 mb-5 fg-secondary">© GestSIS {{ new Date().getFullYear() }}</p>
 
-      <router-link :to="{ name: 'login' }" class="btn btn-link">Se connecter</router-link>
+      <router-link :to="{ name: 'login' }" class="btn-link">Se connecter</router-link>
     </form>
 
     <form
@@ -183,8 +183,8 @@ if (route.query?.confirm) {
       class="text-center form-signin"
       @submit.prevent="confirmEmail"
     >
-      <h1 class="h3 mb-3">Confirmez votre email</h1>
-      <p class="text-body-secondary">
+      <h1 class="h3 mb-5">Confirmez votre email</h1>
+      <p class="fg-secondary">
         Un code de 8 caractères a été envoyé à <strong>{{ email }}</strong> — saisissez-le
         ci-dessous pour terminer votre inscription.
       </p>
@@ -195,15 +195,15 @@ if (route.query?.confirm) {
         type="text"
         autocapitalize="characters"
         autocomplete="one-time-code"
-        class="form-control mb-2"
+        class="form-control mb-3"
         placeholder="Code à 8 caractères"
         required
         autofocus
         :class="{ 'is-invalid': codeError }"
       />
-      <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
-      <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
-      <button type="button" class="btn btn-link" :disabled="resending" @click="resendCode">
+      <div v-if="codeError" class="invalid-feedback d-block mb-3">{{ codeError }}</div>
+      <button class="btn-lg btn-solid theme-primary w-100 mb-3" type="submit">Valider</button>
+      <button type="button" class="btn-link" :disabled="resending" @click="resendCode">
         {{ resending ? "Envoi…" : "Renvoyer le code" }}
       </button>
     </form>
@@ -222,7 +222,7 @@ if (route.query?.confirm) {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--bg-2);
 }
 
 .form-signin {

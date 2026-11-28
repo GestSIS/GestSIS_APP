@@ -94,16 +94,16 @@ const finish = () => {
 
 <template>
   <form @submit.prevent="onSubmit">
-    <div class="modal-header">
-      <h5 class="modal-title">Activer l'application d'authentification</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Activer l'application d'authentification</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <template v-if="step === 'password'">
-        <p class="text-body-secondary">
+        <p class="fg-secondary">
           Confirmez votre mot de passe pour ajouter cette méthode à votre compte.
         </p>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="totp-enable-password">Mot de passe</label>
           <input
             id="totp-enable-password"
@@ -119,25 +119,25 @@ const finish = () => {
         </div>
       </template>
 
-      <div v-else-if="step === 'loading'" class="text-center py-3">Chargement…</div>
+      <div v-else-if="step === 'loading'" class="text-center py-5">Chargement…</div>
 
       <template v-else-if="step === 'qr'">
         <p>
           Scannez ce QR code avec votre application d'authentification (Google Authenticator, Authy,
           …), puis entrez le code généré pour confirmer.
         </p>
-        <div class="text-center mb-3">
+        <div class="text-center mb-5">
           <img
             :src="qrCodeDataUrl"
             alt="QR code d'activation"
-            class="img-fluid mb-2"
+            class="img-fluid mb-3"
             style="max-width: 220px"
           />
-          <p class="text-body-secondary small mb-0">
+          <p class="fg-secondary small mb-0">
             Impossible de scanner ? Entrez ce code manuellement : <code>{{ secret }}</code>
           </p>
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="totp-enable-code">Code affiché par l'application</label>
           <input
             id="totp-enable-code"
@@ -166,24 +166,30 @@ const finish = () => {
         </ul>
       </div>
     </div>
-    <div class="modal-footer">
+    <div class="dialog-footer">
       <template v-if="step === 'password'">
-        <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-        <button type="submit" class="btn btn-primary">Continuer</button>
+        <button type="button" class="btn-solid theme-secondary" @click="closeModal()">
+          Annuler
+        </button>
+        <button type="submit" class="btn-solid theme-primary">Continuer</button>
       </template>
       <template v-else-if="step === 'qr'">
-        <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-        <button type="submit" class="btn btn-primary">Confirmer</button>
+        <button type="button" class="btn-solid theme-secondary" @click="closeModal()">
+          Annuler
+        </button>
+        <button type="submit" class="btn-solid theme-primary">Confirmer</button>
       </template>
       <button
         v-else-if="step === 'recovery-codes'"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         @click="finish"
       >
         J'ai noté mes codes
       </button>
-      <button v-else type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
+      <button v-else type="button" class="btn-solid theme-secondary" @click="closeModal()">
+        Fermer
+      </button>
     </div>
   </form>
 </template>

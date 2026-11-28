@@ -104,7 +104,7 @@ const fields = [
         <button
           v-if="mutationSapeurOuverte && hasEditPermission"
           type="button"
-          class="btn btn-outline-primary"
+          class="btn-outline theme-primary"
           @click="finService"
         >
           <font-awesome-icon class="me-1" :icon="['fas', 'door-closed']" />Fin de service
@@ -112,7 +112,7 @@ const fields = [
         <button
           v-else-if="hasEditPermission"
           type="button"
-          class="btn btn-outline-primary"
+          class="btn-outline theme-primary"
           @click="incorporation"
         >
           <font-awesome-icon class="me-1" :icon="['fas', 'door-closed']" />Incorporation
@@ -120,7 +120,7 @@ const fields = [
         <button
           v-if="!mutationCivileOuverte && hasEditPermission"
           type="button"
-          class="btn btn-outline-primary ms-2"
+          class="btn-outline theme-primary ms-3"
           @click="incorporationCivile"
         >
           <font-awesome-icon class="me-1" :icon="['far', 'handshake']" />Incorporation civile
@@ -129,7 +129,7 @@ const fields = [
           v-if="peutRepasserEnRecrue && hasEditPermission"
           :disabled="isSubmitting"
           type="button"
-          class="btn btn-outline-warning ms-2"
+          class="btn-outline theme-warning ms-3"
           @click="backToRecrue"
         >
           <font-awesome-icon class="me-1" :icon="['fas', 'person-circle-plus']" />Repasser en recrue
@@ -144,7 +144,7 @@ const fields = [
               v-if="hasEditPermission"
               aria-label="Modifier"
               type="button"
-              class="btn btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               @click="editMutation(rowData)"
             >
               <font-awesome-icon :icon="['far', 'edit']" />
@@ -154,7 +154,7 @@ const fields = [
               :disabled="isSubmitting"
               v-if="hasEditPermission && !isLastMutation"
               type="button"
-              class="btn btn-outline-danger border-0"
+              class="btn-sm btn-outline theme-danger border-0"
               @click="removeMutation(rowData)"
             >
               <font-awesome-icon :icon="['far', 'trash-alt']" />

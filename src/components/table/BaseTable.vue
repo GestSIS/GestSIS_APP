@@ -53,7 +53,7 @@ const {
   },
   rowSelectedClass: {
     type: String,
-    default: "table-primary",
+    default: "theme-primary",
   },
   detailRowColumn: {
     // Pour afficher la colonne détail-row
@@ -335,7 +335,7 @@ defineExpose({
             <button
               v-if="allRows.every((d) => detailsRowVisibility[d[selectKey]])"
               aria-label="Replier toutes les lignes"
-              class="btn btn-link border-0"
+              class="btn-link border-0"
               @click="hideAllDetailRow"
             >
               <font-awesome-icon
@@ -346,7 +346,7 @@ defineExpose({
             <button
               v-else
               aria-label="Déplier toutes les lignes"
-              class="btn btn-link border-0"
+              class="btn-link border-0"
               @click="showAllDetailRow"
             >
               <font-awesome-icon
@@ -365,7 +365,7 @@ defineExpose({
             <button
               v-if="f.sortKey ?? f.key"
               type="button"
-              class="border-0 bg-transparent p-0 text-reset"
+              class="border-0 bg-transparent p-0 fg-reset"
               @click="sort(f)"
             >
               <font-awesome-icon
@@ -392,14 +392,14 @@ defineExpose({
     >
       <tr v-if="!groupe.data.length">
         <td :colspan="colspan" :class="{ 'text-center': loading }">
-          <div v-if="loading" class="spinner-border my-2" role="status">
+          <div v-if="loading" class="spinner-border my-3" role="status">
             <span class="visually-hidden">Chargement...</span>
           </div>
           <template v-else>{{ noData }}</template>
         </td>
       </tr>
 
-      <tr v-if="sortedGroupedData.length > 0" class="table-secondary">
+      <tr v-if="sortedGroupedData.length > 0" class="theme-secondary">
         <th :colspan="colspan">
           <slot name="groupeHeader" v-bind="groupe">{{ groupe.label }}</slot>
         </th>
@@ -411,6 +411,7 @@ defineExpose({
             selected == r[selectKey] ? rowSelectedClass : '',
             typeof rowClass === 'function' ? rowClass(r, selected == r[selectKey]) : rowClass,
           ]"
+          class="align-middle"
           @click="select(r)"
         >
           <td v-if="detailRowColumn" class="details-width">
@@ -420,7 +421,7 @@ defineExpose({
                 detailsRowVisibility[r[selectKey]] ? 'Replier le détail' : 'Déplier le détail'
               "
               :aria-expanded="detailsRowVisibility[r[selectKey]] || false"
-              class="btn btn-link border-0"
+              class="btn-link border-0"
               @click="toggleDetailRow(r[selectKey])"
             >
               <font-awesome-icon
@@ -440,13 +441,14 @@ defineExpose({
               f.columnClass,
               f.type === 'boolean' || f.type === Boolean ? 'text-center' : '',
             ]"
+            class="align-middle"
           >
             <!-- Boolean types -->
             <template v-if="f.type === 'boolean' || f.type === Boolean">
               <input
                 :id="f.key + '-' + r[selectKey]"
                 type="checkbox"
-                class="form-check-input"
+                class="check align-middle"
                 :checked="r[f.key]"
                 disabled
               /><label v-if="f.labelKey">{{ r[f.labelKey] }}</label>
@@ -501,7 +503,7 @@ defineExpose({
       </tr>
       <tr v-if="!hideDownload">
         <td :colspan="colspan" class="p-0">
-          <button class="btn m-2" title="Export CSV" @click="toCvs">
+          <button class="btn m-3" title="Export CSV" @click="toCvs">
             <font-awesome-icon :icon="['fas', 'file-csv']" size="xl" />
           </button>
         </td>
@@ -523,7 +525,7 @@ defineExpose({
   display: flex;
   justify-content: center;
   align-items: flex-start;
-  background-color: rgba(var(--bs-body-bg-rgb), 0.4);
+  background-color: color-mix(in oklch, var(--bg-body) 40%, transparent);
   backdrop-filter: blur(2px);
   cursor: progress;
 }

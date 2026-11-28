@@ -142,13 +142,13 @@ const editPhoto = () =>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="Données personnelles">
         <template #header>
           <button
             :disabled="isSubmitting"
             v-if="hasEditPermission"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             @click.prevent="saveSapeur"
           >
             Enregistrer
@@ -157,12 +157,12 @@ const editPhoto = () =>
         <template #body>
           <base-select
             v-model="activeSapeur.civilite_id"
-            class="mb-3"
+            class="mb-5"
             label="Civilité"
             :disabled="!hasEditPermission"
             :options="civilites"
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-sap-nom">Nom</label>
             <input
               id="m-sap-nom"
@@ -174,7 +174,7 @@ const editPhoto = () =>
               name="nom"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-sap-prenom">Prénom</label>
             <input
               id="m-sap-prenom"
@@ -186,7 +186,7 @@ const editPhoto = () =>
               name="prenom"
             />
           </div>
-          <div class="row mb-3">
+          <div class="row mb-5">
             <div class="col-8">
               <label for="m-sap-rue">Rue</label>
               <input
@@ -214,7 +214,7 @@ const editPhoto = () =>
           </div>
           <base-select
             v-model="activeSapeur.localite_id"
-            class="mb-3"
+            class="mb-5"
             label="Localité"
             required
             :disabled="!hasEditPermission"
@@ -222,7 +222,7 @@ const editPhoto = () =>
             display-key="npa_localite"
           />
           <div class="row">
-            <div class="mb-3 col-6">
+            <div class="mb-5 col-6">
               <label for="m-sap-avs">N° AVS</label>
               <input
                 id="m-sap-avs"
@@ -234,7 +234,7 @@ const editPhoto = () =>
                 name="no_avs"
               />
             </div>
-            <div class="mb-3 col-6">
+            <div class="mb-5 col-6">
               <label for="m-sap-cotisation_avs">Cotisation AVS</label>
               <font-awesome-icon
                 v-tooltip.bottom="
@@ -243,21 +243,21 @@ const editPhoto = () =>
                 class="ms-1"
                 :icon="['far', 'question-circle']"
               />
-              <div class="form-check text-center col-6">
+              <div class="form-field text-center col-6">
                 <input
                   id="m-sap-cotisation_avs"
                   v-model="activeSapeur.cotisation_avs"
                   type="checkbox"
                   :disabled="!hasEditPermission"
-                  class="form-check-input"
+                  class="check"
                 />
-                <label class="form-check-label" for="m-sap-cotisation_avs"></label>
+                <label for="m-sap-cotisation_avs"></label>
               </div>
             </div>
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-sap-email">Email</label>
-            <div class="input-group input-group-sm mb-3">
+            <div class="input-group input-group-sm mb-5">
               <div class="input-group-text">
                 <font-awesome-icon icon="envelope" />
               </div>
@@ -272,7 +272,7 @@ const editPhoto = () =>
               />
             </div>
           </div>
-          <div v-if="estSapeur || estRecrue" class="row mb-3">
+          <div v-if="estSapeur || estRecrue" class="row mb-5">
             <div class="col-6">
               <label for="m-sap-date-naissance">Date de naissance</label>
               <div class="input-group input-group-sm">
@@ -310,7 +310,7 @@ const editPhoto = () =>
               />
             </div>
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-sap-remarques">Remarques</label>
             <textarea
               id="m-sap-remarques"
@@ -328,7 +328,7 @@ const editPhoto = () =>
         <template #header>
           <button
             v-if="hasEditPermission"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             :disabled="isSubmitting"
             @click.prevent="saveSapeurRefPro"
           >
@@ -337,7 +337,7 @@ const editPhoto = () =>
         </template>
         <template #body>
           <form role="form">
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="m-sap-profession">Profession</label>
               <input
                 id="m-sap-profession"
@@ -348,7 +348,7 @@ const editPhoto = () =>
                 name="profession"
               />
             </div>
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="m-sap-employeur">Employeur</label>
               <input
                 id="m-sap-employeur"
@@ -359,7 +359,7 @@ const editPhoto = () =>
                 name="employeur"
               />
             </div>
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="m-sap-lieu-travail">Lieu de travail</label>
               <input
                 id="m-sap-lieu-travail"
@@ -374,18 +374,18 @@ const editPhoto = () =>
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="Photo" v-if="estSapeur" body-class="text-center">
         <template #header>
           <button
             :disabled="isSubmitting"
             v-if="photo && hasEditPermission"
-            class="ms-auto me-2 btn btn-outline-danger"
+            class="ms-auto me-3 btn-outline theme-danger"
             @click="supprimerPhoto"
           >
             Supprimer
           </button>
-          <button v-if="hasEditPermission" class="btn btn-outline-primary" @click="editPhoto">
+          <button v-if="hasEditPermission" class="btn-outline theme-primary" @click="editPhoto">
             Modifier
           </button>
         </template>
@@ -399,33 +399,33 @@ const editPhoto = () =>
 
       <base-card title="Informations" v-if="estSapeur">
         <template #body>
-          <div class="mb-3 d-flex align-items-center justify-content-between">
+          <div class="mb-5 d-flex align-items-center justify-content-between">
             <span>
               <strong>Fonction principale: </strong>
-              <span v-if="fonctionPrincipale" class="badge rounded-pill text-bg-primary">{{
+              <span v-if="fonctionPrincipale" class="badge rounded-pill theme-primary">{{
                 fonctionPrincipale
               }}</span>
               <span v-else>-</span>
             </span>
             <router-link
               :to="{ name: 'sapeur-fonctions', params: { id: activeSapeurId } }"
-              class="btn btn-sm btn-outline-primary"
+              class="btn-sm btn-outline theme-primary"
             >
               Historique
               <font-awesome-icon :icon="['fas', 'angle-right']" class="ms-1" />
             </router-link>
           </div>
-          <div class="mb-3 d-flex align-items-center justify-content-between">
+          <div class="mb-5 d-flex align-items-center justify-content-between">
             <span>
               <strong>Grade actuel: </strong>
-              <span v-if="gradeActuel" class="badge rounded-pill text-bg-primary">{{
+              <span v-if="gradeActuel" class="badge rounded-pill theme-primary">{{
                 gradeActuel
               }}</span>
               <span v-else>-</span>
             </span>
             <router-link
               :to="{ name: 'sapeur-promotions', params: { id: activeSapeurId } }"
-              class="btn btn-sm btn-outline-primary"
+              class="btn-sm btn-outline theme-primary"
             >
               Historique
               <font-awesome-icon :icon="['fas', 'angle-right']" class="ms-1" />
@@ -436,13 +436,13 @@ const editPhoto = () =>
               <strong>Statut: </strong>
               <span
                 class="badge rounded-pill"
-                :class="sapeurActif ? 'text-bg-success' : 'text-bg-secondary'"
+                :class="sapeurActif ? 'theme-success' : 'theme-secondary'"
                 >{{ sapeurActif ? "Actif" : "Inactif" }}</span
               >
             </span>
             <router-link
               :to="{ name: 'sapeur-mutations', params: { id: activeSapeurId } }"
-              class="btn btn-sm btn-outline-primary"
+              class="btn-sm btn-outline theme-primary"
             >
               Mutations
               <font-awesome-icon :icon="['fas', 'angle-right']" class="ms-1" />

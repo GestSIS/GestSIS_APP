@@ -37,12 +37,12 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} une couleur</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} une couleur</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="nom">Désignation</label>
         <input
           id="nom"
@@ -52,7 +52,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['nom'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="texte">Texte</label>
         <input
           id="texte"
@@ -62,7 +62,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['texte'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="fond">Fond</label>
         <input
           id="fond"
@@ -72,17 +72,17 @@ const save = async () => {
           :class="{ 'is-invalid': errors['fond'] }"
         />
       </div>
-      <base-checkbox v-model="activeItem.statut" class="mb-3" label="Actif" />
-      <div class="mb-3">
+      <base-checkbox v-model="activeItem.statut" class="mb-5" label="Actif" />
+      <div class="mb-5">
         <label>Résultat</label>
-        <div class="ms-2 mt-2">
+        <div class="ms-3 mt-3">
           <tag-couleur :couleur="activeItem">{{ activeItem.nom }}</tag-couleur>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="button" class="btn-solid theme-primary" @click="save">
         {{ activeItem.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

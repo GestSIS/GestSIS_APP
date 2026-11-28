@@ -81,7 +81,7 @@ const computedData = computed(() => {
   let carte = null;
   if (ligne?.origine === "EN_PLUS") {
     carte = {
-      classe: "alert-warning",
+      classe: "theme-warning",
       texte: "Déjà ajouté dans",
       noeudId: ligne.inventaire_emplacement_id,
       fin: ".",
@@ -89,14 +89,14 @@ const computedData = computed(() => {
   } else if (ligne) {
     const prevuIci = ligne.inventaire_emplacement_id === ici;
     carte = {
-      classe: "alert-success",
+      classe: "theme-success",
       texte: prevuIci ? "Prévu ici" : "Prévu dans",
       noeudId: prevuIci ? null : ligne.inventaire_emplacement_id,
       fin: " : il sera marqué présent.",
     };
   } else if (article) {
     carte = {
-      classe: "alert-info",
+      classe: "theme-info",
       texte: `${article.designation}, ${article.attribue ? "attribué à un sapeur" : "rattaché à"}`,
       etapes: article.attribue
         ? []
@@ -105,7 +105,7 @@ const computedData = computed(() => {
     };
   } else if (inconnu) {
     carte = {
-      classe: "alert-warning",
+      classe: "theme-warning",
       texte: "Numéro inconnu : choisissez son type, le responsable créera l'article.",
       fin: "",
     };
@@ -228,12 +228,12 @@ if (data.numero) {
 
 <template>
   <form @submit.prevent="ajouter(false)">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter du matériel trouvé</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter du matériel trouvé</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <base-select
           v-model="form.inventaire_emplacement_id"
           :options="computedData.noeuds"
@@ -250,7 +250,7 @@ if (data.numero) {
         @update:model-value="changerMode"
       />
 
-      <div v-if="form.numerote" class="mt-3">
+      <div v-if="form.numerote" class="mt-5">
         <scan-article
           v-if="scan === null"
           :articles="piecesNumerotees"
@@ -258,26 +258,28 @@ if (data.numero) {
           @scan="scanner"
           @inconnu="chercher"
         />
-        <div v-else class="d-flex align-items-center gap-2 mb-2">
+        <div v-else class="d-flex align-items-center gap-3 mb-3">
           <span class="fw-semibold">Numéro scanné</span>
-          <span class="font-monospace border rounded px-2 bg-body-tertiary">{{ form.numero }}</span>
-          <button type="button" class="btn btn-link btn-sm" @click="recommencer">
+          <span class="font-monospace border rounded px-3 bg-2">{{ form.numero }}</span>
+          <button type="button" class="btn-link btn-sm" @click="recommencer">
             Scanner un autre numéro
           </button>
         </div>
-        <div v-if="computedData.carte" class="alert py-2 mb-0" :class="computedData.carte.classe">
-          {{ computedData.carte.texte }}
-          <span v-if="computedData.carte.noeudId" class="fw-semibold">
-            {{ libelleNoeud(computedData.carte.noeudId) }}
-          </span>
-          <chemin-emplacement
-            v-if="computedData.carte.etapes?.length"
-            :etapes="computedData.carte.etapes"
-          />{{ computedData.carte.fin }}
+        <div v-if="computedData.carte" class="alert py-3 mb-0" :class="computedData.carte.classe">
+          <div class="flex-grow-1">
+            {{ computedData.carte.texte }}
+            <span v-if="computedData.carte.noeudId" class="fw-semibold">
+              {{ libelleNoeud(computedData.carte.noeudId) }}
+            </span>
+            <chemin-emplacement
+              v-if="computedData.carte.etapes?.length"
+              :etapes="computedData.carte.etapes"
+            />{{ computedData.carte.fin }}
+          </div>
         </div>
       </div>
 
-      <div v-if="computedData.demandeType" class="row g-2 mt-2 align-items-end">
+      <div v-if="computedData.demandeType" class="row g-3 mt-3 align-items-end">
         <div class="col">
           <base-select
             v-model="form.materiel_type_id"
@@ -292,7 +294,7 @@ if (data.numero) {
           <div class="input-group input-group-sm">
             <button
               type="button"
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               aria-label="Une de moins"
               :disabled="form.quantite <= 1"
               @click="form.quantite--"
@@ -310,7 +312,7 @@ if (data.numero) {
             />
             <button
               type="button"
-              class="btn btn-outline-secondary"
+              class="btn-outline theme-secondary"
               aria-label="Une de plus"
               @click="form.quantite++"
             >
@@ -334,15 +336,17 @@ if (data.numero) {
           </div>
         </div>
         <div v-if="computedData.lotPrevu" class="col-12">
-          <div class="alert alert-info py-2 mb-0">
-            Ce type est déjà prévu ici : à compartiment, taille et péremption identiques, la
-            quantité s'ajoute à celle comptée ; sinon elle forme sa propre ligne.
+          <div class="alert theme-info py-3 mb-0">
+            <div class="flex-grow-1">
+              Ce type est déjà prévu ici : à compartiment, taille et péremption identiques, la
+              quantité s'ajoute à celle comptée ; sinon elle forme sa propre ligne.
+            </div>
           </div>
         </div>
       </div>
 
-      <div v-if="computedData.ajout" class="row g-2 mt-1">
-        <div v-if="computedData.compartimentable" class="col-md-4 col-6">
+      <div v-if="computedData.ajout" class="row g-3 mt-1">
+        <div v-if="computedData.compartimentable" class="md:col-4 col-6">
           <label for="ajout-compartiment" class="form-label mb-1">Compartiment</label>
           <input
             id="ajout-compartiment"
@@ -352,7 +356,7 @@ if (data.numero) {
             class="form-control form-control-sm"
           />
         </div>
-        <div v-if="computedData.taille" class="col-md-3 col-6">
+        <div v-if="computedData.taille" class="md:col-3 col-6">
           <label for="ajout-taille" class="form-label mb-1">Taille</label>
           <input
             id="ajout-taille"
@@ -362,7 +366,7 @@ if (data.numero) {
             class="form-control form-control-sm"
           />
         </div>
-        <div v-if="computedData.peremption" class="col-md-3 col-6">
+        <div v-if="computedData.peremption" class="md:col-3 col-6">
           <label for="ajout-peremption" class="form-label mb-1">Péremption</label>
           <input
             id="ajout-peremption"
@@ -387,24 +391,28 @@ if (data.numero) {
         </div>
       </div>
 
-      <div class="border-top mt-3 pt-2">
-        <span class="small text-uppercase text-body-secondary me-2">Résultat</span>
-        <span class="fw-semibold" :class="{ 'text-body-secondary': computedData.bloque }">
+      <div class="border-top mt-5 pt-3">
+        <span class="small text-uppercase fg-secondary me-3">Résultat</span>
+        <span class="fw-semibold" :class="{ 'fg-secondary': computedData.bloque }">
           {{ computedData.resume }}
         </span>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Annuler</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Annuler</button>
       <button
         type="button"
-        class="btn btn-outline-primary"
+        class="btn-outline theme-primary"
         :disabled="isSubmitting || computedData.bloque"
         @click="ajouter(true)"
       >
         Ajouter et continuer
       </button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting || computedData.bloque">
+      <button
+        type="submit"
+        class="btn-solid theme-primary"
+        :disabled="isSubmitting || computedData.bloque"
+      >
         {{ computedData.marquePresent ? "Marquer présent" : "Ajouter" }}
       </button>
     </div>

@@ -54,7 +54,9 @@ const deleteCompte = async (compteId) => {
 <template>
   <base-card title="Comptes">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutCompte">Ajouter un compte</button>
+      <button type="button" class="btn-solid theme-primary" @click="ajoutCompte">
+        Ajouter un compte
+      </button>
     </template>
     <template #body-table>
       <base-table :data="listeCompte" :fields="fields" no-data="Aucun compte" :selectable="true">
@@ -62,7 +64,7 @@ const deleteCompte = async (compteId) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateCompte(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -71,7 +73,7 @@ const deleteCompte = async (compteId) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteCompte(rowData?.id)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

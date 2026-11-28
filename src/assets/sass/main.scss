@@ -40,59 +40,68 @@ table button.btn {
 
 // Dark mode : palette inspirée de github.com. Le fond de page est nettement
 // plus sombre que les surfaces "élevées" (cartes, tables, menus, popovers,
-// modales, listes) pour qu'elles se détachent clairement, au lieu du gris
-// unique de Bootstrap où tout se fond (--bs-card-bg vaut --bs-body-bg par
-// défaut, pareil pour les tables/menus/modales/popovers/listes).
+// modales, listes) pour qu'elles se détachent clairement, au lieu du fond
+// unique de Bootstrap où tout se fond (--card-bg, --table-bg, --menu-bg,
+// --dialog-bg, --popover-bg et --list-group-bg valent --bg-body par défaut).
+// Bootstrap 6 compile ses tokens sans le préfixe `--bs-` (ajouté seulement
+// par PostCSS dans sa distribution) et range ses styles dans des `@layer` :
+// ces règles hors layer gagnent donc sans jouer sur la spécificité.
 [data-bs-theme="dark"] {
-  color-scheme: dark;
+  --bg-body: #0d1117;
+  --fg-body: #c9d1d9;
 
-  --bs-body-bg: #0d1117;
-  --bs-body-bg-rgb: 13, 17, 23;
-  --bs-body-color: #c9d1d9;
-  --bs-body-color-rgb: 201, 209, 217;
-  --bs-emphasis-color: #f0f6fc;
-  --bs-emphasis-color-rgb: 240, 246, 252;
+  --fg-3: #8b949e;
+  --fg-4: #6e7681;
+  --bg-2: #161b22;
+  --bg-3: #21262d;
 
-  --bs-secondary-color: #8b949e;
-  --bs-secondary-bg: #21262d;
-  --bs-tertiary-color: #6e7681;
-  --bs-tertiary-bg: #161b22;
+  --border-color: #30363d;
+  --border-color-translucent: #30363d;
 
-  // Chrome (navbar, sidebar) : plus sombre que le fond de page pour former
-  // un cadre net autour du contenu, comme la nav de github.com.
-  --bs-dark: #010409;
-  --bs-dark-rgb: 1, 4, 9;
+  --link-color: #58a6ff;
+  --link-hover-color: #79c0ff;
 
-  --bs-border-color: #30363d;
-  --bs-border-color-translucent: #30363d;
+  .card {
+    --card-bg: var(--bg-2);
+  }
 
-  --bs-link-color: #58a6ff;
-  --bs-link-color-rgb: 88, 166, 255;
-  --bs-link-hover-color: #79c0ff;
-  --bs-link-hover-color-rgb: 121, 192, 255;
+  .dialog {
+    --dialog-bg: var(--bg-2);
+  }
 
-  // Ces composants redéfinissent chacun leur propre variable de fond
-  // (--bs-card-bg, --bs-table-bg, ...) directement sur leur sélecteur en la
-  // pointant vers --bs-body-bg : un override posé plus haut (ex. sur
-  // [data-bs-theme="dark"] seul) serait donc masqué par cette redéclaration
-  // locale. Il faut cibler chaque sélecteur pour gagner la cascade.
-  .card,
-  .modal-content,
   .list-group {
-    background-color: var(--bs-tertiary-bg);
+    --list-group-bg: var(--bg-2);
   }
 
   .table {
-    --bs-table-bg: var(--bs-tertiary-bg);
+    --table-bg: var(--bg-2);
   }
 
-  .dropdown-menu {
-    --bs-dropdown-bg: var(--bs-tertiary-bg);
+  .menu {
+    --menu-bg: var(--bg-2);
   }
 
   .popover {
-    --bs-popover-bg: var(--bs-tertiary-bg);
+    --popover-bg: var(--bg-2);
   }
+}
+
+// Chrome (navbar, sidebar) : toujours sombre ; en dark mode, plus sombre que
+// le fond de page pour former un cadre net autour du contenu, comme la nav de
+// github.com. Bootstrap 6 n'a plus de couleur de thème `dark`. La teinte suit le
+// thème de la page (:root), même si le chrome porte data-bs-theme="dark" pour
+// ses propres composants (navbar de la page publique).
+:root {
+  --chrome-bg: #212529;
+}
+
+:root[data-bs-theme="dark"] {
+  --chrome-bg: #010409;
+}
+
+.bg-chrome {
+  background-color: var(--chrome-bg);
+  color: var(--white);
 }
 
 // --- vue3-select-component v1 (reka-ui) ---
@@ -106,22 +115,22 @@ table button.btn {
   --vs-min-height: 31px;
   --vs-padding-y: 0.25rem;
   --vs-padding-x: 0.5rem;
-  --vs-border-radius: var(--bs-border-radius-sm);
-  --vs-border: 1px solid var(--bs-border-color);
+  --vs-border-radius: var(--radius-3);
+  --vs-border: 1px solid var(--border-color);
   --vs-font-size: 0.875rem;
-  --vs-text-color: var(--bs-body-color);
-  --vs-placeholder-color: var(--bs-secondary-color);
+  --vs-text-color: var(--fg-body);
+  --vs-placeholder-color: var(--fg-3);
   // La librairie fige `--vs-background-color` à #fff : en dark mode le
   // trigger restait blanc, avec un texte clair rendu illisible.
-  --vs-background-color: var(--bs-body-bg);
-  --vs-disabled-background-color: var(--bs-secondary-bg);
-  --vs-icon-color: var(--bs-body-color);
-  --vs-trailing-icon-color: var(--bs-secondary-color);
-  --vs-spinner-color: var(--bs-body-color);
+  --vs-background-color: var(--bg-body);
+  --vs-disabled-background-color: var(--bg-3);
+  --vs-icon-color: var(--fg-body);
+  --vs-trailing-icon-color: var(--fg-3);
+  --vs-spinner-color: var(--fg-body);
 }
 
 :root [data-select-popover] {
-  // Au-dessus de la modale Bootstrap (.modal = z-index 1055).
+  // Au-dessus du dialog Bootstrap (top layer natif de <dialog>, voir AppModal).
   --vs-menu-z-index: 1060;
   --vs-menu-offset-top: 2px;
   --vs-font-size: 0.875rem;
@@ -132,18 +141,18 @@ table button.btn {
   // `--vs-text-color` posé sur [data-select-trigger] : sans le reposer ici,
   // le texte des options (état par défaut) restait figé au noir de la
   // librairie, illisible sur les fonds sombres ci-dessous.
-  --vs-text-color: var(--bs-body-color);
-  --vs-menu-background-color: var(--bs-tertiary-bg);
-  --vs-menu-border: 1px solid var(--bs-border-color);
-  --vs-option-hover-background-color: var(--bs-secondary-bg);
-  --vs-option-focused-background-color: var(--bs-secondary-bg);
-  --vs-option-selected-background-color: var(--bs-primary);
+  --vs-text-color: var(--fg-body);
+  --vs-menu-background-color: var(--bg-2);
+  --vs-menu-border: 1px solid var(--border-color);
+  --vs-option-hover-background-color: var(--bg-3);
+  --vs-option-focused-background-color: var(--bg-3);
+  --vs-option-selected-background-color: var(--primary-base);
   --vs-option-selected-text-color: #fff;
-  --vs-option-disabled-background-color: var(--bs-secondary-bg);
-  --vs-option-disabled-text-color: var(--bs-secondary-color);
-  --vs-separator-border-color: var(--bs-border-color);
-  --vs-multi-value-background-color: var(--bs-secondary-bg);
-  --vs-multi-value-text-color: var(--bs-body-color);
+  --vs-option-disabled-background-color: var(--bg-3);
+  --vs-option-disabled-text-color: var(--fg-3);
+  --vs-separator-border-color: var(--border-color);
+  --vs-multi-value-background-color: var(--bg-3);
+  --vs-multi-value-text-color: var(--fg-body);
 }
 
 // En-tête de groupe (`SelectGroupLabel`) : non cliquable, on le distingue
@@ -151,8 +160,8 @@ table button.btn {
 // lignes de catégorie dans les listes de navigation matériel).
 :root [data-select-group-label] {
   padding: 4px 6px;
-  background-color: var(--bs-secondary-bg);
-  --vs-group-label-text-color: var(--bs-secondary-color);
+  background-color: var(--bg-3);
+  --vs-group-label-text-color: var(--fg-3);
 }
 
 // Scroll horizontal uniquement : avec le sticky par axe (CSSWG, Chrome 148+ derrière
@@ -164,9 +173,9 @@ table button.btn {
 }
 
 // Taille 3 de la modale (voir AppModal.vue) : pour un contenu trop large pour
-// modal-xl, comme un tableau d'une colonne par tâche.
-.modal-dialog.modal-pleine-largeur {
-  max-width: 95vw;
+// dialog-xl, comme un tableau d'une colonne par tâche.
+.dialog.dialog-pleine-largeur {
+  --dialog-width: 95vw;
 }
 
 // Lien « Aller au contenu » des layouts : masqué (visually-hidden-focusable) tant
@@ -177,8 +186,24 @@ table button.btn {
   left: 0.5rem;
   z-index: 2000;
   padding: 0.5rem 1rem;
-  background-color: var(--bs-body-bg);
-  color: var(--bs-link-color);
-  border: 2px solid var(--bs-primary);
-  border-radius: var(--bs-border-radius);
+  background-color: var(--bg-body);
+  color: var(--link-color);
+  border: 2px solid var(--primary-base);
+  border-radius: var(--radius-4);
+}
+
+// Lignes de tableau colorées (theme-*, ex. ligne sélectionnée de base-table) : les
+// variables --theme-* héritent jusqu'aux cases à cocher, qui s'afficheraient remplies
+// de la couleur du thème même décochées. On les remet aux couleurs par défaut, sauf
+// si le contrôle porte lui-même un theme-*.
+.table tr[class*="theme-"] :is(.check, .radio, .switch):not([class*="theme-"]) {
+  --theme-base: initial;
+  --theme-fg: initial;
+  --theme-fg-emphasis: initial;
+  --theme-bg: initial;
+  --theme-bg-subtle: initial;
+  --theme-bg-muted: initial;
+  --theme-border: initial;
+  --theme-focus-ring: initial;
+  --theme-contrast: initial;
 }

@@ -65,7 +65,12 @@ const fields = [
 <template>
   <base-card title="Cours">
     <template #header>
-      <button v-if="hasEditPermission" type="button" class="btn btn-primary" @click="newCours">
+      <button
+        v-if="hasEditPermission"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="newCours"
+      >
         Ajouter un cours
       </button>
     </template>
@@ -81,7 +86,7 @@ const fields = [
             v-if="hasEditPermission"
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="editCours(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -91,7 +96,7 @@ const fields = [
             :disabled="isSubmitting"
             v-if="hasEditPermission"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="supprimerCours(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

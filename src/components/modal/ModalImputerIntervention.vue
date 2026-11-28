@@ -149,18 +149,15 @@ const ecritureFields = [
 </script>
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Imputer l'intervention</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Imputer l'intervention</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <multi-step :steps="['Type de frais', 'Résultat']" :active-index="phase - 1" />
       <div v-if="phase === 1" class="row">
         <div
-          :class="{
-            'col-12': !activeIndemniteHasFonction,
-            'col-8': activeIndemniteHasFonction,
-          }"
+          :class="{ 'col-12': !activeIndemniteHasFonction, 'col-8': activeIndemniteHasFonction }"
         >
           <base-table
             :data="indemnitesTypes"
@@ -180,37 +177,39 @@ const ecritureFields = [
         </div>
       </div>
       <div v-if="phase === 2">
-        <div v-if="successMessageVisibility" class="alert alert-dismissible alert-success">
+        <div v-if="successMessageVisibility" class="alert theme-success">
+          <div class="flex-grow-1">
+            Imputations effectuées avec
+            <strong>succès</strong>!
+          </div>
           <button
             aria-label="Fermer"
             type="button"
             class="btn-close"
             @click="successMessageVisibility = false"
           ></button>
-          Imputations effectuées avec
-          <strong>succès</strong>!
         </div>
         <base-table :data="ecritures" :fields="ecritureFields" :hide-download="true">
           <template #tarifMinProRata="{ rowData }">
-            <input v-model="rowData.tarif_min_pro_rata" type="checkbox" class="form-check-input" />
+            <input v-model="rowData.tarif_min_pro_rata" type="checkbox" class="check" />
           </template>
         </base-table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">
         {{ phase === 1 ? "Annuler" : "Fermer" }}
       </button>
       <button
         v-if="phase === 1"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="activeIndemnite === null || isSubmitting"
         @click="imputer()"
       >
         <span
           v-if="isSubmitting"
-          class="spinner-border spinner-border-sm me-1"
+          class="spinner-border spinner-sm me-1"
           role="status"
           aria-hidden="true"
         ></span>

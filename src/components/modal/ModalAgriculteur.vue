@@ -66,12 +66,12 @@ const types = [
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un agriculteur</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un agriculteur</h5>
       <button type="button" class="btn-close" aria-label="Fermer" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="agriculteur">Agriculteur</label>
         <input
           id="agriculteur"
@@ -82,7 +82,7 @@ const types = [
           :class="{ 'is-invalid': errors['agriculteur'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="lieudit">Lieu-dit</label>
         <input
           id="lieudit"
@@ -92,8 +92,8 @@ const types = [
           :class="{ 'is-invalid': errors['lieudit'] }"
         />
       </div>
-      <base-select v-model="form.communes" class="mb-3" label="Commune(s)" :options="communes" />
-      <div class="mb-3">
+      <base-select v-model="form.communes" class="mb-5" label="Commune(s)" :options="communes" />
+      <div class="mb-5">
         <label>Capacités</label>
         <table class="table table-sm">
           <thead>
@@ -122,7 +122,7 @@ const types = [
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn-sm btn-outline theme-danger"
                   @click="supprimerCapacite(capacite)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -136,7 +136,7 @@ const types = [
                 <button
                   aria-label="Ajouter une capacité"
                   type="button"
-                  class="btn btn-sm btn-outline-primary"
+                  class="btn-sm btn-outline theme-primary"
                   @click="ajoutCapacite"
                 >
                   <font-awesome-icon :icon="['fas', 'plus']" />
@@ -146,7 +146,7 @@ const types = [
           </tfoot>
         </table>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label>Moyens de contact</label>
         <table class="table table-sm">
           <thead>
@@ -185,7 +185,7 @@ const types = [
                   v-if="form.moyens_contact.length > 1"
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn-sm btn-outline theme-danger"
                   @click="supprimerMoyenContact(moyenContact)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -200,7 +200,7 @@ const types = [
                   v-if="form.moyens_contact.length < 3"
                   aria-label="Ajouter un moyen de contact"
                   type="button"
-                  class="btn btn-sm btn-outline-primary"
+                  class="btn-sm btn-outline theme-primary"
                   @click="ajoutMoyenContact"
                 >
                   <font-awesome-icon :icon="['fas', 'plus']" />
@@ -211,11 +211,11 @@ const types = [
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button autofocus type="button" class="btn btn-secondary" @click="closeModal(false)">
+    <div class="dialog-footer">
+      <button autofocus type="button" class="btn-solid theme-secondary" @click="closeModal(false)">
         Annuler
       </button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

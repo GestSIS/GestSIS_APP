@@ -49,12 +49,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une organisation</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} une organisation</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="m-sis-nom">Nom</label>
         <input
           id="m-sis-nom"
@@ -66,7 +66,7 @@ const save = async () => {
           required
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sis-abreviation">Abréviation</label>
         <input
           id="m-sis-abreviation"
@@ -78,7 +78,7 @@ const save = async () => {
           required
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sis-org_key">ORG KEY</label>
         <input
           id="m-sis-org_key"
@@ -92,22 +92,22 @@ const save = async () => {
           :disabled="form?.id"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <input
           id="sis-mobile"
           v-model="form.mobile"
           name="sis-mobile"
           type="checkbox"
-          class="form-check-input"
+          class="check"
         />
         <label for="sis-mobile" class="ms-1">Mobile</label>
       </div>
     </div>
-    <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
-      <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
+      <button type="button" class="btn-outline theme-secondary" @click="close">Annuler</button>
     </div>
   </form>
 </template>

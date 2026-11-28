@@ -52,7 +52,7 @@ const isMobile = computed(() => {
         :class="{ show: sidebarOpen }"
         @close="closeSidebarIfMobile"
       />
-      <div v-if="sidebarOpen" class="sidebar-backdrop d-lg-none" @click="sidebarOpen = false" />
+      <div v-if="sidebarOpen" class="sidebar-backdrop lg:d-none" @click="sidebarOpen = false" />
       <div class="content" :class="isMobile ? 'pb-6' : ''">
         <header>
           <app-navbar @toggle-sidebar="sidebarOpen = !sidebarOpen" />
@@ -108,7 +108,6 @@ const isMobile = computed(() => {
   flex-shrink: 0;
   flex-grow: 0;
   overflow: scroll;
-  padding: 0;
   height: 100%;
 }
 

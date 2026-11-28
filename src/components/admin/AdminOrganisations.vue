@@ -62,11 +62,11 @@ const fields = [
 
 <template>
   <div class="row">
-    <div class="col-md-3">
+    <div class="md:col-3">
       <base-card title="Actions" body-class="d-grid gap-1">
         <template #body>
           <a
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :href="
               'mailto:?subject=GestSIS 2.0 - &bcc=' +
               Object.values(contacts)
@@ -78,7 +78,7 @@ const fields = [
             >Email newsletter
           </a>
           <a
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :href="
               'mailto:?bcc=' +
               Object.values(contacts)
@@ -90,7 +90,7 @@ const fields = [
             >Email facturation</a
           >
           <a
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :href="
               'mailto:?bcc=' +
               Object.entries(contacts)
@@ -106,17 +106,17 @@ const fields = [
         </template>
       </base-card>
     </div>
-    <div class="col-md-3">
+    <div class="md:col-3">
       <base-card title="Données" body-class="d-grid gap-1">
         <template #body>
-          <button class="btn btn-outline-primary" @click="jsonExport">Données JSON</button>
+          <button class="btn-outline theme-primary" @click="jsonExport">Données JSON</button>
         </template>
       </base-card>
     </div>
   </div>
-  <base-card title="Organisations" class="col-12 col-lg-12">
+  <base-card title="Organisations" class="col-12 lg:col-12">
     <template #header>
-      <button class="btn btn-outline-primary" @click="ajoutOrganisation">Ajouter</button>
+      <button class="btn-outline theme-primary" @click="ajoutOrganisation">Ajouter</button>
     </template>
     <template #body-table>
       <base-table
@@ -129,14 +129,14 @@ const fields = [
         no-data="Aucune organisation"
       >
         <template #badges="{ rowData, key }">
-          <span v-for="e in rowData[key]" :key="e.id" class="badge bg-primary me-1">{{
+          <span v-for="e in rowData[key]" :key="e.id" class="badge theme-primary me-1">{{
             e.email
           }}</span>
         </template>
         <template #actions="{ rowData }">
           <router-link
             aria-label="Voir"
-            class="btn btn-sm btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'admin-organisation-detail', params: { id: rowData.id } }"
           >
             <font-awesome-icon :icon="['far', 'eye']" />
@@ -144,7 +144,7 @@ const fields = [
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="editOrganisation(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />

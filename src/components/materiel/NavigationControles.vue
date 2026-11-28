@@ -66,12 +66,12 @@ const selectedControleId = computed({
 
 <template>
   <!-- Mobile : select unique, recherche intégrée sur le nom. -->
-  <div class="d-md-none mb-2 d-flex gap-2">
+  <div class="md:d-none mb-3 d-flex gap-3">
     <router-link
       v-if="hasConfigPermission"
       aria-label="Modifier"
       :to="{ name: 'param-materiel-controles' }"
-      class="btn btn-sm btn-outline-primary flex-shrink-0"
+      class="btn-sm btn-outline theme-primary flex-shrink-0"
     >
       <font-awesome-icon :icon="['far', 'edit']" />
     </router-link>
@@ -101,13 +101,13 @@ const selectedControleId = computed({
   </div>
 
   <!-- Desktop : liste complète avec recherche externe. -->
-  <div class="d-none d-md-block">
-    <div class="input-group mb-2">
+  <div class="d-none md:d-block">
+    <div class="input-group mb-3">
       <router-link
         v-if="hasConfigPermission"
         aria-label="Modifier"
         :to="{ name: 'param-materiel-controles' }"
-        class="btn btn-sm btn-outline-primary"
+        class="btn-sm btn-outline theme-primary"
       >
         <font-awesome-icon :icon="['far', 'edit']" />
       </router-link>
@@ -136,7 +136,7 @@ const selectedControleId = computed({
           :to="{ name: 'materiel-controles-details', params: { id: c.id } }"
         >
           <a
-            class="nav-link list-group-item list-group-item-action p-1 ps-3"
+            class="nav-link list-group-item list-group-item-action p-1 ps-5"
             href="#"
             role="link"
             :class="{ active: isExactActive }"
@@ -150,7 +150,7 @@ const selectedControleId = computed({
                   : 'Des articles approchent de leur échéance de contrôle'
               "
               :icon="['fas', 'triangle-exclamation']"
-              :class="statutParControleId[c.id] === 'danger' ? 'text-danger' : 'text-warning'"
+              :class="statutParControleId[c.id] === 'danger' ? 'fg-danger' : 'fg-warning'"
               class="me-1"
             />
             {{ c.nom }}

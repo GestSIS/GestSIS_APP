@@ -56,14 +56,14 @@ const exemptionFields = [
 
 <template>
   <div class="row">
-    <div class="col-md-3">
+    <div class="md:col-3">
       <base-card title="Politique d'enforcement">
         <template #body>
-          <p class="text-body-secondary small">
+          <p class="fg-secondary small">
             À partir de cette date, tout compte sans 2FA activé sera bloqué au login et devra le
             configurer avant de continuer. Les comptes exemptés ne sont jamais bloqués.
           </p>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="enforced-at">Date d'échéance</label>
             <input
               id="enforced-at"
@@ -74,14 +74,14 @@ const exemptionFields = [
           </div>
           <button
             :disabled="isSubmitting"
-            class="btn btn-primary w-100 mb-2"
+            class="btn-solid theme-primary w-100 mb-3"
             @click="saveEnforcedAt(enforcedAtInput)"
           >
             Enregistrer
           </button>
           <button
             type="button"
-            class="btn btn-outline-secondary w-100"
+            class="btn-outline theme-secondary w-100"
             :disabled="!adminStore.twoFactorPolicy.enforcedAt || isSubmitting"
             @click="clearEnforcedAt"
           >
@@ -90,22 +90,22 @@ const exemptionFields = [
         </template>
       </base-card>
     </div>
-    <div class="col-md-9">
+    <div class="md:col-9">
       <base-card title="Adoption">
         <template #body>
           <div v-if="loading">Chargement…</div>
           <div v-else class="row text-center">
             <div class="col-4">
               <div class="h2 mb-0">{{ stats.twoFactorEnabled }}</div>
-              <div class="text-body-secondary">Activé</div>
+              <div class="fg-secondary">Activé</div>
             </div>
             <div class="col-4">
               <div class="h2 mb-0">{{ stats.exempt }}</div>
-              <div class="text-body-secondary">Exempté</div>
+              <div class="fg-secondary">Exempté</div>
             </div>
             <div class="col-4">
               <div class="h2 mb-0">{{ stats.pending }}</div>
-              <div class="text-body-secondary">En attente</div>
+              <div class="fg-secondary">En attente</div>
             </div>
           </div>
         </template>
@@ -124,7 +124,7 @@ const exemptionFields = [
         <template #actions="{ rowData }">
           <router-link
             aria-label="Voir"
-            class="btn btn-sm btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'admin-user', params: { id: rowData.id } }"
           >
             <font-awesome-icon :icon="['far', 'eye']" />
@@ -133,7 +133,7 @@ const exemptionFields = [
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="revokeExemption(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

@@ -47,19 +47,19 @@ const review = async (accepte) => {
 
 <template>
   <form @submit.prevent="review(true)">
-    <div class="modal-header">
-      <h5 class="modal-title">Revue du travail</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Revue du travail</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <base-select
         v-model="form.travail_type_id"
-        class="mb-3"
+        class="mb-5"
         :options="travailTypes"
         label="Travail"
         disabled
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -71,7 +71,7 @@ const review = async (accepte) => {
       </div>
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="date">Date</label>
             <input
               id="date"
@@ -85,7 +85,7 @@ const review = async (accepte) => {
         <div class="col-6">
           <base-select
             v-model="form.sapeur_id"
-            class="mb-3"
+            class="mb-5"
             label="Sapeur"
             display-key="nom_prenom"
             :options="sapeurs"
@@ -94,7 +94,7 @@ const review = async (accepte) => {
         </div>
       </div>
       <label for="quantite">Quantité</label>
-      <div class="input-group input-group-sm mb-3">
+      <div class="input-group input-group-sm mb-5">
         <input
           id="quantite"
           v-model="form.quantite"
@@ -116,7 +116,7 @@ const review = async (accepte) => {
         <div class="col-6">
           <base-select
             v-model="form.auteur_id"
-            class="mb-3"
+            class="mb-5"
             label="Saisie par"
             display-key="nom_prenom"
             :options="sapeurs"
@@ -124,7 +124,7 @@ const review = async (accepte) => {
           />
         </div>
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="date">Le</label>
             <input
               id="date"
@@ -136,7 +136,7 @@ const review = async (accepte) => {
           </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="justification">Justification</label>
         <textarea
           id="justification"
@@ -146,14 +146,14 @@ const review = async (accepte) => {
           placeholder="(optionnel)"
           :required="initialQuantite != form.quantite"
         ></textarea>
-        <label v-if="initialQuantite != form.quantite" class="text-danger"
+        <label v-if="initialQuantite != form.quantite" class="fg-danger"
           ><em>Quantité modifiée, justifiez ce changement pour plus de transparence</em></label
         >
       </div>
 
       <div class="row">
         <div class="col-6">
-          <button :disabled="isSubmitting" type="submit" class="btn btn-primary col-12">
+          <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary col-12">
             Accepter
           </button>
         </div>
@@ -161,7 +161,7 @@ const review = async (accepte) => {
           <button
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-danger col-12"
+            class="btn-solid theme-danger col-12"
             @click="review(false)"
           >
             Refuser
@@ -169,8 +169,10 @@ const review = async (accepte) => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-secondary" @click="closeModal()">Annuler</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-secondary" @click="closeModal()">
+        Annuler
+      </button>
     </div>
   </form>
 </template>

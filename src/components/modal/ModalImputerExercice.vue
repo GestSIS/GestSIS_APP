@@ -141,18 +141,15 @@ const formatType = ecritureTypeLabel;
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Imputer l'exercice</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Imputer l'exercice</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="cancel"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <multi-step :steps="['Type de frais', 'Résultat']" :active-index="phase - 1" />
       <div v-if="phase === 1" class="row">
         <div
-          :class="{
-            'col-12': !activeIndemniteHasFonction,
-            'col-8': activeIndemniteHasFonction,
-          }"
+          :class="{ 'col-12': !activeIndemniteHasFonction, 'col-8': activeIndemniteHasFonction }"
         >
           <table class="table table-sm">
             <thead>
@@ -173,9 +170,7 @@ const formatType = ecritureTypeLabel;
               <tr
                 v-for="(i, index) in computedIndemnites"
                 :key="i.id"
-                :class="{
-                  'table-primary': index === activeIndemniteIndex,
-                }"
+                :class="{ 'theme-primary': index === activeIndemniteIndex }"
                 @click="selectIndemnite(index)"
               >
                 <td>{{ i.designation }}</td>
@@ -198,11 +193,11 @@ const formatType = ecritureTypeLabel;
                   <input
                     :id="'par_fonction_' + index"
                     type="checkbox"
-                    class="form-check-input"
+                    class="check"
                     :checked="i.par_fonction"
                     disabled
                   />
-                  <label class="form-check-label" :for="'par_fonction_' + index"></label>
+                  <label :for="'par_fonction_' + index"></label>
                 </td>
               </tr>
             </tbody>
@@ -239,14 +234,14 @@ const formatType = ecritureTypeLabel;
         </div>
       </div>
       <div v-if="phase === 2">
-        <div v-if="successMessageVisibility" class="alert alert-dismissible alert-success">
+        <div v-if="successMessageVisibility" class="alert theme-success">
+          <div class="flex-grow-1">Imputations effectuées avec <strong>succès</strong>!</div>
           <button
             aria-label="Fermer"
             type="button"
             class="btn-close"
             @click="successMessageVisibility = false"
           ></button>
-          Imputations effectuées avec <strong>succès</strong>!
         </div>
         <table class="table table-sm">
           <thead>
@@ -274,14 +269,14 @@ const formatType = ecritureTypeLabel;
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="cancel">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="cancel">
         {{ phase === 1 ? "Annuler" : "Fermer" }}
       </button>
       <button
         v-if="phase === 1"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="activeIndemnite === null"
         @click="imputer()"
       >

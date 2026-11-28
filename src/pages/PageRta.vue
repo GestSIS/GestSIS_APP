@@ -1,18 +1,21 @@
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-md-6">
-        <ol class="breadcrumb m-3">
+      <div class="md:col-6">
+        <ol class="breadcrumb m-5">
           <li class="breadcrumb-item">
-            <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+            <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
           </li>
-          <li class="breadcrumb-item active" aria-current="page">Mutations RTA</li>
+          <li class="breadcrumb-divider" aria-hidden="true"></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <span class="breadcrumb-link active">Mutations RTA</span>
+          </li>
         </ol>
       </div>
-      <div class="col-md-4 d-flex justify-content-end"></div>
+      <div class="md:col-4 d-flex justify-content-end"></div>
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-navigation-tab
           :routes="[
             { to: { name: 'rta-mutations' }, texte: 'Mutations' },
@@ -24,7 +27,7 @@
           ]"
         />
         <div id="nav-tabContent" class="tab-content">
-          <div class="tab-pane fade show active mb-3" role="tabpanel">
+          <div class="tab-pane fade show active mb-5" role="tabpanel">
             <router-view />
           </div>
         </div>

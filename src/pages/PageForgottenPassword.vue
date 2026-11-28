@@ -31,7 +31,7 @@ const request = async () => {
 <template>
   <div class="centered">
     <form class="text-center form-signin" @submit.prevent="request">
-      <h1 class="h3 mb-3">Récupération de votre mot de passe</h1>
+      <h1 class="h3 mb-5">Récupération de votre mot de passe</h1>
       <label v-if="!sent" for="inputEmail" class="visually-hidden">Email</label>
       <input
         v-if="!sent"
@@ -50,7 +50,7 @@ const request = async () => {
       </div>
       <button
         v-if="!sent"
-        class="btn btn-lg btn-primary mt-3"
+        class="btn-lg btn-solid theme-primary mt-5"
         type="submit"
         :disabled="isSubmitting"
       >
@@ -62,9 +62,9 @@ const request = async () => {
           sur le lien reçu afin de réinitialiser votre de mot de passe puis reconnectez-vous.
         </p>
       </div>
-      <p class="mt-5 mb-3 text-muted">© GestSIS {{ new Date().getFullYear() }}</p>
-      <router-link :to="{ name: 'login' }" class="btn btn-link">Se connecter</router-link>
-      <router-link :to="{ name: 'register' }" class="btn btn-link">S'enregistrer</router-link>
+      <p class="mt-12 mb-5 fg-secondary">© GestSIS {{ new Date().getFullYear() }}</p>
+      <router-link :to="{ name: 'login' }" class="btn-link">Se connecter</router-link>
+      <router-link :to="{ name: 'register' }" class="btn-link">S'enregistrer</router-link>
     </form>
   </div>
 </template>
@@ -75,7 +75,7 @@ const request = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--bg-2);
 }
 
 .form-signin {

@@ -81,14 +81,14 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une phase</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} une phase</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
-        <div class="col-sm-6 col-xl-6 mb-3">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6 mb-5">
+          <div class="mb-5">
             <label for="m-int-date-debut">Début de la phase</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -109,8 +109,8 @@ const save = async () => {
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6">
+          <div class="mb-5">
             <label for="m-int-heure_debut">Heure</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -134,15 +134,15 @@ const save = async () => {
       <base-select
         v-model="form.phase_type_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['phase_type_id'] }"
         label="Type"
         :options="listePhaseType"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

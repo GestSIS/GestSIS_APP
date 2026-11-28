@@ -75,7 +75,12 @@ const save = async () => {
 <template>
   <base-card title="Amendes">
     <template #header>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save()">
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="save()"
+      >
         Enregistrer
       </button>
     </template>
@@ -83,14 +88,14 @@ const save = async () => {
       <div class="row">
         <base-select
           v-model="params.compte_id"
-          class="mb-3 col-6"
+          class="mb-5 col-6"
           :class="{ 'is-invalid': errors['compte_id'] }"
           label="Compte"
           :options="listeCompte.map((c) => ({ ...c, designation: c?.label }))"
         />
         <base-select
           v-model="params.ecriture_categorie_id"
-          class="mb-3 col-6"
+          class="mb-5 col-6"
           :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
           label="Catégorie comptable"
           :options="listeCategorie"
@@ -117,14 +122,14 @@ const save = async () => {
           <button
             aria-label="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="removeAmende(rowData.idx)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
           </button>
         </template>
       </base-table>
-      <button class="btn btn-primary mt-2" @click="addAmende">+</button>
+      <button class="btn-solid theme-primary mt-3" @click="addAmende">+</button>
     </template>
   </base-card>
 </template>

@@ -134,8 +134,8 @@ const onRowClass = (dataItem, isSelected) => {
   const statutsClass = {
     0: "", // 'A saisir',
     1: "", // 'En attente de validation',
-    2: "table-info", // 'Validée',
-    3: "table-success", //'Imputée'
+    2: "theme-info", // 'Validée',
+    3: "theme-success", //'Imputée'
   };
   return statutsClass[dataItem.statut];
 };
@@ -184,22 +184,25 @@ const fields = [
   >
     <div class="container-fluid">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="sm:col-6">
           <nav aria-label="breadcrumb">
-            <ol class="breadcrumb m-3">
+            <ol class="breadcrumb m-5">
               <li class="breadcrumb-item">
-                <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+                <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
               </li>
-              <li class="breadcrumb-item active" aria-current="page">Interventions</li>
+              <li class="breadcrumb-divider" aria-hidden="true"></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <span class="breadcrumb-link active">Interventions</span>
+              </li>
             </ol>
           </nav>
         </div>
-        <div class="col-sm-6 d-flex justify-content-end">
+        <div class="sm:col-6 d-flex justify-content-end">
           <exercice-comptable />
         </div>
       </div>
       <div class="row">
-        <div class="col-md-3">
+        <div class="md:col-3">
           <base-card title="Actions" body-class="d-grid gap-1">
             <template #body>
               <router-link
@@ -207,19 +210,23 @@ const fields = [
                 custom
                 :to="{ name: 'intervention-details', params: { id: 'new' } }"
               >
-                <button v-if="hasEditPermission" class="btn btn-outline-primary" @click="navigate">
+                <button
+                  v-if="hasEditPermission"
+                  class="btn-outline theme-primary"
+                  @click="navigate"
+                >
                   Ajouter une intervention
                 </button>
               </router-link>
               <router-link v-slot="{ navigate }" custom :to="'/interventions/' + selectedId">
-                <button :disabled="!selectedId" class="btn btn-outline-primary" @click="navigate">
+                <button :disabled="!selectedId" class="btn-outline theme-primary" @click="navigate">
                   {{ hasEditPermission ? "Modifier" : "Aperçu" }}
                 </button>
               </router-link>
               <button
                 v-if="hasEditPermission"
                 :disabled="!canDelete || isSubmitting"
-                class="btn btn-outline-danger"
+                class="btn-outline theme-danger"
                 @click="supprimerIntervention(selectedId)"
               >
                 Supprimer
@@ -227,12 +234,12 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-3">
+        <div class="md:col-3">
           <base-card title="Impressions" body-class="d-grid gap-1">
             <template #body>
               <button
                 :disabled="!selectedId"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="rapportIntervention"
               >
                 Rapport d'intervention
@@ -240,40 +247,40 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-6">
+        <div class="md:col-6">
           <base-card title="Filtres">
             <template #body>
               <div class="row">
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   :options="filteredLocalites"
                   base-option="<Localité>"
                   :model-value="filters.localite_id"
                   @update:model-value="(value) => setFilter('localite_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   :options="filteredInterventionsTypes"
                   base-option="<Type>"
                   :model-value="filters.type_intervention_id"
                   @update:model-value="(value) => setFilter('type_intervention_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   :options="filteredStatFederal"
                   base-option="<Statistique fédérale>"
                   :model-value="filters.stat_federal_id"
                   @update:model-value="(value) => setFilter('stat_federal_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   :options="traitements"
                   base-option="<Traitement>"
                   :model-value="filters.intervention_traitement_id"
                   @update:model-value="(value) => setFilter('intervention_traitement_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   base-option="<Etendue>"
                   :options="[
                     { id: 1, designation: 'Fausse alarme' },
@@ -284,8 +291,10 @@ const fields = [
                   :model-value="filters.degre"
                   @update:model-value="(value) => setFilter('degre', value)"
                 />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </template>
@@ -293,7 +302,7 @@ const fields = [
         </div>
       </div>
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <base-card>
             <template #body-table>
               <base-table
@@ -318,7 +327,7 @@ const fields = [
                   >
                     <button
                       aria-label="Modifier"
-                      class="btn btn-outline-primary border-0"
+                      class="btn-sm btn-outline theme-primary border-0"
                       @click="navigate"
                     >
                       <font-awesome-icon :icon="['far', 'edit']" />
@@ -330,7 +339,7 @@ const fields = [
                     "
                     :disabled="isSubmitting"
                     title="Valider"
-                    class="btn btn-outline-success border-0"
+                    class="btn-sm btn-outline theme-success border-0"
                     @click="validerIntervention(rowData.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'check']" />
@@ -338,7 +347,7 @@ const fields = [
                   <button
                     v-if="hasValidationPermission && rowData.statut === INTERVENTION_STATUT.VALIDEE"
                     title="Annuler la validation"
-                    class="btn btn-outline-warning border-0"
+                    class="btn-sm btn-outline theme-warning border-0"
                     @click="devaliderInterventionId(rowData.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'rotate-left']" />
@@ -347,7 +356,7 @@ const fields = [
                     :disabled="isSubmitting"
                     v-if="hasEditPermission && rowData.statut < INTERVENTION_STATUT.IMPUTEE"
                     title="supprimer"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimerIntervention(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />

@@ -133,13 +133,15 @@ const fields = [
 <template>
   <div class="row">
     <div class="col-12">
-      <div v-if="loadError" class="alert alert-danger" role="alert">
-        {{ loadError }}
+      <div v-if="loadError" class="alert theme-danger" role="alert">
+        <div class="flex-grow-1">
+          {{ loadError }}
+        </div>
       </div>
       <base-card title="Aucune liste" v-if="Object.keys(computedAgriculteurs).length === 0">
         <template #body>
           <p>Il n'y a aucune liste d'agriculteurs pour le moment.</p>
-          <button type="button" class="btn btn-primary" @click="ajoutListe()">
+          <button type="button" class="btn-solid theme-primary" @click="ajoutListe()">
             Ajouter une liste
           </button>
         </template>
@@ -147,21 +149,21 @@ const fields = [
       <base-card>
         <template #header>
           <div>
-            <button type="button" class="btn btn-outline-primary" @click="ajoutAgriculteur()">
+            <button type="button" class="btn-outline theme-primary" @click="ajoutAgriculteur()">
               Ajouter agriculteur
             </button>
-            <button type="button" class="btn btn-outline-primary ms-2" @click="ajoutListe()">
+            <button type="button" class="btn-outline theme-primary ms-3" @click="ajoutListe()">
               Ajouter une liste
             </button>
           </div>
         </template>
         <template #body-table>
           <div v-for="(agriculteurs, communes) in computedAgriculteurs" :key="communes">
-            <h5 class="ms-3 mt-2">
+            <h5 class="ms-5 mt-3">
               {{ communes }}
               <button
                 type="button"
-                class="btn btn-sm btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 aria-label="Modifier la liste"
                 @click="modifierListe(communes, agriculteurs)"
               >
@@ -187,7 +189,7 @@ const fields = [
               <template #actions="{ rowData }">
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   aria-label="Modifier l'agriculteur"
                   @click="update(rowData)"
                 >
@@ -195,7 +197,7 @@ const fields = [
                 </button>
                 <button
                   type="button"
-                  class="btn btn-sm btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   aria-label="Supprimer l'agriculteur"
                   :disabled="isSubmitting"
                   @click="remove(rowData)"
@@ -205,7 +207,7 @@ const fields = [
                 <button
                   v-if="agriculteurs[0].id !== rowData.id"
                   type="button"
-                  class="btn btn-sm btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   aria-label="Déplacer vers le haut"
                   @click="reorder(rowData, rowData.tri - 1)"
                 >
@@ -214,7 +216,7 @@ const fields = [
                 <button
                   v-if="agriculteurs[agriculteurs.length - 1].id !== rowData.id"
                   type="button"
-                  class="btn btn-sm btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   aria-label="Déplacer vers le bas"
                   @click="reorder(rowData, rowData.tri + 1)"
                 >

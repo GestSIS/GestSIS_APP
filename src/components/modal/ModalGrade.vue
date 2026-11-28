@@ -31,12 +31,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un grade</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un grade</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="tri">Tri</label>
         <input
           id="tri"
@@ -47,7 +47,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['tri'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="abreviation">Abréviation</label>
         <input
           id="abreviation"
@@ -58,7 +58,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['abreviation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -72,7 +72,7 @@ const save = async () => {
       <base-select
         v-model="form.groupe"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['groupe'] }"
         label="Groupe"
         :options="[
@@ -82,9 +82,9 @@ const save = async () => {
         ]"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

@@ -14,22 +14,28 @@ const pleineHauteur = computed(() => route.meta.pleineHauteur === true);
 <template>
   <div class="container-fluid" :class="{ 'custom-container': pleineHauteur }">
     <div class="row">
-      <div class="col-md-6 col-12">
+      <div class="md:col-6 col-12">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'materiel-tableau-bord' }">Matériel</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'materiel-tableau-bord' }"
+                >Matériel</router-link
+              >
             </li>
-            <li class="breadcrumb-item active" aria-current="page">{{ route.meta.title }}</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">{{ route.meta.title }}</span>
+            </li>
           </ol>
         </nav>
       </div>
     </div>
     <div class="row" :class="{ 'nested-container': pleineHauteur }">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-navigation-tab
           :routes="[
             {
@@ -84,9 +90,7 @@ const pleineHauteur = computed(() => route.meta.pleineHauteur === true);
 </template>
 
 <style lang="scss" scoped>
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/mixins/breakpoints";
+@use "bootstrap/scss/layout/breakpoints" as *;
 
 @include media-breakpoint-up(md) {
   .custom-container {
@@ -98,7 +102,7 @@ const pleineHauteur = computed(() => route.meta.pleineHauteur === true);
   .nested-container {
     overflow: hidden;
 
-    > .col-md-12 {
+    > .md\:col-12 {
       display: flex;
       flex-flow: column;
       height: 100%;

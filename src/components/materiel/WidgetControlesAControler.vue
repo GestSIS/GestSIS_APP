@@ -67,7 +67,7 @@ const controler = (article, controleId) =>
 <template>
   <base-card title="Contrôles manquants / dépassés / en préavis">
     <template #header>
-      <router-link :to="{ name: 'materiel-controles' }" class="btn btn-outline-primary btn-sm">
+      <router-link :to="{ name: 'materiel-controles' }" class="btn-outline theme-primary btn-sm">
         Voir les contrôles
       </router-link>
     </template>
@@ -82,13 +82,13 @@ const controler = (article, controleId) =>
         no-data="Aucun contrôle en attente"
       >
         <template #statutGlobal="{ rowData }">
-          <span v-if="rowData.compte.retard" class="badge bg-danger me-1">
+          <span v-if="rowData.compte.retard" class="badge theme-danger me-1">
             {{ rowData.compte.retard }} en retard
           </span>
-          <span v-if="rowData.compte.preavis" class="badge bg-warning text-dark me-1">
+          <span v-if="rowData.compte.preavis" class="badge theme-warning me-1">
             {{ rowData.compte.preavis }} en préavis
           </span>
-          <span v-if="rowData.compte.manquant" class="badge bg-secondary me-1">
+          <span v-if="rowData.compte.manquant" class="badge theme-secondary me-1">
             {{ rowData.compte.manquant }} manquant(s)
           </span>
         </template>
@@ -96,7 +96,7 @@ const controler = (article, controleId) =>
         <template #actions="{ rowData }">
           <router-link
             title="Ouvrir le contrôle"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'materiel-controles-details', params: { id: rowData.controle_id } }"
           >
             <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
@@ -117,10 +117,10 @@ const controler = (article, controleId) =>
               <span v-if="article.derniere_execution">
                 {{ new Date(article.derniere_execution).toLocaleDateString("fr-CH") }}
               </span>
-              <span v-else class="text-muted">Jamais contrôlé</span>
+              <span v-else class="fg-secondary">Jamais contrôlé</span>
             </template>
             <template #prochainControle="{ rowData: article }">
-              <span :class="article.statut === 'danger' ? 'text-danger' : 'text-warning'">
+              <span :class="article.statut === 'danger' ? 'fg-danger' : 'fg-warning'">
                 <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="me-1" />
                 {{
                   article.prochaine_execution
@@ -133,7 +133,7 @@ const controler = (article, controleId) =>
               <button
                 v-if="hasControlePermission"
                 title="Contrôler"
-                class="btn btn-outline-success border-0"
+                class="btn-sm btn-sm btn-outline theme-success border-0"
                 @click="controler(article, rowData.controle_id)"
               >
                 <font-awesome-icon :icon="['far', 'clipboard']" />

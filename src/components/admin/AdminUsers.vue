@@ -69,16 +69,17 @@ const fields = [
 <template>
   <base-card title="Utilisateurs" class="col-12">
     <template #header>
-      <div class="form-check form-switch mb-2">
-        <input
-          id="switch-show-disabled"
-          v-model="showDisabled"
-          type="checkbox"
-          class="form-check-input"
-        />
-        <label class="form-check-label" for="switch-show-disabled"
-          >Afficher les comptes désactivés</label
-        >
+      <div class="form-field mb-3">
+        <div class="switch">
+          <input
+            role="switch"
+            switch
+            id="switch-show-disabled"
+            v-model="showDisabled"
+            type="checkbox"
+          />
+        </div>
+        <label for="switch-show-disabled">Afficher les comptes désactivés</label>
       </div>
     </template>
     <template #body-table>
@@ -97,9 +98,9 @@ const fields = [
             :key="item.id"
             class="badge me-1"
             :class="{
-              'bg-primary': item.deactivated_at == null && item.pending_deactivation_at == null,
-              'bg-warning': item.deactivated_at == null && item.pending_deactivation_at != null,
-              'bg-danger': item.deactivated_at != null,
+              'theme-primary': item.deactivated_at == null && item.pending_deactivation_at == null,
+              'theme-warning': item.deactivated_at == null && item.pending_deactivation_at != null,
+              'theme-danger': item.deactivated_at != null,
             }"
             >{{ organisations.find((o) => o.id == item.organisation_id)?.org_key }}</span
           >
@@ -107,7 +108,7 @@ const fields = [
         <template #actions="{ rowData }">
           <router-link
             aria-label="Voir"
-            class="btn btn-sm btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'admin-user', params: { id: rowData.id } }"
           >
             <font-awesome-icon :icon="['far', 'eye']" />
@@ -115,14 +116,14 @@ const fields = [
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="editUser(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
           </button>
           <button
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :disabled="isSubmitting || rowData.id === authStore.user?.id"
             :title="
               rowData.id === authStore.user?.id
@@ -137,7 +138,7 @@ const fields = [
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteUser(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

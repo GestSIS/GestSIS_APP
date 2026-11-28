@@ -178,11 +178,11 @@ const close = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Modifier présences de {{ sapeur?.nom_prenom }}</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Modifier présences de {{ sapeur?.nom_prenom }}</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close()"></button>
     </div>
-    <div class="modal-body table-responsive p-0">
+    <div class="dialog-body table-responsive p-0">
       <table id="sap-fonctions" class="table table-sm">
         <thead>
           <tr>
@@ -234,7 +234,7 @@ const close = async () => {
               <input
                 v-model="e.convoque"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :true-value="1"
                 :false-value="0"
                 :disabled="!canEditAbsence(e)"
@@ -245,7 +245,7 @@ const close = async () => {
               <input
                 v-model="e.present"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :true-value="1"
                 :false-value="0"
                 :disabled="!canEditPresence(e)"
@@ -256,7 +256,7 @@ const close = async () => {
               <input
                 v-model="e.absent"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :true-value="1"
                 :false-value="0"
                 :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
@@ -267,7 +267,7 @@ const close = async () => {
               <input
                 v-model="e.remplace"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :true-value="1"
                 :false-value="0"
                 :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
@@ -280,10 +280,10 @@ const close = async () => {
                   v-if="e.excuse_type_id && e.excuse_type_id !== true"
                   class="badge rounded-pill"
                   :class="{
-                    'text-bg-danger': e.excuse_statut == -2,
-                    'text-bg-warning': e.excuse_statut == -1,
-                    'text-bg-secondary': e.excuse_statut == 0,
-                    'text-bg-success': e.excuse_statut == 1,
+                    'theme-danger': e.excuse_statut == -2,
+                    'theme-warning': e.excuse_statut == -1,
+                    'theme-secondary': e.excuse_statut == 0,
+                    'theme-success': e.excuse_statut == 1,
                   }"
                   @click="detailExcuse(e)"
                   >{{ excusesTypes.find((i) => i.id == e.excuse_type_id)?.designation }}</span
@@ -301,7 +301,7 @@ const close = async () => {
                   v-if="!e.excuse_type_id"
                   aria-label="Ajouter une excuse"
                   type="button"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-outline theme-primary border-0"
                   @click="addExcuse(e)"
                 >
                   <font-awesome-icon :icon="['fas', 'plus']" />
@@ -310,7 +310,7 @@ const close = async () => {
                   v-else
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   :disabled="isSubmitting"
                   @click="removeExcuse(e)"
                 >
@@ -323,10 +323,10 @@ const close = async () => {
                 v-if="!e.present && !e.remplace"
                 class="badge rounded-pill"
                 :class="{
-                  'text-bg-danger': e.excuse_statut == -2,
-                  'text-bg-warning': e.excuse_statut == -1,
-                  'text-bg-secondary': e.excuse_statut == 0,
-                  'text-bg-success': e.excuse_statut == 1,
+                  'theme-danger': e.excuse_statut == -2,
+                  'theme-warning': e.excuse_statut == -1,
+                  'theme-secondary': e.excuse_statut == 0,
+                  'theme-success': e.excuse_statut == 1,
                 }"
                 >{{
                   {
@@ -343,7 +343,7 @@ const close = async () => {
                 <button
                   type="button"
                   title="modifier"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-outline theme-primary border-0"
                   @click="
                     () => {
                       closeModal();
@@ -359,8 +359,8 @@ const close = async () => {
         </tbody>
       </table>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="close()">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="close()">Fermer</button>
     </div>
   </div>
 </template>

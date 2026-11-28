@@ -74,12 +74,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une écriture</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} une écriture</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -94,13 +94,13 @@ const save = async () => {
       <base-select
         v-model="form.sapeur_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['sapeur_id'] }"
         label="Sapeur"
         display-key="nom_prenom"
         :options="sapeurs"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="date">Date</label>
         <input
           id="date"
@@ -114,14 +114,14 @@ const save = async () => {
       <base-select
         v-model="form.type_unite_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['type_unite_id'] }"
         label="Unité"
         display-key="unite"
         :options="unites"
       />
       <div class="row">
-        <div v-if="activeUnite?.comptable" class="mb-3 col-4">
+        <div v-if="activeUnite?.comptable" class="mb-5 col-4">
           <label for="quantite">Quantité</label>
           <div class="input-group input-group-sm">
             <input
@@ -136,7 +136,7 @@ const save = async () => {
             <span class="input-group-text">{{ activeUnite.abreviation }}</span>
           </div>
         </div>
-        <div class="mb-3 col-4" :class="activeUnite?.comptable ? 'col-4' : 'col-12'">
+        <div class="mb-5 col-4" :class="activeUnite?.comptable ? 'col-4' : 'col-12'">
           <label for="tarif">Tarif</label>
           <div class="input-group input-group-sm">
             <input
@@ -153,7 +153,7 @@ const save = async () => {
         </div>
         <div
           v-if="activeUnite?.comptable"
-          class="mb-3 col-4"
+          class="mb-5 col-4"
           :class="activeUnite?.comptable ? 'col-4' : 'col-12'"
         >
           <label for="total">Total</label>
@@ -173,7 +173,7 @@ const save = async () => {
       <base-select
         v-model="form.compte_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['compte_id'] }"
         label="Compte"
         display-key="label"
@@ -182,7 +182,7 @@ const save = async () => {
       <base-select
         v-model="form.type"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['type'] }"
         label="Type d'écriture"
         :options="types"
@@ -190,15 +190,15 @@ const save = async () => {
       <base-select
         v-model="form.ecriture_categorie_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
         label="Catégorie comptable"
         :options="categories"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

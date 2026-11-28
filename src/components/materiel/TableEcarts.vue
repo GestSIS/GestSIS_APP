@@ -281,7 +281,7 @@ const fields = [
 <template>
   <base-card>
     <template #body>
-      <div class="d-flex flex-wrap gap-2 justify-content-between align-items-center">
+      <div class="d-flex flex-wrap gap-3 justify-content-between align-items-center">
         <base-radio
           v-model="filtre"
           :options="computedData.filtres"
@@ -289,13 +289,13 @@ const fields = [
           button-style
           size="sm"
         />
-        <span class="small text-body-secondary flex-grow-1">
+        <span class="small fg-secondary flex-grow-1">
           Comparé au stock actuel : ce qui a changé depuis l'inventaire est signalé.
         </span>
         <button
           v-if="peutTraiter && filtre !== 'traites'"
           type="button"
-          class="btn btn-outline-primary btn-sm"
+          class="btn-outline theme-primary btn-sm"
           :disabled="isSubmitting"
           @click="appliquerTous"
         >
@@ -305,12 +305,12 @@ const fields = [
     </template>
   </base-card>
 
-  <p v-if="computedData.cartes.length === 0" class="text-body-secondary">
+  <p v-if="computedData.cartes.length === 0" class="fg-secondary">
     {{ computedData.noData }}
   </p>
   <base-card v-for="carte in computedData.cartes" :key="carte.noeudId">
     <template #title>
-      <chemin-emplacement :etapes="carte.etapes" class="fs-6" />
+      <chemin-emplacement :etapes="carte.etapes" class="fs-md" />
     </template>
     <template #body-table>
       <base-table :data="carte.ecarts" :fields="fields" hide-download>
@@ -320,11 +320,11 @@ const fields = [
           <span
             v-for="variante in rowData.variantes"
             :key="variante"
-            class="badge text-bg-light border fw-normal ms-1"
+            class="badge theme-secondary border fw-normal ms-1"
           >
             {{ variante }}
           </span>
-          <span v-if="rowData.precision" class="d-block small text-body-secondary">
+          <span v-if="rowData.precision" class="d-block small fg-secondary">
             « {{ rowData.precision }} »
           </span>
         </template>
@@ -336,7 +336,7 @@ const fields = [
             :etapes="rowData.actuelEtapes"
             class="small"
           />
-          <span v-if="rowData.change" class="d-block small text-warning-emphasis">
+          <span v-if="rowData.change" class="d-block small fg-emphasis-warning">
             <strong>Depuis l'inventaire :</strong> {{ rowData.change }}
           </span>
         </template>
@@ -346,21 +346,21 @@ const fields = [
           </span>
         </template>
         <template #decision="{ rowData }">
-          <span v-if="rowData.traite" class="small text-success fw-semibold">
+          <span v-if="rowData.traite" class="small fg-success fw-semibold">
             <font-awesome-icon :icon="['fas', 'check']" class="me-1" />
             {{ rowData.decisionTexte }} · {{ rowData.traitePar }},
             {{ formatDate(rowData.traite_le) }}
-            <span v-if="rowData.remarque_traitement" class="d-block fw-normal text-body-secondary">
+            <span v-if="rowData.remarque_traitement" class="d-block fw-normal fg-secondary">
               {{ rowData.remarque_traitement }}
             </span>
           </span>
           <template v-else>
-            <div v-if="rowData.resolution" class="small text-success mb-1">
+            <div v-if="rowData.resolution" class="small fg-success mb-1">
               <strong>✓ {{ rowData.resolutionTitre }}</strong>
-              <span class="text-body-secondary"> · {{ rowData.resolutionTexte }}</span>
+              <span class="fg-secondary"> · {{ rowData.resolutionTexte }}</span>
             </div>
-            <span v-if="!peutTraiter" class="small text-body-secondary">À traiter</span>
-            <div v-else class="d-flex flex-wrap gap-2 align-items-center">
+            <span v-if="!peutTraiter" class="small fg-secondary">À traiter</span>
+            <div v-else class="d-flex flex-wrap gap-3 align-items-center">
               <base-radio
                 :model-value="rowData.decisionChoisie"
                 :options="rowData.options"
@@ -371,7 +371,7 @@ const fields = [
               />
               <button
                 type="button"
-                class="btn btn-primary btn-sm"
+                class="btn-solid theme-primary btn-sm"
                 :disabled="isSubmitting"
                 @click="appliquer(rowData)"
               >

@@ -113,12 +113,12 @@ const resetSelection = () => {
 
 <template>
   <form @submit.prevent="creer">
-    <div class="modal-header">
-      <h5 class="modal-title">Paramètres pour le décompte</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Paramètres pour le décompte</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="m-designation">Désignation</label>
         <input
           id="m-designation"
@@ -135,12 +135,12 @@ const resetSelection = () => {
         v-if="!params.exercice_id"
         v-model="params.exercice_comptable_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['exercice_comptable_id'] }"
         label="Exercice comptable id"
         :options="listeExerciceComptable"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-date">Date</label>
         <input
           id="m-date"
@@ -152,84 +152,98 @@ const resetSelection = () => {
           name="date"
         />
       </div>
-      <div v-if="config.mode === 'annuel'" class="mb-3">
+      <div v-if="config.mode === 'annuel'" class="mb-5">
         <label>Sélection des écritures</label>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-exercice"
-            v-model="params.ecrituresExercice"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-exercice">Exercices &amp; séances</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-exercice"
+              v-model="params.ecrituresExercice"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-exercice">Exercices &amp; séances</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-intervention"
-            v-model="params.ecrituresIntervention"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-intervention">Interventions</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-intervention"
+              v-model="params.ecrituresIntervention"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-intervention">Interventions</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-cours"
-            v-model="params.ecrituresCours"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-cours">Cours</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-cours"
+              v-model="params.ecrituresCours"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-cours">Cours</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-travail"
-            v-model="params.ecrituresTravail"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-travail">Fiches de travail</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-travail"
+              v-model="params.ecrituresTravail"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-travail">Fiches de travail</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-divers"
-            v-model="params.ecrituresDivers"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-divers">Ecritures diverses</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-divers"
+              v-model="params.ecrituresDivers"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-divers">Ecritures diverses</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-annuel"
-            v-model="params.ecrituresAnnuel"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-annuel">Indemnités et frais annuels</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-annuel"
+              v-model="params.ecrituresAnnuel"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-annuel">Indemnités et frais annuels</label>
         </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-amende"
-            v-model="params.ecrituresAmende"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-amende">Amendes</label>
+        <div class="form-field">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="ecritures-amende"
+              v-model="params.ecrituresAmende"
+              type="checkbox"
+            />
+          </div>
+          <label for="ecritures-amende">Amendes</label>
         </div>
       </div>
       <hr v-if="!params.exercice_id" />
-      <div v-if="!params.exercice_id" class="mb-3">
+      <div v-if="!params.exercice_id" class="mb-5">
         <h5>Sélection des sapeurs</h5>
-        <div class="input-group mb-3">
-          <button type="button" class="btn btn-outline-primary" @click="select">Sélection</button>
+        <div class="input-group mb-5">
+          <button type="button" class="btn-outline theme-primary" @click="select">Sélection</button>
           <input
             type="text"
             disabled
@@ -240,27 +254,27 @@ const resetSelection = () => {
                 : params.sapeurIds.length + ' sapeurs sélectionnés'
             "
           />
-          <button type="button" class="btn btn-outline-danger" @click="resetSelection">
+          <button type="button" class="btn-outline theme-danger" @click="resetSelection">
             Reset
           </button>
         </div>
       </div>
 
-      <div v-if="params.exercice_id" class="mb-3">
-        <div class="form-check">
+      <div v-if="params.exercice_id" class="mb-5">
+        <div class="form-field">
           <input
             id="m-sap-cotisation_avs"
             v-model="params.deduction"
             type="checkbox"
-            class="form-check-input"
+            class="check"
           />
-          <label class="form-check-label" for="m-sap-cotisation_avs">Déduction</label>
+          <label for="m-sap-cotisation_avs">Déduction</label>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Créer</button>
-      <button type="button" class="btn btn-outline-secondary" @click="closeModal">Annuler</button>
+    <div class="dialog-footer">
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">Créer</button>
+      <button type="button" class="btn-outline theme-secondary" @click="closeModal">Annuler</button>
     </div>
   </form>
 </template>

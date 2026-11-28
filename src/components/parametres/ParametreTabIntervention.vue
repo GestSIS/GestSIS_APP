@@ -40,63 +40,28 @@ await Promise.all([
   loadTraitement,
   loadUnite,
 ]);
+
+const links = [
+  { texte: "Véhicules", to: { name: "param-intervention-vehicule" } },
+  { texte: "Matériel", to: { name: "param-intervention-materiel" } },
+  { texte: "Missions", to: { name: "param-intervention-mission" } },
+  { texte: "Téléphones", to: { name: "param-intervention-telephone" } },
+  { texte: "Traitement", to: { name: "param-intervention-traitement" } },
+  { texte: "Type d'intervention", to: { name: "param-intervention-type" } },
+  { texte: "Statistique fédérale", to: { name: "param-intervention-stat" } },
+];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres interventions">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-intervention-vehicule' }"
-              >Véhicules</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-intervention-materiel' }"
-              >Matériel</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              :to="{ name: 'param-intervention-mission' }"
-              >Missions</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              :to="{ name: 'param-intervention-telephone' }"
-              >Téléphones</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              :to="{ name: 'param-intervention-traitement' }"
-              >Traitement</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              :to="{ name: 'param-intervention-type' }"
-              >Type d'intervention</router-link
-            >
-            <router-link
-              class="nav-link"
-              active-class="active"
-              :to="{ name: 'param-intervention-stat' }"
-              >Statistique fédérale</router-link
-            >
-          </nav>
+          <base-navigation-list :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <router-view />
     </div>
   </div>

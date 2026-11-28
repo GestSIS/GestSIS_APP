@@ -44,13 +44,13 @@ const save = async () => {
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-12">
+    <div class="sm:col-12 xl:col-12">
       <base-card title="Résumé">
         <template #header>
           <button
             :disabled="isSubmitting"
             v-if="hasEditPermission"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             @click.prevent="save"
           >
             Enregistrer

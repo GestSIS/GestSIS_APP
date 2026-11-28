@@ -97,12 +97,14 @@ const fields = computed(() => {
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats interventions">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input id="switch" v-model="allCategories" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="switch">
+        <div class="form-field mb-3">
+          <div class="switch">
+            <input role="switch" switch id="switch" v-model="allCategories" type="checkbox" />
+          </div>
+          <label for="switch">
             Afficher les {{ groupingLabel.toLowerCase() }} sans intervention
           </label>
         </div>
@@ -121,7 +123,7 @@ const fields = computed(() => {
                 <select
                   id="select-categorie"
                   v-model="displayKey"
-                  class="form-select form-select-sm"
+                  class="form-control form-control-sm"
                 >
                   <option v-for="(label, key) in grouping" :key="key" :value="key">
                     {{ label }}

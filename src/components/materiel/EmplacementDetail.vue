@@ -70,14 +70,14 @@ const editEmplacement = () => {
 </script>
 
 <template>
-  <div class="row mb-2">
-    <div :class="estVehicule || estHangar ? 'col-md-6 mb-3' : 'col-12'">
+  <div class="row mb-3">
+    <div :class="estVehicule || estHangar ? 'md:col-6 mb-5' : 'col-12'">
       <base-card title="Emplacement" class="h-100">
         <template #header>
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-primary btn-sm"
+            class="btn-solid theme-primary btn-sm"
             @click="editEmplacement"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -116,7 +116,7 @@ const editEmplacement = () => {
         </template>
       </base-card>
     </div>
-    <div v-if="estVehicule" class="col-md-6 mb-3">
+    <div v-if="estVehicule" class="md:col-6 mb-5">
       <base-card class="h-100">
         <template #title
           ><font-awesome-icon :icon="['fas', 'car']" class="me-1" /> Véhicule</template
@@ -128,7 +128,7 @@ const editEmplacement = () => {
               <template v-if="emplacement.article.numero?.trim()">
                 {{ emplacement.article.numero }}
               </template>
-              <span v-else class="text-warning">
+              <span v-else class="fg-warning">
                 <font-awesome-icon :icon="['fas', 'triangle-exclamation']" class="me-1" />
                 Numéro manquant
               </span>
@@ -161,7 +161,7 @@ const editEmplacement = () => {
         </template>
       </base-card>
     </div>
-    <div v-if="estHangar" class="col-md-6 mb-3">
+    <div v-if="estHangar" class="md:col-6 mb-5">
       <base-card class="h-100">
         <template #title
           ><font-awesome-icon :icon="['far', 'house']" class="me-1" /> Hangar</template

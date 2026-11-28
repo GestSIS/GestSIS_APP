@@ -81,7 +81,7 @@ const pdfArticles = (sapeur) => {
 <template>
   <base-card title="Matériel à récupérer">
     <template #header>
-      <router-link :to="{ name: 'materiel-par-sapeur' }" class="btn btn-outline-primary btn-sm">
+      <router-link :to="{ name: 'materiel-par-sapeur' }" class="btn-outline theme-primary btn-sm">
         Matériel par sapeur
       </router-link>
     </template>
@@ -95,13 +95,13 @@ const pdfArticles = (sapeur) => {
         no-data="Aucun matériel à récupérer"
       >
         <template #nbArticles="{ rowData }">
-          <span class="badge bg-secondary">{{ rowData.articles.length }}</span>
+          <span class="badge theme-secondary">{{ rowData.articles.length }}</span>
         </template>
         <template #actions="{ rowData }">
           <button
             type="button"
             title="Liste matériel"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="pdfArticles(rowData)"
           >
             <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -110,14 +110,14 @@ const pdfArticles = (sapeur) => {
             v-if="hasEditPermission"
             type="button"
             title="Retour multiple"
-            class="btn btn-outline-warning border-0"
+            class="btn-sm btn-outline theme-warning border-0"
             @click="retournerTout(rowData)"
           >
             <font-awesome-icon :icon="['fas', 'person-circle-minus']" class="me-1" />
           </button>
           <router-link
             title="Voir le matériel de ce sapeur"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'materiel-par-sapeur-details', params: { id: rowData.sapeur_id } }"
           >
             <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
@@ -135,7 +135,7 @@ const pdfArticles = (sapeur) => {
                 v-if="hasEditPermission"
                 title="Retourner"
                 type="button"
-                class="btn btn-outline-warning border-0"
+                class="btn-sm btn-sm btn-outline theme-warning border-0"
                 @click="retourner(article)"
               >
                 <font-awesome-icon :icon="['fas', 'person-circle-minus']" />

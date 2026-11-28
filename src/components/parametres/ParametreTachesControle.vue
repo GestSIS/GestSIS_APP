@@ -9,9 +9,9 @@ defineProps({
 });
 
 const tacheTypes = {
-  BOOLEAN: { label: "OK / KO", classe: "badge bg-info" },
-  NUMERIC: { label: "Numérique", classe: "badge bg-warning text-dark" },
-  COMPOSANT: { label: "Composant", classe: "badge bg-primary" },
+  BOOLEAN: { label: "OK / KO", classe: "badge theme-info" },
+  NUMERIC: { label: "Numérique", classe: "badge theme-warning" },
+  COMPOSANT: { label: "Composant", classe: "badge theme-primary" },
 };
 
 const typesAcceptes = (tache) =>

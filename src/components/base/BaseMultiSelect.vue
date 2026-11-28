@@ -32,13 +32,13 @@ const { label, baseOption, options, valueKey, displayKey, formatter } = definePr
 </script>
 
 <template>
-  <div class="mb-3" multiple>
+  <div class="mb-5" multiple>
     <label v-if="label" :for="label">{{ label }}</label>
     <select
       :id="label"
       v-model="model"
       multiple
-      class="form-select form-select-sm"
+      class="form-control form-control-sm"
       v-bind="{
         ...$attrs,
       }"

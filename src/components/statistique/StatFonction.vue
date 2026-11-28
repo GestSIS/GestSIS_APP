@@ -43,19 +43,20 @@ const filteredFonction = computed(() => {
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats fonctions">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-fonction"
-            v-model="allFonctions"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-fonction"
-            >Afficher toutes les fonctions</label
-          >
+        <div class="form-field mb-3">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="switch-fonction"
+              v-model="allFonctions"
+              type="checkbox"
+            />
+          </div>
+          <label for="switch-fonction">Afficher toutes les fonctions</label>
         </div>
       </template>
       <template #body-table>

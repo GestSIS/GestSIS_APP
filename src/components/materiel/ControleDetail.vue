@@ -62,8 +62,8 @@ const editControle = () =>
   <!-- Le contrôle peut avoir disparu depuis que l'URL a été ouverte (lien
        direct, favori, suppression depuis les paramètres) : sans cette garde,
        le rendu échoue sur un contrôle introuvable. -->
-  <div v-if="!controle" class="alert alert-warning mb-0">
-    Ce contrôle n'existe pas ou n'existe plus.
+  <div v-if="!controle" class="alert theme-warning mb-0">
+    <div class="flex-grow-1">Ce contrôle n'existe pas ou n'existe plus.</div>
   </div>
   <div v-else class="row">
     <div class="col-12">
@@ -72,7 +72,7 @@ const editControle = () =>
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-primary btn-sm"
+            class="btn-solid theme-primary btn-sm"
             @click="editControle"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -91,7 +91,7 @@ const editControle = () =>
             <tr>
               <th>Récurrence</th>
               <td>
-                <span class="badge bg-primary me-2">{{
+                <span class="badge theme-primary me-3">{{
                   recurrenceTypeLabel(controle.recurrence_type)
                 }}</span>
                 {{ recurrenceLabel(controle) }}
@@ -100,22 +100,24 @@ const editControle = () =>
             <tr>
               <th>Responsable</th>
               <td>
-                <span v-if="controle.externe" class="badge bg-warning text-dark me-2">Externe</span>
+                <span v-if="controle.externe" class="badge theme-warning me-3">Externe</span>
                 {{ controle.reparateur || "-" }}
               </td>
             </tr>
             <tr>
               <th>Types de matériel concernés</th>
               <td>
-                <router-link
-                  v-for="mt in controle.materiel_types"
-                  :key="mt.id"
-                  :to="{ name: 'materiel-par-type-details', params: { id: mt.materiel_type_id } }"
-                  class="badge bg-secondary text-decoration-none me-1"
-                >
-                  {{ mt.materiel_type.designation }}
-                  <font-awesome-icon :icon="['fas', 'up-right-from-square']" class="ms-1" />
-                </router-link>
+                <div class="d-flex flex-wrap gap-2">
+                  <router-link
+                    v-for="mt in controle.materiel_types"
+                    :key="mt.id"
+                    :to="{ name: 'materiel-par-type-details', params: { id: mt.materiel_type_id } }"
+                    class="chip theme-secondary"
+                  >
+                    {{ mt.materiel_type.designation }}
+                    <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
+                  </router-link>
+                </div>
               </td>
             </tr>
           </table>
@@ -127,17 +129,17 @@ const editControle = () =>
         <template #title>
           <button
             type="button"
-            class="btn btn-link p-0 text-reset text-decoration-none fs-5"
+            class="btn-link p-0 fg-reset text-decoration-none fs-lg"
             :aria-expanded="tachesOuvertes"
             @click="tachesOuvertes = !tachesOuvertes"
           >
             <font-awesome-icon
               :icon="['fas', tachesOuvertes ? 'angle-down' : 'angle-right']"
-              class="me-2"
+              class="me-3"
             />
             Tâches ({{ controle.taches.length }})
           </button>
-          <span v-if="!tachesOuvertes" class="text-muted small ms-3 fw-normal">
+          <span v-if="!tachesOuvertes" class="fg-secondary small ms-5 fw-normal">
             {{ resumeTaches }}
           </span>
         </template>

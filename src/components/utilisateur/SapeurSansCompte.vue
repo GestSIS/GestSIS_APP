@@ -65,12 +65,12 @@ const fields = [
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-3">
+  <div class="col-12 md:col-6 xl:col-3">
     <base-card title="Filtres">
       <template #body>
         <form>
           <div class="row">
-            <div class="col-md-6">
+            <div class="md:col-6">
               <input
                 v-model="filters.sapeur"
                 type="text"
@@ -78,7 +78,7 @@ const fields = [
                 class="form-control form-control-sm"
               />
             </div>
-            <div class="col-md-6">
+            <div class="md:col-6">
               <input
                 v-model="filters.email"
                 type="text"
@@ -91,11 +91,11 @@ const fields = [
       </template>
     </base-card>
   </div>
-  <div class="col-md-12">
+  <div class="md:col-12">
     <base-card title="Liste des sapeurs n'ayant pas créé de compte">
       <template #header>
         <a
-          class="btn btn-outline-primary"
+          class="btn-outline theme-primary"
           :href="
             'mailto:' +
             computedData
@@ -119,7 +119,7 @@ const fields = [
           <template #actions="{ rowData }">
             <a
               aria-label="Envoyer un e-mail"
-              class="btn btn-sm btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               :href="'mailto:' + rowData.email"
             >
               <font-awesome-icon :icon="['fas', 'envelope']" />

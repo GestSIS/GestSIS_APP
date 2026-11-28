@@ -26,17 +26,23 @@ const goToSettings = () => router.push({ name: "utilisateur", query: { tab: "2fa
 <template>
   <div
     v-if="nudge"
-    class="alert alert-warning d-flex align-items-center justify-content-between mb-0 rounded-0"
+    class="alert theme-warning d-flex align-items-center justify-content-between mb-0 rounded-0"
   >
-    <span>
-      La double authentification (2FA) devient obligatoire sur votre compte à partir du
-      {{ new Date(nudge.enforcedAt).toLocaleDateString("fr-CH") }}
-      ({{ daysRemaining }} jour{{ daysRemaining > 1 ? "s" : "" }} restant{{
-        daysRemaining > 1 ? "s" : ""
-      }}).
-    </span>
-    <button type="button" class="btn btn-sm btn-warning text-nowrap ms-3" @click="goToSettings">
-      Activer maintenant
-    </button>
+    <div class="flex-grow-1">
+      <span>
+        La double authentification (2FA) devient obligatoire sur votre compte à partir du
+        {{ new Date(nudge.enforcedAt).toLocaleDateString("fr-CH") }}
+        ({{ daysRemaining }} jour{{ daysRemaining > 1 ? "s" : "" }} restant{{
+          daysRemaining > 1 ? "s" : ""
+        }}).
+      </span>
+      <button
+        type="button"
+        class="btn-sm btn-solid theme-warning text-nowrap ms-5"
+        @click="goToSettings"
+      >
+        Activer maintenant
+      </button>
+    </div>
   </div>
 </template>

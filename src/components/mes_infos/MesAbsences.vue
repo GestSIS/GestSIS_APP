@@ -64,7 +64,12 @@ const fields = [
 <template>
   <base-card title="Mes absences">
     <template #header>
-      <button v-if="absenceParams?.actif" type="button" class="btn btn-primary" @click="addAbsence">
+      <button
+        v-if="absenceParams?.actif"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="addAbsence"
+      >
         Saisir une absence
       </button>
     </template>
@@ -82,7 +87,7 @@ const fields = [
           <button
             v-if="absenceParams?.actif"
             title="modifier"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="modifierAbsence(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -91,7 +96,7 @@ const fields = [
             aria-label="Supprimer"
             :disabled="isSubmitting"
             v-if="absenceParams?.actif"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="removeAbsence(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

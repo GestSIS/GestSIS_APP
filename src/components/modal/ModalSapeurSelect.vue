@@ -401,16 +401,16 @@ const selectOptions = {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Gérer les sapeurs</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Gérer les sapeurs</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
-    <div class="modal-body">
-      <div class="row mt-2">
+    <div class="dialog-body">
+      <div class="row mt-3">
         <div class="col-6">
-          <div class="mb-2 d-flex align-items-center">
-            <label class="form-select-label mb-0 me-2" for="group-by">Afficher&nbsp;par</label>
-            <select id="group-by" v-model="groupBy" class="form-select form-select-sm">
+          <div class="mb-3 d-flex align-items-center">
+            <label class="form-select-label mb-0 me-3" for="group-by">Afficher&nbsp;par</label>
+            <select id="group-by" v-model="groupBy" class="form-control form-control-sm">
               <option
                 v-for="[key, { label }] in Object.entries(selectOptions)"
                 :key="key"
@@ -422,37 +422,29 @@ const selectOptions = {
           </div>
         </div>
         <div class="col-6">
-          <div class="mb-2 d-flex align-items-center">
-            <div class="form-check form-switch">
-              <input
-                id="switch-civil"
-                v-model="civil"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="switch-civil">Inclure les civil</label>
+          <div class="mb-3 d-flex align-items-center">
+            <div class="form-field">
+              <div class="switch">
+                <input role="switch" switch id="switch-civil" v-model="civil" type="checkbox" />
+              </div>
+              <label for="switch-civil">Inclure les civil</label>
             </div>
-            <div class="form-check form-switch ms-3">
-              <input
-                id="switch-actif"
-                v-model="inactif"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="switch-actif">Inclure les inactif</label>
+            <div class="form-field ms-5">
+              <div class="switch">
+                <input role="switch" switch id="switch-actif" v-model="inactif" type="checkbox" />
+              </div>
+              <label for="switch-actif">Inclure les inactif</label>
             </div>
           </div>
         </div>
       </div>
       <hr />
-      <div class="row mb-2">
+      <div class="row mb-3">
         <div class="col-6 d-flex justify-content-between align-items-center">
           <h6 class="mb-0">Sapeurs sélectionnés ({{ chosenSapeurs.length }})</h6>
           <button
             type="button"
-            class="btn btn-outline-danger"
+            class="btn-outline theme-danger"
             :disabled="!removeSapeurState"
             @click="removeSapeurs"
           >
@@ -463,7 +455,7 @@ const selectOptions = {
           <h6 class="mb-0">Sapeurs disponibles</h6>
           <button
             type="button"
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :disabled="!addSapeurState"
             @click="addSapeurs"
           >
@@ -488,20 +480,18 @@ const selectOptions = {
               <tr
                 v-for="item in computedChosenSapeurs"
                 :key="item.id"
-                :class="{
-                  'table-primary': selectedGeneric.sapeur[item.id],
-                }"
+                :class="{ 'theme-primary': selectedGeneric.sapeur[item.id] }"
               >
                 <td class="text-center">
-                  <div class="form-check d-inline-block ps-0">
+                  <div class="form-field d-inline-flex align-items-center ps-0">
                     <input
                       :id="item.id"
                       v-model="selectedGeneric.sapeur[item.id]"
                       type="checkbox"
-                      class="form-check-input ms-0"
+                      class="check ms-0"
                       @click="select(item.id, true)"
                     />
-                    <label class="form-check-label" :for="item.id"></label>
+                    <label :for="item.id"></label>
                   </div>
                 </td>
                 <td>
@@ -515,7 +505,7 @@ const selectOptions = {
                   <button
                     aria-label="Supprimer"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-outline theme-danger border-0"
                     @click="removeSingleSapeur(item.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -542,28 +532,28 @@ const selectOptions = {
                 :key="item.parent_id + '-' + item.id"
                 class="clickable"
                 :class="{
-                  'table-primary': selectedGeneric[item.leaf ? 'sapeur' : groupBy][item.id],
-                  'text-muted': item.empty,
+                  'theme-primary': selectedGeneric[item.leaf ? 'sapeur' : groupBy][item.id],
+                  'fg-secondary': item.empty,
                 }"
                 @dblclick="toggleGroupe(item.id)"
               >
                 <td :style="{ 'padding-left': item.level * 25 + 'px' }">
                   <font-awesome-icon
                     v-if="!item.leaf"
-                    class="me-2 ms-2"
+                    class="me-3 ms-3"
                     :icon="['fas', item.expanded ? 'angle-down' : 'angle-right']"
                     @click="toggleGroupe(item.id)"
                   />
 
-                  <div class="form-check d-inline-block">
+                  <div class="form-field d-inline-flex align-items-center">
                     <input
                       :id="computeId(item)"
                       v-model="selectedGeneric[item.leaf ? 'sapeur' : groupBy][item.id]"
                       type="checkbox"
-                      class="form-check-input"
+                      class="check"
                       @click="select(item.id, item.leaf)"
                     />
-                    <label class="form-check-label" :for="computeId(item)"></label>
+                    <label :for="computeId(item)"></label>
                   </div>
                   {{ item.designation }}
                   <font-awesome-icon v-if="item.leaf && item.civil" :icon="['far', 'handshake']" />
@@ -573,7 +563,7 @@ const selectOptions = {
                     v-if="item.leaf"
                     aria-label="Ajouter le sapeur"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-outline theme-primary border-0"
                     @click="addSingleSapeur(item.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'plus']" />
@@ -600,18 +590,18 @@ const selectOptions = {
               <tr
                 v-for="item in availableSapeur"
                 :key="item.id"
-                :class="{ 'table-primary': selectedGeneric.sapeur[item.id] }"
+                :class="{ 'theme-primary': selectedGeneric.sapeur[item.id] }"
               >
                 <td>
-                  <div class="form-check d-inline-block">
+                  <div class="form-field d-inline-flex align-items-center">
                     <input
                       :id="item.id"
                       v-model="selectedGeneric.sapeur[item.id]"
                       type="checkbox"
-                      class="form-check-input"
+                      class="check"
                       @click="select(item.id)"
                     />
-                    <label class="form-check-label" :for="item.id"></label>
+                    <label :for="item.id"></label>
                   </div>
                 </td>
                 <td>
@@ -625,7 +615,7 @@ const selectOptions = {
                   <button
                     aria-label="Ajouter le sapeur"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-outline theme-primary border-0"
                     @click="addSingleSapeur(item.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'plus']" />
@@ -637,9 +627,9 @@ const selectOptions = {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-primary" @click="save">Enregistrer</button>
-      <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-primary" @click="save">Enregistrer</button>
+      <button type="button" class="btn-outline theme-secondary" @click="close">Annuler</button>
     </div>
   </div>
 </template>

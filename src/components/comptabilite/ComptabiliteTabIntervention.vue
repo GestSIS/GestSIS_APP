@@ -118,8 +118,8 @@ const onRowClass = (dataItem, isSelected) => {
   const statutsClass = {
     [INTERVENTION_STATUT.A_SAISIR]: "", //'A saisir',
     [INTERVENTION_STATUT.A_VALIDER]: "", //'A valider',
-    [INTERVENTION_STATUT.VALIDEE]: "table-warning", //'Validée',
-    [INTERVENTION_STATUT.IMPUTEE]: "table-success", //'Imputée'
+    [INTERVENTION_STATUT.VALIDEE]: "theme-warning", //'Validée',
+    [INTERVENTION_STATUT.IMPUTEE]: "theme-success", //'Imputée'
   };
   return statutsClass[dataItem.statut];
 };
@@ -280,12 +280,12 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-md-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 md:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
             <button
               v-if="!selectedItem || selectedItem?.statut == INTERVENTION_STATUT.VALIDEE"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!selectedItem"
               @click="imputer(selectedItem.id)"
             >
@@ -294,7 +294,7 @@ const fields = [
             <button
               :disabled="isSubmitting"
               v-if="selectedItem?.statut == INTERVENTION_STATUT.IMPUTEE"
-              class="btn btn-outline-danger"
+              class="btn-outline theme-danger"
               @click="annulerImputer(selectedItem.id)"
             >
               Annuler l'imputation
@@ -302,58 +302,60 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-8 col-xl-9">
+      <div class="col-12 md:col-8 xl:col-9">
         <base-card title="Filtres">
           <template #body>
             <form>
               <div class="row">
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Localité&gt;"
                   :options="filteredLocalites"
                   :model-value="filters.localite_id"
                   @update:model-value="(value) => setFilter('localite_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Type&gt;"
                   :options="filteredTypesIntervention"
                   :model-value="filters.type_intervention_id"
                   @update:model-value="(value) => setFilter('type_intervention_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Statistique fédérale&gt;"
                   :options="filteredStatFederal"
                   :model-value="filters.stat_federal_id"
                   @update:model-value="(value) => setFilter('stat_federal_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Traitement&gt;"
                   :options="traitements"
                   :model-value="filters.intervention_traitement_id"
                   @update:model-value="(value) => setFilter('intervention_traitement_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Etendue&gt;"
                   :options="degres"
                   :model-value="filters.degre"
                   @update:model-value="(value) => setFilter('degre', value)"
                 />
-                <div v-if="canReset" class="col-md-4 mb-1">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4 mb-1">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </form>
           </template>
         </base-card>
       </div>
-      <div class="col-sm-12 col-xl-12">
+      <div class="sm:col-12 xl:col-12">
         <base-card title="Interventions">
           <template #header>
-            <!--<button @click.prevent="save" class="btn btn-primary">-->
+            <!--<button @click.prevent="save" class="btn-solid theme-primary">-->
             <!--  Enregistrer-->
             <!--</button>-->
           </template>
@@ -378,7 +380,7 @@ const fields = [
               <template #actions="{ rowData }">
                 <button
                   v-if="hasEditPermission && rowData.statut === INTERVENTION_STATUT.VALIDEE"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   title="Imputer"
                   @click="imputer(rowData.id)"
                 >
@@ -387,7 +389,7 @@ const fields = [
                 <button
                   :disabled="isSubmitting"
                   v-if="hasEditPermission && rowData.statut === INTERVENTION_STATUT.IMPUTEE"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   title="Annuler imputation"
                   @click="annulerImputer(rowData.id)"
                 >

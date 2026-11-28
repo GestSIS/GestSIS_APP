@@ -87,7 +87,7 @@ const piecesColonnes = computed(() => [
   { title: "Actions", slot: "actions" },
 ]);
 
-const classeLigne = (row) => (row.rendu ? "text-muted" : "");
+const classeLigne = (row) => (row.rendu ? "fg-secondary" : "");
 
 const indexedTypes = computed(() => indexedData(materielTypeStore.liste));
 const indexedCategories = computed(() => indexedData(materielCategorieStore.liste));
@@ -188,14 +188,14 @@ const linearCategories = (categorieId) => {
         <button
           type="button"
           title="Liste matériel"
-          class="btn btn-outline-primary"
+          class="btn-outline theme-primary"
           @click="pdfArticles"
         >
           <font-awesome-icon :icon="['far', 'file-pdf']" />
         </button>
         <button
           v-if="hasEditPermission"
-          class="ms-2 btn btn-outline-primary"
+          class="ms-3 btn-outline theme-primary"
           @click="attribuer"
           title="Attribuer du materiel"
         >
@@ -203,7 +203,7 @@ const linearCategories = (categorieId) => {
         </button>
         <button
           v-if="hasEditPermission && articles.length"
-          class="ms-2 btn btn-outline-warning"
+          class="ms-3 btn-outline theme-warning"
           @click="retournerMateriel"
           title="Retourner du matériel"
         >
@@ -234,14 +234,14 @@ const linearCategories = (categorieId) => {
         <template #renduLe="{ rowData }">
           <template v-if="rowData.rendu">
             {{ formatDate(rowData.rendu_le) }}
-            <span v-if="rowData.supprime_le" class="badge bg-secondary ms-1">supprimé</span>
+            <span v-if="rowData.supprime_le" class="badge theme-secondary ms-1">supprimé</span>
           </template>
         </template>
 
         <template #actions="{ rowData }">
           <button
             title="Info"
-            class="btn btn-outline-secondary border-0"
+            class="btn-sm btn-outline theme-secondary border-0"
             @click="infoMateriel(rowData)"
           >
             <font-awesome-icon :icon="['fas', 'info-circle']" />
@@ -249,7 +249,7 @@ const linearCategories = (categorieId) => {
           <button
             v-if="hasEditPermission && !rowData.rendu"
             title="Modifier"
-            class="btn btn-outline-secondary border-0"
+            class="btn-sm btn-outline theme-secondary border-0"
             @click="editMateriel(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -257,7 +257,7 @@ const linearCategories = (categorieId) => {
           <button
             v-if="hasEditPermission && !rowData.rendu"
             title="Retour"
-            class="btn btn-outline-warning border-0"
+            class="btn-sm btn-outline theme-warning border-0"
             @click="retourMateriel(rowData)"
           >
             <font-awesome-icon :icon="['fas', 'person-circle-minus']" />

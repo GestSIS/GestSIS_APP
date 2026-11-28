@@ -65,26 +65,24 @@ const supprimer = async (inventaire) => {
       <button
         v-if="hasInventairePermission"
         type="button"
-        class="btn btn-primary btn-sm"
+        class="btn-solid theme-primary btn-sm"
         @click="demarrer"
       >
         Démarrer un inventaire
       </button>
     </template>
     <template #body>
-      <p v-if="computedData.length === 0" class="text-body-secondary mb-0">
-        Aucun inventaire en cours.
-      </p>
+      <p v-if="computedData.length === 0" class="fg-secondary mb-0">Aucun inventaire en cours.</p>
       <ul v-else class="list-unstyled mb-0">
         <li
           v-for="inventaire in computedData"
           :key="inventaire.id"
-          class="d-flex flex-wrap align-items-center gap-3 py-2 border-bottom"
+          class="d-flex flex-wrap align-items-center gap-5 py-3 border-bottom"
         >
           <div class="flex-grow-1">
             <chemin-emplacement :etapes="inventaire.etapes" />
             <div class="d-block fw-bold mt-1">{{ inventaire.designation }}</div>
-            <div class="small text-body-secondary">
+            <div class="small fg-secondary">
               Démarré le {{ formatDateTime(inventaire.created_at) }} par
               {{ inventaire.demarrePar }}
             </div>
@@ -111,14 +109,14 @@ const supprimer = async (inventaire) => {
           </div>
           <router-link
             :to="{ name: 'materiel-inventaire-details', params: { id: inventaire.id } }"
-            class="btn btn-outline-primary btn-sm"
+            class="btn-outline theme-primary btn-sm"
           >
             {{ inventaire.commence ? "Reprendre" : "Commencer" }}
           </router-link>
           <button
             v-if="hasInventairePermission"
             type="button"
-            class="btn btn-outline-danger btn-sm border-0"
+            class="btn-outline theme-danger btn-sm border-0"
             title="Supprimer"
             :aria-label="`Supprimer ${inventaire.designation}`"
             :disabled="isSubmitting"

@@ -79,49 +79,51 @@ defineExpose({ expand });
   <div class="tree-node" :class="[!isRoot ? 'tree-node--parent' : '']">
     <div
       class="tree-node-header focusable hoverable p-0 m-0 alert"
-      :class="{ 'alert-primary': active && active.key == node.key }"
+      :class="{ 'theme-primary': active && active.key == node.key }"
       @dblclick="expanded = !expanded"
       @click.prevent="handleClick"
     >
-      <div tabindex="-1" class="focus-helper"></div>
-      <svg
-        v-if="node.children && node.children.length > 0"
-        aria-hidden="true"
-        role="presentation"
-        focusable="false"
-        viewBox="0 0 24 24"
-        class="q-tree__arrow q-mr-xs q-icon notranslate tree-node-arrow"
-        :class="[expanded ? 'tree-node-arrow--rotate' : '']"
-        @click.prevent="expanded = !expanded"
-      >
-        <path d="M8,5.14V19.14L19,12.14L8,5.14Z"></path>
-      </svg>
-      <div class="tree-node-content">
-        <img v-if="data.avatar" :src="data.avatar" class="tree-node-icon" />
-        <font-awesome-icon
-          v-else-if="data.icon"
-          :icon="data.icon"
-          size="xs"
-          class="tree-node-icon"
-          :color="data.color"
-        />
-        <div class="tree-node-label">
-          <div class="user-select-none">
-            {{ data.label }}<br v-if="data.description" />
-            <em v-if="data.description" class="tree-node-description">{{ data.description }}</em>
+      <div class="flex-grow-1">
+        <div tabindex="-1" class="focus-helper"></div>
+        <svg
+          v-if="node.children && node.children.length > 0"
+          aria-hidden="true"
+          role="presentation"
+          focusable="false"
+          viewBox="0 0 24 24"
+          class="q-tree__arrow q-mr-xs q-icon notranslate tree-node-arrow"
+          :class="[expanded ? 'tree-node-arrow--rotate' : '']"
+          @click.prevent="expanded = !expanded"
+        >
+          <path d="M8,5.14V19.14L19,12.14L8,5.14Z"></path>
+        </svg>
+        <div class="tree-node-content">
+          <img v-if="data.avatar" :src="data.avatar" class="tree-node-icon" />
+          <font-awesome-icon
+            v-else-if="data.icon"
+            :icon="data.icon"
+            size="xs"
+            class="tree-node-icon"
+            :color="data.color"
+          />
+          <div class="tree-node-label">
+            <div class="user-select-none">
+              {{ data.label }}<br v-if="data.description" />
+              <em v-if="data.description" class="tree-node-description">{{ data.description }}</em>
+            </div>
           </div>
+          <slot
+            name:default
+            :node="{
+              isRoot,
+              isFirst,
+              isFirstOfLevel,
+              isLast,
+              isLastOfLevel,
+              data: node,
+            }"
+          ></slot>
         </div>
-        <slot
-          name:default
-          :node="{
-            isRoot,
-            isFirst,
-            isFirstOfLevel,
-            isLast,
-            isLastOfLevel,
-            data: node,
-          }"
-        ></slot>
       </div>
     </div>
     <div v-show="expanded && node.children" class="tree-node-children">

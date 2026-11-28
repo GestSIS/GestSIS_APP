@@ -49,7 +49,7 @@ const deleteExcuse = async (excuse) => {
 <template>
   <base-card title="Excuses types">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutExcuse()">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutExcuse()">
         Ajouter une excuse
       </button>
     </template>
@@ -64,7 +64,7 @@ const deleteExcuse = async (excuse) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateExcuse(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -73,7 +73,7 @@ const deleteExcuse = async (excuse) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteExcuse(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

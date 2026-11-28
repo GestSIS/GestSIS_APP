@@ -43,7 +43,7 @@ const filteredCivilite = computed(() => {
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats sapeurs">
       <template #body-table>
         <base-table

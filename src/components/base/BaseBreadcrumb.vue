@@ -11,15 +11,19 @@ const { items } = defineProps({
 
 <template>
   <nav aria-label="breadcrumb">
-    <ol class="breadcrumb m-3">
+    <ol class="breadcrumb m-5">
       <li class="breadcrumb-item">
-        <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+        <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
       </li>
-      <li v-for="item in items" :key="item.label" class="breadcrumb-item">
-        <router-link :to="item.to">{{ item.label }}</router-link>
-      </li>
+      <template v-for="item in items" :key="item.label">
+        <li class="breadcrumb-divider" aria-hidden="true"></li>
+        <li class="breadcrumb-item">
+          <router-link class="breadcrumb-link" :to="item.to">{{ item.label }}</router-link>
+        </li>
+      </template>
+      <li class="breadcrumb-divider" aria-hidden="true"></li>
       <li class="breadcrumb-item active" aria-current="page">
-        <slot />
+        <span class="breadcrumb-link active"><slot /></span>
       </li>
     </ol>
   </nav>

@@ -43,12 +43,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un cours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un cours</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="tri">Tri</label>
         <input
           id="tri"
@@ -59,7 +59,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['tri'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="abreviation">Abréviation</label>
         <input
           id="abreviation"
@@ -70,7 +70,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['abreviation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -81,7 +81,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="duree">Durée</label>
         <div class="input-group">
           <input
@@ -97,7 +97,7 @@ const save = async () => {
       </div>
       <base-select
         v-model="form.precedent_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['precedent_id'] }"
         :options="cours"
         label="Cours précédent"
@@ -106,7 +106,7 @@ const save = async () => {
       />
       <base-select
         v-model="form.grade_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['grade_id'] }"
         :options="grades"
         label="Grade"
@@ -115,7 +115,7 @@ const save = async () => {
       />
       <base-select
         v-model="form.fonction_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['fonction_id'] }"
         :options="fonctions"
         display-key="nom"
@@ -123,7 +123,7 @@ const save = async () => {
         base-option="-"
         :base-value="null"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="validite_debut">Validité début</label>
         <input
           id="validite_debut"
@@ -133,7 +133,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['validite_debut'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="validite_fin">Validité fin</label>
         <input
           id="validite_fin"
@@ -144,9 +144,9 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

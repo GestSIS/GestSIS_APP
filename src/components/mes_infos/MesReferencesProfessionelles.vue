@@ -6,7 +6,7 @@ const model = defineModel();
   <base-card title="Références professionnelles">
     <template #body>
       <form role="form">
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="m-sap-profession">Profession</label>
           <input
             id="m-sap-profession"
@@ -17,7 +17,7 @@ const model = defineModel();
             name="profession"
           />
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="m-sap-employeur">Employeur</label>
           <input
             id="m-sap-employeur"
@@ -28,7 +28,7 @@ const model = defineModel();
             name="employeur"
           />
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="m-sap-lieu-travail">Lieu de travail</label>
           <input
             id="m-sap-lieu-travail"

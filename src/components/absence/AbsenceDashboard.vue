@@ -193,16 +193,16 @@ const showAbsences = (absences) =>
 
 <template>
   <div class="row">
-    <div class="col-md-3">
-      <base-card title="Actions" body-class="d-grid gap-2">
+    <div class="md:col-3">
+      <base-card title="Actions" body-class="d-grid gap-3">
         <template #body>
-          <button v-if="hasEditPermission" class="btn btn-outline-primary" @click="addAbsence">
+          <button v-if="hasEditPermission" class="btn-outline theme-primary" @click="addAbsence">
             Ajouter une absence
           </button>
         </template>
       </base-card>
     </div>
-    <div class="col-md-6">
+    <div class="md:col-6">
       <base-card title="Affichage">
         <template #body>
           <div class="row">
@@ -226,8 +226,8 @@ const showAbsences = (absences) =>
     </div>
   </div>
   <div class="row">
-    <div class="col-md-12">
-      <base-card body-class="d-flex justify-content-center">
+    <div class="md:col-12">
+      <base-card body-class="d-flex flex-row justify-content-center">
         <template v-if="loading" #body>
           <div class="spinner-border" role="status">
             <span class="visually-hidden">Chargement...</span>
@@ -252,7 +252,7 @@ const showAbsences = (absences) =>
                 <td
                   v-for="({ jourSemaine }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                 >
                   {{
                     ["Dimanche", "Lundi", "Mardi", "Mercredi", "Jeudi", "Vendredi", "Samedi"][
@@ -265,7 +265,7 @@ const showAbsences = (absences) =>
                 <th
                   v-for="({ date, jourSemaine }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                 >
                   {{ date }}
                 </th>
@@ -278,7 +278,7 @@ const showAbsences = (absences) =>
                 <td
                   v-for="({ jourSemaine, fonctions: foncs }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                   :style="
                     'background-color:hsl(' +
                     (
@@ -306,7 +306,7 @@ const showAbsences = (absences) =>
                 <td
                   v-for="({ jourSemaine, permis }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                   :style="
                     'background-color:hsl(' +
                     (
@@ -334,7 +334,7 @@ const showAbsences = (absences) =>
                 <td
                   v-for="({ jourSemaine, localites }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                   :style="
                     'background-color:hsl(' +
                     (
@@ -363,7 +363,7 @@ const showAbsences = (absences) =>
                 <td
                   v-for="({ jourSemaine, groupes: groups }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                   :style="
                     'background-color:hsl(' +
                     (
@@ -391,7 +391,7 @@ const showAbsences = (absences) =>
                 <th
                   v-for="({ jourSemaine, total }, i) in computedAbsences"
                   :key="i"
-                  :class="{ 'bg-body-secondary': [0, 6].includes(jourSemaine) }"
+                  :class="{ 'bg-3': [0, 6].includes(jourSemaine) }"
                 >
                   {{ referenceData.total - total }}/{{ referenceData.total }}
                 </th>
@@ -408,7 +408,7 @@ const showAbsences = (absences) =>
 .sticky {
   position: sticky;
   left: 0px;
-  background-color: var(--bs-table-bg);
+  background-color: var(--table-bg);
 }
 
 .clickable {

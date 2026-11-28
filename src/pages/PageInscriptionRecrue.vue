@@ -199,7 +199,7 @@ const soumettre = async () => {
 <template>
   <div class="centered">
     <base-card class="inscription-card">
-      <div v-if="logoOk" class="text-center pt-3">
+      <div v-if="logoOk" class="text-center pt-5">
         <img
           :src="logoUrl"
           :alt="sisNom ? `Logo du ${sisNom}` : 'Logo du service d\'incendie et de secours'"
@@ -208,29 +208,31 @@ const soumettre = async () => {
         />
       </div>
       <div class="card-body">
-        <div v-if="chargement" class="text-center py-4">Chargement…</div>
-        <div v-else-if="envoye" class="text-center py-4">
-          <font-awesome-icon icon="check" class="text-success fa-2x mb-3" />
+        <div v-if="chargement" class="text-center py-7">Chargement…</div>
+        <div v-else-if="envoye" class="text-center py-7">
+          <font-awesome-icon icon="check" class="fg-success fa-2x mb-5" />
           <h4>Inscription enregistrée</h4>
-          <p class="text-muted">Merci ! Vos informations ont bien été transmises.</p>
+          <p class="fg-secondary">Merci ! Vos informations ont bien été transmises.</p>
         </div>
-        <div v-else-if="!valide" class="text-center py-4">
-          <font-awesome-icon icon="ban" class="text-danger fa-2x mb-3" />
+        <div v-else-if="!valide" class="text-center py-7">
+          <font-awesome-icon icon="ban" class="fg-danger fa-2x mb-5" />
           <h4>Lien invalide ou expiré</h4>
-          <p class="text-muted">
+          <p class="fg-secondary">
             Ce lien d'inscription n'est plus valide. Merci de contacter votre SIS pour en obtenir un
             nouveau.
           </p>
         </div>
         <form v-else ref="form" @submit.prevent="soumettre">
-          <h4 class="mb-3">Inscription recrue — Étape {{ step }}/2</h4>
+          <h4 class="mb-5">Inscription recrue — Étape {{ step }}/2</h4>
 
-          <div v-if="erreurGenerale" class="alert alert-danger py-2" role="alert">
-            {{ erreurGenerale }}
+          <div v-if="erreurGenerale" class="alert theme-danger py-3" role="alert">
+            <div class="flex-grow-1">
+              {{ erreurGenerale }}
+            </div>
           </div>
 
           <div v-if="step === 1">
-            <div class="mb-3">
+            <div class="mb-5">
               <base-select
                 v-model="form.civilite_id"
                 :required="true"
@@ -243,7 +245,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3 row">
+            <div class="mb-5 row">
               <div class="col-6">
                 <label for="r-nom">Nom</label>
                 <input
@@ -278,7 +280,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="r-date-naissance">Date de naissance</label>
               <input
                 id="r-date-naissance"
@@ -294,7 +296,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3 row">
+            <div class="mb-5 row">
               <div class="col-4">
                 <base-select
                   v-model="form.localite_id"
@@ -340,7 +342,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="r-email">Email</label>
               <input
                 id="r-email"
@@ -356,13 +358,13 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <button type="button" class="btn btn-primary w-100 mt-3" @click="etapeSuivante">
+            <button type="button" class="btn-solid theme-primary w-100 mt-5" @click="etapeSuivante">
               Suivant
             </button>
           </div>
 
           <div v-else>
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="r-avs">N° AVS</label>
               <input
                 id="r-avs"
@@ -379,7 +381,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3 row">
+            <div class="mb-5 row">
               <div class="col-4">
                 <label for="r-profession">Profession</label>
                 <input
@@ -427,7 +429,7 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3">
+            <div class="mb-5">
               <label for="r-iban">IBAN</label>
               <input
                 id="r-iban"
@@ -442,8 +444,8 @@ const soumettre = async () => {
               </div>
             </div>
 
-            <div class="mb-3">
-              <label class="d-block mb-2">Téléphones</label>
+            <div class="mb-5">
+              <label class="d-block mb-3">Téléphones</label>
               <table class="table table-sm">
                 <thead>
                   <tr>
@@ -476,7 +478,7 @@ const soumettre = async () => {
                       <select
                         v-model="telephone.telephone_type_id"
                         required
-                        class="form-select form-select-sm"
+                        class="form-control form-control-sm"
                         :class="{ 'is-invalid': `telephones.${index}.telephone_type_id` in errors }"
                       >
                         <option :value="null" disabled>Choisir…</option>
@@ -495,7 +497,7 @@ const soumettre = async () => {
                       <button
                         aria-label="Supprimer"
                         type="button"
-                        class="btn btn-outline-danger border-0 btn-sm"
+                        class="btn-outline theme-danger border-0 btn-sm"
                         @click="retirerTelephone(index)"
                       >
                         <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -504,21 +506,21 @@ const soumettre = async () => {
                   </tr>
                 </tbody>
               </table>
-              <div v-if="errors['telephones']" class="invalid-feedback d-block mb-2">
+              <div v-if="errors['telephones']" class="invalid-feedback d-block mb-3">
                 {{ errors["telephones"] }}
               </div>
               <button
                 v-if="form.telephones.length < 3"
                 type="button"
-                class="btn btn-outline-primary btn-sm"
+                class="btn-outline theme-primary btn-sm"
                 @click="ajouterTelephone"
               >
                 <font-awesome-icon icon="plus" /> Ajouter un numéro
               </button>
             </div>
 
-            <div class="mb-3">
-              <label class="d-block mb-2">Permis de conduire</label>
+            <div class="mb-5">
+              <label class="d-block mb-3">Permis de conduire</label>
               <table v-if="form.permis.length > 0" class="table table-sm">
                 <thead>
                   <tr>
@@ -533,7 +535,7 @@ const soumettre = async () => {
                       <select
                         v-model="permis.permis_type_id"
                         required
-                        class="form-select form-select-sm"
+                        class="form-control form-control-sm"
                         :class="{ 'is-invalid': `permis.${index}.permis_type_id` in errors }"
                       >
                         <option :value="null" disabled>Choisir…</option>
@@ -569,7 +571,7 @@ const soumettre = async () => {
                       <button
                         aria-label="Supprimer"
                         type="button"
-                        class="btn btn-outline-danger border-0 btn-sm"
+                        class="btn-outline theme-danger border-0 btn-sm"
                         @click="retirerPermis(index)"
                       >
                         <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -581,18 +583,26 @@ const soumettre = async () => {
               <button
                 v-if="form.permis.length < permisTypes.length"
                 type="button"
-                class="btn btn-outline-primary btn-sm"
+                class="btn-outline theme-primary btn-sm"
                 @click="ajouterPermis"
               >
                 <font-awesome-icon icon="plus" /> Ajouter un permis
               </button>
             </div>
 
-            <div class="d-flex mt-3">
-              <button type="button" class="btn btn-outline-secondary me-2" @click="etapePrecedente">
+            <div class="d-flex mt-5">
+              <button
+                type="button"
+                class="btn-outline theme-secondary me-3"
+                @click="etapePrecedente"
+              >
                 Précédent
               </button>
-              <button type="submit" class="btn btn-primary flex-grow-1" :disabled="submitting">
+              <button
+                type="submit"
+                class="btn-solid theme-primary flex-grow-1"
+                :disabled="submitting"
+              >
                 {{ submitting ? "Envoi…" : "Envoyer mon inscription" }}
               </button>
             </div>
@@ -609,7 +619,7 @@ const soumettre = async () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--bg-2);
   padding: 2rem 1rem;
 }
 

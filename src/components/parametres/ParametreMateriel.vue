@@ -56,7 +56,7 @@ const deleteMateriel = async (materiel) => {
 <template>
   <base-card title="Matériel consommable et en prêt">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutMateriel()">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutMateriel()">
         Ajouter du matériel
       </button>
     </template>
@@ -71,7 +71,7 @@ const deleteMateriel = async (materiel) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateMateriel(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -80,7 +80,7 @@ const deleteMateriel = async (materiel) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteMateriel(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

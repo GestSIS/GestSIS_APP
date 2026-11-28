@@ -1,6 +1,6 @@
 <template>
   <div class="row">
-    <div class="col-md-12">
+    <div class="md:col-12">
       <base-card title="Dashboard">
         <template #body>
           <h3>Fonctionalités actuelles</h3>

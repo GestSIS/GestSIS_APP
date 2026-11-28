@@ -76,7 +76,7 @@ const onRowClass = (dataItem, isSelected) => {
     0: "", // A saisir
     1: "", // En attente de validation
     2: "", // Validée
-    3: "table-success", // Imputée
+    3: "theme-success", // Imputée
   };
   return statutsClass[dataItem.statut];
 };
@@ -115,16 +115,16 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-md-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 md:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
-            <button class="btn btn-primary" :disabled="isSubmitting" @click="generer">
+            <button class="btn-solid theme-primary" :disabled="isSubmitting" @click="generer">
               Générer les amendes
             </button>
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-4 col-xl-3">
+      <div class="col-12 md:col-4 xl:col-3">
         <base-card title="Filtres">
           <template #body>
             <form>
@@ -135,14 +135,16 @@ const fields = [
                 :model-value="filters.id"
                 @update:model-value="(value) => setFilter('id', value)"
               />
-              <div v-if="canReset" class="w-100 mt-2">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+              <div v-if="canReset" class="w-100 mt-3">
+                <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                  Réinitialiser
+                </button>
               </div>
             </form>
           </template>
         </base-card>
       </div>
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-card title="Amendes">
           <template #body-table>
             <base-table

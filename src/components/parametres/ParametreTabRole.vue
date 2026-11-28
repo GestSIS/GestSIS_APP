@@ -87,7 +87,7 @@ const permissionMapping = (key) => {
 <template>
   <base-card title="Rôles">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="newRole">Nouveau rôle</button>
+      <button type="button" class="btn-solid theme-primary" @click="newRole">Nouveau rôle</button>
     </template>
     <template #body-table>
       <table id="sap-cours" class="table table-sm table-bordered" cellspacing="0" width="100%">
@@ -122,7 +122,7 @@ const permissionMapping = (key) => {
           <tr
             v-for="r in formattedRoles"
             :key="r.id"
-            :class="{ 'table-primary': selectedId == r.id }"
+            :class="{ 'theme-primary': selectedId == r.id }"
             @click="selectRole(r)"
           >
             <td class="sticky">{{ r.nom }}</td>
@@ -131,18 +131,18 @@ const permissionMapping = (key) => {
               <input
                 :id="p.id + '-' + r.id"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
                 :checked="r.permissions.includes(p.id)"
                 readonly
                 disabled
               />
-              <label class="form-check-label" :for="p.id + '-' + r.id"></label>
+              <label :for="p.id + '-' + r.id"></label>
             </td>
             <td class="align-middle text-center">
               <button
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-outline theme-primary border-0"
                 @click="edit(r)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -151,7 +151,7 @@ const permissionMapping = (key) => {
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-outline theme-danger border-0"
                 @click="remove(r)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -187,7 +187,7 @@ tr:last-child td {
   position: sticky;
   left: 0px;
   width: 100px;
-  background-color: var(--bs-table-bg);
+  background-color: var(--table-bg);
   z-index: 1;
 }
 

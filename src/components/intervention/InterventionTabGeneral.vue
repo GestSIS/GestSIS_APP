@@ -110,26 +110,26 @@ const degre = [
 <template>
   <form class="row" @submit.prevent="save">
     <div class="col-12">
-      <div class="row mb-2">
+      <div class="row mb-3">
         <div class="col-auto me-auto"></div>
         <div class="col-auto">
           <button
             :disabled="isSubmitting"
             v-if="hasEditPermission"
             type="submit"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
           >
             Enregistrer
           </button>
         </div>
       </div>
     </div>
-    <div class="col-sm-6">
+    <div class="sm:col-6">
       <base-card title="Informations">
         <template #body>
           <div class="row">
-            <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
+            <div class="sm:col-6 xl:col-6">
+              <div class="mb-5">
                 <label for="m-int-date-debut">Date de début</label>
                 <div class="input-group input-group-sm">
                   <div class="input-group-text">
@@ -150,8 +150,8 @@ const degre = [
                 </div>
               </div>
             </div>
-            <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
+            <div class="sm:col-6 xl:col-6">
+              <div class="mb-5">
                 <label for="m-int-heure_debut">Heure</label>
                 <div class="input-group input-group-sm">
                   <div class="input-group-text">
@@ -164,9 +164,7 @@ const degre = [
                     type="time"
                     :readonly="!hasEditPermission"
                     class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['heure_debut'],
-                    }"
+                    :class="{ 'is-invalid': errors['heure_debut'] }"
                     name="heure_debut"
                   />
                 </div>
@@ -174,8 +172,8 @@ const degre = [
             </div>
           </div>
           <div class="row">
-            <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
+            <div class="sm:col-6 xl:col-6">
+              <div class="mb-5">
                 <label for="m-int-date-fin">Date de fin</label>
                 <div class="input-group input-group-sm">
                   <div class="input-group-text">
@@ -196,8 +194,8 @@ const degre = [
                 </div>
               </div>
             </div>
-            <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
+            <div class="sm:col-6 xl:col-6">
+              <div class="mb-5">
                 <label for="m-int-heure_fin">Heure</label>
                 <div class="input-group input-group-sm">
                   <div class="input-group-text">
@@ -210,9 +208,7 @@ const degre = [
                     type="time"
                     :readonly="!hasEditPermission"
                     class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['heure_fin'],
-                    }"
+                    :class="{ 'is-invalid': errors['heure_fin'] }"
                     name="heure_fin"
                   />
                 </div>
@@ -220,7 +216,7 @@ const degre = [
             </div>
           </div>
           <!-- OBJET -->
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-int-objet">Objet</label>
             <input
               id="m-int-objet"
@@ -235,7 +231,7 @@ const degre = [
           </div>
 
           <!-- LIEU -->
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-int-lieu">Lieu (Rue, N°)</label>
             <input
               id="m-int-lieu"
@@ -255,7 +251,7 @@ const degre = [
             :disabled="!hasEditPermission"
             required
             :select-class="{ 'is-invalid': errors['localite_id'] }"
-            class="mb-3"
+            class="mb-5"
           />
           <!-- Chef d'intervention -->
           <base-select
@@ -266,10 +262,10 @@ const degre = [
             display-key="nom_prenom"
             required
             :select-class="{ 'is-invalid': errors['sapeur_id'] }"
-            class="mb-3"
+            class="mb-5"
           />
           <!-- Coordonées -->
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-int-wgs84">Coordonées (format wgs84)</label>
             <div class="input-group input-group-sm">
               <input
@@ -284,7 +280,7 @@ const degre = [
               <button
                 v-if="!isValidWgs84"
                 id="button-addon2"
-                class="btn btn-outline-secondary"
+                class="btn-outline theme-secondary"
                 type="button"
                 disabled
               >
@@ -293,7 +289,7 @@ const degre = [
               <a
                 v-else
                 id="button-gps"
-                class="btn btn-outline-secondary"
+                class="btn-outline theme-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
                 :href="'https://www.google.com/maps/place/' + form.wgs84"
@@ -302,7 +298,7 @@ const degre = [
             </div>
           </div>
           <!-- Rapport police -->
-          <div class="mb-3 row">
+          <div class="mb-5 row">
             <label for="m-sap-cotisation_avs">Rapport police</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -311,7 +307,7 @@ const degre = [
                   v-model="form.rapport_police"
                   type="checkbox"
                   :disabled="!hasEditPermission"
-                  class="form-check-input"
+                  class="check"
                 />
               </div>
               <input
@@ -330,22 +326,20 @@ const degre = [
       </base-card>
     </div>
 
-    <div class="col-sm-6">
+    <div class="sm:col-6">
       <base-card title="Statistiques">
         <template #body>
           <!-- INTERVENTION TRAITEMENT -->
           <base-select
             v-model="form.intervention_traitement_id"
-            class="mb-3"
-            :class="{
-              'is-invalid': errors['intervention_traitement_id'],
-            }"
+            class="mb-5"
+            :class="{ 'is-invalid': errors['intervention_traitement_id'] }"
             label="Traitement"
             :required="true"
             :options="interventionTraitements"
             :disabled="!hasEditPermission"
           />
-          <div class="row mb-3">
+          <div class="row mb-5">
             <base-select
               v-model="form.type_intervention_id"
               class="col-8"
@@ -379,7 +373,7 @@ const degre = [
           </div>
           <base-select
             v-model="form.stat_federal_id"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['stat_federal_id'] }"
             label="Statistique fédérale"
             :options="statsFederales"
@@ -387,7 +381,7 @@ const degre = [
             :required="true"
           />
           <!-- Sauve personnes -->
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-int-save-pers">Nb de personnes sauvées</label>
             <input
               id="m-int-save-pers"
@@ -401,7 +395,7 @@ const degre = [
             />
           </div>
           <!-- Sauve animaux -->
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-int-save-ani">Nb d'animaux sauvés</label>
             <input
               id="m-int-save-ani"
@@ -418,10 +412,8 @@ const degre = [
           <!-- DEGRE -->
           <base-select
             v-model="form.degre"
-            class="mb-3"
-            :class="{
-              'is-invalid': errors['degre'],
-            }"
+            class="mb-5"
+            :class="{ 'is-invalid': errors['degre'] }"
             label="Traitement"
             display-key="type"
             :required="true"
@@ -432,13 +424,13 @@ const degre = [
       </base-card>
     </div>
 
-    <div class="col-sm-12 col-xl-12">
+    <div class="sm:col-12 xl:col-12">
       <base-card title="Contact">
         <template #body>
           <div class="row">
-            <div class="col-sm-12 col-xl-12">
+            <div class="sm:col-12 xl:col-12">
               <!-- Proprio -->
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="m-int-proprietaire">Propriétaire</label>
                 <textarea
                   id="m-int-proprietaire"
@@ -452,7 +444,7 @@ const degre = [
                 ></textarea>
               </div>
               <!-- Responsable -->
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="m-int-responsable">Responsable</label>
                 <textarea
                   id="m-int-responsable"

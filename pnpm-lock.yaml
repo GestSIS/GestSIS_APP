@@ -190,9 +190,6 @@ importers:
       '@fortawesome/vue-fontawesome':
         specifier: ^3.3.3
         version: 3.3.3(@fortawesome/fontawesome-svg-core@7.3.1)(vue@3.5.45)
-      '@popperjs/core':
-        specifier: ^2.11.8
-        version: 2.11.8
       '@sentry/vue':
         specifier: ^11.11.0
         version: 11.12.0(pinia@4.1.0(@vue/devtools-api@8.2.1)(vue@3.5.45))(vue@3.5.45)
@@ -206,8 +203,8 @@ importers:
         specifier: ^1.21.1
         version: 1.21.1(debug@4.4.3)
       bootstrap:
-        specifier: ^5.3.8
-        version: 5.3.9(@popperjs/core@2.11.8)
+        specifier: 6.0.0-alpha.2
+        version: 6.0.0-alpha.2(@floating-ui/dom@1.8.0)(vanilla-calendar-pro@3.4.2)
       floating-vue:
         specifier: ^5.4.0
         version: 5.4.0(vue@3.5.45)
@@ -931,9 +928,6 @@ packages:
   '@polka/url@1.0.0-next.29':
     resolution: {integrity: sha512-wwQAWhWSuHaag8c4q/KN/vCoeOJYshAIvMQwD4GpSb3OiZklFfvAgmj0VCBBImRpuF/aFgIRzllXlVX93Jevww==}
 
-  '@popperjs/core@2.11.8':
-    resolution: {integrity: sha512-P1st0aksCrn9sGZhp8GMYwBnQsbvAWsZAX44oXNNvLHGqAOcoVxmjZiohstwQ7SqKnbR47akdNi+uleWD8+g6A==}
-
   '@rolldown/pluginutils@1.1.1':
     resolution: {integrity: sha512-glFIJDvLNDtJhT9qrMFWLPbvS+skxgt4L0K8Ei2YtnhPysAJnsI7nyxSJxKj4ADeKX0OLjC4ntRkwpLOoS3rwA==}
 
@@ -1412,10 +1406,11 @@ packages:
   birpc@2.9.0:
     resolution: {integrity: sha512-KrayHS5pBi69Xi9JmvoqrIgYGDkD6mcSe/i6YKi3w5kekCLzrX4+nawcXqrj2tIp50Kw/mT/s3p+GVK0A0sKxw==}
 
-  bootstrap@5.3.9:
-    resolution: {integrity: sha512-20cU0rcfw8WdxtVbmfU+xT2EjvVTw9Ror/h1Qvd7DXCujRg8OO9mdBCsmTHdJFf3BuadmBNJtgIuUXsBqSkk/w==}
+  bootstrap@6.0.0-alpha.2:
+    resolution: {integrity: sha512-AX+LxV8OVqkCOyXGnShIUYLupJ7TSjXwzPUM//xt3YaR01xQoQWXfFNfWFo3rjIuDdTqeZC3k0dXKkf/i6X03A==}
     peerDependencies:
-      '@popperjs/core': ^2.11.8
+      '@floating-ui/dom': ^1.8.0
+      vanilla-calendar-pro: ^3.4.0
 
   brace-expansion@5.0.13:
     resolution: {integrity: sha512-Vh3dmFbc4wZeox7M9I/0L9GfFd83Su4+yCck/OF9Gi/P/dAHn0RT7X4K9R7gMNMhDck3DvhR6QXsnQdjjgwNvQ==}
@@ -2265,6 +2260,9 @@ packages:
   uri-js@4.4.1:
     resolution: {integrity: sha512-7rKUyy33Q1yc98pQ1DAmLtwX109F7TIfWlW1Ydo8Wl1ii1SeHieeh0HHfPeL2fMXK6z0s8ecKs9frCuLJvndBg==}
 
+  vanilla-calendar-pro@3.4.2:
+    resolution: {integrity: sha512-sJpzbjKA+Pkb4fTygETVl2WCU8rKCGvuspbfqWqq9XWZxPzNcF4Z6H2sK6fNPqsfTaamX5mMs9de1W/VlX8DpA==}
+
   vite-plus@1.5.1:
     resolution: {integrity: sha512-Ckl9Vc5fg3BC8SlxPKujSQz+p1CbFy+5++yrFVbwZRdcpHzj0ExaWuNccKdnW128xGU8ECX6RK7n5YPXSHFWpg==}
     engines: {node: ^22.18.0 || ^24.11.0 || >=26.0.0}
@@ -2870,8 +2868,6 @@ snapshots:
 
   '@polka/url@1.0.0-next.29': {}
 
-  '@popperjs/core@2.11.8': {}
-
   '@rolldown/pluginutils@1.1.1': {}
 
   '@sentry/browser-utils@11.12.0':
@@ -3305,9 +3301,10 @@ snapshots:
 
   birpc@2.9.0: {}
 
-  bootstrap@5.3.9(@popperjs/core@2.11.8):
+  bootstrap@6.0.0-alpha.2(@floating-ui/dom@1.8.0)(vanilla-calendar-pro@3.4.2):
     dependencies:
-      '@popperjs/core': 2.11.8
+      '@floating-ui/dom': 1.8.0
+      vanilla-calendar-pro: 3.4.2
 
   brace-expansion@5.0.13:
     dependencies:
@@ -4087,6 +4084,8 @@ snapshots:
   uri-js@4.4.1:
     dependencies:
       punycode: 2.3.1
+
+  vanilla-calendar-pro@3.4.2: {}
 
   vite-plus@1.5.1(@vitest/ui@5.1.0)(sass@1.108.2):
     dependencies:

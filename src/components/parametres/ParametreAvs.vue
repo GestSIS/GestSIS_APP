@@ -42,12 +42,17 @@ const save = async () => {
     <div class="col-12">
       <base-card title="Côtisations sociales">
         <template #header>
-          <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save">
+          <button
+            :disabled="isSubmitting"
+            type="button"
+            class="btn-solid theme-primary"
+            @click="save"
+          >
             Enregistrer
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="taux_avs"
               >Taux AVS/AI/APG<font-awesome-icon
                 v-tooltip.bottom="{
@@ -65,7 +70,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['taux_avs'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="taux_ac"
               >Taux AC<font-awesome-icon
                 v-tooltip.bottom="{
@@ -83,7 +88,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['taux_ac'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="franchise_avs">Franchise AVS</label>
             <input
               id="franchise_avs"
@@ -93,7 +98,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['franchise_avs'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="franchise_imposition">Franchise imposition fédéral</label>
             <input
               id="franchise_imposition"
@@ -103,7 +108,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['franchise_imposition'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="franchise_imposition">Franchise imposition cantonale</label>
             <input
               id="franchise_imposition_cantonale"
@@ -117,14 +122,14 @@ const save = async () => {
           </div>
           <base-select
             v-model="params.compte_id"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['compte_id'] }"
             label="Compte"
             :options="listeCompte.map((c) => ({ ...c, designation: c?.label }))"
           />
           <base-select
             v-model="params.ecriture_categorie_id"
-            class="mb-3"
+            class="mb-5"
             :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
             label="Catégorie comptable"
             :options="listeCategorie"

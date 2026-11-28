@@ -223,19 +223,19 @@ const formatPresenceClass = (presence) => {
     return "";
   }
   if (presence.excuse_statut == 1 || presence.present || presence.remplace) {
-    return "text-bg-success";
+    return "theme-success";
   }
   if (presence.excuse_statut == -2) {
-    return "text-bg-danger";
+    return "theme-danger";
   }
   if (presence.excuse_statut == -1) {
-    return "text-bg-warning";
+    return "theme-warning";
   }
   if (presence.excuse_statut == 0) {
-    return "text-bg-secondary";
+    return "theme-secondary";
   }
   if (presence.remplace || presence.statut == 1) {
-    return "text-bg-success";
+    return "theme-success";
   }
 };
 // Same escaping as BaseTable: neutralizes spreadsheet formulas and quotes values
@@ -318,26 +318,26 @@ const toCvs = () => {
 
 <template>
   <div class="row">
-    <div class="col-12 col-xl-6">
-      <base-card title="Filtres" body-class="p-2 pb-0">
+    <div class="col-12 xl:col-6">
+      <base-card title="Filtres" body-class="p-3 pb-0">
         <template #body>
           <form>
             <div class="row">
               <base-multi-select
                 v-model="selectedCategories"
-                class="col-md-4"
+                class="md:col-4"
                 label="Catégorie :"
                 :options="categorieExercices"
               />
               <base-multi-select
                 v-model="selectedSapeurDe"
-                class="col-md-4"
+                class="md:col-4"
                 label="Sapeur de :"
                 :options="localiteSapeurs"
               />
               <base-multi-select
                 v-model="selectedExerciceA"
-                class="col-md-4"
+                class="md:col-4"
                 label="Exercice à :"
                 :options="localiteExercices"
               />
@@ -346,30 +346,30 @@ const toCvs = () => {
         </template>
       </base-card>
     </div>
-    <div class="col-12 col-xl-6">
+    <div class="col-12 xl:col-6">
       <base-card title="Légende">
         <template #default>
-          <div id="legend-container" class="d-flex mt-2">
+          <div id="legend-container" class="d-flex mt-3">
             <div class="col-6">
               <table class="table table-sm">
                 <tr>
                   <td>
-                    <span class="badge rounded-pill text-bg-danger">Amendée</span>
+                    <span class="badge rounded-pill theme-danger">Amendée</span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    <span class="badge rounded-pill text-bg-warning">Refusée</span>
+                    <span class="badge rounded-pill theme-warning">Refusée</span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    <span class="badge rounded-pill text-bg-secondary">A traiter</span>
+                    <span class="badge rounded-pill theme-secondary">A traiter</span>
                   </td>
                 </tr>
                 <tr>
                   <td>
-                    <span class="badge rounded-pill text-bg-success">Acceptée</span>
+                    <span class="badge rounded-pill theme-success">Acceptée</span>
                   </td>
                 </tr>
               </table>
@@ -420,7 +420,7 @@ const toCvs = () => {
                     <div>
                       <span
                         :class="{
-                          'text-decoration-line-through text-danger':
+                          'text-decoration-line-through fg-danger':
                             e.statut === EXERCICE_STATUT.ANNULE,
                         }"
                       >
@@ -444,8 +444,8 @@ const toCvs = () => {
                   <th
                     v-for="e in displayExercice"
                     :key="e.id"
-                    class="fs-6 fw-normal text-center ps-0 pe-0 border border-1"
-                    :class="{ 'bg-danger-subtle': e.statut === EXERCICE_STATUT.ANNULE }"
+                    class="fs-md fw-normal text-center ps-0 pe-0 border border-1"
+                    :class="{ 'bg-subtle-danger': e.statut === EXERCICE_STATUT.ANNULE }"
                   >
                     {{ new Date(e.date).toLocaleDateString("fr-CH").slice(0, 5) }}
                   </th>
@@ -464,7 +464,7 @@ const toCvs = () => {
                 <tr
                   v-for="s in computedData"
                   :key="s.id"
-                  :class="{ 'table-primary': selectedSapeurId == s.id }"
+                  :class="{ 'theme-primary': selectedSapeurId == s.id }"
                   @click="selectedSapeurId = s.id"
                 >
                   <td>{{ s.nom_prenom }}</td>
@@ -475,7 +475,7 @@ const toCvs = () => {
                     :key="displayExercice[index].id"
                     class="text-center table-border"
                     :class="{
-                      'bg-danger-subtle': displayExercice[index].statut === EXERCICE_STATUT.ANNULE,
+                      'bg-subtle-danger': displayExercice[index].statut === EXERCICE_STATUT.ANNULE,
                     }"
                   >
                     <span class="badge rounded-pill presence-badge" :class="formatPresenceClass(p)"
@@ -510,7 +510,7 @@ const toCvs = () => {
                 </tr>
               </thead>
             </table>
-            <div class="d-grid gap-2 d-md-block m-2">
+            <div class="d-grid gap-3 md:d-block m-3">
               <button class="btn" title="Export CSV" @click="toCvs">
                 <font-awesome-icon :icon="['fas', 'file-csv']" size="xl" />
               </button>
@@ -579,6 +579,6 @@ thead {
   position: sticky;
   top: 0;
   z-index: 12;
-  background-color: var(--bs-table-bg);
+  background-color: var(--table-bg);
 }
 </style>

@@ -44,12 +44,12 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Retour matériel</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Retour matériel</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="date">Date du retour</label>
         <input
           id="date"
@@ -64,16 +64,16 @@ const save = async () => {
       <select-emplacement
         v-model="emplacement_id"
         label="Emplacement"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['emplacement'] }"
       />
       <div v-if="errors['emplacement']" class="invalid-feedback d-block">
         {{ errors["emplacement"][0] }}
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="button" class="btn-solid theme-primary" @click="save">
         Valider
       </button>
     </div>

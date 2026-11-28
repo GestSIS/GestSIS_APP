@@ -51,16 +51,16 @@ const { showValiderButton, showDevaliderButton, validerIntervention, devaliderIn
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-md-6">
+      <div class="md:col-6">
         <base-breadcrumb :items="[{ label: 'Interventions', to: { name: 'interventions' } }]">
           {{ breadcrumbFinal }}
         </base-breadcrumb>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end align-items-center gap-2">
+      <div class="sm:col-6 d-flex justify-content-end align-items-center gap-3">
         <status-badge v-if="!newMode" :status="interventionStatut(activeInterventionData.statut)" />
         <button
           v-if="!newMode && showValiderButton"
-          class="btn btn-sm btn-primary"
+          class="btn-sm btn-solid theme-primary"
           @click="validerIntervention"
         >
           <font-awesome-icon :icon="['fas', 'check']" class="me-1" />
@@ -68,7 +68,7 @@ const { showValiderButton, showDevaliderButton, validerIntervention, devaliderIn
         </button>
         <button
           v-if="!newMode && showDevaliderButton"
-          class="btn btn-sm btn-outline-warning"
+          class="btn-sm btn-outline theme-warning"
           title="Repasser l'intervention en attente de validation"
           @click="devaliderIntervention"
         >
@@ -86,7 +86,7 @@ const { showValiderButton, showDevaliderButton, validerIntervention, devaliderIn
       </div>
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-navigation-tab
           v-if="!newMode"
           :routes="[

@@ -55,14 +55,14 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un hangar</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un hangar</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <legend class="w-auto px-2 fs-6 mb-2">Emplacement</legend>
-      <fieldset class="border rounded p-3 mb-3">
-        <div class="mb-3">
+    <div class="dialog-body">
+      <legend class="w-auto px-3 fs-md mb-3">Emplacement</legend>
+      <fieldset class="border rounded p-5 mb-5">
+        <div class="mb-5">
           <label for="designation">Désignation</label>
           <input
             id="designation"
@@ -73,8 +73,8 @@ const save = async () => {
             :class="{ 'is-invalid': errors['designation'] }"
           />
         </div>
-        <div class="row mb-3">
-          <select-couleur v-model="form.couleur_id" label="Couleur" class="col-6 mb-3" />
+        <div class="row mb-5">
+          <select-couleur v-model="form.couleur_id" label="Couleur" class="col-6 mb-5" />
           <select-emplacement
             v-model="form.parent_id"
             label="Emplacement parent"
@@ -83,7 +83,7 @@ const save = async () => {
             class="col-6"
           />
         </div>
-        <div class="d-flex gap-3 mb-3">
+        <div class="d-flex gap-5 mb-5">
           <base-checkbox v-model="form.est_etiquete" label="Est étiqueté" />
           <base-checkbox v-model="form.est_compartimentable" label="Est compartimenté" />
           <base-checkbox v-model="form.statut" label="Actif" />
@@ -99,9 +99,9 @@ const save = async () => {
           />
         </div>
       </fieldset>
-      <legend class="w-auto px-2 fs-6 mb-2">Hangar</legend>
-      <fieldset class="border rounded p-3">
-        <div class="row mb-3">
+      <legend class="w-auto px-3 fs-md mb-3">Hangar</legend>
+      <fieldset class="border rounded p-5">
+        <div class="row mb-5">
           <div class="col-7">
             <label for="rue">Rue</label>
             <input
@@ -133,9 +133,9 @@ const save = async () => {
         />
       </fieldset>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

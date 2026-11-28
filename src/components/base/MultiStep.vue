@@ -13,7 +13,7 @@ const { steps, activeIndex } = defineProps({
 
 <template>
   <div class="row">
-    <div class="col-12 col-lg-8 ms-auto me-auto mb-4">
+    <div class="col-12 lg:col-8 ms-auto me-auto mb-7">
       <div class="multisteps-form__progress">
         <button
           v-for="(step, i) in steps"

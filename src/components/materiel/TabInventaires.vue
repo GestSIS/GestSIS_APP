@@ -25,17 +25,17 @@ await Promise.all([
 </script>
 
 <template>
-  <div class="row mt-3">
-    <div class="col-lg-8 col-12">
+  <div class="row mt-5">
+    <div class="lg:col-8 col-12">
       <inventaires-en-cours :selection-id="selectionId" />
     </div>
-    <div class="col-lg-4 col-12">
+    <div class="lg:col-4 col-12">
       <inventaires-ecarts-a-traiter />
     </div>
-    <div class="col-xl-5 col-12">
+    <div class="xl:col-5 col-12">
       <inventaires-par-emplacement :selection-id="selectionId" />
     </div>
-    <div class="col-xl-7 col-12">
+    <div class="xl:col-7 col-12">
       <inventaires-historique :selection-id="selectionId" />
     </div>
   </div>

@@ -137,10 +137,10 @@ const onRowClass = (dataItem, isSelected) => {
     return;
   }
   const statutsClass = {
-    [-1]: "table-warning", // 'Refusé',
+    [-1]: "theme-warning", // 'Refusé',
     0: "", // 'En attente',
-    1: "table-success", // 'Accepté'
-    2: "table-success", // 'Imputé'
+    1: "theme-success", // 'Accepté'
+    2: "theme-success", // 'Imputé'
   };
   return statutsClass[dataItem.statut];
 };
@@ -176,27 +176,30 @@ const fields = [
   >
     <div class="container-fluid">
       <div class="row">
-        <div class="col-sm-6">
+        <div class="sm:col-6">
           <nav aria-label="breadcrumb">
-            <ol class="breadcrumb m-3">
+            <ol class="breadcrumb m-5">
               <li class="breadcrumb-item">
-                <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+                <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
               </li>
-              <li class="breadcrumb-item active" aria-current="page">Fiche de travail</li>
+              <li class="breadcrumb-divider" aria-hidden="true"></li>
+              <li class="breadcrumb-item active" aria-current="page">
+                <span class="breadcrumb-link active">Fiche de travail</span>
+              </li>
             </ol>
           </nav>
         </div>
-        <div class="col-sm-6 d-flex justify-content-end">
+        <div class="sm:col-6 d-flex justify-content-end">
           <exercice-comptable />
         </div>
       </div>
       <div class="row">
-        <div class="col-md-3">
+        <div class="md:col-3">
           <base-card title="Actions" body-class="d-grid gap-1">
             <template #body>
               <button
                 v-if="hasEditPermission"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="createTravail"
               >
                 Ajouter un travail
@@ -204,7 +207,7 @@ const fields = [
               <button
                 v-if="hasValidationPermission && !estExaminee"
                 :disabled="!peutTraiter"
-                class="btn btn-outline-success"
+                class="btn-outline theme-success"
                 @click="reviewTravail(selectedItem)"
               >
                 Traiter
@@ -212,7 +215,7 @@ const fields = [
               <button
                 v-if="hasValidationPermission && estExaminee"
                 :disabled="!peutAnnulerExamen || isSubmitting"
-                class="btn btn-outline-warning"
+                class="btn-outline theme-warning"
                 @click="cancelReviewTravail(selectedItem)"
               >
                 Annuler l'examen
@@ -220,7 +223,7 @@ const fields = [
               <button
                 v-if="hasEditPermission"
                 :disabled="!peutSupprimer || isSubmitting"
-                class="btn btn-outline-danger"
+                class="btn-outline theme-danger"
                 @click="supprimerTravail(selectedItem)"
               >
                 Supprimer
@@ -228,12 +231,12 @@ const fields = [
             </template>
           </base-card>
         </div>
-        <div class="col-md-9">
+        <div class="md:col-9">
           <base-card title="Filtres">
             <template #body>
               <div class="row">
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   display-key="nom_prenom"
                   base-option="<Sapeur>"
                   :options="filteredSapeurs"
@@ -241,21 +244,23 @@ const fields = [
                   @update:model-value="(value) => setFilter('sapeur_id', value)"
                 />
                 <base-select
-                  class="mb-1 col-md-4"
+                  class="mb-1 md:col-4"
                   base-option="<Type>"
                   :options="filteredTravailTypes"
                   :model-value="filters.travail_type_id"
                   @update:model-value="(value) => setFilter('travail_type_id', value)"
                 />
                 <base-select
-                  class="col-md-4"
+                  class="md:col-4"
                   base-option="<Statut>"
                   :options="travailStatutOptions"
                   :model-value="filters.statut"
                   @update:model-value="(value) => setFilter('statut', value)"
                 />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </template>
@@ -263,7 +268,7 @@ const fields = [
         </div>
       </div>
       <div class="row">
-        <div class="col-md-12">
+        <div class="md:col-12">
           <base-card>
             <template #body-table>
               <base-table
@@ -289,7 +294,7 @@ const fields = [
                     v-if="lienTravail(rowData)"
                     :to="lienTravail(rowData).route"
                     title="Voir l'intervention"
-                    class="btn btn-outline-secondary border-0"
+                    class="btn-sm btn-outline theme-secondary border-0"
                   >
                     <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
                   </router-link>
@@ -301,7 +306,7 @@ const fields = [
                     "
                     :disabled="evenementVerrouille(rowData)"
                     title="Modifier"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="updateTravail(rowData)"
                   >
                     <font-awesome-icon :icon="['far', 'edit']" />
@@ -314,7 +319,7 @@ const fields = [
                     "
                     :disabled="evenementVerrouille(rowData) || isSubmitting"
                     title="Annuler l'examen"
-                    class="btn btn-outline-warning border-0"
+                    class="btn-sm btn-outline theme-warning border-0"
                     @click="cancelReviewTravail(rowData)"
                   >
                     <font-awesome-icon :icon="['fas', 'cancel']" />
@@ -322,7 +327,7 @@ const fields = [
                   <button
                     v-if="hasValidationPermission && rowData.statut == TRAVAIL_STATUT.EN_ATTENTE"
                     title="Examen"
-                    class="btn btn-outline-success border-0"
+                    class="btn-sm btn-outline theme-success border-0"
                     @click="reviewTravail(rowData)"
                   >
                     <font-awesome-icon :icon="['far', 'eye']" />
@@ -335,7 +340,7 @@ const fields = [
                     "
                     :disabled="evenementVerrouille(rowData) || isSubmitting"
                     title="Supprimer"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimerTravail(rowData)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />

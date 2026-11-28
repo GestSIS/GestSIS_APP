@@ -19,46 +19,46 @@ const choisirVehicule = () =>
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter un emplacement</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter un emplacement</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="row g-3">
+    <div class="dialog-body">
+      <div class="row g-5">
         <div class="col-4">
           <button
             type="button"
-            class="btn btn-outline-primary w-100 py-4 d-flex flex-column align-items-center"
+            class="btn-outline theme-primary w-100 py-7 d-flex flex-column align-items-center"
             @click="choisirHangar"
           >
-            <font-awesome-icon :icon="['far', 'house']" size="2x" class="mb-2" />
+            <font-awesome-icon :icon="['far', 'house']" size="2x" class="mb-3" />
             Hangar
           </button>
         </div>
         <div class="col-4">
           <button
             type="button"
-            class="btn btn-outline-primary w-100 py-4 d-flex flex-column align-items-center"
+            class="btn-outline theme-primary w-100 py-7 d-flex flex-column align-items-center"
             @click="choisirEmplacement"
           >
-            <font-awesome-icon :icon="['fas', 'box']" size="2x" class="mb-2" />
+            <font-awesome-icon :icon="['fas', 'box']" size="2x" class="mb-3" />
             Emplacement simple
           </button>
         </div>
         <div class="col-4">
           <button
             type="button"
-            class="btn btn-outline-primary w-100 py-4 d-flex flex-column align-items-center"
+            class="btn-outline theme-primary w-100 py-7 d-flex flex-column align-items-center"
             @click="choisirVehicule"
           >
-            <font-awesome-icon :icon="['fas', 'car']" size="2x" class="mb-2" />
+            <font-awesome-icon :icon="['fas', 'car']" size="2x" class="mb-3" />
             Véhicule
           </button>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Annuler</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Annuler</button>
     </div>
   </div>
 </template>

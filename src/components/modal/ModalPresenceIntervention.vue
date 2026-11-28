@@ -104,22 +104,22 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ editMode ? "Ajouter des présences" : "Modifier une présence" }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
-        <div class="form-check">
-          <input id="piquet" v-model="piquet" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="piquet">Piquet</label>
+    <div class="dialog-body">
+      <div class="mb-5">
+        <div class="form-field">
+          <input id="piquet" v-model="piquet" type="checkbox" class="check" />
+          <label for="piquet">Piquet</label>
         </div>
       </div>
       <div class="row">
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6">
+          <div class="mb-5">
             <label for="m-int-date-debut">Date de début</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -139,8 +139,8 @@ const save = async () => {
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6">
+          <div class="mb-5">
             <label for="m-int-heure_debut">Heure</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -162,8 +162,8 @@ const save = async () => {
         </div>
       </div>
       <div class="row">
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6">
+          <div class="mb-5">
             <label for="m-int-date-fin">Date de fin</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -183,8 +183,8 @@ const save = async () => {
             </div>
           </div>
         </div>
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
+        <div class="sm:col-6 xl:col-6">
+          <div class="mb-5">
             <label for="m-int-heure_fin">Heure</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -196,9 +196,7 @@ const save = async () => {
                 required
                 type="time"
                 class="form-control form-control-sm"
-                :class="{
-                  'is-invalid': errors['sapeurs.0.fin'],
-                }"
+                :class="{ 'is-invalid': errors['sapeurs.0.fin'] }"
                 name="heure_fin"
                 step="900"
                 @focusout="roundFin"
@@ -209,23 +207,27 @@ const save = async () => {
       </div>
       <ul v-if="!editMode" class="list-group">
         <li v-for="s in sapeurs" :key="s.id" class="list-group-item">
-          <div class="form-check">
+          <div class="form-field">
             <input
               :id="'sp' + s.id"
               v-model="selectedSapeurs[s.id]"
               type="checkbox"
-              class="form-check-input"
+              class="check"
             />
-            <label class="form-check-label" :for="'sp' + s.id">
+            <label :for="'sp' + s.id">
               {{ s?.nom_prenom }}
             </label>
           </div>
         </li>
       </ul>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="!nbSelectedSapeurs || isSubmitting">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        type="submit"
+        class="btn-solid theme-primary"
+        :disabled="!nbSelectedSapeurs || isSubmitting"
+      >
         {{ editMode ? "Enregistrer" : "Ajouter" }}
       </button>
     </div>

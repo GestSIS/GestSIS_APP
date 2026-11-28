@@ -48,7 +48,7 @@ const onglets = computed(() => {
       texte: "Écarts",
       exact: false,
       badge,
-      badgeClass: aTraiter > 0 ? "text-bg-danger" : "text-bg-success",
+      badgeClass: aTraiter > 0 ? "theme-danger" : "theme-success",
       disabled: !valide,
       title: valide ? "" : "Disponible une fois l'inventaire validé",
     },
@@ -59,18 +59,25 @@ const onglets = computed(() => {
 <template>
   <div class="container-fluid">
     <nav aria-label="breadcrumb">
-      <ol class="breadcrumb m-3">
+      <ol class="breadcrumb m-5">
         <li class="breadcrumb-item">
-          <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+          <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
         </li>
+        <li class="breadcrumb-divider" aria-hidden="true"></li>
         <li class="breadcrumb-item">
-          <router-link :to="{ name: 'materiel-tableau-bord' }">Matériel</router-link>
+          <router-link class="breadcrumb-link" :to="{ name: 'materiel-tableau-bord' }"
+            >Matériel</router-link
+          >
         </li>
+        <li class="breadcrumb-divider" aria-hidden="true"></li>
         <li class="breadcrumb-item">
-          <router-link :to="{ name: 'materiel-inventaires' }">Inventaires</router-link>
+          <router-link class="breadcrumb-link" :to="{ name: 'materiel-inventaires' }"
+            >Inventaires</router-link
+          >
         </li>
+        <li class="breadcrumb-divider" aria-hidden="true"></li>
         <li class="breadcrumb-item active" aria-current="page">
-          {{ inventaireStore.courant.designation }}
+          <span class="breadcrumb-link active">{{ inventaireStore.courant.designation }}</span>
         </li>
       </ol>
     </nav>

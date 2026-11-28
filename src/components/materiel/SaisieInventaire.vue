@@ -58,7 +58,7 @@ const marquerPresent = (ligne) => {
 <template>
   <base-card>
     <template #body>
-      <div class="d-flex flex-wrap gap-2 align-items-start">
+      <div class="d-flex flex-wrap gap-3 align-items-start">
         <div class="flex-grow-1">
           <scan-article
             :articles="piecesNumerotees"
@@ -67,12 +67,12 @@ const marquerPresent = (ligne) => {
             @inconnu="ajouter"
           />
         </div>
-        <button type="button" class="btn btn-outline-primary btn-sm" @click="ajouter()">
+        <button type="button" class="btn-outline theme-primary btn-sm" @click="ajouter()">
           <font-awesome-icon :icon="['fas', 'plus']" class="me-1" />
           Ajouter du matériel trouvé
         </button>
       </div>
-      <p class="small text-body-secondary mb-0">
+      <p class="small fg-secondary mb-0">
         Un numéro prévu est marqué présent ; un numéro non prévu ouvre l'ajout de matériel trouvé.
       </p>
     </template>

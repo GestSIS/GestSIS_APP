@@ -11,35 +11,23 @@ const loadType = controleMedicalTypeStore.fetchTypes();
 const loadLocalite = localiteStore.fetchLocalites();
 
 await Promise.all([loadMedecin, loadType, loadLocalite]);
+
+const links = [
+  { texte: "Médecins", to: { name: "param-controle-medical-medecin" } },
+  { texte: "Contrôles médicaux types", to: { name: "param-controle-medical-type" } },
+];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres contrôles médicaux">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-controle-medical-medecin' }"
-            >
-              Médecins
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-controle-medical-type' }"
-            >
-              Contrôles médicaux types
-            </router-link>
-          </nav>
+          <base-navigation-list :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <router-view />
     </div>
   </div>

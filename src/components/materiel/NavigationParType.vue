@@ -110,12 +110,12 @@ const selectedTypeId = computed({
 <template>
   <!-- Mobile : select unique, groupé par catégorie (en-têtes non cliquables),
   recherche intégrée sur le type. -->
-  <div class="d-md-none mb-2 d-flex gap-2">
+  <div class="md:d-none mb-3 d-flex gap-3">
     <router-link
       v-if="hasConfigPermission"
       aria-label="Modifier"
       :to="{ name: 'param-materiel' }"
-      class="btn btn-sm btn-outline-primary flex-shrink-0"
+      class="btn-sm btn-outline theme-primary flex-shrink-0"
     >
       <font-awesome-icon :icon="['far', 'edit']" />
     </router-link>
@@ -156,13 +156,13 @@ const selectedTypeId = computed({
   </div>
 
   <!-- Desktop : liste complète avec recherche externe. -->
-  <div class="d-none d-md-block">
-    <div class="input-group mb-2">
+  <div class="d-none md:d-block">
+    <div class="input-group mb-3">
       <router-link
         v-if="hasConfigPermission"
         aria-label="Modifier"
         :to="{ name: 'param-materiel' }"
-        class="btn btn-sm btn-outline-primary"
+        class="btn-sm btn-outline theme-primary"
       >
         <font-awesome-icon :icon="['far', 'edit']" />
       </router-link>
@@ -195,7 +195,7 @@ const selectedTypeId = computed({
         >
           <a
             v-if="item.type === 'type'"
-            class="nav-link list-group-item list-group-item-action p-1 ps-3"
+            class="nav-link list-group-item list-group-item-action p-1 ps-5"
             href="#"
             role="link"
             :class="{ active: isExactActive }"
@@ -205,11 +205,11 @@ const selectedTypeId = computed({
               v-if="item.data.perime"
               v-tooltip.bottom="'Du matériel de ce type est périmé'"
               :icon="['fas', 'triangle-exclamation']"
-              class="me-1 text-danger"
+              class="me-1 fg-danger"
             />
             {{ item.data.designation }}
           </a>
-          <div v-else class="list-group-item p-1 bg-body-secondary">
+          <div v-else class="list-group-item p-1 bg-3">
             <tag-couleur
               v-for="categorie in linearCategories(item.data.id)"
               :key="categorie.id"

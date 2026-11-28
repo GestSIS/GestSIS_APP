@@ -55,23 +55,23 @@ const save = () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Sélectionner une excuse</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Sélectionner une excuse</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
-    <div class="modal-body">
-      <p v-if="form.date_excuse" class="text-muted small">
+    <div class="dialog-body">
+      <p v-if="form.date_excuse" class="fg-secondary small">
         Excuse saisie le {{ new Date(form.date_excuse).toLocaleString("fr-CH").slice(0, -3) }}
       </p>
       <base-select
         v-model="form.excuse_type_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['excuse_type_id'] }"
         :options="listeExcuseTypes"
         label="Excuse type"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="remarque">Raison <em>(optionnel)</em></label>
         <input
           id="remarque"
@@ -81,7 +81,7 @@ const save = () => {
           :class="{ 'is-invalid': errors['remarque'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label>Justificatif <em>(optionnel)</em></label>
         <input
           ref="file-justificatif"
@@ -95,7 +95,7 @@ const save = () => {
         v-if="hasValidationPermission"
         v-model="form.excuse_statut"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['excuse_type_id'] }"
         :options="[
           { designation: 'Amendée', id: -2 },
@@ -105,7 +105,7 @@ const save = () => {
         ]"
         label="Statut"
       />
-      <div v-if="hasValidationPermission" class="mb-3">
+      <div v-if="hasValidationPermission" class="mb-5">
         <label for="justification">Justification de la décision <em>(optionnel)</em></label>
         <input
           id="justification"
@@ -116,9 +116,9 @@ const save = () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="submit" class="btn btn-outline-primary">Valider</button>
-      <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
+    <div class="dialog-footer">
+      <button type="submit" class="btn-outline theme-primary">Valider</button>
+      <button type="button" class="btn-outline theme-secondary" @click="close">Annuler</button>
     </div>
   </form>
 </template>

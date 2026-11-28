@@ -26,8 +26,12 @@ const statusMapping = {
 </script>
 
 <template>
-  <div v-if="loadError" class="card-body mb-3">
-    <div class="alert alert-danger mb-0" role="alert">{{ loadError }}</div>
+  <div v-if="loadError" class="card-body mb-5">
+    <div class="alert theme-danger mb-0" role="alert">
+      <div class="flex-grow-1">
+        {{ loadError }}
+      </div>
+    </div>
   </div>
   <base-card title="GestSIS">
     <template #body-table>

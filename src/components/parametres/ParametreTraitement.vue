@@ -45,7 +45,7 @@ const deleteTraitement = async (traitement) => {
 <template>
   <base-card title="Traitement">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutTraitement()">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutTraitement()">
         Ajouter un traitement
       </button>
     </template>
@@ -60,7 +60,7 @@ const deleteTraitement = async (traitement) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateTraitement(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -69,7 +69,7 @@ const deleteTraitement = async (traitement) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteTraitement(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

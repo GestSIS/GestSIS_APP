@@ -27,7 +27,7 @@ const filteredRoutes = computed(() =>
 </script>
 
 <template>
-  <nav class="nav nav-tabs mb-3" role="tablist">
+  <nav class="nav nav-tabs mb-5" role="tablist">
     <template
       v-for="{ to, texte, exact = true, badge, badgeClass, disabled, title } in filteredRoutes"
       :key="to"
@@ -56,3 +56,12 @@ const filteredRoutes = computed(() =>
     </template>
   </nav>
 </template>
+
+<style scoped>
+/* Bootstrap 6 espace les onglets (--nav-gap) et trace la bordure basse sur chaque
+   lien : quand les onglets passent sur deux lignes, la ligne du haut est pointillée.
+   Sans espace, le soulignement reste continu sur chaque ligne (comme en v5). */
+.nav-tabs {
+  --nav-gap: 0;
+}
+</style>

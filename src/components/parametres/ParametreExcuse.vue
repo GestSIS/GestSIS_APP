@@ -31,21 +31,28 @@ const save = async () => {
     <div class="col-12">
       <base-card title="Paramètres pour excuses">
         <template #header>
-          <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save">
+          <button
+            :disabled="isSubmitting"
+            type="button"
+            class="btn-solid theme-primary"
+            @click="save"
+          >
             Enregistrer
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <div class="form-check form-switch">
-              <input
-                id="module-excuse"
-                v-model="params.actif"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="module-excuse"
+          <div class="mb-5">
+            <div class="form-field">
+              <div class="switch">
+                <input
+                  role="switch"
+                  switch
+                  id="module-excuse"
+                  v-model="params.actif"
+                  type="checkbox"
+                />
+              </div>
+              <label for="module-excuse"
                 >Activer le module excuse<font-awesome-icon
                   v-tooltip.bottom="{
                     content: 'Les utilisateurs pourront saisir des excuses individuelles',
@@ -55,7 +62,7 @@ const save = async () => {
               /></label>
             </div>
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="delai_excuse"
               >Délai pour excuse [Jour]<font-awesome-icon
                 v-tooltip.bottom="{
@@ -74,10 +81,10 @@ const save = async () => {
           </div>
           <!-- <base-checkbox
             v-model="params.email_rappel"
-            class="mb-3"
+            class="mb-5"
             label="Envoyer email si non excusé"
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="texte_email_rappel"
               >Email rappel<font-awesome-icon
                 v-tooltip.bottom="{

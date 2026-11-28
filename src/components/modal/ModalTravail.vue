@@ -248,12 +248,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un travail</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un travail</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div v-if="lienFixe" class="mb-3">
+    <div class="dialog-body">
+      <div v-if="lienFixe" class="mb-5">
         <label for="lien-fixe">{{ interventionLiee ? "Intervention" : "Exercice" }}</label>
         <input
           id="lien-fixe"
@@ -266,20 +266,20 @@ const save = async () => {
       <base-select
         v-model="form.travail_type_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['travail_type_id'] }"
         :options="travailTypes"
         label="Travail"
       />
       <div
         v-if="!lienFixe && (typeActif?.lien_intervention || typeActif?.lien_exercice)"
-        class="mb-3"
+        class="mb-5"
       >
         <label for="lien">Lié à</label>
         <select
           id="lien"
           v-model="lien"
-          class="form-select form-select-sm"
+          class="form-control form-control-sm"
           :required="typeActif?.lien_obligatoire"
         >
           <option v-if="!typeActif?.lien_obligatoire" value="">Aucun</option>
@@ -295,16 +295,20 @@ const save = async () => {
             </option>
           </optgroup>
         </select>
-        <div v-if="evenementValideRefuse" class="alert alert-danger py-2 mt-2 mb-0">
-          {{ libelleEvenement }} est déjà validé{{ form.intervention_id ? "e" : "" }} : seule une
-          personne disposant de {{ droitEvenement }} peut y ajouter une fiche.
+        <div v-if="evenementValideRefuse" class="alert theme-danger py-3 mt-3 mb-0">
+          <div class="flex-grow-1">
+            {{ libelleEvenement }} est déjà validé{{ form.intervention_id ? "e" : "" }} : seule une
+            personne disposant de {{ droitEvenement }} peut y ajouter une fiche.
+          </div>
         </div>
-        <div v-else-if="evenementValideAccepte" class="alert alert-info py-2 mt-2 mb-0">
-          {{ libelleEvenement }} est déjà validé{{ form.intervention_id ? "e" : "" }} : la fiche
-          sera directement acceptée.
+        <div v-else-if="evenementValideAccepte" class="alert theme-info py-3 mt-3 mb-0">
+          <div class="flex-grow-1">
+            {{ libelleEvenement }} est déjà validé{{ form.intervention_id ? "e" : "" }} : la fiche
+            sera directement acceptée.
+          </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -315,7 +319,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="date">Date</label>
         <input
           id="date"
@@ -330,13 +334,13 @@ const save = async () => {
         v-if="form?.id && hasSaisieCommunePermission"
         v-model="form.sapeurs[0].sapeur_id"
         disabled
-        class="mb-3"
+        class="mb-5"
         label="Sapeur"
         display-key="nom_prenom"
         :options="sapeurs"
       />
       <label v-if="form?.id || !hasSaisieCommunePermission" for="quantite">Quantité</label>
-      <div v-if="form?.id || !hasSaisieCommunePermission" class="input-group input-group-sm mb-3">
+      <div v-if="form?.id || !hasSaisieCommunePermission" class="input-group input-group-sm mb-5">
         <input
           id="quantite"
           v-model="form.sapeurs[0].quantite"
@@ -355,7 +359,7 @@ const save = async () => {
           }}</span
         >
       </div>
-      <div v-if="!form?.id && hasSaisieCommunePermission" class="mb-3">
+      <div v-if="!form?.id && hasSaisieCommunePermission" class="mb-5">
         <table class="table table-sm">
           <thead>
             <tr>
@@ -405,7 +409,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   :disabled="form.sapeurs.length <= 1"
                   @click="supprimerType(i)"
                 >
@@ -415,7 +419,7 @@ const save = async () => {
             </tr>
             <tr>
               <td colspan="3">
-                <button type="button" class="btn btn-outline-primary" @click="ajoutType()">
+                <button type="button" class="btn-outline theme-primary" @click="ajoutType()">
                   Ajouter
                   <font-awesome-icon size="1x" :icon="['far', 'plus-square']" />
                 </button>
@@ -425,11 +429,11 @@ const save = async () => {
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
       <button
         type="submit"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="evenementValideRefuse || isSubmitting"
       >
         {{ form.id ? "Modifier" : "Ajouter" }}

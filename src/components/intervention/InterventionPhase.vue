@@ -85,10 +85,15 @@ const fields = [
 </script>
 
 <template>
-  <div class="col-xs-12 col-md-6">
+  <div class="col-12 md:col-6">
     <base-card title="Phases de l'intervention">
       <template #header>
-        <button v-if="hasEditPermission" type="button" class="btn btn-primary" @click="newPhase">
+        <button
+          v-if="hasEditPermission"
+          type="button"
+          class="btn-solid theme-primary"
+          @click="newPhase"
+        >
           Nouvelle phase
         </button>
       </template>
@@ -104,7 +109,7 @@ const fields = [
               v-if="rowData.debut !== null && hasEditPermission"
               aria-label="Modifier"
               type="button"
-              class="btn btn-outline-primary border-0 ms-2"
+              class="btn-sm btn-outline theme-primary border-0 ms-3"
               @click="editPhase(rowData)"
             >
               <font-awesome-icon :icon="['far', 'edit']" />
@@ -114,7 +119,7 @@ const fields = [
               :disabled="isSubmitting"
               v-if="rowData.debut !== null && hasEditPermission"
               type="button"
-              class="btn btn-outline-danger border-0"
+              class="btn-sm btn-outline theme-danger border-0"
               @click="removePhase(rowData.id)"
             >
               <font-awesome-icon :icon="['far', 'trash-alt']" />

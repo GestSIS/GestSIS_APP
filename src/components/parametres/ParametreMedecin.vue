@@ -49,7 +49,7 @@ const deleteMedecin = async (medecin) => {
 <template>
   <base-card title="Médecins">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutMedecin">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutMedecin">
         Ajouter un médecin
       </button>
     </template>
@@ -59,7 +59,7 @@ const deleteMedecin = async (medecin) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateMedecin(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -68,7 +68,7 @@ const deleteMedecin = async (medecin) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteMedecin(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

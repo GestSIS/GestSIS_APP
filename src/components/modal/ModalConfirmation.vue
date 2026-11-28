@@ -24,18 +24,18 @@ const submit = async (confirm) => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">{{ data.title }}</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ data.title }}</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="submit(false)"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>{{ data.question }}</p>
     </div>
-    <div class="modal-footer">
-      <button autofocus type="button" class="btn btn-secondary" @click="submit(false)">
+    <div class="dialog-footer">
+      <button autofocus type="button" class="btn-solid theme-secondary" @click="submit(false)">
         {{ data.annuler ?? "Annuler" }}
       </button>
-      <button type="button" class="btn btn-primary" @click="submit(true)">
+      <button type="button" class="btn-solid theme-primary" @click="submit(true)">
         {{ data.confirmer ?? "Confirmer" }}
       </button>
     </div>

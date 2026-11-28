@@ -134,7 +134,7 @@ const backToCredentials = () => {
 <template>
   <div class="centered">
     <form v-if="step === 'credentials'" class="text-center form-signin" @submit.prevent="login">
-      <h1 class="h3 mb-3">Veuillez-vous connecter</h1>
+      <h1 class="h3 mb-5">Veuillez-vous connecter</h1>
       <label for="inputEmail" class="visually-hidden">Email</label>
       <input
         id="inputEmail"
@@ -159,29 +159,29 @@ const backToCredentials = () => {
         :class="{ 'is-invalid': errors }"
       />
       <div v-if="errors" class="invalid-feedback">Informations de connexion invalides</div>
-      <div class="text-start mb-3 mt-2">
+      <div class="text-start mb-5 mt-3">
         <base-checkbox v-model="rememberMe" label="Se souvenir de moi sur cet appareil" />
       </div>
-      <button class="btn btn-lg btn-primary w-100" type="submit" :disabled="submitting">
+      <button class="btn-lg btn-solid theme-primary w-100" type="submit" :disabled="submitting">
         Se connecter
       </button>
-      <p class="mt-5 mb-3 text-body-secondary">© GestSIS {{ new Date().getFullYear() }}</p>
+      <p class="mt-12 mb-5 fg-secondary">© GestSIS {{ new Date().getFullYear() }}</p>
 
-      <router-link :to="{ name: 'forgotten-password' }" class="btn btn-link"
+      <router-link :to="{ name: 'forgotten-password' }" class="btn-link"
         >Mot de passe oublié</router-link
       >
-      <router-link :to="{ name: 'register' }" class="btn btn-link">S'enregistrer</router-link>
+      <router-link :to="{ name: 'register' }" class="btn-link">S'enregistrer</router-link>
     </form>
 
     <div v-else-if="step === 'challenge'" class="text-center form-signin">
-      <h1 class="h3 mb-3">Double authentification</h1>
+      <h1 class="h3 mb-5">Double authentification</h1>
 
       <template v-if="twoFactorMethod === null">
-        <p class="text-body-secondary">Choisissez une méthode de vérification.</p>
+        <p class="fg-secondary">Choisissez une méthode de vérification.</p>
         <button
           v-if="authStore.twoFactorAvailableMethods.includes('totp')"
           type="button"
-          class="btn btn-outline-primary w-100 mb-2"
+          class="btn-outline theme-primary w-100 mb-3"
           @click="twoFactorMethod = 'totp'"
         >
           Code d'authentification
@@ -189,16 +189,16 @@ const backToCredentials = () => {
         <button
           v-if="authStore.twoFactorAvailableMethods.includes('webauthn')"
           type="button"
-          class="btn btn-outline-primary w-100 mb-2"
+          class="btn-outline theme-primary w-100 mb-3"
           @click="useWebauthnLogin"
         >
           Clé de sécurité / biométrie
         </button>
-        <button type="button" class="btn btn-link" @click="backToCredentials">Retour</button>
+        <button type="button" class="btn-link" @click="backToCredentials">Retour</button>
       </template>
 
       <form v-else-if="twoFactorMethod === 'totp'" @submit.prevent="verifyChallenge">
-        <p class="text-body-secondary">
+        <p class="fg-secondary">
           Entrez le code généré par votre application d'authentification, ou un de vos codes de
           secours.
         </p>
@@ -209,33 +209,37 @@ const backToCredentials = () => {
           type="text"
           autocomplete="one-time-code"
           autocapitalize="off"
-          class="form-control form-control-sm mb-2"
+          class="form-control form-control-sm mb-3"
           placeholder="Code à 6 chiffres"
           required
           autofocus
           :class="{ 'is-invalid': codeError }"
         />
-        <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
-        <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
+        <div v-if="codeError" class="invalid-feedback d-block mb-3">{{ codeError }}</div>
+        <button class="btn-lg btn-solid theme-primary w-100 mb-3" type="submit">Valider</button>
         <button
           v-if="authStore.twoFactorAvailableMethods.length > 1"
           type="button"
-          class="btn btn-link"
+          class="btn-link"
           @click="twoFactorMethod = null"
         >
           Autre méthode
         </button>
-        <button type="button" class="btn btn-link" @click="backToCredentials">Retour</button>
+        <button type="button" class="btn-link" @click="backToCredentials">Retour</button>
       </form>
 
       <template v-else-if="twoFactorMethod === 'webauthn'">
-        <p v-if="webauthnLoading" class="text-body-secondary">
+        <p v-if="webauthnLoading" class="fg-secondary">
           Suivez les instructions de votre navigateur…
         </p>
-        <div v-if="webauthnError" class="alert alert-danger">{{ webauthnError }}</div>
+        <div v-if="webauthnError" class="alert theme-danger">
+          <div class="flex-grow-1">
+            {{ webauthnError }}
+          </div>
+        </div>
         <button
           type="button"
-          class="btn btn-lg btn-primary w-100 mb-2"
+          class="btn-lg btn-solid theme-primary w-100 mb-3"
           :disabled="webauthnLoading"
           @click="useWebauthnLogin"
         >
@@ -244,19 +248,19 @@ const backToCredentials = () => {
         <button
           v-if="authStore.twoFactorAvailableMethods.length > 1"
           type="button"
-          class="btn btn-link"
+          class="btn-link"
           @click="twoFactorMethod = null"
         >
           Autre méthode
         </button>
-        <button type="button" class="btn btn-link" @click="twoFactorMethod = 'recovery'">
+        <button type="button" class="btn-link" @click="twoFactorMethod = 'recovery'">
           Je n'ai plus accès à ma clé de sécurité
         </button>
-        <button type="button" class="btn btn-link" @click="backToCredentials">Retour</button>
+        <button type="button" class="btn-link" @click="backToCredentials">Retour</button>
       </template>
 
       <form v-else-if="twoFactorMethod === 'recovery'" @submit.prevent="verifyChallenge">
-        <p class="text-body-secondary">Entrez un de vos codes de secours.</p>
+        <p class="fg-secondary">Entrez un de vos codes de secours.</p>
         <label for="recovery-code" class="visually-hidden">Code de secours</label>
         <input
           id="recovery-code"
@@ -264,18 +268,18 @@ const backToCredentials = () => {
           type="text"
           autocomplete="one-time-code"
           autocapitalize="off"
-          class="form-control form-control-sm mb-2"
+          class="form-control form-control-sm mb-3"
           placeholder="xxxx-xxxx"
           required
           autofocus
           :class="{ 'is-invalid': codeError }"
         />
-        <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
-        <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
-        <button type="button" class="btn btn-link" @click="twoFactorMethod = 'webauthn'">
+        <div v-if="codeError" class="invalid-feedback d-block mb-3">{{ codeError }}</div>
+        <button class="btn-lg btn-solid theme-primary w-100 mb-3" type="submit">Valider</button>
+        <button type="button" class="btn-link" @click="twoFactorMethod = 'webauthn'">
           Utiliser ma clé de sécurité
         </button>
-        <button type="button" class="btn btn-link" @click="backToCredentials">Retour</button>
+        <button type="button" class="btn-link" @click="backToCredentials">Retour</button>
       </form>
     </div>
 
@@ -293,7 +297,7 @@ const backToCredentials = () => {
   display: flex;
   align-items: center;
   justify-content: center;
-  background-color: var(--bs-tertiary-bg);
+  background-color: var(--bg-2);
 }
 
 .form-signin {

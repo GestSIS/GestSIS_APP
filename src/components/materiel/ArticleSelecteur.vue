@@ -197,7 +197,7 @@ const selectMaterielTypeNumerote = (item, value) => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Matériel non numéroté'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -215,7 +215,7 @@ const selectMaterielTypeNumerote = (item, value) => {
           <font-awesome-icon
             v-else
             v-tooltip.bottom="'Taille unique'"
-            class="ms-4"
+            class="ms-7"
             :icon="['far', 'circle-question']"
           />
         </td>
@@ -226,7 +226,7 @@ const selectMaterielTypeNumerote = (item, value) => {
                 <template #default="{ selectedOptions }">
                   <template v-for="sel in selectedOptions" :key="sel.value">
                     <template v-for="article in [articleParId(sel.value)]" :key="article?.id">
-                      <span v-if="article?.sapeur_id" class="badge bg-primary">
+                      <span v-if="article?.sapeur_id" class="badge theme-primary">
                         {{ indexedSapeurs[article.sapeur_id]?.nom_prenom }}
                       </span>
                       <tag-couleur
@@ -253,7 +253,7 @@ const selectMaterielTypeNumerote = (item, value) => {
                   :value="article.value"
                   :label="article.label"
                 >
-                  <span v-if="article.sapeur_id" class="badge bg-primary">
+                  <span v-if="article.sapeur_id" class="badge theme-primary">
                     {{ indexedSapeurs[article.sapeur_id]?.nom_prenom }}
                   </span>
                   <tag-couleur
@@ -275,7 +275,7 @@ const selectMaterielTypeNumerote = (item, value) => {
           <button
             aria-label="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-outline theme-danger border-0"
             @click="selectedArticles.splice(index, 1)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -287,7 +287,7 @@ const selectMaterielTypeNumerote = (item, value) => {
           <button
             aria-label="Ajouter une ligne"
             type="button"
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             @click="addEmptyLine"
           >
             <font-awesome-icon :icon="['fas', 'plus']" />

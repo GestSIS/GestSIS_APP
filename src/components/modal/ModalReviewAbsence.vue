@@ -157,7 +157,7 @@ const downloadJustificatif = (exercice) => {
   ).catch((err) => awn.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
 };
 const rowClass = (rowData) => {
-  return rowData.id == form.value.exercice_id ? "table-primary" : "";
+  return rowData.id == form.value.exercice_id ? "theme-primary" : "";
 };
 
 const fields = [
@@ -176,21 +176,21 @@ const fields = [
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Revue absence</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Revue absence</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
         <div class="col-3">
           <base-select
             :model-value="activeExercice?.exercice_categorie_id"
-            class="mb-3"
+            class="mb-5"
             :options="categories"
             label="Catégorie"
             disabled
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="designation">Désignation</label>
             <input
               id="designation"
@@ -202,7 +202,7 @@ const fields = [
           </div>
           <div class="row">
             <div class="col-6">
-              <div class="mb-3">
+              <div class="mb-5">
                 <label for="date">Date</label>
                 <input
                   id="date"
@@ -216,7 +216,7 @@ const fields = [
             <div class="col-6">
               <base-select
                 v-model="form.sapeur_id"
-                class="mb-3"
+                class="mb-5"
                 label="Sapeur"
                 display-key="nom_prenom"
                 :options="sapeurs"
@@ -226,14 +226,14 @@ const fields = [
           </div>
           <base-select
             v-model="form.excuse_type_id"
-            class="mb-3"
+            class="mb-5"
             :options="excuseTypes"
             base-option="<Non excusé>"
             :base-value="null"
             label="Excuse type"
             disabled
           />
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="remarque">Raison <em>(optionnel)</em></label>
             <input
               id="remarque"
@@ -244,12 +244,12 @@ const fields = [
               disabled
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label>Justificatif:</label>
             <button
               v-if="form.justificatif_filename"
               type="button"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="downloadJustificatif(form)"
             >
               Justificatif
@@ -257,11 +257,11 @@ const fields = [
             </button>
             <span v-else> -</span>
           </div>
-          <p v-if="form.date_excuse" class="text-muted small">
+          <p v-if="form.date_excuse" class="fg-secondary small">
             Excuse saisie le {{ new Date(form.date_excuse).toLocaleString("fr-CH").slice(0, -3) }}
           </p>
 
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="justification">Justification <em>(optionnel)</em></label>
             <textarea
               id="justification"
@@ -272,11 +272,11 @@ const fields = [
               placeholder="Raison de l'acceptation ou du refus de l'excuse"
             ></textarea>
           </div>
-          <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Small button group">
+          <div class="btn-group btn-group-sm mb-5" role="group" aria-label="Small button group">
             <button
               type="button"
-              class="btn"
-              :class="'btn-' + (form.excuse_statut == -2 ? '' : 'outline-') + 'danger'"
+              class="theme-danger"
+              :class="form.excuse_statut == -2 ? 'btn-solid' : 'btn-outline'"
               :disabled="
                 isSubmitting ||
                 !categories.find((c) => c.id == activeExercice?.exercice_categorie_id)?.amendable
@@ -287,8 +287,8 @@ const fields = [
             </button>
             <button
               type="button"
-              class="btn"
-              :class="'btn-' + (form.excuse_statut == -1 ? '' : 'outline-') + 'warning'"
+              class="theme-warning"
+              :class="form.excuse_statut == -1 ? 'btn-solid' : 'btn-outline'"
               :disabled="isSubmitting"
               @click="review(-1)"
             >
@@ -296,8 +296,8 @@ const fields = [
             </button>
             <button
               type="button"
-              class="btn"
-              :class="'btn-' + (form.excuse_statut == 0 ? '' : 'outline-') + 'primary'"
+              class="theme-primary"
+              :class="form.excuse_statut == 0 ? 'btn-solid' : 'btn-outline'"
               :disabled="isSubmitting"
               @click="review(0)"
             >
@@ -305,8 +305,8 @@ const fields = [
             </button>
             <button
               type="button"
-              class="btn"
-              :class="'btn-' + (form.excuse_statut == 1 ? '' : 'outline-') + 'success'"
+              class="theme-success"
+              :class="form.excuse_statut == 1 ? 'btn-solid' : 'btn-outline'"
               :disabled="isSubmitting"
               @click="review(1)"
             >
@@ -330,10 +330,10 @@ const fields = [
                   v-if="rowData.excuse_type_id && rowData.excuse_type_id !== true"
                   class="badge rounded-pill"
                   :class="{
-                    'text-bg-danger': value == -2,
-                    'text-bg-warning': value == -1,
-                    'text-bg-secondary': value == 0,
-                    'text-bg-success': value == 1,
+                    'theme-danger': value == -2,
+                    'theme-warning': value == -1,
+                    'theme-secondary': value == 0,
+                    'theme-success': value == 1,
                   }"
                   >{{ excuseTypes.find((e) => e.id == rowData?.excuse_type_id)?.designation }}</span
                 >
@@ -341,7 +341,7 @@ const fields = [
                   v-if="rowData.justificatif_filename != ''"
                   aria-label="Télécharger le justificatif"
                   type="button"
-                  class="btn"
+                  class="btn-sm btn"
                   @click="downloadJustificatif(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -353,10 +353,10 @@ const fields = [
                 <span
                   class="badge rounded-pill"
                   :class="{
-                    'text-bg-danger': value == -2,
-                    'text-bg-warning': value == -1,
-                    'text-bg-secondary': value == 0,
-                    'text-bg-success': value == 1,
+                    'theme-danger': value == -2,
+                    'theme-warning': value == -1,
+                    'theme-secondary': value == 0,
+                    'theme-success': value == 1,
                   }"
                   >{{
                     {
@@ -396,10 +396,10 @@ const fields = [
         </div>
       </div>
     </div>
-    <div class="modal-footer">
+    <div class="dialog-footer">
       <button
         type="button"
-        class="btn btn-outline-primary"
+        class="btn-outline theme-primary"
         :disabled="!computedAbsences || computedAbsences[0]?.id == form?.id"
         @click="previousAbsence()"
       >
@@ -407,7 +407,7 @@ const fields = [
       </button>
       <button
         type="button"
-        class="btn btn-outline-primary"
+        class="btn-outline theme-primary"
         :disabled="
           !computedAbsences || computedAbsences[computedAbsences.length - 1]?.id == form?.id
         "
@@ -415,7 +415,9 @@ const fields = [
       >
         Suivant
       </button>
-      <button type="button" class="btn btn-outline-secondary" @click="closeModal()">Fermer</button>
+      <button type="button" class="btn-outline theme-secondary" @click="closeModal()">
+        Fermer
+      </button>
     </div>
   </div>
 </template>

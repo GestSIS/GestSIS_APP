@@ -58,12 +58,12 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un appel</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un appel</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="heure">Heure</label>
         <input
           id="heure"
@@ -75,7 +75,7 @@ const save = async () => {
           :max="max"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <base-autocomplete
           v-model="form.nom"
           :items="listTelephones.map((t) => t.nom)"
@@ -83,7 +83,7 @@ const save = async () => {
           title="Correspondant"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="numero">Numéro</label>
         <input
           id="numero"
@@ -93,7 +93,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['appels.0.numero'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="commentaire">Commentaire</label>
         <textarea
           id="commentaire"
@@ -103,9 +103,14 @@ const save = async () => {
         ></textarea>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="save()"
+      >
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

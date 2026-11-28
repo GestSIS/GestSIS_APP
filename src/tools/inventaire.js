@@ -8,11 +8,11 @@ import { etapeEmplacement, etapesEmplacement } from "./materiel.js";
 // État d'un article : todo | ok | manq | def | plus.
 
 export const CLASSES_ETAT = {
-  todo: "text-bg-light border",
-  ok: "text-bg-success",
-  manq: "text-bg-danger",
-  def: "text-bg-warning",
-  plus: "text-bg-primary",
+  todo: "badge-outline theme-secondary",
+  ok: "theme-success",
+  manq: "theme-danger",
+  def: "theme-warning",
+  plus: "theme-primary",
 };
 
 // Lignes de chaque nature d'écart (comme le scope `ecarts` de l'API)

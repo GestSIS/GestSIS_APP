@@ -107,75 +107,21 @@ const fields = [
 
 <template>
   <div class="row">
-    <div class="col-md-4">
+    <div class="md:col-4">
       <base-card title="Données">
         <template #header>
-          <button class="btn btn-primary" @click="editOrganisation">Modifier</button>
+          <button class="btn-solid theme-primary" @click="editOrganisation">Modifier</button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="id">id</label>
-            <input
-              id="id"
-              v-model="organisation.id"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="id"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="org_key">org_key</label>
-            <input
-              id="org_key"
-              v-model="organisation.org_key"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="org_key"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="nom">Nom</label>
-            <input
-              id="nom"
-              v-model="organisation.nom"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="nom"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="abreviation">Abréviation</label>
-            <input
-              id="abreviation"
-              v-model="organisation.abreviation"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="abreviation"
-            />
-          </div>
-          <div class="mb-3">
-            <input
-              id="mobile"
-              v-model="organisation.mobile"
-              name="sis-mobile"
-              type="checkbox"
-              disabled
-              class="form-check-input"
-            />
-            <label for="mobile" class="ms-1">Mobile</label>
-          </div>
+          <base-input v-model="organisation.id" disabled label="id" />
+          <base-input v-model="organisation.org_key" disabled label="org_key" />
+          <base-input v-model="organisation.nom" disabled label="nom" />
+          <base-input v-model="organisation.abreviation" disabled label="abreviation" />
+          <base-checkbox v-model="organisation.mobile" label="Mobile" disabled />
         </template>
       </base-card>
     </div>
-    <div class="col-md-8">
+    <div class="md:col-8">
       <base-card title="Utilisateurs">
         <template #body-table>
           <base-table
@@ -187,26 +133,26 @@ const fields = [
             no-data="Aucun utilisateur"
           >
             <template #badges="{ rowData }">
-              <span v-for="r in rowData.roles" :key="r.id" class="badge bg-primary me-1">{{
+              <span v-for="r in rowData.roles" :key="r.id" class="badge theme-primary me-1">{{
                 r.nom
               }}</span>
             </template>
             <template #sapeurBadges="{ rowData }">
-              <span v-for="s in rowData.sapeurs" :key="s.id" class="badge bg-secondary me-1"
+              <span v-for="s in rowData.sapeurs" :key="s.id" class="badge theme-secondary me-1"
                 >sap:{{ s.sapeur_id }}</span
               >
             </template>
             <template #actions="{ rowData }">
               <router-link
                 aria-label="Voir"
-                class="btn btn-sm btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 :to="{ name: 'admin-user', params: { id: rowData.user_id } }"
               >
                 <font-awesome-icon :icon="['far', 'eye']" />
               </router-link>
               <button
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 :disabled="isSubmitting || rowData.user_id === authStore.user?.id"
                 :title="
                   rowData.user_id === authStore.user?.id

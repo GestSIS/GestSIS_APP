@@ -48,7 +48,7 @@ const sendSms = () => {
   <base-card>
     <template #header>
       <button
-        class="btn btn-outline-primary me-2"
+        class="btn-outline theme-primary me-3"
         :disabled="!hasSmsEnvoiePermission"
         @click="sendSms"
       >

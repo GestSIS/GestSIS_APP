@@ -10,12 +10,23 @@ export const INTERVENTION_STATUT = {
 };
 
 export const interventionStatuts = {
-  [INTERVENTION_STATUT.A_SAISIR]: { label: "A saisir", badgeClass: "text-bg-secondary" },
-  [INTERVENTION_STATUT.A_VALIDER]: { label: "A valider", badgeClass: "text-bg-warning" },
-  [INTERVENTION_STATUT.VALIDEE]: { label: "Validée", badgeClass: "text-bg-primary" },
-  [INTERVENTION_STATUT.IMPUTEE]: { label: "Imputée", badgeClass: "text-bg-success" },
+  [INTERVENTION_STATUT.A_SAISIR]: {
+    label: "A saisir",
+    badgeClass: "theme-secondary",
+  },
+  [INTERVENTION_STATUT.A_VALIDER]: {
+    label: "A valider",
+    badgeClass: "theme-warning",
+  },
+  [INTERVENTION_STATUT.VALIDEE]: { label: "Validée", badgeClass: "theme-primary" },
+  [INTERVENTION_STATUT.IMPUTEE]: { label: "Imputée", badgeClass: "theme-success" },
 };
 
 export function interventionStatut(statut) {
-  return interventionStatuts[statut] ?? { label: "Inconnu", badgeClass: "text-bg-secondary" };
+  return (
+    interventionStatuts[statut] ?? {
+      label: "Inconnu",
+      badgeClass: "theme-secondary",
+    }
+  );
 }

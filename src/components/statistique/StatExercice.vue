@@ -47,14 +47,14 @@ const filteredCategories = computed(() => {
 
 <template>
   <div class="row">
-    <div class="col-12 col-md-6">
+    <div class="col-12 md:col-6">
       <base-card title="Stats Exercice">
         <template #header>
-          <div class="form-check form-switch mb-2">
-            <input id="switch" v-model="allCategories" type="checkbox" class="form-check-input" />
-            <label class="form-check-label" for="switch"
-              >Afficher les catégories sans exercice</label
-            >
+          <div class="form-field mb-3">
+            <div class="switch">
+              <input role="switch" switch id="switch" v-model="allCategories" type="checkbox" />
+            </div>
+            <label for="switch">Afficher les catégories sans exercice</label>
           </div>
         </template>
         <template #body-table>

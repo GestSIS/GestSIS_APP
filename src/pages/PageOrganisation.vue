@@ -131,40 +131,45 @@ const addSapeurs = (node) => {
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
-        <ol class="breadcrumb m-3">
+      <div class="sm:col-6">
+        <ol class="breadcrumb m-5">
           <li class="breadcrumb-item">
-            <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+            <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
           </li>
-          <li class="breadcrumb-item active" aria-current="page">Organisation</li>
+          <li class="breadcrumb-divider" aria-hidden="true"></li>
+          <li class="breadcrumb-item active" aria-current="page">
+            <span class="breadcrumb-link active">Organisation</span>
+          </li>
         </ol>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end">
+      <div class="sm:col-6 d-flex justify-content-end">
         <exercice-comptable />
       </div>
     </div>
     <div class="row">
-      <div class="col-md-4">
-        <base-card title="Actions" body-class="d-grid gap-2">
+      <div class="md:col-4">
+        <base-card title="Actions" body-class="d-grid gap-3">
           <template #body>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!activeIsGroupe"
               @click="addSapeurs(active)"
             >
               Ajouter/enlever des sapeurs
             </button>
             <template v-if="hasEditPermission">
-              <button class="btn btn-outline-primary" @click="addGroupe">Ajouter un groupe</button>
+              <button class="btn-outline theme-primary" @click="addGroupe">
+                Ajouter un groupe
+              </button>
               <button
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 :disabled="!activeIsGroupe"
                 @click="editGroupe"
               >
                 Modifier le groupe
               </button>
               <button
-                class="btn btn-outline-danger"
+                class="btn-outline theme-danger"
                 :disabled="!activeIsGroupe || isSubmitting"
                 @click="deleteGroupe"
               >
@@ -175,7 +180,7 @@ const addSapeurs = (node) => {
                 <div class="d-flex gap-1">
                   <button
                     class="btn btn-sm flex-fill"
-                    :class="{ 'btn-outline-primary': canMoveLeft }"
+                    :class="{ 'btn-outline theme-primary': canMoveLeft }"
                     :disabled="!canMoveLeft"
                     @click.prevent="left"
                   >
@@ -183,7 +188,7 @@ const addSapeurs = (node) => {
                   </button>
                   <button
                     class="btn btn-sm flex-fill"
-                    :class="{ 'btn-outline-primary': canMoveRight }"
+                    :class="{ 'btn-outline theme-primary': canMoveRight }"
                     :disabled="!canMoveRight"
                     @click.prevent="right"
                   >
@@ -191,7 +196,7 @@ const addSapeurs = (node) => {
                   </button>
                   <button
                     class="btn btn-sm flex-fill"
-                    :class="{ 'btn-outline-primary': canMoveUp }"
+                    :class="{ 'btn-outline theme-primary': canMoveUp }"
                     :disabled="!canMoveUp"
                     @click.prevent="up"
                   >
@@ -199,7 +204,7 @@ const addSapeurs = (node) => {
                   </button>
                   <button
                     class="btn btn-sm flex-fill"
-                    :class="{ 'btn-outline-primary': canMoveDown }"
+                    :class="{ 'btn-outline theme-primary': canMoveDown }"
                     :disabled="!canMoveDown"
                     @click.prevent="down"
                   >
@@ -211,30 +216,26 @@ const addSapeurs = (node) => {
           </template>
         </base-card>
       </div>
-      <div class="col-md-4">
-        <base-card title="Affichage" body-class="d-grid gap-2">
+      <div class="md:col-4">
+        <base-card title="Affichage" body-class="d-grid gap-3">
           <template #body>
-            <button title="Tout développer" class="btn btn-outline-primary" @click="expand">
+            <button title="Tout développer" class="btn-outline theme-primary" @click="expand">
               <font-awesome-icon :icon="['far', 'plus-square']" /> Tout développer
             </button>
-            <button title="Tout réduire" class="btn btn-outline-primary" @click="contract">
+            <button title="Tout réduire" class="btn-outline theme-primary" @click="contract">
               <font-awesome-icon :icon="['far', 'minus-square']" /> Tout réduire
             </button>
           </template>
         </base-card>
       </div>
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-card title="Groupes">
           <template #header>
-            <div v-if="hasEditPermission" class="form-check form-switch">
-              <input
-                id="modeEdition"
-                v-model="editMode"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="modeEdition">Mode édition</label>
+            <div v-if="hasEditPermission" class="form-field">
+              <div class="switch">
+                <input role="switch" switch id="modeEdition" v-model="editMode" type="checkbox" />
+              </div>
+              <label for="modeEdition">Mode édition</label>
             </div>
           </template>
           <template #body>

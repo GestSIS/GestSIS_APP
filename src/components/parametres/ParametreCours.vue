@@ -62,7 +62,9 @@ const deleteCours = async (cours) => {
 <template>
   <base-card title="Cours">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutCours()">Ajouter un cours</button>
+      <button type="button" class="btn-solid theme-primary" @click="ajoutCours()">
+        Ajouter un cours
+      </button>
     </template>
     <template #body-table>
       <base-table :data="listeCours" :fields="fields" no-data="Aucun cours" :selectable="true">
@@ -70,7 +72,7 @@ const deleteCours = async (cours) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateCours(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -79,7 +81,7 @@ const deleteCours = async (cours) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteCours(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

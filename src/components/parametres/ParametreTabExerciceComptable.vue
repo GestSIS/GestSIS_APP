@@ -29,7 +29,7 @@ const updateExerciceComptable = (exercice) =>
 <template>
   <base-card title="Exercices comptables">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="newExerciceComptable">
+      <button type="button" class="btn-solid theme-primary" @click="newExerciceComptable">
         Ajouter un exercice comptable
       </button>
     </template>
@@ -44,7 +44,7 @@ const updateExerciceComptable = (exercice) =>
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateExerciceComptable(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -54,7 +54,7 @@ const updateExerciceComptable = (exercice) =>
             v-if="false"
             aria-label="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             disabled
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

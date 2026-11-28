@@ -339,7 +339,7 @@ const fieldsJalons = [
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-12 col-md-4 col-xl-4 ps-0">
+      <div class="sm:col-12 md:col-4 xl:col-4 ps-0">
         <ul class="timeline">
           <li v-for="e in events" :key="e.i" class="timeline-item">
             <div class="timeline-badge" :class="e.colorClass">
@@ -352,7 +352,7 @@ const fieldsJalons = [
                 <div class="timeline-panel-controls">
                   <div class="controls"></div>
                   <div class="timestamp">
-                    <small class="text-muted">{{ formatTime(e.date) }}</small>
+                    <small class="fg-secondary">{{ formatTime(e.date) }}</small>
                   </div>
                 </div>
               </div>
@@ -364,13 +364,13 @@ const fieldsJalons = [
           </li>
         </ul>
       </div>
-      <div class="col-sm-12 col-md-8 col-xl-8">
+      <div class="sm:col-12 md:col-8 xl:col-8">
         <base-card title="Appels">
           <template #header>
             <button
               v-if="hasEditPermission"
               type="button"
-              class="btn btn-primary"
+              class="btn-solid theme-primary"
               @click="newAppel"
             >
               Ajouter un appel
@@ -388,7 +388,7 @@ const fieldsJalons = [
                   <button
                     aria-label="Modifier"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="editAppel(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'edit']" />
@@ -397,7 +397,7 @@ const fieldsJalons = [
                     aria-label="Supprimer"
                     :disabled="isSubmitting"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimerAppel(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -413,7 +413,7 @@ const fieldsJalons = [
             <button
               v-if="hasEditPermission"
               type="button"
-              class="btn btn-primary"
+              class="btn-solid theme-primary"
               @click="newMission"
             >
               Ajouter une mission
@@ -431,7 +431,7 @@ const fieldsJalons = [
                   <button
                     aria-label="Modifier"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="editMission(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'edit']" />
@@ -440,7 +440,7 @@ const fieldsJalons = [
                     aria-label="Supprimer"
                     :disabled="isSubmitting"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimerMission(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -456,7 +456,7 @@ const fieldsJalons = [
             <button
               v-if="hasEditPermission"
               type="button"
-              class="btn btn-primary"
+              class="btn-solid theme-primary"
               @click="newJalon"
             >
               Ajouter un jalon
@@ -474,7 +474,7 @@ const fieldsJalons = [
                   <button
                     aria-label="Modifier"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="editJalon(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'edit']" />
@@ -483,7 +483,7 @@ const fieldsJalons = [
                     aria-label="Supprimer"
                     :disabled="isSubmitting"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-sm btn-outline theme-danger border-0"
                     @click="supprimerJalon(rowData.id)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -624,19 +624,19 @@ const fieldsJalons = [
 
 .timeline-badge {
   &.mission-ended {
-    background-color: var(--bs-success) !important;
+    background-color: var(--success-base) !important;
   }
 
   &.mission-running {
-    background-color: var(--bs-warning) !important;
+    background-color: var(--warning-base) !important;
   }
 
   &.appel {
-    background-color: var(--bs-primary) !important;
+    background-color: var(--primary-base) !important;
   }
 
   &.jalon {
-    background-color: var(--bs-info) !important;
+    background-color: var(--info-base) !important;
   }
 }
 

@@ -44,12 +44,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} une catégorie</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ activeItem.id ? "Modifier" : "Ajouter" }} une catégorie</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -65,13 +65,13 @@ const save = async () => {
         v-model="activeItem.parent_id"
         label="Catégorie parente"
         :categorie-id-to-ignore="activeItem.id"
-        class="mb-3"
+        class="mb-5"
       />
-      <select-couleur v-model="activeItem.couleur_id" label="Couleur" class="mb-3" />
+      <select-couleur v-model="activeItem.couleur_id" label="Couleur" class="mb-5" />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ activeItem.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

@@ -91,13 +91,13 @@ const save = async () => {
         :disabled="isSubmitting"
         v-if="hasEditPermission"
         type="submit"
-        class="btn btn-outline-primary"
+        class="btn-outline theme-primary"
       >
         {{ (form.id || 0) === 0 ? "Ajouter" : "Sauvegarder" }}
       </button>
     </template>
     <template #body>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-exe-des">Designation</label>
         <input
           id="m-exe-des"
@@ -116,12 +116,12 @@ const save = async () => {
         :options="categories"
         :disabled="!hasEditPermission"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :select-class="{ 'is-invalid': errors['exercice_categorie_id'] }"
       />
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-exe-date">Date</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -141,7 +141,7 @@ const save = async () => {
           </div>
         </div>
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-exe-heure">Heure de début</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -163,7 +163,7 @@ const save = async () => {
       </div>
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-exe-duree">Durée</label>
             <div class="input-group input-group-sm">
               <div class="input-group-text">
@@ -195,11 +195,11 @@ const save = async () => {
             :disabled="!hasEditPermission"
             :required="true"
             :select-class="{ 'is-invalid': errors['localite_id'] }"
-            class="mb-3"
+            class="mb-5"
           />
         </div>
         <div class="col-6">
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="m-exe-lieu">Lieu</label>
             <input
               id="m-exe-lieu"
@@ -213,7 +213,7 @@ const save = async () => {
           </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="m-sap-communication">Communications</label>
         <textarea
           id="m-sap-communication"

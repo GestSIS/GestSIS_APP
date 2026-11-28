@@ -125,14 +125,14 @@ const close = () => {
 
 <template>
   <form @submit.prevent="validate">
-    <div class="modal-header">
-      <h5 class="modal-title">S'excuser</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">S'excuser</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <base-select
         v-model="selectedUid"
-        class="mb-3"
+        class="mb-5"
         :class="{
           'is-invalid': errors['exercice_id'],
         }"
@@ -151,36 +151,36 @@ const close = () => {
         label="Exercice"
       />
       <template v-if="!activeExcuse.exercice_id">
-        <p class="text-warning">Sélectionnez un exercice</p>
+        <p class="fg-warning">Sélectionnez un exercice</p>
       </template>
       <template v-else-if="!excuseParams?.actif">
-        <p class="text-danger">Les excuses via GestSIS ne sont pas activées pour ce SIS.</p>
+        <p class="fg-danger">Les excuses via GestSIS ne sont pas activées pour ce SIS.</p>
       </template>
       <template v-else-if="estAnnule(activeExercice)">
-        <p class="text-warning">Exercice annulé</p>
+        <p class="fg-warning">Exercice annulé</p>
       </template>
       <template v-else-if="!estConvoque(activeExercice)">
-        <p class="text-warning">
+        <p class="fg-warning">
           Vous n'êtes pas convoqué à cet exercice, vous ne pouvez pas vous excuser.
         </p>
       </template>
       <template v-else-if="estDejaExcuse(activeExercice)">
-        <p class="text-success">Excuse déjà saisie</p>
+        <p class="fg-success">Excuse déjà saisie</p>
       </template>
       <template v-else-if="!estDansLeDelai(activeExercice?.date)">
-        <p class="text-warning">
+        <p class="fg-warning">
           Délai d'excuse ({{ excuseParams.delai_excuse }} jours) dépassé pour cet exercice !
         </p>
       </template>
       <template v-else>
         <base-select
           v-model="activeExcuse.excuse_type_id"
-          class="mb-3"
+          class="mb-5"
           :class="{ 'is-invalid': errors['excuse_type_id'] }"
           :options="excuseTypes"
           label="Excuse type"
         />
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="remarque">Raison</label>
           <textarea
             id="remarque"
@@ -192,7 +192,7 @@ const close = () => {
           ></textarea>
           <div v-if="errors['remarque']" class="invalid-feedback">Trop long</div>
         </div>
-        <div class="mb-3">
+        <div class="mb-5">
           <label>Justificatif</label>
           <input
             ref="file-justificatif"
@@ -204,11 +204,11 @@ const close = () => {
         </div>
       </template>
     </div>
-    <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-outline-primary">
+    <div class="dialog-footer">
+      <button :disabled="isSubmitting" type="submit" class="btn-outline theme-primary">
         Valider
       </button>
-      <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
+      <button type="button" class="btn-outline theme-secondary" @click="close">Annuler</button>
     </div>
   </form>
 </template>

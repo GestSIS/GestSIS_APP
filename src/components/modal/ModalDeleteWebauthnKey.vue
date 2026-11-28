@@ -46,19 +46,19 @@ const submit = async () => {
 
 <template>
   <form @submit.prevent="submit">
-    <div class="modal-header">
-      <h5 class="modal-title">Supprimer la clé « {{ data?.credential?.name }} »</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Supprimer la clé « {{ data?.credential?.name }} »</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         Attention, l'action est irréversible. Confirmez votre mot de passe
         <template v-if="data?.totpActive"
           >et un code de votre application d'authentification</template
         >
         pour supprimer cette clé de sécurité.
       </p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="delete-webauthn-password">Mot de passe</label>
         <input
           id="delete-webauthn-password"
@@ -72,7 +72,7 @@ const submit = async () => {
         />
         <div v-if="error && !data?.totpActive" class="invalid-feedback">{{ error }}</div>
       </div>
-      <div v-if="data?.totpActive" class="mb-3">
+      <div v-if="data?.totpActive" class="mb-5">
         <label for="delete-webauthn-code">Code de votre application d'authentification</label>
         <input
           id="delete-webauthn-code"
@@ -92,9 +92,9 @@ const submit = async () => {
         <div v-if="error" class="invalid-feedback">{{ error }}</div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button type="submit" class="btn btn-danger" :disabled="busy">Supprimer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button type="submit" class="btn-solid theme-danger" :disabled="busy">Supprimer</button>
     </div>
   </form>
 </template>

@@ -220,23 +220,23 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 sm:col-6 lg:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
-            <button class="btn btn-outline-primary" title="Fonctionnalité à venir" disabled>
+            <button class="btn-outline theme-primary" title="Fonctionnalité à venir" disabled>
               Créer un décompte individuel
             </button>
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <div class="col-12 sm:col-6 lg:col-4 xl:col-3">
         <base-card title="Impressions" body-class="d-grid gap-1">
           <template #body>
-            <button class="btn btn-outline-primary" @click="printParSapeur">
+            <button class="btn-outline theme-primary" @click="printParSapeur">
               Résumé des frais complet
             </button>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!selectedId"
               @click="printPourSapeur(selectedId)"
             >
@@ -245,7 +245,7 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-4 col-xl-3">
+      <div class="col-12 md:col-4 xl:col-3">
         <base-card title="Filtres">
           <template #body>
             <form>
@@ -256,14 +256,16 @@ const fields = [
                 :model-value="filters.id"
                 @update:model-value="(value) => setFilter('id', value)"
               />
-              <div v-if="canReset" class="w-100 mt-2">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+              <div v-if="canReset" class="w-100 mt-3">
+                <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                  Réinitialiser
+                </button>
               </div>
             </form>
           </template>
         </base-card>
       </div>
-      <div class="col-sm-12 col-xl-12">
+      <div class="sm:col-12 xl:col-12">
         <base-card title="Sapeurs">
           <template #body-table>
             <base-table
@@ -281,7 +283,7 @@ const fields = [
               <template #actions="{ rowData }">
                 <button
                   v-if="hasEditPermission"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   title="Décompte sapeur"
                   :disabled="!rowData.aPayer"
                   @click="genererDecompteSapeur(rowData.id, rowData.nom_prenom)"

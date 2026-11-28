@@ -70,7 +70,7 @@ const editMateriel = () =>
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-primary btn-sm"
+            class="btn-solid theme-primary btn-sm"
             @click="editMateriel"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -129,11 +129,11 @@ const editMateriel = () =>
         <template #body>
           <table class="table mb-0">
             <tr>
-              <th class="col-3 pe-3">Longueur</th>
+              <th class="col-3 pe-5">Longueur</th>
               <td>{{ materielType.tuyau.longeur }} m</td>
             </tr>
             <tr>
-              <th class="col-3 pe-3">Diamètre</th>
+              <th class="col-3 pe-5">Diamètre</th>
               <td>
                 {{
                   diametreStore.liste.find((d) => d.id === materielType.tuyau.tuyau_diametre_id)
@@ -143,7 +143,7 @@ const editMateriel = () =>
               </td>
             </tr>
             <tr>
-              <th class="col-3 pe-3">Roulé</th>
+              <th class="col-3 pe-5">Roulé</th>
               <td>
                 {{ materielType.tuyau.separement ? "Séparément" : "Dévidoir" }}
               </td>
@@ -157,11 +157,11 @@ const editMateriel = () =>
         <template #body>
           <table class="table mb-0">
             <tr>
-              <th class="col-3 pe-3">Nombre</th>
+              <th class="col-3 pe-5">Nombre</th>
               <td>{{ materielType.batterie.nombre }}</td>
             </tr>
             <tr>
-              <th class="col-3 pe-3">Modèle</th>
+              <th class="col-3 pe-5">Modèle</th>
               <td>
                 {{
                   batterieStore.liste.find((b) => b.id === materielType.batterie.batterie_type_id)
@@ -185,19 +185,19 @@ const editMateriel = () =>
             no-data="Aucun contrôle configuré pour ce type de matériel."
           >
             <template #recurrence="{ rowData }">
-              <span class="badge bg-secondary me-2">{{
+              <span class="badge theme-secondary me-3">{{
                 rowData.recurrence_type === "PERIODIQUE" ? "Périodique" : "Non périodique"
               }}</span>
               {{ recurrenceLabel(rowData) }}
             </template>
             <template #responsable="{ rowData }">
-              <span v-if="rowData.externe" class="badge bg-warning text-dark me-2">Externe</span>
+              <span v-if="rowData.externe" class="badge theme-warning me-3">Externe</span>
               {{ rowData.reparateur || "-" }}
             </template>
             <template #actions="{ rowData }">
               <router-link
                 title="Ouvrir le contrôle"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 :to="{ name: 'materiel-controles-details', params: { id: rowData.id } }"
               >
                 <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
@@ -212,9 +212,3 @@ const editMateriel = () =>
     <template #body>Ce type n'existe pas dans cette organisation ou a été supprimé.</template>
   </base-card>
 </template>
-
-<style scoped>
-.form-check-input ~ .form-check-label {
-  opacity: 1;
-}
-</style>

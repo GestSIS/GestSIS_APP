@@ -98,7 +98,7 @@ const restaurer = (article) =>
     callback: refresh,
   });
 
-const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" : "");
+const classeLigne = (article) => (article.supprime_le ? "fg-secondary opacity-50" : "");
 </script>
 
 <template>
@@ -139,7 +139,7 @@ const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" 
     <template #actions="{ rowData }">
       <button
         title="Info"
-        class="btn btn-outline-secondary border-0"
+        class="btn-sm btn-outline theme-secondary border-0"
         @click="infoMateriel(rowData)"
       >
         <font-awesome-icon :icon="['fas', 'info-circle']" />
@@ -147,7 +147,7 @@ const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" 
       <button
         v-if="hasEditPermission && rowData.supprime_le"
         title="Restaurer"
-        class="btn btn-outline-success border-0"
+        class="btn-sm btn-outline theme-success border-0"
         @click="restaurer(rowData)"
       >
         <font-awesome-icon :icon="['fas', 'rotate-left']" />
@@ -156,7 +156,7 @@ const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" 
         <button
           v-if="hasEditPermission"
           title="Modifier"
-          class="btn btn-outline-secondary border-0"
+          class="btn-sm btn-outline theme-secondary border-0"
           @click="editMateriel(rowData)"
         >
           <font-awesome-icon :icon="['far', 'edit']" />
@@ -164,7 +164,7 @@ const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" 
         <button
           v-if="hasEditPermission && rowData.type.est_attribuable"
           title="Attribuer"
-          class="btn btn-outline-primary border-0"
+          class="btn-sm btn-outline theme-primary border-0"
           @click="attribuerMateriel(rowData)"
         >
           <font-awesome-icon :icon="['fas', 'person-circle-plus']" />
@@ -172,7 +172,7 @@ const classeLigne = (article) => (article.supprime_le ? "text-muted opacity-50" 
         <button
           v-if="hasEditPermission"
           title="Supprimer"
-          class="btn btn-outline-danger border-0"
+          class="btn-sm btn-outline theme-danger border-0"
           @click="supprimer(rowData)"
         >
           <font-awesome-icon :icon="['far', 'trash-alt']" />

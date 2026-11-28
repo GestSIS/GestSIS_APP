@@ -7,28 +7,20 @@ const aspsmsParamStore = useAspsmsParamStore();
 await aspsmsParamStore.fetchParams();
 
 const tab = ref("aspsms");
+
+const links = [{ texte: "ASPSMS", value: "aspsms" }];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres SMS">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <a
-              class="nav-link"
-              :class="{ active: tab === 'aspsms' }"
-              href="#"
-              role="tab"
-              @click.prevent="tab = 'aspsms'"
-            >
-              ASPSMS
-            </a>
-          </nav>
+          <base-navigation-list v-model="tab" :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <parametre-aspsms v-if="tab === 'aspsms'" />
     </div>
   </div>

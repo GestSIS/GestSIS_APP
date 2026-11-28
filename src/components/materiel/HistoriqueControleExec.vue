@@ -84,7 +84,7 @@ const supprimer = async (exec) => {
     no-data="Aucune exécution enregistrée"
   >
     <template #resultat="{ rowData }">
-      <span class="badge" :class="rowData.conforme ? 'bg-success' : 'bg-danger'">
+      <span class="badge" :class="rowData.conforme ? 'theme-success' : 'theme-danger'">
         {{ rowData.conforme ? "Conforme" : "Anomalie" }}
       </span>
     </template>
@@ -100,7 +100,7 @@ const supprimer = async (exec) => {
       <button
         v-if="hasControlePermission"
         title="Modifier"
-        class="btn btn-outline-secondary border-0"
+        class="btn-sm btn-outline theme-secondary border-0"
         @click="modifier(rowData)"
       >
         <font-awesome-icon :icon="['far', 'edit']" />
@@ -109,7 +109,7 @@ const supprimer = async (exec) => {
         :disabled="isSubmitting"
         v-if="hasControlePermission"
         title="Supprimer"
-        class="btn btn-outline-danger border-0"
+        class="btn-sm btn-outline theme-danger border-0"
         @click="supprimer(rowData)"
       >
         <font-awesome-icon :icon="['far', 'trash-alt']" />

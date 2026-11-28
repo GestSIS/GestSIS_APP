@@ -37,12 +37,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un emplacement</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un emplacement</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -52,18 +52,18 @@ const save = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <base-checkbox v-model="form.est_etiquete" label="Est etiqueté" class="mb-3" />
-      <base-checkbox v-model="form.est_compartimentable" label="Est compartimenté" class="mb-3" />
-      <base-checkbox v-model="form.statut" label="Actif" class="mb-3" />
+      <base-checkbox v-model="form.est_etiquete" label="Est etiqueté" class="mb-5" />
+      <base-checkbox v-model="form.est_compartimentable" label="Est compartimenté" class="mb-5" />
+      <base-checkbox v-model="form.statut" label="Actif" class="mb-5" />
       <select-emplacement
         v-model="form.parent_id"
         label="Emplacement parent"
         :emplacement-id-to-ignore="form.id"
         :emplacement-racine="true"
-        class="mb-3"
+        class="mb-5"
       />
-      <select-couleur v-model="form.couleur_id" label="Couleur" class="mb-3" />
-      <div class="mb-3">
+      <select-couleur v-model="form.couleur_id" label="Couleur" class="mb-5" />
+      <div class="mb-5">
         <label for="remarque">Remarque</label>
         <input
           id="remarque"
@@ -74,9 +74,9 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

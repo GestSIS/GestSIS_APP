@@ -27,7 +27,7 @@ const colonnesArticles = [
 <template>
   <base-card title="Matériel périmé">
     <template #header>
-      <router-link :to="{ name: 'materiel-par-type' }" class="btn btn-outline-primary btn-sm">
+      <router-link :to="{ name: 'materiel-par-type' }" class="btn-outline theme-primary btn-sm">
         Matériel par type
       </router-link>
     </template>
@@ -41,13 +41,13 @@ const colonnesArticles = [
         no-data="Aucun matériel périmé"
       >
         <template #nbPerimes="{ rowData }">
-          <span class="badge bg-danger">{{ rowData.articles.length }}</span>
+          <span class="badge theme-danger">{{ rowData.articles.length }}</span>
         </template>
 
         <template #actions="{ rowData }">
           <router-link
             title="Voir le matériel de ce type"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             :to="{ name: 'materiel-par-type-details', params: { id: rowData.materiel_type_id } }"
           >
             <font-awesome-icon :icon="['fas', 'up-right-from-square']" />

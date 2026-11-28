@@ -94,18 +94,18 @@ const fields = [
 
 <template>
   <form @submit.prevent="send">
-    <div class="modal-header">
-      <h5 class="modal-title">Convoquer par SMS</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Convoquer par SMS</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
         <div class="col-6">
           <base-table :fields="fields" :data="computedSapeurs" />
         </div>
         <div class="col-6">
-          <base-checkbox v-model="params.differe" class="mb-3" label="Envoie différé" />
-          <div v-if="params.differe" class="mb-3">
+          <base-checkbox v-model="params.differe" class="mb-5" label="Envoie différé" />
+          <div v-if="params.differe" class="mb-5">
             <label for="date">Date</label>
             <input
               id="date"
@@ -116,7 +116,7 @@ const fields = [
               :class="{ 'is-invalid': errors['date'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="commentaire">Message ({{ 500 - params.message.length }})</label>
             <textarea
               id="commentaire"
@@ -135,9 +135,11 @@ const fields = [
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting">Envoyer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
+        Envoyer
+      </button>
     </div>
   </form>
 </template>

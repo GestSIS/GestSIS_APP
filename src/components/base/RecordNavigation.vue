@@ -46,24 +46,24 @@ const target = (item) => ({ name: route.name, params: { ...route.params, id: ite
 
 <template>
   <stateful-filter :id="filterId" v-slot="{ filteredData }" :data="sortedItems">
-    <div v-if="currentIndex(filteredData) >= 0" class="d-flex align-items-center gap-2">
+    <div v-if="currentIndex(filteredData) >= 0" class="d-flex align-items-center gap-3">
       <router-link
         :to="neighbour(filteredData, -1) ? target(neighbour(filteredData, -1)) : route"
         :aria-label="`${label} précédent`"
         :title="`${label} précédent`"
-        class="btn btn-sm btn-outline-secondary"
+        class="btn-sm btn-outline theme-secondary"
         :class="{ disabled: !neighbour(filteredData, -1) }"
       >
         <font-awesome-icon :icon="['fas', 'angle-left']" />
       </router-link>
-      <span class="text-muted small text-nowrap">
+      <span class="fg-secondary small text-nowrap">
         {{ currentIndex(filteredData) + 1 }} / {{ filteredData.length }}
       </span>
       <router-link
         :to="neighbour(filteredData, 1) ? target(neighbour(filteredData, 1)) : route"
         :aria-label="`${label} suivant`"
         :title="`${label} suivant`"
-        class="btn btn-sm btn-outline-secondary"
+        class="btn-sm btn-outline theme-secondary"
         :class="{ disabled: !neighbour(filteredData, 1) }"
       >
         <font-awesome-icon :icon="['fas', 'angle-right']" />

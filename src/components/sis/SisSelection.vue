@@ -29,7 +29,7 @@ const selectOrganisation = async (id) => {
       <base-select
         v-else
         :model-value="activeSisId"
-        class="mb-3"
+        class="mb-5"
         display-key="nom"
         :options="availableSisListe"
         @update:model-value="(id) => selectOrganisation(id)"

@@ -1,70 +1,25 @@
+<script setup>
+const links = [
+  { texte: "Catégories et type de matériel", to: { name: "param-materiel-categorie" } },
+  { texte: "Couleurs", to: { name: "param-materiel-couleur" } },
+  { texte: "Emplacements", to: { name: "param-materiel-emplacement" } },
+  { texte: "Hangars", to: { name: "param-materiel-hangar" } },
+  { texte: "Batteries types", to: { name: "param-materiel-batterie-type" } },
+  { texte: "Tuyau diamètres", to: { name: "param-materiel-tuyau-diametre" } },
+  { texte: "Contrôles & Maintenances", to: { name: "param-materiel-controles" } },
+];
+</script>
+
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres matériel personnel">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-categorie' }"
-            >
-              Catégories et type de matériel
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-couleur' }"
-            >
-              Couleurs
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-emplacement' }"
-            >
-              Emplacements
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-hangar' }"
-            >
-              Hangars
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-batterie-type' }"
-            >
-              Batteries types
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-tuyau-diametre' }"
-            >
-              Tuyau diamètres
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-materiel-controles' }"
-            >
-              Contrôles & Maintenances
-            </router-link>
-          </nav>
+          <base-navigation-list :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <suspense>
         <router-view />
         <template #fallback>Chargement...</template>

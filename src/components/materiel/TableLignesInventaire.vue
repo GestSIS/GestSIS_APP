@@ -142,8 +142,8 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
 <template>
   <base-card>
     <template #title>
-      <chemin-emplacement :etapes="etapes" class="fs-6" />
-      <span class="text-body-secondary fw-normal small ms-1">
+      <chemin-emplacement :etapes="etapes" class="fs-md" />
+      <span class="fg-secondary fw-normal small ms-1">
         {{ fait }} / {{ articles.length }} vérifiés
       </span>
     </template>
@@ -151,7 +151,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
       <button
         v-if="modifiable && fait < articles.length"
         type="button"
-        class="btn btn-outline-success btn-sm"
+        class="btn-outline theme-success btn-sm"
         :disabled="isSubmitting"
         @click="resteConforme"
       >
@@ -168,17 +168,17 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
       >
         <template #article="{ rowData }">
           {{ rowData.designation }}
-          <span v-if="rowData.ligne.compartiment" class="small text-body-secondary">
+          <span v-if="rowData.ligne.compartiment" class="small fg-secondary">
             · {{ rowData.ligne.compartiment }}
           </span>
           <span
             v-for="variante in rowData.variantes"
             :key="variante"
-            class="badge text-bg-light border fw-normal ms-1"
+            class="badge theme-secondary border fw-normal ms-1"
           >
             {{ variante }}
           </span>
-          <span v-if="rowData.etiquette" class="badge text-bg-light border ms-1">
+          <span v-if="rowData.etiquette" class="badge theme-secondary border ms-1">
             {{ rowData.etiquette }}
           </span>
           <input
@@ -194,7 +194,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
             @keydown.esc="precision.id = null"
             @blur="enregistrerPrecision(rowData)"
           />
-          <span v-else-if="rowData.ligne.remarque_sapeur" class="d-block small text-body-secondary">
+          <span v-else-if="rowData.ligne.remarque_sapeur" class="d-block small fg-secondary">
             {{ rowData.ligne.remarque_sapeur }}
           </span>
         </template>
@@ -203,7 +203,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
             <div v-if="rowData.estLot" class="input-group input-group-sm" style="width: 140px">
               <button
                 type="button"
-                class="btn btn-outline-secondary"
+                class="btn-sm btn-outline theme-secondary"
                 :aria-label="`${rowData.designation} : une pièce de moins`"
                 :disabled="!modifiable || valeurLot(rowData) <= 0"
                 @click="ajuster(rowData, -1)"
@@ -224,7 +224,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
               />
               <button
                 type="button"
-                class="btn btn-outline-secondary"
+                class="btn-sm btn-outline theme-secondary"
                 :aria-label="`${rowData.designation} : une pièce de plus`"
                 :disabled="!modifiable"
                 @click="ajuster(rowData, 1)"
@@ -235,7 +235,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
             <button
               v-if="rowData.estLot && rowData.prevu > 0"
               type="button"
-              class="btn btn-outline-secondary btn-sm text-nowrap"
+              class="btn-outline theme-secondary btn-sm text-nowrap"
               :disabled="!modifiable"
               @click="saisir(rowData, { quantite: String(rowData.prevu) }, 0)"
             >
@@ -253,7 +253,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
             <button
               v-if="modifiable && rowData.retirable"
               type="button"
-              class="btn btn-outline-danger btn-sm border-0"
+              class="btn-outline theme-danger btn-sm border-0"
               title="Retirer"
               :aria-label="`Retirer ${rowData.designation}`"
               :disabled="isSubmitting"
@@ -271,22 +271,19 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
           >
             <button
               type="button"
-              class="btn btn-outline-secondary"
+              class="btn-sm btn-outline theme-secondary"
               :aria-label="`${rowData.designation} : une pièce défectueuse de moins`"
               :disabled="!modifiable || comptage(rowData).defectueux <= 0"
               @click="ajusterDefectueux(rowData, -1)"
             >
               −
             </button>
-            <span
-              class="form-control text-center"
-              :class="{ 'text-body-tertiary': rowData.constate === null }"
-            >
+            <span class="form-control text-center" :class="{ 'fg-4': rowData.constate === null }">
               {{ comptage(rowData).defectueux }}
             </span>
             <button
               type="button"
-              class="btn btn-outline-secondary"
+              class="btn-sm btn-outline theme-secondary"
               :aria-label="`${rowData.designation} : une pièce défectueuse de plus`"
               :disabled="!modifiable || comptage(rowData).defectueux >= comptage(rowData).max"
               @click="ajusterDefectueux(rowData, 1)"
@@ -309,7 +306,7 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
               v-if="modifiable"
               type="button"
               class="btn btn-sm border-0"
-              :class="rowData.ligne.remarque_sapeur ? 'text-primary' : 'text-body-tertiary'"
+              :class="rowData.ligne.remarque_sapeur ? 'fg-primary' : 'fg-4'"
               title="Précision pour le responsable"
               :aria-label="`Précision sur ${rowData.designation}`"
               @click="editerPrecision(rowData)"

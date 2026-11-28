@@ -143,12 +143,12 @@ const ajoutEmplacement = () =>
 <template>
   <!-- Mobile : select unique à plat, recherche intégrée sur le libellé
   complet (chemin de la hiérarchie), même approche que SelectEmplacement.vue. -->
-  <div class="d-md-none mb-2 d-flex gap-2">
+  <div class="md:d-none mb-3 d-flex gap-3">
     <router-link
       v-if="hasConfigPermission"
       aria-label="Modifier"
       :to="{ name: 'param-materiel' }"
-      class="btn btn-sm btn-outline-primary flex-shrink-0"
+      class="btn-sm btn-outline theme-primary flex-shrink-0"
     >
       <font-awesome-icon :icon="['far', 'edit']" />
     </router-link>
@@ -211,7 +211,7 @@ const ajoutEmplacement = () =>
     </div>
     <button
       aria-label="Ajouter un emplacement"
-      class="btn btn-sm btn-outline-primary"
+      class="btn-sm btn-outline theme-primary"
       @click="ajoutEmplacement"
     >
       <font-awesome-icon :icon="['fas', 'plus']" />
@@ -219,13 +219,13 @@ const ajoutEmplacement = () =>
   </div>
 
   <!-- Desktop : arbre complet avec recherche externe. -->
-  <div class="d-none d-md-block">
-    <div class="input-group mb-2">
+  <div class="d-none md:d-block">
+    <div class="input-group mb-3">
       <router-link
         v-if="hasConfigPermission"
         aria-label="Modifier"
         :to="{ name: 'param-materiel' }"
-        class="btn btn-sm btn-outline-primary"
+        class="btn-sm btn-outline theme-primary"
       >
         <font-awesome-icon :icon="['far', 'edit']" />
       </router-link>
@@ -263,7 +263,7 @@ const ajoutEmplacement = () =>
             class="nav-link list-group-item list-group-item-action pt-1 pb-1"
             href="#"
             role="link"
-            :class="{ 'bg-primary-subtle': isExactActive }"
+            :class="{ 'bg-subtle-primary': isExactActive }"
             @click="navigate"
           >
             <font-awesome-icon
@@ -281,7 +281,7 @@ const ajoutEmplacement = () =>
         </router-link>
       </ul>
     </base-card>
-    <button class="btn btn-sm btn-outline-primary w-100 mb-2" @click="ajoutEmplacement">
+    <button class="btn-sm btn-outline theme-primary w-100 mb-3" @click="ajoutEmplacement">
       Ajouter
     </button>
   </div>

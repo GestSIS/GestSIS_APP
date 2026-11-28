@@ -226,13 +226,13 @@ const fieldsSapeurs = [
 
 <template>
   <div class="row">
-    <div class="col-md-4">
+    <div class="md:col-4">
       <base-card title="Données">
         <template #header>
           <div>
             <button
               type="button"
-              class="btn btn-outline-primary me-1"
+              class="btn-outline theme-primary me-1"
               :disabled="isSubmitting || user.id === authStore.user?.id"
               :title="
                 user.id === authStore.user?.id
@@ -243,103 +243,42 @@ const fieldsSapeurs = [
             >
               <font-awesome-icon :icon="['fas', 'user-secret']" />
             </button>
-            <button class="btn btn-primary" @click="editUser(user)">Modifier</button>
+            <button class="btn-solid theme-primary" @click="editUser(user)">Modifier</button>
           </div>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="id">id</label>
-            <input
-              id="id"
-              v-model="user.id"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="id"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="name">name</label>
-            <input
-              id="name"
-              v-model="user.name"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="name"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="email">Email</label>
-            <input
-              id="email"
-              v-model="user.email"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="email"
-            />
-          </div>
-          <div class="mb-3">
-            <input
-              id="admin"
-              v-model="user.admin"
-              name="user-admin"
-              type="checkbox"
-              disabled
-              class="form-check-input"
-            />
-            <label for="admin" class="ms-1">Admin</label>
-          </div>
-          <div class="mb-3">
-            <label for="pending_deactivation_at">pending_deactivation_at</label>
-            <input
-              id="pending_deactivation_at"
-              :value="formatDate(user.pending_deactivation_at)"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="pending_deactivation_at"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="disabled_at">disabled_at</label>
-            <input
-              id="disabled_at"
-              :value="formatDate(user.disabled_at)"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="disabled_at"
-            />
-          </div>
-          <div class="mb-3">
+          <base-input v-model="user.id" label="id" disabled />
+          <base-input v-model="user.name" label="name" disabled />
+          <base-input v-model="user.email" label="email" disabled />
+          <base-checkbox v-model="user.admin" label="admin" disabled />
+          <base-input
+            :model-value="formatDate(user.pending_deactivation_at)"
+            label="pending_deactivation_at"
+            disabled
+          />
+          <base-input :model-value="formatDate(user.disabled_at)" label="disabled_at" disabled />
+          <div class="mb-5">
             <label>2FA</label>
             <div>
-              <span v-if="user.two_factor_enabled" class="badge bg-success">Activé</span>
-              <span v-else class="badge bg-secondary">Désactivé</span>
-              <span v-if="twoFactorExemptionActive" class="badge bg-info ms-1">
+              <span v-if="user.two_factor_enabled" class="badge theme-success">Activé</span>
+              <span v-else class="badge theme-secondary">Désactivé</span>
+              <span v-if="twoFactorExemptionActive" class="badge theme-info ms-1">
                 Exempté<template v-if="user.two_factor_exempt_until">
                   jusqu'au {{ formatDate(user.two_factor_exempt_until) }}</template
                 >
               </span>
-              <span v-else-if="user.two_factor_exempt" class="badge bg-warning text-dark ms-1">
+              <span v-else-if="user.two_factor_exempt" class="badge theme-warning ms-1">
                 Exemption expirée le {{ formatDate(user.two_factor_exempt_until) }}
               </span>
             </div>
-            <p v-if="user.two_factor_exempt_reason" class="text-body-secondary small mb-1 mt-1">
+            <p v-if="user.two_factor_exempt_reason" class="fg-secondary small mb-1 mt-1">
               {{ user.two_factor_exempt_reason }}
             </p>
             <template v-if="twoFactorExemptStep === 'status'">
               <button
                 v-if="!twoFactorExemptionActive"
                 type="button"
-                class="btn btn-sm btn-outline-secondary mt-1 me-1"
+                class="btn-sm btn-outline theme-secondary mt-1 me-1"
                 @click="twoFactorExemptStep = 'grant'"
               >
                 {{ user.two_factor_exempt ? "Renouveler l'exemption" : "Exempter du 2FA" }}
@@ -348,69 +287,51 @@ const fieldsSapeurs = [
                 v-if="user.two_factor_exempt"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-sm btn-outline-danger mt-1"
+                class="btn-sm btn-outline theme-danger mt-1"
                 @click="revokeTwoFactorExemption"
               >
                 Révoquer l'exemption
               </button>
             </template>
             <template v-else>
-              <div class="mb-2 mt-2">
-                <label for="exempt-reason">Raison (obligatoire)</label>
-                <input
-                  id="exempt-reason"
-                  v-model="twoFactorExemptReason"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['reason'] }"
-                />
-                <div v-if="errors['reason']" class="invalid-feedback">
-                  {{ errors["reason"][0] }}
-                </div>
-              </div>
-              <div class="mb-2">
-                <label for="exempt-until">Jusqu'au (optionnel)</label>
-                <input
-                  id="exempt-until"
-                  v-model="twoFactorExemptUntil"
-                  type="date"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['until'] }"
-                />
-                <div v-if="errors['until']" class="invalid-feedback">
-                  {{ errors["until"][0] }}
-                </div>
-              </div>
+              <base-input
+                v-model="twoFactorExemptReason"
+                label="Raison (obligatoire)"
+                required
+                :error="errors['reason']?.[0]"
+              />
+              <base-input
+                v-model="twoFactorExemptUntil"
+                label="Jusqu'au (optionnel)"
+                type="date"
+                :error="errors['until']?.[0]"
+              />
               <button
                 type="button"
-                class="btn btn-sm btn-primary me-1"
+                class="btn-sm btn-solid theme-primary me-1"
                 :disabled="isSubmitting || !twoFactorExemptReason"
                 @click="grantTwoFactorExemption"
               >
                 Confirmer
               </button>
-              <button
-                type="button"
-                class="btn btn-sm btn-link"
-                @click="twoFactorExemptStep = 'status'"
-              >
+              <button type="button" class="btn-sm btn-link" @click="twoFactorExemptStep = 'status'">
                 Annuler
               </button>
             </template>
           </div>
-          <div class="mb-3">
+          <div>
             <base-select
               v-model="sessionMaxDays"
               :options="sessionMaxDaysOptions"
               label="Durée maximale des sessions"
             />
-            <p class="text-body-secondary small mb-1 mt-1">
+            <p class="fg-secondary small mb-1 mt-1">
               Au-delà, l'utilisateur doit se reconnecter (2FA compris), même s'il utilise
               l'application tous les jours.
             </p>
             <button
               type="button"
-              class="btn btn-sm btn-outline-danger mt-1"
+              class="btn-sm btn-outline theme-danger mt-1"
               :disabled="isSubmitting"
               @click="revokeAllSessions"
             >
@@ -420,10 +341,10 @@ const fieldsSapeurs = [
         </template>
       </base-card>
     </div>
-    <div class="col-md-4">
+    <div class="md:col-4">
       <base-card title="Roles">
         <template #header>
-          <button class="btn btn-primary" @click="ajouterRole">Ajouter</button>
+          <button class="btn-solid theme-primary" @click="ajouterRole">Ajouter</button>
         </template>
         <template #body-table>
           <base-table
@@ -437,10 +358,10 @@ const fieldsSapeurs = [
             <template #organisation="{ rowData }">
               <router-link
                 :to="{ name: 'admin-organisation-detail', params: { id: rowData.organisation_id } }"
-                class="badge bg-primary text-decoration-none me-1"
+                class="chip theme-primary"
               >
                 {{ rowData.organisation }}
-                <font-awesome-icon :icon="['fas', 'up-right-from-square']" class="ms-1" />
+                <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
               </router-link>
             </template>
             <template #actions="{ rowData }">
@@ -448,7 +369,7 @@ const fieldsSapeurs = [
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="supprimerRole(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -463,7 +384,7 @@ const fieldsSapeurs = [
         </template>
       </base-card>
     </div>
-    <div class="col-md-4">
+    <div class="md:col-4">
       <base-card title="Sapeurs">
         <template #body-table>
           <base-table
@@ -477,10 +398,10 @@ const fieldsSapeurs = [
             <template #organisation="{ rowData }">
               <router-link
                 :to="{ name: 'admin-organisation-detail', params: { id: rowData.organisation_id } }"
-                class="badge bg-primary text-decoration-none me-1"
+                class="chip theme-primary"
               >
                 {{ rowData.organisation }}
-                <font-awesome-icon :icon="['fas', 'up-right-from-square']" class="ms-1" />
+                <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
               </router-link>
             </template>
             <template #actions="{ rowData }">
@@ -488,7 +409,7 @@ const fieldsSapeurs = [
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="supprimerSapeur(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

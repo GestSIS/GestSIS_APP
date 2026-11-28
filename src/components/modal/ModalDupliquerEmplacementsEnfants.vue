@@ -38,11 +38,11 @@ const dupliquer = async () => {
 
 <template>
   <form @submit.prevent="dupliquer">
-    <div class="modal-header">
-      <h5 class="modal-title">Dupliquer les emplacements enfants</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Dupliquer les emplacements enfants</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>
         Les sous-emplacements actifs de <strong>{{ data.designation }}</strong> seront copiés dans
         l'emplacement choisi, avec toute leur hiérarchie. Le matériel rangé et les véhicules ne sont
@@ -56,9 +56,9 @@ const dupliquer = async () => {
         required
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="!cibleId || isSubmitting">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="!cibleId || isSubmitting">
         Dupliquer
       </button>
     </div>

@@ -62,7 +62,7 @@ const removeAbsence = async (id) => {
 
 const onRowClass = (dataItem, isSelected) => {
   if (dataItem.statut == 0) {
-    return "text-danger";
+    return "fg-danger";
   }
   if (isSelected) {
     return "";
@@ -73,7 +73,7 @@ const onRowClass = (dataItem, isSelected) => {
     1: "", //'A saisir',
     2: "", //'Saisie',
     3: "", //'Validé',
-    4: "table-success", //'Imputée'
+    4: "theme-success", //'Imputée'
   };
   return statutsClass[dataItem.statut];
 };
@@ -94,17 +94,17 @@ const fields = [
 <template>
   <stateful-filter id="absences" v-slot="{ filteredData }" :data="computedData">
     <div class="row">
-      <div class="col-md-3">
-        <base-card title="Actions" body-class="d-grid gap-2">
+      <div class="md:col-3">
+        <base-card title="Actions" body-class="d-grid gap-3">
           <template #body>
-            <button v-if="hasEditPermission" class="btn btn-outline-primary" @click="addAbsence">
+            <button v-if="hasEditPermission" class="btn-outline theme-primary" @click="addAbsence">
               Ajouter une absence
             </button>
           </template>
         </base-card>
       </div>
-      <!-- <div class="col-md-6">
-        <div class="card mb-2">
+      <!-- <div class="md:col-6">
+        <div class="card mb-3">
           <div class="card-header d-flex justify-content-between">
             <h5>Filtres</h5>
           </div>
@@ -118,7 +118,7 @@ const fields = [
       </div> -->
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-card>
           <template #body-table>
             <base-table
@@ -134,7 +134,7 @@ const fields = [
                 <button
                   v-if="hasEditPermission"
                   title="modifier"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   @click="modifierAbsence(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'edit']" />
@@ -143,7 +143,7 @@ const fields = [
                   :disabled="isSubmitting"
                   v-if="hasEditPermission"
                   title="supprimer"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   @click="removeAbsence(rowData.id)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />

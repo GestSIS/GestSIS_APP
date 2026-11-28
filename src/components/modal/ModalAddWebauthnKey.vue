@@ -74,16 +74,16 @@ const finish = () => {
 
 <template>
   <form v-if="step === 'form'" @submit.prevent="register">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter une clé de sécurité</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter une clé de sécurité</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         Donnez un nom à cette clé, puis suivez les instructions de votre navigateur (clé USB, Touch
         ID, Windows Hello, …).
       </p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="webauthn-key-name">Nom de la clé</label>
         <input
           id="webauthn-key-name"
@@ -96,7 +96,7 @@ const finish = () => {
         />
       </div>
       <template v-if="data?.requiresStepUp">
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="webauthn-key-password">Mot de passe</label>
           <input
             id="webauthn-key-password"
@@ -108,7 +108,7 @@ const finish = () => {
             :class="{ 'is-invalid': error }"
           />
         </div>
-        <div v-if="data?.totpActive" class="mb-3">
+        <div v-if="data?.totpActive" class="mb-5">
           <label for="webauthn-key-code">Code de votre application d'authentification</label>
           <input
             id="webauthn-key-code"
@@ -125,29 +125,29 @@ const finish = () => {
       </template>
       <div v-if="error" class="invalid-feedback d-block">{{ error }}</div>
     </div>
-    <div class="modal-footer">
+    <div class="dialog-footer">
       <button
         v-if="data?.chooserData"
         type="button"
-        class="btn btn-link me-auto"
+        class="btn-link me-auto"
         @click="
           showModal({ component: 'ModalChooseTwoFactorMethod', data: data.chooserData, callback })
         "
       >
         Autre méthode
       </button>
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button type="submit" class="btn btn-primary" :disabled="!name || busy">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="!name || busy">
         {{ busy ? "En attente du navigateur…" : "Continuer" }}
       </button>
     </div>
   </form>
 
   <div v-else-if="step === 'recovery-codes'">
-    <div class="modal-header">
-      <h5 class="modal-title">Codes de secours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Codes de secours</h5>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <p>
         Comme c'est votre premier moyen de double authentification, notez ces codes de secours dans
         un endroit sûr : ils ne seront plus jamais affichés, et chacun n'est utilisable qu'une seule
@@ -157,8 +157,10 @@ const finish = () => {
         <li v-for="recoveryCode in recoveryCodes" :key="recoveryCode">{{ recoveryCode }}</li>
       </ul>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-primary" @click="finish">J'ai noté mes codes</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-primary" @click="finish">
+        J'ai noté mes codes
+      </button>
     </div>
   </div>
 </template>

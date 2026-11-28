@@ -100,7 +100,7 @@ const removeIndemnite = async (indemnite) => {
 <template>
   <base-card title="Imputation exercice &amp; séance">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutIndemnite">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutIndemnite">
         Ajouter une indemnite
       </button>
     </template>
@@ -118,7 +118,7 @@ const removeIndemnite = async (indemnite) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateIndemnite(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -127,7 +127,7 @@ const removeIndemnite = async (indemnite) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="removeIndemnite(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

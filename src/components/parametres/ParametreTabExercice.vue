@@ -9,35 +9,23 @@ const excuseParamStore = useExcuseParamStore();
 const loadExcuses = excuseTypeStore.fetchExcuseTypes();
 const loadCategories = exerciceCategorieStore.fetchExerciceCategories();
 await excuseParamStore.fetchParams();
+
+const links = [
+  { texte: "Catégories", to: { name: "param-exercice-categorie" } },
+  { texte: "Excuses", to: { name: "param-exercice-excuse" } },
+];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres exercices">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-exercice-categorie' }"
-            >
-              Catégories
-            </router-link>
-            <router-link
-              class="nav-link"
-              active-class="active"
-              role="tab"
-              :to="{ name: 'param-exercice-excuse' }"
-            >
-              Excuses
-            </router-link>
-          </nav>
+          <base-navigation-list :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <router-view />
     </div>
   </div>

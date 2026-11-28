@@ -27,12 +27,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} la liste</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} la liste</h5>
       <button type="button" class="btn-close" aria-label="Fermer" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label>Communes</label>
         <table class="table table-sm">
           <tbody v-for="(commune, index) in form" :key="index">
@@ -49,7 +49,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-sm btn-outline-danger"
+                  class="btn-sm btn-outline theme-danger"
                   @click="supprimerCommune(commune)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -63,7 +63,7 @@ const save = async () => {
                 <button
                   aria-label="Ajouter une commune"
                   type="button"
-                  class="btn btn-sm btn-outline-primary"
+                  class="btn-sm btn-outline theme-primary"
                   @click="ajoutCommune"
                 >
                   <font-awesome-icon :icon="['fas', 'plus']" />
@@ -74,11 +74,11 @@ const save = async () => {
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button autofocus type="button" class="btn btn-secondary" @click="closeModal(false)">
+    <div class="dialog-footer">
+      <button autofocus type="button" class="btn-solid theme-secondary" @click="closeModal(false)">
         Annuler
       </button>
-      <button type="submit" class="btn btn-primary">
+      <button type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

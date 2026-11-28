@@ -26,15 +26,15 @@ const computedData = computed(() => {
 <template>
   <base-card title="Écarts à traiter">
     <template #body>
-      <p v-if="computedData.total === 0" class="text-body-secondary mb-0">Aucun écart à traiter.</p>
+      <p v-if="computedData.total === 0" class="fg-secondary mb-0">Aucun écart à traiter.</p>
       <template v-else>
-        <div class="fw-bold fs-5">
+        <div class="fw-bold fs-lg">
           {{ computedData.total }} écart{{ computedData.total > 1 ? "s" : "" }} dans
           {{ computedData.inventaires.length }} inventaire{{
             computedData.inventaires.length > 1 ? "s" : ""
           }}
         </div>
-        <ul class="list-unstyled mb-0 mt-2">
+        <ul class="list-unstyled mb-0 mt-3">
           <li
             v-for="inventaire in computedData.inventaires"
             :key="inventaire.id"
@@ -42,16 +42,16 @@ const computedData = computed(() => {
           >
             <router-link
               :to="{ name: 'materiel-inventaire-ecarts', params: { id: inventaire.id } }"
-              class="btn btn-sm w-100 d-flex align-items-center gap-2 text-start border-0 py-2"
+              class="btn btn-sm w-100 d-flex align-items-center gap-3 text-start border-0 py-3"
               :title="`Traiter les écarts de ${inventaire.designation}`"
             >
               <span class="flex-grow-1">
                 <chemin-emplacement :etapes="inventaire.etapes" :depliable="false" class="small" />
-                <span class="d-block small text-body-secondary">
+                <span class="d-block small fg-secondary">
                   {{ inventaire.designation }} · {{ formatDate(inventaire.date) }}
                 </span>
               </span>
-              <span class="badge rounded-pill text-bg-danger">
+              <span class="badge rounded-pill theme-danger">
                 {{ inventaire.ecarts_a_traiter_count }}
               </span>
             </router-link>

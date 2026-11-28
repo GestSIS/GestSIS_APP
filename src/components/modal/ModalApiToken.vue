@@ -76,16 +76,18 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un jeton d'API</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un jeton d'API</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div v-if="token" class="modal-body">
-      <div class="alert alert-info">
-        <p>
-          Voici votre jeton d'API, il ne vous sera plus jamais affiché. Veuillez le copier et le
-          conserver précieusement.
-        </p>
+    <div v-if="token" class="dialog-body">
+      <div class="alert theme-info">
+        <div class="flex-grow-1">
+          <p>
+            Voici votre jeton d'API, il ne vous sera plus jamais affiché. Veuillez le copier et le
+            conserver précieusement.
+          </p>
+        </div>
       </div>
 
       <label for="copy-to-clipboard" class="form-label">Access Token</label>
@@ -102,7 +104,7 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         <button
           aria-label="Copier le jeton"
           id="copy-to-clipboard"
-          class="btn btn-outline-secondary"
+          class="btn-outline theme-secondary"
           type="button"
           @click="copyToClipboard(token)"
         >
@@ -110,8 +112,8 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         </button>
       </div>
     </div>
-    <div v-if="!token" class="modal-body">
-      <div class="mb-3">
+    <div v-if="!token" class="dialog-body">
+      <div class="mb-5">
         <label for="nom">Nom</label>
         <input
           id="nom"
@@ -122,7 +124,7 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
           :class="{ 'is-invalid': errors['name'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="description">Description</label>
         <input
           id="description"
@@ -133,7 +135,7 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
           :class="{ 'is-invalid': errors['description'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="description">Validité</label>
         <div class="input-group">
           <input
@@ -148,42 +150,42 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
           <span class="input-group-text">jours</span>
         </div>
       </div>
-      <div v-if="!hasSingleSis" class="mb-3">
+      <div v-if="!hasSingleSis" class="mb-5">
         <label for="designation">Sis</label>
-        <div v-for="sis in sisListe" :key="sis.id" class="form-check">
+        <div v-for="sis in sisListe" :key="sis.id" class="form-field">
           <input
             :id="'s' + sis.id"
             v-model="form.organisation_ids"
             type="checkbox"
-            class="form-check-input"
+            class="check"
             :value="sis.id"
           />
-          <label class="form-check-label" :for="'s' + sis.id">{{ sis.nom }}</label>
+          <label :for="'s' + sis.id">{{ sis.nom }}</label>
         </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['organisation_ids'] }">
           {{ errors["organisation_ids"] }}
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="designation">Permissions</label>
-        <div v-for="permission in permissions" :key="permission.id" class="form-check">
+        <div v-for="permission in permissions" :key="permission.id" class="form-field">
           <input
             :id="'r' + permission.id"
             v-model="form.permission_ids"
             type="checkbox"
-            class="form-check-input"
+            class="check"
             :value="permission.id"
           />
-          <label class="form-check-label" :for="'r' + permission.id">{{ permission.nom }}</label>
+          <label :for="'r' + permission.id">{{ permission.nom }}</label>
         </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['permission_ids'] }">
           {{ errors["permission_ids"] }}
         </div>
       </div>
-      <p class="text-body-secondary small mb-2">
+      <p class="fg-secondary small mb-3">
         Confirmez votre identité pour créer ce jeton : il donne un accès durable à votre compte.
       </p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="api-token-password">Mot de passe</label>
         <input
           id="api-token-password"
@@ -194,7 +196,7 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
           class="form-control form-control-sm"
         />
       </div>
-      <div v-if="totpActive" class="mb-3">
+      <div v-if="totpActive" class="mb-5">
         <label for="api-token-code">Code de votre application d'authentification</label>
         <input
           id="api-token-code"
@@ -208,9 +210,9 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

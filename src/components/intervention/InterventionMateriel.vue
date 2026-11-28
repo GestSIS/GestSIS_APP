@@ -69,10 +69,15 @@ const fields = [
 </script>
 
 <template>
-  <div class="col-xs-12 col-lg-6">
+  <div class="col-12 lg:col-6">
     <base-card title="Matériel consommable et en prêt">
       <template #header>
-        <button v-if="hasEditPermission" type="button" class="btn btn-primary" @click="newMateriel">
+        <button
+          v-if="hasEditPermission"
+          type="button"
+          class="btn-solid theme-primary"
+          @click="newMateriel"
+        >
           Ajouter du matériel
         </button>
       </template>
@@ -89,7 +94,7 @@ const fields = [
               <button
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 @click="editMateriel(rowData.id)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -98,7 +103,7 @@ const fields = [
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="supprimerMateriel(rowData.id)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

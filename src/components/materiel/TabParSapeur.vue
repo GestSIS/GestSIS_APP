@@ -14,13 +14,13 @@ const { id } = defineProps({
 
 <template>
   <div class="row nested-container">
-    <div class="col-12 col-md-3 custom-scroll-column">
+    <div class="col-12 md:col-3 custom-scroll-column">
       <suspense>
         <navigation-par-sapeur :id="id" />
         <template #fallback>Chargement...</template>
       </suspense>
     </div>
-    <div class="col-12 col-md-9 custom-scroll-column">
+    <div class="col-12 md:col-9 custom-scroll-column">
       <suspense v-if="parseInt(id) > 0">
         <liste-article-pour-sapeur :id="id" />
         <template #fallback>Chargement...</template>
@@ -33,9 +33,7 @@ const { id } = defineProps({
 </template>
 
 <style lang="scss" scoped>
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/mixins/breakpoints";
+@use "bootstrap/scss/layout/breakpoints" as *;
 
 // Desktop : comme PageSapeurs, la navigation et la liste d'articles
 // défilent chacune dans leur colonne (hauteur fournie par PageMateriel).

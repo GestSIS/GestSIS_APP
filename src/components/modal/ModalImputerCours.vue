@@ -126,11 +126,11 @@ const ecritureFields = [
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Imputer le cours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Imputer le cours</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="cancel"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <multi-step :steps="['Type de frais', 'Résultat']" :active-index="phase - 1" />
       <div v-if="phase === 1" class="row">
         <div class="col-12">
@@ -151,26 +151,26 @@ const ecritureFields = [
         </div>
       </div>
       <div v-if="phase === 2">
-        <div v-if="successMessageVisibility" class="alert alert-dismissible alert-success">
+        <div v-if="successMessageVisibility" class="alert theme-success">
+          <div class="flex-grow-1">Imputations effectuées avec <strong>succès</strong>!</div>
           <button
             aria-label="Fermer"
             type="button"
             class="btn-close"
             @click="successMessageVisibility = false"
           ></button>
-          Imputations effectuées avec <strong>succès</strong>!
         </div>
         <base-table :data="ecritures" :fields="ecritureFields" :hide-download="true" />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="cancel">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="cancel">
         {{ phase === 1 ? "Annuler" : "Fermer" }}
       </button>
       <button
         v-if="phase === 1"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="isSubmitting || activeIndemnite === null"
         @click="imputer()"
       >

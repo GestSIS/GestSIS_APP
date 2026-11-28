@@ -7,28 +7,20 @@ const absenceParamStore = useAbsenceParamStore();
 await absenceParamStore.fetchParams();
 
 const tab = ref("absence");
+
+const links = [{ texte: "Général", value: "absence" }];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres Absences">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <a
-              class="nav-link"
-              :class="{ active: tab === 'absence' }"
-              href="#"
-              role="tab"
-              @click.prevent="tab = 'absence'"
-            >
-              Général
-            </a>
-          </nav>
+          <base-navigation-list v-model="tab" :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <parametre-absence v-if="tab === 'absence'" />
     </div>
   </div>

@@ -66,7 +66,12 @@ const fields = [
 <template>
   <base-card title="Fonctions">
     <template #header>
-      <button v-if="hasEditPermission" type="button" class="btn btn-primary" @click="newFonction">
+      <button
+        v-if="hasEditPermission"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="newFonction"
+      >
         Ajouter une fonction
       </button>
     </template>
@@ -84,7 +89,7 @@ const fields = [
             v-tooltip.bottom="
               'Fonction inactive, vous devriez mettre une date de fin à cette fonction !'
             "
-            class="text-danger"
+            class="fg-danger"
             :icon="['fas', 'info-circle']"
           />
         </template>
@@ -93,7 +98,7 @@ const fields = [
             v-if="hasEditPermission"
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="editFonction(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -103,7 +108,7 @@ const fields = [
             :disabled="isSubmitting"
             v-if="hasEditPermission"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="supprimerFonction(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

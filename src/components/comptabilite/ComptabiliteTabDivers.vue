@@ -108,7 +108,7 @@ const onRowClass = (dataItem, isSelected) => {
     0: "", //'A saisir',
     1: "", //'En attente de validation',
     2: "", // 'Validé',
-    3: "table-success", //'Imputé'
+    3: "theme-success", //'Imputé'
   };
   return statutsClass[dataItem.statut];
 };
@@ -158,19 +158,19 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div v-if="hasEditPermission" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+      <div v-if="hasEditPermission" class="col-12 sm:col-6 lg:col-4 xl:col-3">
         <base-card title="Actions" body-class="d-grid gap-1">
           <template #body>
-            <button class="btn btn-outline-primary" @click="newEcriture">Nouveau</button>
+            <button class="btn-outline theme-primary" @click="newEcriture">Nouveau</button>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!selectedItem"
               @click="editEcriture(selectedItem)"
             >
               Modifier
             </button>
             <button
-              class="btn btn-outline-danger"
+              class="btn-outline theme-danger"
               :disabled="!selectedItem || isSubmitting"
               @click="deleteEcriture(selectedItem?.id)"
             >
@@ -179,13 +179,13 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-md-8 col-xl-9">
+      <div class="col-12 md:col-8 xl:col-9">
         <base-card title="Filtres">
           <template #body>
             <form>
               <div class="row">
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   display-key="nom_prenom"
                   base-option="&lt;Sapeur&gt;"
                   :options="filteredSapeurs"
@@ -193,28 +193,30 @@ const fields = [
                   @update:model-value="(value) => setFilter('sapeur_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Type&gt;"
                   :options="ecritureTypeOptions"
                   :model-value="filters.type"
                   @update:model-value="(value) => setFilter('type', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Compte&gt;"
                   :options="filteredComptes"
                   :model-value="filters.compte_id"
                   @update:model-value="(value) => setFilter('compte_id', value)"
                 />
                 <base-select
-                  class="col-md-4 mb-1"
+                  class="md:col-4 mb-1"
                   base-option="&lt;Catégorie comptable&gt;"
                   :options="filteredCategories"
                   :model-value="filters.ecriture_categorie_id"
                   @update:model-value="(value) => setFilter('ecriture_categorie_id', value)"
                 />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div v-if="canReset" class="md:col-4">
+                  <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
             </form>
@@ -238,7 +240,7 @@ const fields = [
                   v-if="hasEditPermission"
                   aria-label="Modifier"
                   type="button"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   @click="editEcriture(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'edit']" />
@@ -248,7 +250,7 @@ const fields = [
                   :disabled="isSubmitting"
                   v-if="hasEditPermission"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   @click="deleteEcriture(rowData?.id)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />

@@ -207,7 +207,7 @@ const downloadIcs = (filteredExercices) => {
 };
 const onRowClass = (dataItem, isSelected) => {
   if (dataItem.statut == EXERCICE_STATUT.ANNULE) {
-    return "table-danger";
+    return "theme-danger";
   }
   if (isSelected) {
     return "";
@@ -217,8 +217,8 @@ const onRowClass = (dataItem, isSelected) => {
     [EXERCICE_STATUT.ANNULE]: "", //'Annulé',
     [EXERCICE_STATUT.A_SAISIR]: "", //'A saisir',
     [EXERCICE_STATUT.A_VALIDER]: "", //'Saisie',
-    [EXERCICE_STATUT.VALIDE]: "table-info", //'Validé',
-    [EXERCICE_STATUT.IMPUTE]: "table-success", //'Imputée'
+    [EXERCICE_STATUT.VALIDE]: "theme-info", //'Validé',
+    [EXERCICE_STATUT.IMPUTE]: "theme-success", //'Imputée'
   };
   return statutsClass[dataItem.statut];
 };
@@ -259,15 +259,15 @@ const fields = [
     :data="computedData"
   >
     <div class="row">
-      <div class="col-md-3">
-        <base-card title="Actions" body-class="d-grid gap-2">
+      <div class="md:col-3">
+        <base-card title="Actions" body-class="d-grid gap-3">
           <template #body>
             <router-link
               v-slot="{ navigate }"
               custom
               :to="{ name: 'exercice-details', params: { id: 'new' } }"
             >
-              <button v-if="hasEditPermission" class="btn btn-outline-primary" @click="navigate">
+              <button v-if="hasEditPermission" class="btn-outline theme-primary" @click="navigate">
                 Ajouter un exercice
               </button>
             </router-link>
@@ -276,21 +276,21 @@ const fields = [
               custom
               :to="'/exercices/' + selectedId + '/presence'"
             >
-              <button :disabled="!selectedId" class="btn btn-outline-primary" @click="navigate">
+              <button :disabled="!selectedId" class="btn-outline theme-primary" @click="navigate">
                 {{ hasEditPermission ? "Modifier" : "Aperçu" }}
               </button>
             </router-link>
             <button
               v-if="hasEditPermission"
               :disabled="!selectedId"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="duplicate(selectedId)"
             >
               Dupliquer
             </button>
             <button
               v-if="hasEditPermission"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="importExerciceComptable"
             >
               Importer depuis année précédente
@@ -299,7 +299,7 @@ const fields = [
               <div class="col-6">
                 <button
                   :disabled="!selectedId"
-                  class="btn btn-outline-primary col-12"
+                  class="btn-outline theme-primary col-12"
                   @click="sms({ id: selectedId })"
                 >
                   SMS
@@ -308,7 +308,7 @@ const fields = [
               <div class="col-6">
                 <button
                   :disabled="isSubmitting || !selectedId"
-                  class="btn btn-outline-primary col-12"
+                  class="btn-outline theme-primary col-12"
                   @click="email({ id: selectedId })"
                 >
                   Email
@@ -318,11 +318,11 @@ const fields = [
           </template>
         </base-card>
       </div>
-      <div class="col-md-3">
-        <base-card title="Export" body-class="d-grid gap-2">
+      <div class="md:col-3">
+        <base-card title="Export" body-class="d-grid gap-3">
           <template #body>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="isSubmitting || !exercices.length"
               @click="convoquer"
             >
@@ -330,51 +330,53 @@ const fields = [
             </button>
             <button
               :disabled="!selectedId"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="listePresences({ id: selectedId })"
             >
               Liste de présences
             </button>
             <button
               :disabled="!selectedId"
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               @click="listeAppel({ id: selectedId })"
             >
               Liste d'appel
             </button>
-            <button class="btn btn-outline-primary" @click="downloadIcs(filteredData)">
+            <button class="btn-outline theme-primary" @click="downloadIcs(filteredData)">
               Fichier <em>Icalc</em>
             </button>
           </template>
         </base-card>
       </div>
-      <div class="col-md-6">
+      <div class="md:col-6">
         <base-card title="Filtres">
           <template #body>
             <div class="row">
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 :options="filteredLocalites"
                 base-option="<Localité>"
                 :model-value="filters.localite_id"
                 @update:model-value="(value) => setFilter('localite_id', value)"
               />
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 :options="filteredExercicesCategories"
                 base-option="<Catégorie>"
                 :model-value="filters.exercice_categorie_id"
                 @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
               />
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 base-option="<Statut>"
                 :options="exerciceStatutOptions"
                 :model-value="filters.statut"
                 @update:model-value="(value) => setFilter('statut', value)"
               />
-              <div v-if="canReset" class="col-md-4 mt-1">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+              <div v-if="canReset" class="md:col-4 mt-1">
+                <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                  Réinitialiser
+                </button>
               </div>
             </div>
           </template>
@@ -382,7 +384,7 @@ const fields = [
       </div>
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-card>
           <template #body-table>
             <base-table
@@ -406,7 +408,7 @@ const fields = [
               <template #actions="{ rowData }">
                 <button
                   title="SMS"
-                  class="btn btn-outline-primary border-0"
+                  class="btn-sm btn-outline theme-primary border-0"
                   @click="sms({ id: rowData.id })"
                 >
                   <font-awesome-icon :icon="['fas', 'comment-sms']" />
@@ -419,7 +421,7 @@ const fields = [
                 >
                   <button
                     title="modifier"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-sm btn-outline theme-primary border-0"
                     @click="navigate"
                   >
                     <font-awesome-icon :icon="['far', 'edit']" />
@@ -429,7 +431,7 @@ const fields = [
                   v-if="hasValidationPermission && rowData.statut == EXERCICE_STATUT.A_VALIDER"
                   :disabled="isSubmitting"
                   title="valider"
-                  class="btn btn-outline-success border-0"
+                  class="btn-sm btn-outline theme-success border-0"
                   @click="validerExercice(rowData.id)"
                 >
                   <font-awesome-icon :icon="['fas', 'check']" />
@@ -438,7 +440,7 @@ const fields = [
                   :disabled="isSubmitting"
                   v-if="hasValidationPermission && rowData.statut == EXERCICE_STATUT.VALIDE"
                   title="Annuler la validation"
-                  class="btn btn-outline-warning border-0"
+                  class="btn-sm btn-outline theme-warning border-0"
                   @click="devaliderExercice(rowData.id)"
                 >
                   <font-awesome-icon :icon="['fas', 'rotate-left']" />
@@ -451,7 +453,7 @@ const fields = [
                   "
                   :disabled="isSubmitting"
                   title="annuler"
-                  class="btn btn-outline-warning border-0"
+                  class="btn-sm btn-outline theme-warning border-0"
                   @click="annulerExercice(rowData.id)"
                 >
                   <font-awesome-icon :icon="['fas', 'ban']" />
@@ -460,7 +462,7 @@ const fields = [
                   v-if="hasValidationPermission && rowData.statut == EXERCICE_STATUT.ANNULE"
                   :disabled="isSubmitting"
                   title="réactiver"
-                  class="btn btn-outline-success border-0"
+                  class="btn-sm btn-outline theme-success border-0"
                   @click="reactiverExercice(rowData.id)"
                 >
                   <font-awesome-icon :icon="['fas', 'check']" />
@@ -469,7 +471,7 @@ const fields = [
                   :disabled="isSubmitting"
                   v-if="hasValidationPermission && rowData.statut <= EXERCICE_STATUT.VALIDE"
                   title="supprimer"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   @click="removeExercice(rowData.id)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />

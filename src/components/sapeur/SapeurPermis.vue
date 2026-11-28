@@ -152,7 +152,7 @@ const isInvalid = (key) => {
     <template #header>
       <button
         v-if="hasEditPermission"
-        class="btn btn-primary flex-shrink-1"
+        class="btn-solid theme-primary flex-shrink-1"
         @click.prevent="savePermis"
       >
         Enregistrer
@@ -164,12 +164,12 @@ const isInvalid = (key) => {
           <tr
             v-for="permis in permisData"
             :key="permis.permis_type_id"
-            :class="{ 'table-primary': permis.date }"
+            :class="{ 'theme-primary': permis.date }"
           >
             <td class="text-end col-1">
               <font-awesome-icon
                 v-if="permis.type.toLowerCase().includes('118')"
-                class="text-danger"
+                class="fg-danger"
                 style="font-size: 1.7em"
                 :icon="['fab', 'gripfire']"
               />
@@ -198,7 +198,7 @@ const isInvalid = (key) => {
                   v-if="(permis.date || '') !== '' && hasEditPermission"
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-outline theme-danger border-0"
                   @click="supprimerPermis(permis)"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />

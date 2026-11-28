@@ -83,14 +83,14 @@ const save = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ form.id ? "Modifier" : "Ajouter" }} une indemnité pour intervention
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="designation">Désignation</label>
         <input
           id="designation"
@@ -100,7 +100,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['designation'] }"
         />
       </div>
-      <div class="row mb-3">
+      <div class="row mb-5">
         <div :class="imputationType != 'taux' ? 'col-9' : 'col-12'">
           <label for="tarif">Tarif</label>
           <input
@@ -120,18 +120,13 @@ const save = async () => {
             class="ms-1"
             :icon="['far', 'question-circle']"
           />
-          <div class="form-check text-center col-6">
-            <input
-              id="pro-rata"
-              v-model="form.tarif_pro_rata"
-              type="checkbox"
-              class="form-check-input"
-            />
-            <label class="form-check-label" for="pro-rata"></label>
+          <div class="form-field text-center col-6">
+            <input id="pro-rata" v-model="form.tarif_pro_rata" type="checkbox" class="check" />
+            <label for="pro-rata"></label>
           </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label class="form-label d-block">Type d'imputation</label>
         <base-radio
           v-model="imputationType"
@@ -143,7 +138,7 @@ const save = async () => {
       </div>
       <div class="container-fluid">
         <div v-if="imputationType != 'taux'" class="row">
-          <div class="mb-3 col-3">
+          <div class="mb-5 col-3">
             <label for="tarif_min">Tarif min</label>
             <input
               id="tarif_min"
@@ -153,7 +148,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['tarif_min'] }"
             />
           </div>
-          <div class="mb-3 col-2">
+          <div class="mb-5 col-2">
             <label for="tarif_min_pour">Pour</label>
             <input
               id="tarif_min_pour"
@@ -163,7 +158,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['tarif_min_pour'] }"
             />
           </div>
-          <div class="mb-3 col-4">
+          <div class="mb-5 col-4">
             <base-select
               v-model="form.type_unite_id"
               :class="{ 'is-invalid': errors['type_unite_id'] }"
@@ -172,7 +167,7 @@ const save = async () => {
               :options="unites"
             />
           </div>
-          <div class="mb-3 col-3">
+          <div class="mb-5 col-3">
             <label for="min-pro-rata">Pro-rata</label>
             <font-awesome-icon
               v-tooltip.bottom="
@@ -181,17 +176,17 @@ const save = async () => {
               class="ms-1"
               :icon="['far', 'question-circle']"
             />
-            <div class="form-check text-center col-6">
+            <div class="form-field text-center col-6">
               <input
                 id="min-pro-rata"
                 v-model="form.tarif_min_pro_rata"
                 type="checkbox"
-                class="form-check-input"
+                class="check"
               />
-              <label class="form-check-label" for="min-pro-rata"></label>
+              <label for="min-pro-rata"></label>
             </div>
           </div>
-          <div class="mb-3 col-12">
+          <div class="mb-5 col-12">
             <base-select
               v-model="form.phase_id"
               :class="{ 'is-invalid': errors['phase_id'] }"
@@ -204,7 +199,7 @@ const save = async () => {
           </div>
         </div>
         <div v-if="imputationType == 'taux'" class="row">
-          <div class="mb-3 col-6">
+          <div class="mb-5 col-6">
             <label for="taux_nuit">Taux nuit</label>
             <input
               id="taux_nuit"
@@ -214,7 +209,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['taux_nuit'] }"
             />
           </div>
-          <div class="mb-3 col-6">
+          <div class="mb-5 col-6">
             <label for="taux_weekend">Taux weekend</label>
             <input
               id="taux_weekend"
@@ -224,7 +219,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['taux_weekend'] }"
             />
           </div>
-          <div class="mb-3 col-6">
+          <div class="mb-5 col-6">
             <label for="debut">Début nuit</label>
             <input
               id="debut"
@@ -234,7 +229,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['debut'] }"
             />
           </div>
-          <div class="mb-3 col-6">
+          <div class="mb-5 col-6">
             <label for="fin">Fin nuit</label>
             <input
               id="fin"
@@ -246,7 +241,7 @@ const save = async () => {
           </div>
         </div>
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <base-select
           v-model="form.compte_id"
           :class="{ 'is-invalid': errors['compte_id'] }"
@@ -254,7 +249,7 @@ const save = async () => {
           :options="comptes"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <base-select
           v-model="form.ecriture_categorie_id"
           :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
@@ -264,7 +259,7 @@ const save = async () => {
       </div>
       <base-select
         v-model="form.type"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['type'] }"
         label="Type comptable"
         :options="[
@@ -273,9 +268,14 @@ const save = async () => {
         ]"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="save()"
+      >
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

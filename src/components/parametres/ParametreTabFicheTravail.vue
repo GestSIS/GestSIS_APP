@@ -23,28 +23,20 @@ await Promise.all([
   loadTravailTypes,
 ]);
 const tab = ref("type");
+
+const links = [{ texte: "Travaux types", value: "type" }];
 </script>
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-3">
+    <div class="sm:col-12 xl:col-3">
       <base-card title="Paramètres fiche travail">
         <template #default>
-          <nav class="nav flex-column nav-pills" role="tablist" aria-orientation="vertical">
-            <a
-              class="nav-link"
-              :class="{ active: tab === 'type' }"
-              href="#"
-              role="tab"
-              @click.prevent="tab = 'type'"
-            >
-              Travaux types
-            </a>
-          </nav>
+          <base-navigation-list v-model="tab" :links="links" />
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-9">
+    <div class="sm:col-12 xl:col-9">
       <parametre-travail-type v-if="tab === 'type'" />
     </div>
   </div>

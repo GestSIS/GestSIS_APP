@@ -52,12 +52,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Attribuer du matériel</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Attribuer du matériel</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="date">Date attribution</label>
         <input
           id="date"
@@ -69,16 +69,18 @@ const save = async () => {
       </div>
       <base-select
         v-model="form.sapeur_id"
-        class="mb-3"
+        class="mb-5"
         label="Sapeur"
         display-key="nom_prenom"
         :options="sapeurs"
         :select-class="{ 'is-invalid': errors['attributions.0.sapeur_id'] }"
       />
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Attribuer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
+        Attribuer
+      </button>
     </div>
   </form>
 </template>

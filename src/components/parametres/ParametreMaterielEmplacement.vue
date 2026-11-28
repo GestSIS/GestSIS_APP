@@ -82,7 +82,7 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
 <template>
   <base-card title="Emplacements">
     <template #header>
-      <button type="button" class="btn btn-primary me-2" @click="ajout">
+      <button type="button" class="btn-solid theme-primary me-3" @click="ajout">
         Ajouter un emplacement
       </button>
     </template>
@@ -120,7 +120,7 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="update(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -129,7 +129,7 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="remove(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -139,7 +139,7 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
             aria-label="Dupliquer les sous-emplacements"
             v-tooltip.bottom="'Dupliquer emplacements enfants'"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="dupliquerEnfants(rowData)"
           >
             <font-awesome-icon :icon="['fas', 'copy']" />

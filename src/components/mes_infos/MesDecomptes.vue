@@ -101,8 +101,10 @@ const fields = [
 <template>
   <base-card title="Mes décomptes">
     <template #header>
-      <button class="btn btn-primary" @click="certificatSalaire">Certificat de salaire</button>
-      <button class="btn btn-primary" @click="resumeAnnuel">Résumé annuel</button>
+      <button class="btn-solid theme-primary" @click="certificatSalaire">
+        Certificat de salaire
+      </button>
+      <button class="btn-solid theme-primary" @click="resumeAnnuel">Résumé annuel</button>
     </template>
     <template #body-table>
       <base-table
@@ -117,7 +119,7 @@ const fields = [
         <template #actions="{ rowData }">
           <button
             aria-label="Télécharger le décompte"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="downloadDecompte(rowData)"
           >
             <font-awesome-icon :icon="['far', 'file-pdf']" />

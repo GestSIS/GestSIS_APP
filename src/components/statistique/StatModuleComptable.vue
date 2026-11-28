@@ -60,19 +60,20 @@ const filteredData = computed(() =>
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats modules comptables">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-module-comptable"
-            v-model="allModule"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-module-comptable"
-            >Afficher les modules sans écriture</label
-          >
+        <div class="form-field align-items-center">
+          <div class="switch">
+            <input
+              role="switch"
+              switch
+              id="switch-module-comptable"
+              v-model="allModule"
+              type="checkbox"
+            />
+          </div>
+          <label for="switch-module-comptable">Afficher les modules sans écriture</label>
         </div>
       </template>
       <template #body-table>

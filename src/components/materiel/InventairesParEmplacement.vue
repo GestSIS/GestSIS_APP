@@ -79,13 +79,13 @@ const demarrer = (emplacementId) =>
 <template>
   <base-card title="État par emplacement">
     <template #body>
-      <div class="d-flex small fw-semibold text-body-secondary pb-1">
+      <div class="d-flex small fw-semibold fg-secondary pb-1">
         <span
-          class="flex-grow-1 px-2"
+          class="flex-grow-1 px-3"
           :style="{ marginLeft: computedData.plusieursNiveaux ? '31px' : 0 }"
           >Emplacement</span
         >
-        <span class="text-end px-2" style="min-width: 140px">Dernier inventaire</span>
+        <span class="text-end px-3" style="min-width: 140px">Dernier inventaire</span>
         <span v-if="hasInventairePermission" class="text-center" style="width: 64px">
           Actions
         </span>
@@ -118,8 +118,8 @@ const demarrer = (emplacementId) =>
           ></span>
           <button
             type="button"
-            class="btn btn-sm flex-grow-1 d-flex align-items-center gap-2 text-start border-0"
-            :class="{ 'bg-primary-subtle': selectionId === emplacement.id }"
+            class="btn btn-sm flex-grow-1 d-flex align-items-center gap-3 text-start border-0"
+            :class="{ 'bg-subtle-primary': selectionId === emplacement.id }"
             :aria-pressed="selectionId === emplacement.id"
             @click="choisir(emplacement.id)"
           >
@@ -130,16 +130,16 @@ const demarrer = (emplacementId) =>
               >
                 {{ emplacement.designation }}
               </tag-couleur>
-              <span v-if="emplacement.enCours" class="badge text-bg-info ms-1">En cours</span>
+              <span v-if="emplacement.enCours" class="badge theme-info ms-1">En cours</span>
             </span>
             <span class="small text-end" style="min-width: 140px">
               <template v-if="emplacement.dernier">
                 {{ formatDate(emplacement.dernier.date) }}
-                <span v-if="emplacement.via" class="d-block text-body-secondary">
+                <span v-if="emplacement.via" class="d-block fg-secondary">
                   via {{ emplacement.via }}
                 </span>
               </template>
-              <span v-else class="badge text-bg-danger">Jamais</span>
+              <span v-else class="badge theme-danger">Jamais</span>
             </span>
           </button>
           <span
@@ -150,7 +150,7 @@ const demarrer = (emplacementId) =>
             <button
               v-if="!emplacement.enCours"
               type="button"
-              class="btn btn-sm btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               title="Inventorier"
               :aria-label="`Inventorier ${emplacement.designation}`"
               @click="demarrer(emplacement.id)"

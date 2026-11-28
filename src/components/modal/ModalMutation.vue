@@ -73,15 +73,15 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{ form.id ? "Modifier" : "Ajouter" }}
         {{ estCivile ? "une incorporation civile" : "une mutation" }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3" :class="{ 'd-none': finDeService }">
+    <div class="dialog-body">
+      <div class="mb-5" :class="{ 'd-none': finDeService }">
         <label for="cours-date">Incorporation</label>
         <input
           id="incorporation"
@@ -92,7 +92,7 @@ const save = async () => {
           :class="{ 'is-invalid': errors['incorporation'] }"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="cours-date">{{ estCivile ? "Fin" : "Fin de service" }}</label>
         <input
           id="cours-date"
@@ -106,12 +106,12 @@ const save = async () => {
       <base-select
         v-model="form.localite_id"
         :required="true"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'd-none': finDeService, 'is-invalid': errors['localite_id'] }"
         label="Localité"
         :options="localites"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="motif">Motif</label>
         <input
           id="motif"
@@ -122,9 +122,9 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

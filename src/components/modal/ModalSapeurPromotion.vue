@@ -36,12 +36,12 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">Ajouter une promotion</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Ajouter une promotion</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="cours-date">Date de la promotion</label>
         <input
           id="cours-date"
@@ -53,12 +53,12 @@ const save = async () => {
       </div>
       <base-select
         v-model="form.grade_id"
-        class="mb-3"
+        class="mb-5"
         :class="{ 'is-invalid': errors['grade_id'] }"
         label="Grade"
         :options="grades"
       />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="remarque">Remarque</label>
         <input
           id="remarque"
@@ -69,9 +69,9 @@ const save = async () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button :disabled="isSubmitting" type="submit" class="btn-solid theme-primary">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

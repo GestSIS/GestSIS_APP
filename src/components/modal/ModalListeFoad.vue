@@ -20,19 +20,21 @@ const confirmer = () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Impression liste Foad</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Impression liste Foad</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <div class="mb-3">
+    <div class="dialog-body">
+      <div class="mb-5">
         <label for="numero">Date</label>
         <input id="date" v-model="date" type="date" class="form-control form-control-sm" />
       </div>
     </div>
-    <div class="modal-footer">
-      <button autofocus type="button" class="btn btn-secondary" @click="closeModal">Annuler</button>
-      <button type="button" class="btn btn-primary" @click="confirmer()">Confirmer</button>
+    <div class="dialog-footer">
+      <button autofocus type="button" class="btn-solid theme-secondary" @click="closeModal">
+        Annuler
+      </button>
+      <button type="button" class="btn-solid theme-primary" @click="confirmer()">Confirmer</button>
     </div>
   </div>
 </template>

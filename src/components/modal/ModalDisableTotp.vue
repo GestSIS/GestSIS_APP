@@ -35,16 +35,16 @@ const submit = async () => {
 
 <template>
   <form @submit.prevent="submit">
-    <div class="modal-header">
-      <h5 class="modal-title">Désactiver l'application d'authentification</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Désactiver l'application d'authentification</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         Confirmez votre mot de passe et un code (ou un code de secours) pour désactiver
         l'application d'authentification.
       </p>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="disable-totp-password">Mot de passe</label>
         <input
           id="disable-totp-password"
@@ -56,7 +56,7 @@ const submit = async () => {
           class="form-control form-control-sm"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="disable-totp-code">Code de votre application d'authentification</label>
         <input
           id="disable-totp-code"
@@ -76,9 +76,9 @@ const submit = async () => {
         <div v-if="error" class="invalid-feedback">{{ error }}</div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-      <button type="submit" class="btn btn-danger" :disabled="busy">Désactiver</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Annuler</button>
+      <button type="submit" class="btn-solid theme-danger" :disabled="busy">Désactiver</button>
     </div>
   </form>
 </template>

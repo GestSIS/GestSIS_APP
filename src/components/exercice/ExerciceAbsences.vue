@@ -84,12 +84,12 @@ const reviewAbsence = (absence) =>
 
 const onRowClass = (dataItem) => {
   if (dataItem?.excuse_statut === -2) {
-    return "text-danger";
+    return "fg-danger";
   }
   const statutsClass = {
-    "-1": "text-warning", //'Annulé',
+    "-1": "fg-warning", //'Annulé',
     0: "", //'A saisir',
-    1: "text-success", //'Saisie',
+    1: "fg-success", //'Saisie',
   };
   return statutsClass[dataItem.excuse_statut];
 };
@@ -152,11 +152,11 @@ const fieldsBase = [
     :data="computedData"
   >
     <div class="row">
-      <div class="col-md-3">
-        <base-card title="Actions" body-class="d-grid gap-2">
+      <div class="md:col-3">
+        <base-card title="Actions" body-class="d-grid gap-3">
           <template #body>
             <button
-              class="btn btn-outline-primary"
+              class="btn-outline theme-primary"
               :disabled="!computedData.length"
               @click="review"
             >
@@ -165,33 +165,35 @@ const fieldsBase = [
           </template>
         </base-card>
       </div>
-      <div class="col-md-9">
+      <div class="md:col-9">
         <base-card title="Filtres">
           <template #body>
             <div class="row">
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 :options="absenceStatuts"
                 base-option="<Statut>"
                 :model-value="filters.excuse_statut"
                 @update:model-value="(value) => setFilter('excuse_statut', value)"
               />
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 :options="filteredLocalites"
                 base-option="<Localité>"
                 :model-value="filters.localite_id"
                 @update:model-value="(value) => setFilter('localite_id', value)"
               />
               <base-select
-                class="col-md-4"
+                class="md:col-4"
                 :options="filteredExercicesCategories"
                 base-option="<Catégorie>"
                 :model-value="filters.exercice_categorie_id"
                 @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
               />
-              <div v-if="canReset" class="col-md-4 mt-1">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+              <div v-if="canReset" class="md:col-4 mt-1">
+                <button class="btn-sm btn-solid theme-warning w-100" @click="reset">
+                  Réinitialiser
+                </button>
               </div>
             </div>
           </template>
@@ -199,7 +201,7 @@ const fieldsBase = [
       </div>
     </div>
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-card>
           <template #body-table>
             <base-table
@@ -215,10 +217,10 @@ const fieldsBase = [
                 <span
                   class="badge rounded-pill"
                   :class="{
-                    'text-bg-danger': rowData.excuse_statut == -2,
-                    'text-bg-warning': rowData.excuse_statut == -1,
-                    'text-bg-secondary': rowData.excuse_statut == 0,
-                    'text-bg-success': rowData.excuse_statut == 1,
+                    'theme-danger': rowData.excuse_statut == -2,
+                    'theme-warning': rowData.excuse_statut == -1,
+                    'theme-secondary': rowData.excuse_statut == 0,
+                    'theme-success': rowData.excuse_statut == 1,
                   }"
                   >{{ formatter(rowData.excuse_statut, rowData) }}</span
                 >
@@ -227,8 +229,8 @@ const fieldsBase = [
                 <button
                   v-if="hasValidationPermission"
                   :title="rowData.excuse_statut == 0 ? 'Examen' : 'Réexaminer'"
-                  class="btn border-0"
-                  :class="rowData.excuse_statut == 0 ? 'btn-outline-success' : 'btn-outline'"
+                  class="btn-sm btn border-0"
+                  :class="rowData.excuse_statut == 0 ? 'btn-outline theme-success' : 'btn-outline'"
                   @click="reviewAbsence(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'eye']" />

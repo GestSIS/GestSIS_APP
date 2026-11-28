@@ -46,7 +46,7 @@ const deleteType = async (type) => {
 <template>
   <base-card title="Contrôles médicaux types">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutType">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutType">
         Ajouter une nouveau type
       </button>
     </template>
@@ -61,7 +61,7 @@ const deleteType = async (type) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateType(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -69,7 +69,7 @@ const deleteType = async (type) => {
           <button
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteType(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" /></button

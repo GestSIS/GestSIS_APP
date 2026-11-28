@@ -276,12 +276,12 @@ const fields = [
 
 <template>
   <div class="row">
-    <div v-if="hasEditPermission" class="col-12 col-sm-6 col-lg-4 col-xl-3">
+    <div v-if="hasEditPermission" class="col-12 sm:col-6 lg:col-4 xl:col-3">
       <base-card title="Actions" body-class="d-grid gap-1">
         <template #body>
-          <button class="btn btn-outline-primary" @click="generer">Nouveau</button>
+          <button class="btn-outline theme-primary" @click="generer">Nouveau</button>
           <button
-            class="btn btn-outline-danger"
+            class="btn-outline theme-danger"
             :disabled="!selectedId || isSubmitting"
             @click="supprimer(selectedId)"
           >
@@ -290,12 +290,12 @@ const fields = [
         </template>
       </base-card>
     </div>
-    <div class="col-12 col-sm-6 col-lg-8 col-xl-6">
-      <base-card title="Impressions" body-class="row g-2">
+    <div class="col-12 sm:col-6 lg:col-8 xl:col-6">
+      <base-card title="Impressions" body-class="row g-3">
         <template #body>
           <div class="col-6">
             <button
-              class="btn btn-outline-primary col-12"
+              class="btn-outline theme-primary col-12"
               :disabled="!selectedId"
               @click="impressionStandard(selectedId)"
             >
@@ -304,7 +304,7 @@ const fields = [
           </div>
           <div class="col-6">
             <button
-              class="btn btn-outline-primary col-12"
+              class="btn-outline theme-primary col-12"
               :disabled="!selectedId"
               @click="impressionParSapeur(selectedId)"
             >
@@ -313,7 +313,7 @@ const fields = [
           </div>
           <div class="col-6">
             <button
-              class="btn btn-outline-primary col-12"
+              class="btn-outline theme-primary col-12"
               :disabled="!selectedId"
               @click="iso20022Decompte(selectedId)"
             >
@@ -322,7 +322,7 @@ const fields = [
           </div>
           <div class="col-6">
             <button
-              class="btn btn-outline-primary col-12"
+              class="btn-outline theme-primary col-12"
               :disabled="!selectedId"
               @click="excelAFacturer(selectedId)"
             >
@@ -330,12 +330,12 @@ const fields = [
             </button>
           </div>
           <div class="col-6">
-            <button class="btn btn-outline-primary col-12" @click="impressionResumeParSapeur">
+            <button class="btn-outline theme-primary col-12" @click="impressionResumeParSapeur">
               Résumé complet par sapeur
             </button>
           </div>
           <div class="col-6">
-            <button class="btn btn-outline-primary col-12" @click="certificatsDeSalaire()">
+            <button class="btn-outline theme-primary col-12" @click="certificatsDeSalaire()">
               Certificats de salaire
             </button>
           </div>
@@ -343,11 +343,11 @@ const fields = [
       </base-card>
     </div>
 
-    <div class="col-12 col-sm-3 col-lg-4 col-xl-3">
-      <base-card title="Export" body-class="row g-2">
+    <div class="col-12 sm:col-3 lg:col-4 xl:col-3">
+      <base-card title="Export" body-class="row g-3">
         <template #body>
           <button
-            class="btn btn-outline-primary col-12"
+            class="btn-outline theme-primary col-12"
             :disabled="!selectedId"
             @click="exportEcritures(selectedId)"
           >
@@ -359,7 +359,7 @@ const fields = [
     <div class="col-12">
       <base-card title="Décomptes">
         <template #header>
-          <button class="btn btn-primary" @click.prevent="generer">Nouveau</button>
+          <button class="btn-solid theme-primary" @click.prevent="generer">Nouveau</button>
         </template>
         <template #body-table>
           <base-table
@@ -374,7 +374,7 @@ const fields = [
               <generic-details-row :options="detailRowOptions" :row-data="rowData" />
             </template>
             <template #actions="{ rowData }">
-              <!-- <button aria-label="Modifier" type="button" class="btn btn-outline-primary border-0">
+              <!-- <button aria-label="Modifier" type="button" class="btn-sm btn-outline theme-primary border-0">
               <font-awesome-icon :icon="['far', 'edit']" />
             </button>-->
               <button
@@ -382,7 +382,7 @@ const fields = [
                 :disabled="isSubmitting"
                 v-if="hasEditPermission"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="supprimer(rowData.id)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

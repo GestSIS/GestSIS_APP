@@ -24,15 +24,15 @@ const refreshTokens = () =>
 
 <template>
   <div class="row">
-    <div class="col-md-6">
+    <div class="md:col-6">
       <base-card title="Tokens de la session">
         <template #header>
-          <button type="button" class="btn btn-primary btn-sm" @click="refreshTokens">
+          <button type="button" class="btn-solid theme-primary btn-sm" @click="refreshTokens">
             Refresh tokens
           </button>
         </template>
         <template #body>
-          <div v-for="token in tokens" :key="token.id" class="mb-3">
+          <div v-for="token in tokens" :key="token.id" class="mb-5">
             <label :for="token.id" class="form-label">{{ token.label }}</label>
             <div class="input-group">
               <input
@@ -44,7 +44,7 @@ const refreshTokens = () =>
               />
               <button
                 type="button"
-                class="btn btn-outline-secondary"
+                class="btn-outline theme-secondary"
                 :title="`Copier le ${token.label}`"
                 :aria-label="`Copier le ${token.label}`"
                 @click="copy(token.value)"

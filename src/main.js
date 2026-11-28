@@ -22,6 +22,7 @@ import "./composables/useTheme.js";
 // Base components
 import BaseDropdown from "/src/components/base/BaseDropdown.vue";
 import BaseSelect from "/src/components/base/BaseSelect.vue";
+import BaseInput from "/src/components/base/BaseInput.vue";
 import BaseCheckbox from "/src/components/base/BaseCheckbox.vue";
 import BaseRadio from "/src/components/base/BaseRadio.vue";
 import BaseMultiSelect from "/src/components/base/BaseMultiSelect.vue";
@@ -30,6 +31,7 @@ import BaseBreadcrumb from "/src/components/base/BaseBreadcrumb.vue";
 import RecordNavigation from "/src/components/base/RecordNavigation.vue";
 import BaseTable from "/src/components/table/BaseTable.vue";
 import BaseNavigationTab from "/src/components/base/BaseNavigationTab.vue";
+import BaseNavigationList from "/src/components/base/BaseNavigationList.vue";
 import BaseCard from "/src/components/base/BaseCard.vue";
 import StatusBadge from "/src/components/base/StatusBadge.vue";
 
@@ -102,6 +104,7 @@ router.beforeEach(async (to, from) => {
 app
   .use(FloatingVue)
   .component("BaseDropdown", BaseDropdown)
+  .component("BaseInput", BaseInput)
   .component("BaseSelect", BaseSelect)
   .component("BaseCheckbox", BaseCheckbox)
   .component("BaseRadio", BaseRadio)
@@ -112,6 +115,7 @@ app
   .component("BaseTable", BaseTable)
   .component("BaseCard", BaseCard)
   .component("BaseNavigationTab", BaseNavigationTab)
+  .component("BaseNavigationList", BaseNavigationList)
   .component("StatusBadge", StatusBadge)
   .component("DefaultLayout", Default)
   .component("EmptyLayout", Empty)

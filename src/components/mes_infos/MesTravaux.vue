@@ -71,7 +71,12 @@ const fields = [
 <template>
   <base-card title="Ma fiche de travail">
     <template #header>
-      <button v-if="hasSaisiePermission" type="button" class="btn btn-primary" @click="addTravail">
+      <button
+        v-if="hasSaisiePermission"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="addTravail"
+      >
         Saisir une fiche de travail
       </button>
     </template>

@@ -182,16 +182,16 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} un contrôle</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">{{ form.id ? "Modifier" : "Ajouter" }} un contrôle</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
 
-    <div class="modal-body">
+    <div class="dialog-body">
       <!-- Informations générales -->
-      <div class="row mb-3">
-        <div class="col-md-8">
-          <label class="form-label">Nom <span class="text-danger">*</span></label>
+      <div class="row mb-5">
+        <div class="md:col-8">
+          <label class="form-label">Nom <span class="fg-danger">*</span></label>
           <input
             v-model="form.nom"
             type="text"
@@ -203,9 +203,9 @@ const save = async () => {
             {{ errors["nom"][0] }}
           </div>
         </div>
-        <div class="col-md-4">
-          <label class="form-label">Type de récurrence <span class="text-danger">*</span></label>
-          <select v-model="form.recurrence_type" class="form-select form-select-sm">
+        <div class="md:col-4">
+          <label class="form-label">Type de récurrence <span class="fg-danger">*</span></label>
+          <select v-model="form.recurrence_type" class="form-control form-control-sm">
             <option value="PERIODIQUE">Périodique</option>
             <option value="NON_PERIODIQUE">Non périodique</option>
           </select>
@@ -213,10 +213,10 @@ const save = async () => {
       </div>
 
       <label>Récurrence</label>
-      <fieldset class="border rounded p-3 mb-3">
-        <div v-if="form.recurrence_type === 'PERIODIQUE'" class="row g-2">
-          <div class="col-md-4">
-            <label class="form-label">Fréquence (mois) <span class="text-danger">*</span></label>
+      <fieldset class="border rounded p-5 mb-5">
+        <div v-if="form.recurrence_type === 'PERIODIQUE'" class="row g-3">
+          <div class="md:col-4">
+            <label class="form-label">Fréquence (mois) <span class="fg-danger">*</span></label>
             <input
               v-model="form.recurrence_value"
               type="number"
@@ -228,7 +228,7 @@ const save = async () => {
               placeholder="Ex : 6"
             />
           </div>
-          <div class="col-md-4">
+          <div class="md:col-4">
             <label class="form-label">Préavis (mois)</label>
             <input
               v-model="form.duree_preavis"
@@ -243,23 +243,23 @@ const save = async () => {
         </div>
 
         <template v-else>
-          <div class="form-check form-switch mb-0">
-            <input
-              id="controle-limiter-executions"
-              v-model="limiterExecutions"
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label" for="controle-limiter-executions">
-              Limiter le nombre d'exécutions
-            </label>
+          <div class="form-field mb-0">
+            <div class="switch">
+              <input
+                role="switch"
+                switch
+                id="controle-limiter-executions"
+                v-model="limiterExecutions"
+                type="checkbox"
+              />
+            </div>
+            <label for="controle-limiter-executions"> Limiter le nombre d'exécutions </label>
           </div>
 
-          <div v-if="limiterExecutions" class="row g-2 mt-1">
-            <div class="col-md-4">
+          <div v-if="limiterExecutions" class="row g-3 mt-1">
+            <div class="md:col-4">
               <label class="form-label"
-                >Nombre d'exécutions maximum <span class="text-danger">*</span></label
+                >Nombre d'exécutions maximum <span class="fg-danger">*</span></label
               >
               <div class="input-group input-group-sm">
                 <input
@@ -275,7 +275,7 @@ const save = async () => {
                 <span class="input-group-text">exécutions</span>
               </div>
             </div>
-            <div class="col-md-4">
+            <div class="md:col-4">
               <label class="form-label">Préavis dès</label>
               <div class="input-group input-group-sm">
                 <input
@@ -291,13 +291,13 @@ const save = async () => {
                 <span class="input-group-text">exécutions</span>
               </div>
             </div>
-            <div class="col-md-4 d-flex align-items-end">
-              <span v-if="resumeLimiteExecutions" class="text-muted small">
+            <div class="md:col-4 d-flex align-items-end">
+              <span v-if="resumeLimiteExecutions" class="fg-secondary small">
                 {{ resumeLimiteExecutions }}
               </span>
             </div>
           </div>
-          <p v-if="limiterExecutions" class="text-muted small mb-0 mt-2">
+          <p v-if="limiterExecutions" class="fg-secondary small mb-0 mt-3">
             Une fois ce nombre d'exécutions atteint, l'article sera considéré comme inutilisable
             (contrôle invalide), même sans tâche assignée.
           </p>
@@ -305,20 +305,15 @@ const save = async () => {
       </fieldset>
 
       <label>Responsable</label>
-      <fieldset class="border rounded p-3 pb-0 mb-3">
-        <div class="row mb-3">
-          <div class="col-md-3 d-flex align-items-center">
-            <div class="form-check">
-              <input
-                id="controle-externe"
-                v-model="form.externe"
-                type="checkbox"
-                class="form-check-input"
-              />
-              <label class="form-check-label" for="controle-externe">Contrôle externe</label>
+      <fieldset class="border rounded p-5 pb-0 mb-5">
+        <div class="row mb-5">
+          <div class="md:col-3 d-flex align-items-center">
+            <div class="form-field">
+              <input id="controle-externe" v-model="form.externe" type="checkbox" class="check" />
+              <label for="controle-externe">Contrôle externe</label>
             </div>
           </div>
-          <div class="col-md-6">
+          <div class="md:col-6">
             <label class="form-label">Responsable du contrôle</label>
             <input
               v-model="form.reparateur"
@@ -331,7 +326,7 @@ const save = async () => {
         </div>
       </fieldset>
 
-      <div class="mb-3">
+      <div class="mb-5">
         <label class="form-label">Description</label>
         <textarea
           v-model="form.description"
@@ -343,11 +338,11 @@ const save = async () => {
       <hr />
 
       <!-- Sélecteur de mode tâche -->
-      <div class="btn-group btn-group-sm mb-3" role="group">
+      <div class="btn-group btn-group-sm mb-5" role="group">
         <button
           type="button"
           class="btn"
-          :class="mode === 'sans' ? 'btn-primary' : 'btn-outline-primary'"
+          :class="mode === 'sans' ? 'btn-solid theme-primary' : 'btn-outline theme-primary'"
           @click="switchMode('sans')"
         >
           Sans tâche
@@ -355,7 +350,7 @@ const save = async () => {
         <button
           type="button"
           class="btn"
-          :class="mode === 'mono' ? 'btn-primary' : 'btn-outline-primary'"
+          :class="mode === 'mono' ? 'btn-solid theme-primary' : 'btn-outline theme-primary'"
           @click="switchMode('mono')"
         >
           Monotâche
@@ -363,24 +358,24 @@ const save = async () => {
         <button
           type="button"
           class="btn"
-          :class="mode === 'multi' ? 'btn-primary' : 'btn-outline-primary'"
+          :class="mode === 'multi' ? 'btn-solid theme-primary' : 'btn-outline theme-primary'"
           @click="switchMode('multi')"
         >
           Multitâche
         </button>
       </div>
 
-      <p v-if="mode === 'sans'" class="text-muted small">
+      <p v-if="mode === 'sans'" class="fg-secondary small">
         Ce contrôle ne comporte aucune tâche : seule la date d'exécution (et une remarque
         éventuelle) sera enregistrée à chaque passage.
       </p>
 
       <!-- Mode monotâche — UI simplifiée (nom/description du contrôle = ceux de la tâche) -->
       <template v-if="mode === 'mono'">
-        <div class="row g-2 align-items-end">
+        <div class="row g-3 align-items-end">
           <div class="col-auto" style="width: 240px">
             <label class="form-label form-label-sm">Type de résultat</label>
-            <select v-model="monoTache.type" class="form-select form-select-sm">
+            <select v-model="monoTache.type" class="form-control form-control-sm">
               <option value="BOOLEAN">OK / KO</option>
               <option value="NUMERIC">Numérique</option>
               <option value="COMPOSANT">Composant (article à scanner)</option>
@@ -419,7 +414,7 @@ const save = async () => {
             </div>
           </template>
         </div>
-        <div v-if="monoTache.type === 'COMPOSANT'" class="row g-2 align-items-start mt-1">
+        <div v-if="monoTache.type === 'COMPOSANT'" class="row g-3 align-items-start mt-1">
           <div class="col">
             <table-types-materiel v-model="monoTache.materiel_type_ids" titre="Types acceptés" />
           </div>
@@ -431,9 +426,9 @@ const save = async () => {
 
       <!-- Mode multitâche — liste complète -->
       <template v-else-if="mode === 'multi'">
-        <base-card v-for="(tache, idx) in taches" :key="tache._key" body-class="py-2 px-3">
+        <base-card v-for="(tache, idx) in taches" :key="tache._key" body-class="py-3 px-5">
           <template #body>
-            <div class="row g-2 align-items-start">
+            <div class="row g-3 align-items-start">
               <div class="col-auto" style="width: 70px">
                 <label class="form-label form-label-sm">Ordre</label>
                 <input
@@ -446,9 +441,7 @@ const save = async () => {
                 />
               </div>
               <div class="col">
-                <label class="form-label form-label-sm"
-                  >Nom <span class="text-danger">*</span></label
-                >
+                <label class="form-label form-label-sm">Nom <span class="fg-danger">*</span></label>
                 <input
                   v-model="tache.nom"
                   type="text"
@@ -460,7 +453,7 @@ const save = async () => {
               </div>
               <div class="col-auto" style="width: 240px">
                 <label class="form-label form-label-sm">Type</label>
-                <select v-model="tache.type" class="form-select form-select-sm">
+                <select v-model="tache.type" class="form-control form-control-sm">
                   <option value="BOOLEAN">OK / KO</option>
                   <option value="NUMERIC">Numérique</option>
                   <option value="COMPOSANT">Composant (article à scanner)</option>
@@ -505,7 +498,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger btn-sm border-0"
+                  class="btn-outline theme-danger btn-sm border-0"
                   :disabled="taches.length <= 1"
                   @click="removeTache(tache._key)"
                 >
@@ -513,7 +506,7 @@ const save = async () => {
                 </button>
               </div>
             </div>
-            <div v-if="tache.type === 'COMPOSANT'" class="row g-2 align-items-start mt-1">
+            <div v-if="tache.type === 'COMPOSANT'" class="row g-3 align-items-start mt-1">
               <div class="col">
                 <table-types-materiel v-model="tache.materiel_type_ids" titre="Types acceptés" />
               </div>
@@ -524,7 +517,7 @@ const save = async () => {
                 />
               </div>
             </div>
-            <div class="row g-2 mt-1">
+            <div class="row g-3 mt-1">
               <div class="col">
                 <input
                   v-model="tache.description"
@@ -536,7 +529,7 @@ const save = async () => {
             </div>
           </template>
         </base-card>
-        <button type="button" class="btn btn-sm btn-outline-primary" @click="addTache">
+        <button type="button" class="btn-sm btn-outline theme-primary" @click="addTache">
           <font-awesome-icon :icon="['fas', 'plus']" class="me-1" />
           Ajouter une tâche
         </button>
@@ -545,13 +538,13 @@ const save = async () => {
       <hr />
 
       <!-- Types de matériel -->
-      <h6 class="mb-2">Matériels concernés</h6>
+      <h6 class="mb-3">Matériels concernés</h6>
       <table-types-materiel v-model="materielTypeIds" />
     </div>
 
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button type="submit" class="btn btn-primary" :disabled="isSubmitting">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary" :disabled="isSubmitting">
         {{ form.id ? "Modifier" : "Ajouter" }}
       </button>
     </div>

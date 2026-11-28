@@ -75,7 +75,7 @@ defineExpose({ focus });
       ref="input"
       v-model="model"
       :required="required"
-      :class="['form-select form-select-sm', selectClass]"
+      :class="['form-control form-control-sm', selectClass]"
       v-bind="{ ...$attrs }"
     >
       <option v-if="placeholder !== ''" value="" disabled hidden>

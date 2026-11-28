@@ -43,18 +43,18 @@ const cheminComplet = computed(() => etapes.map((e) => e.designation).join(" ›
 <template>
   <span class="d-inline-flex flex-wrap align-items-center gap-1" :title="cheminComplet">
     <template v-for="(etape, index) in visibles" :key="index">
-      <span v-if="index > 0" class="text-body-secondary" aria-hidden="true">›</span>
+      <span v-if="index > 0" class="fg-secondary" aria-hidden="true">›</span>
       <template v-if="etape === null">
         <button
           v-if="depliable"
           type="button"
-          class="btn btn-link btn-sm p-0 lh-1 text-body-secondary text-decoration-none"
+          class="btn-link btn-sm p-0 lh-1 fg-secondary text-decoration-none"
           :aria-label="`Afficher le chemin complet : ${cheminComplet}`"
           @click.stop="deplie = true"
         >
           …
         </button>
-        <span v-else class="text-body-secondary">…</span>
+        <span v-else class="fg-secondary">…</span>
       </template>
       <tag-couleur v-else :couleur="indexedCouleurs[etape.couleur_id]" :icone="iconeEtape(etape)">
         {{ etape.designation }}

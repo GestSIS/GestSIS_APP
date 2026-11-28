@@ -52,7 +52,7 @@ const supprimer = (vehicule) =>
       <button
         v-if="hasEditPermission"
         type="button"
-        class="btn btn-primary btn-sm"
+        class="btn-solid theme-primary btn-sm"
         @click="ajouter"
       >
         Ajouter
@@ -64,7 +64,7 @@ const supprimer = (vehicule) =>
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="modifier(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -74,7 +74,7 @@ const supprimer = (vehicule) =>
             aria-label="Supprimer"
             title="Supprimer"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="supprimer(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

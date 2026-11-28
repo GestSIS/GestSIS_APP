@@ -8,7 +8,7 @@ import WidgetArticlesSansNumero from "./WidgetArticlesSansNumero.vue";
 
 <template>
   <div class="row">
-    <div class="col-12 col-xl-4">
+    <div class="col-12 xl:col-4">
       <suspense>
         <widget-materiel-a-recuperer />
         <template #fallback>Chargement...</template>
@@ -21,7 +21,7 @@ import WidgetArticlesSansNumero from "./WidgetArticlesSansNumero.vue";
         <widget-articles-sans-numero />
       </suspense>
     </div>
-    <div class="col-12 col-xl-8">
+    <div class="col-12 xl:col-8">
       <suspense>
         <widget-controles-a-controler />
         <template #fallback>Chargement...</template>

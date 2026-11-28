@@ -267,13 +267,13 @@ const lignesControles = computed(() =>
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         Informations — {{ data.numero || data.designation || type?.designation }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <div class="row">
         <div class="col-4">
           <dl class="row mb-0">
@@ -282,10 +282,10 @@ const lignesControles = computed(() =>
 
             <dt class="col-6">Statut</dt>
             <dd class="col-6">
-              <span class="badge" :class="data.supprime_le ? 'bg-secondary' : 'bg-success'">
+              <span class="badge" :class="data.supprime_le ? 'theme-secondary' : 'theme-success'">
                 {{ data.supprime_le ? `Supprimé le ${formatDate(data.supprime_le)}` : "Actif" }}
               </span>
-              <div v-if="data.supprime_le && data.remarque_suppression" class="small text-muted">
+              <div v-if="data.supprime_le && data.remarque_suppression" class="small fg-secondary">
                 {{ data.remarque_suppression }}
               </div>
             </dd>
@@ -314,7 +314,7 @@ const lignesControles = computed(() =>
 
             <dt class="col-6">Étiqueté</dt>
             <dd class="col-6">
-              <span class="badge" :class="data.est_etiquete ? 'bg-success' : 'bg-secondary'">
+              <span class="badge" :class="data.est_etiquete ? 'theme-success' : 'theme-secondary'">
                 {{ data.est_etiquete ? "Oui" : "Non" }}
               </span>
             </dd>
@@ -325,7 +325,7 @@ const lignesControles = computed(() =>
             <template v-if="type?.est_perimable">
               <dt class="col-6">Péremption</dt>
               <dd class="col-6">
-                <span v-if="data.date_peremption" :class="{ 'text-danger': articlePerime }">
+                <span v-if="data.date_peremption" :class="{ 'fg-danger': articlePerime }">
                   <font-awesome-icon
                     v-if="articlePerime"
                     v-tooltip.bottom="'Matériel périmé'"
@@ -344,9 +344,9 @@ const lignesControles = computed(() =>
         </div>
 
         <div class="col-8">
-          <strong class="d-block mb-2">Emplacement</strong>
-          <div class="mb-3">
-            <div v-if="sapeur" class="badge bg-primary">
+          <strong class="d-block mb-3">Emplacement</strong>
+          <div class="mb-5">
+            <div v-if="sapeur" class="badge theme-primary">
               {{ sapeur.nom_prenom }}
             </div>
             <div v-else-if="emplacements.length > 0">
@@ -357,12 +357,12 @@ const lignesControles = computed(() =>
                 >{{ e.designation }}</tag-couleur
               >
             </div>
-            <span v-else class="text-muted">Aucun emplacement ni attribution</span>
+            <span v-else class="fg-secondary">Aucun emplacement ni attribution</span>
           </div>
 
           <template v-if="lignesControles.length > 0">
-            <strong class="d-block mb-2">Contrôles</strong>
-            <table class="table table-sm mb-3">
+            <strong class="d-block mb-3">Contrôles</strong>
+            <table class="table table-sm mb-5">
               <thead>
                 <tr>
                   <th>Contrôle</th>
@@ -386,18 +386,18 @@ const lignesControles = computed(() =>
                     <span
                       v-if="ligne.niveau"
                       class="badge"
-                      :class="ligne.niveau === 'danger' ? 'bg-danger' : 'bg-warning text-dark'"
+                      :class="ligne.niveau === 'danger' ? 'theme-danger' : 'theme-warning'"
                     >
                       {{ ligne.message }}
                     </span>
-                    <span v-else-if="ligne.derniere" class="badge bg-success">Conforme</span>
+                    <span v-else-if="ligne.derniere" class="badge theme-success">Conforme</span>
                   </td>
                 </tr>
               </tbody>
             </table>
           </template>
 
-          <strong class="d-block mb-2">Historique</strong>
+          <strong class="d-block mb-3">Historique</strong>
           <base-table
             :data="historique"
             :fields="colonnesHistorique"
@@ -409,12 +409,12 @@ const lignesControles = computed(() =>
             </template>
             <template #evenement="{ rowData }">
               {{ rowData.label }}
-              <span v-if="rowData.detail" class="text-muted"> — {{ rowData.detail }}</span>
+              <span v-if="rowData.detail" class="fg-secondary"> — {{ rowData.detail }}</span>
             </template>
           </base-table>
 
           <template v-if="composants.length > 0">
-            <strong class="d-block mt-3 mb-2">Utilisé comme composant</strong>
+            <strong class="d-block mt-5 mb-3">Utilisé comme composant</strong>
             <base-table :data="composants" :fields="colonnesComposants" :hide-download="true">
               <template #articleControle="{ rowData }">
                 {{ rowData.article_controle.numero || rowData.article_controle.designation }}
@@ -424,8 +424,8 @@ const lignesControles = computed(() =>
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
     </div>
   </div>
 </template>

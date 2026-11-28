@@ -46,7 +46,7 @@ const deleteCategorie = async (compteId) => {
 <template>
   <base-card title="Catégories comptables">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutCategorie">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutCategorie">
         Ajouter une catégorie
       </button>
     </template>
@@ -61,7 +61,7 @@ const deleteCategorie = async (compteId) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateCategorie(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -70,7 +70,7 @@ const deleteCategorie = async (compteId) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteCategorie(rowData.id)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

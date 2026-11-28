@@ -104,17 +104,17 @@ const removeSelected = () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Sélection des localités</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Sélection des localités</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
-    <div class="modal-body">
-      <div class="row mb-2">
+    <div class="dialog-body">
+      <div class="row mb-3">
         <div class="col-6 d-flex justify-content-between align-items-center">
           <h6 class="mb-0">Localités sélectionnés ({{ chosen.length }})</h6>
           <button
             type="button"
-            class="btn btn-outline-danger"
+            class="btn-outline theme-danger"
             :disabled="!canRemoveSelected"
             @click="removeSelected"
           >
@@ -125,7 +125,7 @@ const removeSelected = () => {
           <h6 class="mb-0">Localités disponibles</h6>
           <button
             type="button"
-            class="btn btn-outline-primary"
+            class="btn-outline theme-primary"
             :disabled="!canAddSelected"
             @click="addSelected"
           >
@@ -148,23 +148,17 @@ const removeSelected = () => {
               <tr v-if="chosen.length <= 0">
                 <td colspan="4">Aucune localité sélectioné</td>
               </tr>
-              <tr
-                v-for="item in chosen"
-                :key="item"
-                :class="{
-                  'table-primary': selected[item],
-                }"
-              >
+              <tr v-for="item in chosen" :key="item" :class="{ 'theme-primary': selected[item] }">
                 <td class="text-center">
-                  <div class="form-check d-inline-block ps-0">
+                  <div class="form-field d-inline-flex align-items-center ps-0">
                     <input
                       :id="item"
                       v-model="selected[item]"
                       type="checkbox"
-                      class="form-check-input ms-0"
+                      class="check ms-0"
                       @click="select(item)"
                     />
-                    <label class="form-check-label" :for="item"></label>
+                    <label :for="item"></label>
                   </div>
                 </td>
                 <td>{{ indexedLocalite[item]?.npa }}</td>
@@ -173,7 +167,7 @@ const removeSelected = () => {
                   <button
                     aria-label="Supprimer"
                     type="button"
-                    class="btn btn-outline-danger border-0"
+                    class="btn-outline theme-danger border-0"
                     @click="removeLocalite(item)"
                   >
                     <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -206,18 +200,18 @@ const removeSelected = () => {
               <tr
                 v-for="item in availableLocalites"
                 :key="item.id"
-                :class="{ 'table-primary': selected[item.id] }"
+                :class="{ 'theme-primary': selected[item.id] }"
               >
                 <td>
-                  <div class="form-check d-inline-block">
+                  <div class="form-field d-inline-flex align-items-center">
                     <input
                       :id="item.id"
                       v-model="selected[item.id]"
                       type="checkbox"
-                      class="form-check-input"
+                      class="check"
                       @click="select(item.id)"
                     />
-                    <label class="form-check-label" :for="item.id"></label>
+                    <label :for="item.id"></label>
                   </div>
                 </td>
                 <td>{{ item.npa }}</td>
@@ -226,7 +220,7 @@ const removeSelected = () => {
                   <button
                     aria-label="Ajouter la localité"
                     type="button"
-                    class="btn btn-outline-primary border-0"
+                    class="btn-outline theme-primary border-0"
                     @click="addLocalite(item.id)"
                   >
                     <font-awesome-icon :icon="['fas', 'plus']" />
@@ -238,9 +232,9 @@ const removeSelected = () => {
         </div>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-outline-primary" @click="save">Enregistrer</button>
-      <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-outline theme-primary" @click="save">Enregistrer</button>
+      <button type="button" class="btn-outline theme-secondary" @click="close">Annuler</button>
     </div>
   </div>
 </template>

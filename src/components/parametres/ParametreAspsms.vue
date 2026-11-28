@@ -40,15 +40,20 @@ const save = async () => {
 
 <template>
   <div class="row">
-    <div class="col-12 col-xl-6">
+    <div class="col-12 xl:col-6">
       <base-card title="ASPSMS">
         <template #header>
-          <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save">
+          <button
+            :disabled="isSubmitting"
+            type="button"
+            class="btn-solid theme-primary"
+            @click="save"
+          >
             Enregistrer
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="user">Utilisateur</label>
             <input
               id="username"
@@ -58,7 +63,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['username'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="password">Mot de passe</label>
             <input
               id="password"
@@ -68,7 +73,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['password'] }"
             />
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="credit">Crédit actuel</label>
             <input
               id="credit"
@@ -80,7 +85,7 @@ const save = async () => {
             />
             <div v-if="creditError" class="invalid-feedback">{{ creditError }}</div>
           </div>
-          <div class="mb-3">
+          <div class="mb-5">
             <a href="https://www.aspsms.com/en/login/" target="_blank" rel="noopener noreferrer"
               >Recharger des crédits</a
             >

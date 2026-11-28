@@ -26,23 +26,26 @@ const routes = [
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">Mes infos</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">Mes infos</span>
+            </li>
           </ol>
         </nav>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end">
+      <div class="sm:col-6 d-flex justify-content-end">
         <exercice-comptable />
       </div>
     </div>
 
     <div class="row">
-      <div class="col-md-12">
+      <div class="md:col-12">
         <base-navigation-tab :routes="routes" />
         <div id="nav-tabContent" class="tab-content">
           <div class="tab-pane fade show active" role="tabpanel">

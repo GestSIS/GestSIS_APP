@@ -117,7 +117,7 @@ const fields = [
       <button
         v-if="selectionId"
         type="button"
-        class="btn btn-outline-secondary btn-sm"
+        class="btn-outline theme-secondary btn-sm"
         @click="toutAfficher"
       >
         Tout l'historique
@@ -132,19 +132,19 @@ const fields = [
       >
         <template #perimetre="{ rowData }">
           <chemin-emplacement :etapes="rowData.etapes" />
-          <span v-if="rowData.portee" class="badge text-bg-light border ms-1">
+          <span v-if="rowData.portee" class="badge theme-secondary border ms-1">
             {{ rowData.portee }}
           </span>
         </template>
         <template #resultat="{ rowData }">
-          <span v-if="rowData.ecarts_count === 0" class="badge text-bg-success">
+          <span v-if="rowData.ecarts_count === 0" class="badge theme-success">
             Complet · {{ rowData.lignes_count }} / {{ rowData.lignes_count }}
           </span>
           <template v-else>
-            <span class="badge text-bg-warning">
+            <span class="badge theme-warning">
               {{ rowData.ecarts_count }} écart{{ rowData.ecarts_count > 1 ? "s" : "" }}
             </span>
-            <span class="d-block small text-body-secondary">
+            <span class="d-block small fg-secondary">
               {{
                 rowData.ecarts_a_traiter_count === 0
                   ? "Écarts traités"
@@ -156,7 +156,7 @@ const fields = [
         <template #actions="{ rowData }">
           <router-link
             :to="{ name: 'materiel-inventaire-details', params: { id: rowData.id } }"
-            class="btn btn-sm btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             title="Voir"
             :aria-label="`Voir ${rowData.designation}`"
           >
@@ -165,7 +165,7 @@ const fields = [
           <button
             v-if="hasInventairePermission"
             type="button"
-            class="btn btn-sm btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             title="Supprimer"
             :aria-label="`Supprimer ${rowData.designation}`"
             :disabled="isSubmitting"

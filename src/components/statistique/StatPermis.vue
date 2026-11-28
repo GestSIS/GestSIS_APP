@@ -43,19 +43,14 @@ const filteredPermis = computed(() => {
 </script>
 
 <template>
-  <div class="col-12 col-md-6 col-xl-4">
+  <div class="col-12 md:col-6 xl:col-4">
     <base-card title="Stats permis">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-fonction"
-            v-model="allPermis"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-fonction"
-            >Afficher tous les permis disponibles</label
-          >
+        <div class="form-field mb-3">
+          <div class="switch">
+            <input role="switch" switch id="switch-fonction" v-model="allPermis" type="checkbox" />
+          </div>
+          <label for="switch-fonction">Afficher tous les permis disponibles</label>
         </div>
       </template>
       <template #body-table>

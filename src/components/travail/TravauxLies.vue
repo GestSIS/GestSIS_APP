@@ -72,7 +72,7 @@ const hasSaisiePermission = useHasPermission([
   permissions.FICHE_TRAVAIL.SAISIE_COMMUNE,
 ]);
 const hasValidationPermission = useHasPermission(config.validation);
-// Une fiche liée s'examine avec le droit des fiches de travail ou celui de l'événement
+// Une fiche liée s'examine avec le droit des fiches de travail ou celui l'événement
 const hasExamenPermission = useHasPermission([
   permissions.FICHE_TRAVAIL.VALIDATION,
   config.validation,
@@ -181,10 +181,15 @@ const fields = [
 </script>
 
 <template>
-  <div class="col-sm-12 col-md-12 col-xl-12">
+  <div class="sm:col-12 md:col-12 xl:col-12">
     <base-card :title="config.titre">
       <template #header>
-        <button v-if="peutAjouter" type="button" class="btn btn-primary" @click="ajouterTravail">
+        <button
+          v-if="peutAjouter"
+          type="button"
+          class="btn-solid theme-primary"
+          @click="ajouterTravail"
+        >
           Ajouter une fiche de travail
         </button>
       </template>
@@ -199,7 +204,7 @@ const fields = [
               v-if="peutModifier(rowData)"
               type="button"
               title="Modifier"
-              class="btn btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               @click="modifierTravail(rowData)"
             >
               <font-awesome-icon :icon="['far', 'edit']" />
@@ -208,7 +213,7 @@ const fields = [
               v-if="peutTraiter(rowData)"
               type="button"
               title="Examen"
-              class="btn btn-outline-success border-0"
+              class="btn-sm btn-outline theme-success border-0"
               @click="traiterTravail(rowData)"
             >
               <font-awesome-icon :icon="['far', 'eye']" />
@@ -218,7 +223,7 @@ const fields = [
               v-if="peutAnnulerExamen(rowData)"
               type="button"
               title="Annuler l'examen"
-              class="btn btn-outline-warning border-0"
+              class="btn-sm btn-outline theme-warning border-0"
               @click="annulerExamen(rowData)"
             >
               <font-awesome-icon :icon="['fas', 'cancel']" />
@@ -228,7 +233,7 @@ const fields = [
               v-if="peutModifier(rowData)"
               type="button"
               title="Supprimer"
-              class="btn btn-outline-danger border-0"
+              class="btn-sm btn-outline theme-danger border-0"
               @click="supprimerTravail(rowData)"
             >
               <font-awesome-icon :icon="['far', 'trash-alt']" />

@@ -12,14 +12,17 @@ export const TRAVAIL_STATUT = {
 };
 
 export const travailStatuts = {
-  [TRAVAIL_STATUT.REFUSE]: { label: "Refusé", badgeClass: "text-bg-danger" },
-  [TRAVAIL_STATUT.EN_ATTENTE]: { label: "En attente", badgeClass: "text-bg-warning" },
-  [TRAVAIL_STATUT.ACCEPTE]: { label: "Accepté", badgeClass: "text-bg-primary" },
-  [TRAVAIL_STATUT.IMPUTE]: { label: "Imputé", badgeClass: "text-bg-success" },
+  [TRAVAIL_STATUT.REFUSE]: { label: "Refusé", badgeClass: "theme-danger" },
+  [TRAVAIL_STATUT.EN_ATTENTE]: {
+    label: "En attente",
+    badgeClass: "theme-warning",
+  },
+  [TRAVAIL_STATUT.ACCEPTE]: { label: "Accepté", badgeClass: "theme-primary" },
+  [TRAVAIL_STATUT.IMPUTE]: { label: "Imputé", badgeClass: "theme-success" },
 };
 
 export function travailStatut(statut) {
-  return travailStatuts[statut] ?? { label: "Inconnu", badgeClass: "text-bg-secondary" };
+  return travailStatuts[statut] ?? { label: "Inconnu", badgeClass: "theme-secondary" };
 }
 
 export const travailStatutOptions = Object.entries(travailStatuts).map(([id, s]) => ({

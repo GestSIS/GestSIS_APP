@@ -11,15 +11,23 @@ export const EXERCICE_STATUT = {
 };
 
 export const exerciceStatuts = {
-  [EXERCICE_STATUT.ANNULE]: { label: "Annulé", badgeClass: "text-bg-danger" },
-  [EXERCICE_STATUT.A_SAISIR]: { label: "A saisir", badgeClass: "text-bg-secondary" },
-  [EXERCICE_STATUT.A_VALIDER]: { label: "A valider", badgeClass: "text-bg-warning" },
-  [EXERCICE_STATUT.VALIDE]: { label: "Validé", badgeClass: "text-bg-primary" },
-  [EXERCICE_STATUT.IMPUTE]: { label: "Imputé", badgeClass: "text-bg-success" },
+  [EXERCICE_STATUT.ANNULE]: { label: "Annulé", badgeClass: "theme-danger" },
+  [EXERCICE_STATUT.A_SAISIR]: {
+    label: "A saisir",
+    badgeClass: "theme-secondary",
+  },
+  [EXERCICE_STATUT.A_VALIDER]: { label: "A valider", badgeClass: "theme-warning" },
+  [EXERCICE_STATUT.VALIDE]: { label: "Validé", badgeClass: "theme-primary" },
+  [EXERCICE_STATUT.IMPUTE]: { label: "Imputé", badgeClass: "theme-success" },
 };
 
 export function exerciceStatut(statut) {
-  return exerciceStatuts[statut] ?? { label: "Inconnu", badgeClass: "text-bg-secondary" };
+  return (
+    exerciceStatuts[statut] ?? {
+      label: "Inconnu",
+      badgeClass: "theme-secondary",
+    }
+  );
 }
 
 // Pour alimenter un <base-select :options="exerciceStatutOptions">.

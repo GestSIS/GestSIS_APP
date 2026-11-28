@@ -33,9 +33,9 @@ const computedData = computed(() => {
     resteAVerifier: lignes.length - verifiees,
     nombreEcarts: piecesEcart(ecarts),
     totaux: [
-      { libelle: "manquants", classe: "text-danger", etat: "manq" },
-      { libelle: "en plus, déplacés ou nouveaux", classe: "text-primary", etat: "plus" },
-      { libelle: "défectueux", classe: "text-warning-emphasis", etat: "def" },
+      { libelle: "manquants", classe: "fg-danger", etat: "manq" },
+      { libelle: "en plus, déplacés ou nouveaux", classe: "fg-primary", etat: "plus" },
+      { libelle: "défectueux", classe: "fg-emphasis-warning", etat: "def" },
     ].map((t) => ({ ...t, nombre: piecesEcart(ecarts.filter((e) => e.etat === t.etat)) })),
   };
 });
@@ -55,33 +55,35 @@ const valider = async () => {
 
 <template>
   <form @submit.prevent="valider">
-    <div class="modal-header">
-      <h5 class="modal-title">Valider l'inventaire — {{ inventaireStore.racine.designation }}</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Valider l'inventaire — {{ inventaireStore.racine.designation }}</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
-    <div class="modal-body">
-      <p class="text-body-secondary">
+    <div class="dialog-body">
+      <p class="fg-secondary">
         Vous confirmez que le comptage est terminé. Vous n'avez aucune décision à prendre : les
         écarts sont transmis au responsable matériel, qui décidera de la suite.
       </p>
-      <div v-if="computedData.resteAVerifier > 0" class="alert alert-warning" role="alert">
-        Il reste {{ computedData.resteAVerifier }} pièce{{
-          computedData.resteAVerifier > 1 ? "s" : ""
-        }}
-        à vérifier : terminez la saisie avant de valider.
+      <div v-if="computedData.resteAVerifier > 0" class="alert theme-warning" role="alert">
+        <div class="flex-grow-1">
+          Il reste {{ computedData.resteAVerifier }} pièce{{
+            computedData.resteAVerifier > 1 ? "s" : ""
+          }}
+          à vérifier : terminez la saisie avant de valider.
+        </div>
       </div>
 
-      <div class="row g-2 mb-3 text-center">
-        <div class="col-md-3 col-6">
-          <div class="border rounded p-2">
-            <div class="fs-4 fw-bold">{{ computedData.verifiees }} / {{ computedData.total }}</div>
-            <div class="small text-body-secondary">lignes vérifiées</div>
+      <div class="row g-3 mb-5 text-center">
+        <div class="md:col-3 col-6">
+          <div class="border rounded p-3">
+            <div class="fs-xl fw-bold">{{ computedData.verifiees }} / {{ computedData.total }}</div>
+            <div class="small fg-secondary">lignes vérifiées</div>
           </div>
         </div>
-        <div v-for="total in computedData.totaux" :key="total.etat" class="col-md-3 col-6">
-          <div class="border rounded p-2">
-            <div class="fs-4 fw-bold" :class="total.classe">{{ total.nombre }}</div>
-            <div class="small text-body-secondary">{{ total.libelle }}</div>
+        <div v-for="total in computedData.totaux" :key="total.etat" class="md:col-3 col-6">
+          <div class="border rounded p-3">
+            <div class="fs-xl fw-bold" :class="total.classe">{{ total.nombre }}</div>
+            <div class="small fg-secondary">{{ total.libelle }}</div>
           </div>
         </div>
       </div>
@@ -96,18 +98,18 @@ const valider = async () => {
         placeholder="Ex. compartiment D1 humide, à vérifier"
       ></textarea>
       <div v-if="errors['remarque']" class="invalid-feedback">{{ errors["remarque"][0] }}</div>
-      <p class="small text-body-secondary mt-2 mb-0">
+      <p class="small fg-secondary mt-3 mb-0">
         Après validation, la saisie n'est plus modifiable. Le stock n'est pas touché tant que le
         responsable n'a pas traité les écarts.
       </p>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">
         Retour à la saisie
       </button>
       <button
         type="submit"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="isSubmitting || computedData.resteAVerifier > 0"
       >
         Valider l'inventaire

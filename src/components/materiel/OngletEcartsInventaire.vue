@@ -19,8 +19,10 @@ const validePar = computed(() =>
 </script>
 
 <template>
-  <div v-if="inventaireStore.courant.statut !== 'VALIDE'" class="alert alert-info" role="status">
-    Cet inventaire est encore en cours : ses écarts pourront être traités une fois validé.
+  <div v-if="inventaireStore.courant.statut !== 'VALIDE'" class="alert theme-info" role="status">
+    <div class="flex-grow-1">
+      Cet inventaire est encore en cours : ses écarts pourront être traités une fois validé.
+    </div>
   </div>
   <template v-else>
     <base-card v-if="inventaireStore.courant.remarque">

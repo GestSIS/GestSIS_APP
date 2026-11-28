@@ -55,7 +55,7 @@ defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-  <div class="input-group input-group-sm mb-2">
+  <div class="input-group input-group-sm mb-3">
     <span class="input-group-text">
       <font-awesome-icon :icon="['fas', 'barcode']" />
     </span>

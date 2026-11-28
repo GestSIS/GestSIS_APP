@@ -94,22 +94,22 @@ const resetSelection = () => {
 
 <template>
   <form @submit.prevent="convoquer">
-    <div class="modal-header">
-      <h5 class="modal-title">Convocations</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Convocations</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
-      <div class="row mb-3">
-        <div class="col-12 mb-3">
-          <span v-if="!form.sapeurIds.length" class="me-3">Tous les sapeurs actifs</span>
-          <span v-else-if="form.sapeurIds.length === 1" class="me-3">1 sapeur sélectionné</span>
-          <span v-else class="me-3">{{ form.sapeurIds.length }} sapeurs sélectionnés</span>
-          <button class="me-3 btn btn-outline-primary" type="button" @click="select()">
+    <div class="dialog-body">
+      <div class="row mb-5">
+        <div class="col-12 mb-5">
+          <span v-if="!form.sapeurIds.length" class="me-5">Tous les sapeurs actifs</span>
+          <span v-else-if="form.sapeurIds.length === 1" class="me-5">1 sapeur sélectionné</span>
+          <span v-else class="me-5">{{ form.sapeurIds.length }} sapeurs sélectionnés</span>
+          <button class="me-5 btn-outline theme-primary" type="button" @click="select()">
             Sélection des sapeurs
           </button>
           <button
             v-if="form.sapeurIds.length"
-            class="btn btn-outline-secondary"
+            class="btn-outline theme-secondary"
             type="button"
             @click="resetSelection()"
           >
@@ -119,7 +119,7 @@ const resetSelection = () => {
         <hr />
         <div class="col-12">
           <h6>Informations</h6>
-          <div class="input-group input-group-sm mb-3">
+          <div class="input-group input-group-sm mb-5">
             <span id="titre" class="input-group-text">Titre</span>
             <input
               v-model="params.titre"
@@ -134,17 +134,17 @@ const resetSelection = () => {
           </div>
           <base-checkbox
             v-model="params.affichage_duree"
-            class="mb-3"
+            class="mb-5"
             label="Affichage de la durée"
             @change="saveParam"
           />
           <base-checkbox
             v-model="params.affichage_pour_info"
-            class="mb-3"
+            class="mb-5"
             label="Affichage des personnes 'Pour information'"
             @change="saveParam"
           />
-          <div class="input-group input-group-sm mb-3">
+          <div class="input-group input-group-sm mb-5">
             <span id="info" class="input-group-text"
               >Info
               <font-awesome-icon
@@ -169,7 +169,7 @@ const resetSelection = () => {
         </div>
       </div>
       <hr />
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="debut">Texte de début de convocation</label>
         <textarea
           id="debut"
@@ -180,7 +180,7 @@ const resetSelection = () => {
           @blur="saveParam"
         />
       </div>
-      <div class="mb-3">
+      <div class="mb-5">
         <label for="fin">Texte de fin de convocation</label>
         <textarea
           id="fin"
@@ -192,9 +192,9 @@ const resetSelection = () => {
         />
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button type="submit" class="btn btn-primary">Convoquer</button>
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button type="submit" class="btn-solid theme-primary">Convoquer</button>
     </div>
   </form>
 </template>

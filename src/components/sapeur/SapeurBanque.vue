@@ -30,14 +30,14 @@ const save = async () => {
           <button
             :disabled="isSubmitting"
             v-if="hasEditPermission"
-            class="btn btn-primary"
+            class="btn-solid theme-primary"
             @click.prevent="save"
           >
             Enregistrer
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
+          <div class="mb-5">
             <label for="f-sap-nom">IBAN</label>
             <input
               id="f-sap-nom"

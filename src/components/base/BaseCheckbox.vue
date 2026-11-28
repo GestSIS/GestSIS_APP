@@ -24,18 +24,18 @@ const { label, trueValue, falseValue } = defineProps({
 </script>
 
 <template>
-  <div class="form-check">
+  <div class="form-field">
     <input
       :id="label"
       v-model="model"
       :disabled="disabled"
-      class="form-check-input"
+      class="check"
       type="checkbox"
       v-bind="$attrs"
       :true-value="trueValue"
       :false-value="falseValue"
     />
-    <label v-if="label" class="form-check-label" :for="label">
+    <label v-if="label" :for="label">
       {{ label }}
     </label>
   </div>

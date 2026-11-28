@@ -50,20 +50,21 @@ const computedData = computed(() => {
 
 <template>
   <div class="row">
-    <div class="col-12 col-xl-6">
-      <base-card title="Filtres" body-class="p-2 pb-0">
+    <div class="col-12 xl:col-6">
+      <base-card title="Filtres" body-class="p-3 pb-0">
         <template #body>
           <form>
-            <div class="form-check form-switch mb-2">
-              <input
-                id="switch-fonction"
-                v-model="allSapeurs"
-                type="checkbox"
-                class="form-check-input"
-              />
-              <label class="form-check-label" for="switch-fonction"
-                >Afficher les sapeurs sans interventions</label
-              >
+            <div class="form-field mb-3">
+              <div class="switch">
+                <input
+                  role="switch"
+                  switch
+                  id="switch-fonction"
+                  v-model="allSapeurs"
+                  type="checkbox"
+                />
+              </div>
+              <label for="switch-fonction">Afficher les sapeurs sans interventions</label>
             </div>
           </form>
         </template>

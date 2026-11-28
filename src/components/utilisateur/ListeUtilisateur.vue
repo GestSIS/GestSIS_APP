@@ -97,7 +97,7 @@ const onRowClass = (dataItem) => {
   if (!dataItem) {
     return "";
   }
-  return !dataItem?.actifStatut ? "table-danger" : "";
+  return !dataItem?.actifStatut ? "theme-danger" : "";
 };
 
 const fields = [
@@ -110,26 +110,26 @@ const fields = [
 </script>
 
 <template>
-  <div class="col-12 col-md-12 col-xl-8">
+  <div class="col-12 md:col-12 xl:col-8">
     <base-card title="Filtres">
       <template #body>
         <form>
           <div class="row">
-            <div class="col-md-3">
+            <div class="md:col-3">
               <base-checkbox
                 v-model="filters.special"
-                class="mb-3"
+                class="mb-5"
                 label="Afficher comptes spéciaux"
               />
             </div>
-            <div class="col-md-3">
+            <div class="md:col-3">
               <base-checkbox
                 v-model="filters.inactif"
-                class="mb-3"
+                class="mb-5"
                 label="Afficher sapeurs inactifs"
               />
             </div>
-            <div class="col-md-3">
+            <div class="md:col-3">
               <input
                 v-model="filters.user"
                 type="text"
@@ -137,7 +137,7 @@ const fields = [
                 class="form-control form-control-sm"
               />
             </div>
-            <div class="col-md-3">
+            <div class="md:col-3">
               <input
                 v-model="filters.sapeur"
                 type="text"
@@ -150,7 +150,7 @@ const fields = [
       </template>
     </base-card>
   </div>
-  <div class="col-md-12">
+  <div class="md:col-12">
     <base-card title="Liste des utilisateurs">
       <template #body-table>
         <base-table
@@ -163,13 +163,13 @@ const fields = [
           :row-class="onRowClass"
         >
           <template #badges="{ rowData }">
-            <span v-for="r in rowData.user_roles" :key="r.id" class="badge bg-primary me-1">{{
+            <span v-for="r in rowData.user_roles" :key="r.id" class="badge theme-primary me-1">{{
               formatRole(r.role_id)
             }}</span>
           </template>
           <template #sapeur="{ rowData }">
             {{ rowData.nom_prenom }}
-            <span v-if="rowData?.civil" class="badge bg-info text-dark ms-1">
+            <span v-if="rowData?.civil" class="badge theme-info ms-1">
               <font-awesome-icon :icon="['far', 'handshake']" /> Civil
             </span>
           </template>
@@ -177,7 +177,7 @@ const fields = [
             <button
               v-if="hasEditPermission"
               aria-label="Modifier"
-              class="btn btn-outline-primary border-0"
+              class="btn-sm btn-outline theme-primary border-0"
               @click="edit(rowData)"
             >
               <font-awesome-icon :icon="['far', 'edit']" />

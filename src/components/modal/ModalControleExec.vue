@@ -501,8 +501,8 @@ const save = async () => {
 
 <template>
   <form @submit.prevent="save">
-    <div class="modal-header">
-      <h5 class="modal-title">
+    <div class="dialog-header">
+      <h5 class="dialog-title">
         {{
           modeEdition
             ? `Modifier le contrôle — ${controleImpose?.nom}`
@@ -514,19 +514,19 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
 
-    <div class="modal-body">
-      <div v-if="controlesApplicables.length === 0" class="alert alert-warning mb-0">
-        Aucun contrôle n'est configuré pour ce type de matériel.
+    <div class="dialog-body">
+      <div v-if="controlesApplicables.length === 0" class="alert theme-warning mb-0">
+        <div class="flex-grow-1">Aucun contrôle n'est configuré pour ce type de matériel.</div>
       </div>
       <div
         v-else-if="!articleFixe && !modeEdition && articlesEligibles.length === 0"
-        class="alert alert-warning mb-0"
+        class="alert theme-warning mb-0"
       >
-        Aucun article éligible pour ce contrôle.
+        <div class="flex-grow-1">Aucun article éligible pour ce contrôle.</div>
       </div>
       <template v-else>
-        <div class="row mb-3">
-          <div v-if="articleFixe" class="col-md-6">
+        <div class="row mb-5">
+          <div v-if="articleFixe" class="md:col-6">
             <base-select
               v-model="form.controle_id"
               label="Contrôle"
@@ -535,7 +535,7 @@ const save = async () => {
               display-key="nom"
             />
           </div>
-          <div v-else class="col-md-6">
+          <div v-else class="md:col-6">
             <label>Contrôle</label>
             <input
               type="text"
@@ -544,8 +544,8 @@ const save = async () => {
               disabled
             />
           </div>
-          <div class="col-md-6">
-            <label>Exécuté le <span class="text-danger">*</span></label>
+          <div class="md:col-6">
+            <label>Exécuté le <span class="fg-danger">*</span></label>
             <input
               v-model="form.executed_at"
               type="date"
@@ -554,7 +554,7 @@ const save = async () => {
               :class="{ 'is-invalid': errors['executed_at'] }"
             />
           </div>
-          <div v-if="controle?.recurrence_type === 'PERIODIQUE'" class="col-md-6 mt-3">
+          <div v-if="controle?.recurrence_type === 'PERIODIQUE'" class="md:col-6 mt-5">
             <label>Échéance du prochain contrôle</label>
             <input
               v-model="form.date_echeance"
@@ -572,8 +572,8 @@ const save = async () => {
         </div>
         <template v-if="controle">
           <template v-if="modeMultiple">
-            <label class="mb-2 d-block"
-              >Articles à contrôler <span class="text-danger">*</span></label
+            <label class="mb-3 d-block"
+              >Articles à contrôler <span class="fg-danger">*</span></label
             >
             <scan-article
               ref="scan-input"
@@ -595,20 +595,20 @@ const save = async () => {
                     <th v-if="controle.recurrence_type === 'PERIODIQUE'">Échéance</th>
                     <th v-for="tache in controle.taches" :key="tache.id">
                       {{ tache.nom }}
-                      <span v-if="!tache.obligatoire" class="text-muted small fw-normal">
+                      <span v-if="!tache.obligatoire" class="fg-secondary small fw-normal">
                         (optionnel)</span
                       >
                     </th>
                     <th>Remarque</th>
                     <th></th>
                   </tr>
-                  <tr v-if="controle.taches.length > 0" class="table-light">
+                  <tr v-if="controle.taches.length > 0" class="theme-secondary">
                     <th></th>
                     <th v-if="controle.recurrence_type === 'PERIODIQUE'"></th>
                     <th
                       v-for="tache in controle.taches"
                       :key="'detail-' + tache.id"
-                      class="fw-normal small text-muted"
+                      class="fw-normal small fg-secondary"
                     >
                       <div v-if="tache.description">{{ tache.description }}</div>
                       <em v-if="tache.type === 'NUMERIC' && plage(tache)">
@@ -658,7 +658,7 @@ const save = async () => {
                 <template v-else-if="tacheParId[tacheIdFromKey(key)].type === 'BOOLEAN'">
                   <select
                     v-model="rowData.resultats[tacheIdFromKey(key)].statut"
-                    class="form-select form-select-sm"
+                    class="form-control form-control-sm"
                     :disabled="!rowData.article_id"
                     :required="!!rowData.article_id"
                   >
@@ -693,7 +693,7 @@ const save = async () => {
                 <button
                   aria-label="Supprimer"
                   type="button"
-                  class="btn btn-outline-danger border-0"
+                  class="btn-sm btn-outline theme-danger border-0"
                   :disabled="lignesMultiples.length <= 1"
                   @click="removeLigneMultiple(rowData._key)"
                 >
@@ -703,7 +703,11 @@ const save = async () => {
               <template #foot="{ colspan }">
                 <tr>
                   <td :colspan="colspan">
-                    <button type="button" class="btn btn-outline-primary" @click="addLigneMultiple">
+                    <button
+                      type="button"
+                      class="btn-sm btn-outline theme-primary"
+                      @click="addLigneMultiple"
+                    >
                       Ajouter
                       <font-awesome-icon :icon="['far', 'plus-square']" />
                     </button>
@@ -711,29 +715,31 @@ const save = async () => {
                 </tr>
               </template>
             </base-table>
-            <p v-if="(controle.taches ?? []).length === 0" class="text-muted small mt-2">
+            <p v-if="(controle.taches ?? []).length === 0" class="fg-secondary small mt-3">
               Ce contrôle ne comporte aucune tâche : seule la date d'exécution sera enregistrée pour
               chaque article ajouté.
             </p>
           </template>
 
           <template v-else>
-            <div v-if="resultats.length === 0" class="alert alert-info py-2 px-3">
-              Ce contrôle ne comporte aucune tâche : seule la date d'exécution sera enregistrée.
+            <div v-if="resultats.length === 0" class="alert theme-info py-3 px-5">
+              <div class="flex-grow-1">
+                Ce contrôle ne comporte aucune tâche : seule la date d'exécution sera enregistrée.
+              </div>
             </div>
             <template v-else>
               <label>Résultat</label>
-              <base-card v-for="resultat in resultats" :key="resultat.key" body-class="py-2 px-3">
+              <base-card v-for="resultat in resultats" :key="resultat.key" body-class="py-3 px-5">
                 <template #body>
-                  <div class="row g-2 align-items-start">
+                  <div class="row g-3 align-items-start">
                     <div class="col-4">
                       <strong>{{ resultat.definition.nom }}</strong>
-                      <span v-if="!resultat.definition.obligatoire" class="text-muted small">
+                      <span v-if="!resultat.definition.obligatoire" class="fg-secondary small">
                         (optionnel)</span
                       >
                       <div
                         v-if="resultats.length > 1 && resultat.definition.description"
-                        class="text-muted small"
+                        class="fg-secondary small"
                       >
                         {{ resultat.definition.description }}
                       </div>
@@ -753,7 +759,7 @@ const save = async () => {
                       <select
                         ref="resultat-input"
                         v-model="resultat.statut"
-                        class="form-select form-select-sm"
+                        class="form-control form-control-sm"
                         required
                       >
                         <option value="" disabled>Résultat</option>
@@ -810,9 +816,14 @@ const save = async () => {
       </template>
     </div>
 
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>
-      <button v-if="controle" type="submit" class="btn btn-primary" :disabled="isSubmitting">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal">Fermer</button>
+      <button
+        v-if="controle"
+        type="submit"
+        class="btn-solid theme-primary"
+        :disabled="isSubmitting"
+      >
         Enregistrer
       </button>
     </div>

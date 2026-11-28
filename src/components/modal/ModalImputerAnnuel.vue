@@ -73,25 +73,27 @@ const imputer = async () => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Imputer indemnités et frais annuels</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Imputer indemnités et frais annuels</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="cancel"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <multi-step :steps="['Type de frais', 'Résultat']" :active-index="phase - 1" />
-      <div v-if="phase === 1" class="alert alert-dismissible alert-primary">
+      <div v-if="phase === 1" class="alert theme-primary">
+        <div class="flex-grow-1">
+          <h4 class="alert-heading">Aide</h4>
+          <p class="mb-0">
+            Les frais et indemnités annuels ci-dessous seront imputés automatiquement pour
+            <strong>chaque</strong> sapeur selon ses fonctions. Pour effectuer l'imputation, cliquez
+            sur le bouton <strong>Imputer</strong> en bas de la fenêtre.
+          </p>
+        </div>
         <button
           aria-label="Fermer"
           type="button"
           class="btn-close"
           data-bs-dismiss="alert"
         ></button>
-        <h4 class="alert-heading">Aide</h4>
-        <p class="mb-0">
-          Les frais et indemnités annuels ci-dessous seront imputés automatiquement pour
-          <strong>chaque</strong> sapeur selon ses fonctions. Pour effectuer l'imputation, cliquez
-          sur le bouton <strong>Imputer</strong> en bas de la fenêtre.
-        </p>
       </div>
       <div v-if="phase === 1" class="row">
         <div class="col-12">
@@ -124,18 +126,13 @@ const imputer = async () => {
                   :key="type.id + '-' + type.type"
                   class="text-center"
                 >
-                  <input
-                    type="checkbox"
-                    class="form-check-input"
-                    :checked="type.cumulable"
-                    disabled
-                  />
+                  <input type="checkbox" class="check" :checked="type.cumulable" disabled />
                 </td>
               </tr>
             </thead>
             <tbody>
               <tr v-for="fonction in filteredFonctions" :key="fonction.id">
-                <td :class="{ 'text-danger': !fonction.actif }">
+                <td :class="{ 'fg-danger': !fonction.actif }">
                   <font-awesome-icon
                     v-if="!fonction.actif"
                     v-tooltip.bottom="
@@ -153,15 +150,17 @@ const imputer = async () => {
         </div>
       </div>
       <div v-if="phase === 2">
-        <div class="alert alert-dismissible alert-success">
+        <div class="alert theme-success">
+          <div class="flex-grow-1">
+            Imputations effectuées avec
+            <strong>succès</strong>!
+          </div>
           <button
             aria-label="Fermer"
             type="button"
             class="btn-close"
             data-bs-dismiss="alert"
           ></button>
-          Imputations effectuées avec
-          <strong>succès</strong>!
         </div>
         <table class="table table-sm">
           <thead>
@@ -187,14 +186,14 @@ const imputer = async () => {
         </table>
       </div>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">
         {{ phase === 1 ? "Annuler" : "Fermer" }}
       </button>
       <button
         v-if="phase === 1"
         type="button"
-        class="btn btn-primary"
+        class="btn-solid theme-primary"
         :disabled="isSubmitting"
         @click="imputer()"
       >

@@ -94,7 +94,7 @@ const fields = [
 <template>
   <base-card title="Exercices">
     <template #header>
-      <button v-if="hasPresencePermission" class="btn btn-primary" @click.prevent="edit">
+      <button v-if="hasPresencePermission" class="btn-solid theme-primary" @click.prevent="edit">
         Modifier
       </button>
     </template>
@@ -115,17 +115,17 @@ const fields = [
               v-if="rowData.excuse_type_id && rowData.excuse_type_id !== true"
               class="badge rounded-pill"
               :class="{
-                'text-bg-danger': rowData.excuse_statut == -2,
-                'text-bg-warning': rowData.excuse_statut == -1,
-                'text-bg-secondary': rowData.excuse_statut == 0,
-                'text-bg-success': rowData.excuse_statut == 1,
+                'theme-danger': rowData.excuse_statut == -2,
+                'theme-warning': rowData.excuse_statut == -1,
+                'theme-secondary': rowData.excuse_statut == 0,
+                'theme-success': rowData.excuse_statut == 1,
               }"
               >{{ rowData?.excuse }}</span
             >
             <button
               v-if="rowData.justificatif_filename"
               aria-label="Télécharger le justificatif"
-              class="btn"
+              class="btn-sm btn"
               @click="downloadJustificatif(rowData)"
             >
               <font-awesome-icon :icon="['far', 'file-pdf']" />
@@ -138,10 +138,10 @@ const fields = [
               v-if="!rowData.present && !rowData.remplace"
               class="badge rounded-pill"
               :class="{
-                'text-bg-danger': rowData.excuse_statut == -2,
-                'text-bg-warning': rowData.excuse_statut == -1,
-                'text-bg-secondary': rowData.excuse_statut == 0,
-                'text-bg-success': rowData.excuse_statut == 1,
+                'theme-danger': rowData.excuse_statut == -2,
+                'theme-warning': rowData.excuse_statut == -1,
+                'theme-secondary': rowData.excuse_statut == 0,
+                'theme-success': rowData.excuse_statut == 1,
               }"
               >{{
                 {

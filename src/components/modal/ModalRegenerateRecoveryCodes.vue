@@ -50,20 +50,20 @@ const finish = () => {
 
 <template>
   <form @submit.prevent="submit">
-    <div class="modal-header">
-      <h5 class="modal-title">Régénérer les codes de secours</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Régénérer les codes de secours</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <template v-if="step === 'form'">
-        <p class="text-body-secondary">
+        <p class="fg-secondary">
           Confirmez votre mot de passe
           <template v-if="data?.totpActive"
             >et un code de votre application d'authentification</template
           >
           pour régénérer vos codes de secours (les précédents seront invalidés).
         </p>
-        <div class="mb-3">
+        <div class="mb-5">
           <label for="regen-password">Mot de passe</label>
           <input
             id="regen-password"
@@ -77,7 +77,7 @@ const finish = () => {
           />
           <div v-if="error && !data?.totpActive" class="invalid-feedback">{{ error }}</div>
         </div>
-        <div v-if="data?.totpActive" class="mb-3">
+        <div v-if="data?.totpActive" class="mb-5">
           <label for="regen-code">Code de votre application d'authentification</label>
           <input
             id="regen-code"
@@ -109,12 +109,14 @@ const finish = () => {
         </ul>
       </div>
     </div>
-    <div class="modal-footer">
+    <div class="dialog-footer">
       <template v-if="step === 'form'">
-        <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-        <button type="submit" class="btn btn-primary">Régénérer</button>
+        <button type="button" class="btn-solid theme-secondary" @click="closeModal()">
+          Annuler
+        </button>
+        <button type="submit" class="btn-solid theme-primary">Régénérer</button>
       </template>
-      <button v-else type="button" class="btn btn-primary" @click="finish">
+      <button v-else type="button" class="btn-solid theme-primary" @click="finish">
         J'ai noté mes codes
       </button>
     </div>

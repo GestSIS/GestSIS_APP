@@ -41,7 +41,7 @@ const onRowClass = (dataItem, isSelected) => {
   }
 
   if ((dataItem.validite && Date.parse(dataItem.validite) < new Date()) || !dataItem.accepter) {
-    return "table-danger";
+    return "theme-danger";
   }
 };
 
@@ -79,7 +79,7 @@ const fields = [
           <button
             v-if="rowData.filename"
             aria-label="Télécharger le justificatif"
-            class="btn"
+            class="btn-sm btn"
             @click="downloadJustificatif(rowData)"
           >
             <font-awesome-icon :icon="['far', 'file-pdf']" />

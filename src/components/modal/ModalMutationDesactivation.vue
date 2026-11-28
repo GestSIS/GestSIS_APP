@@ -197,14 +197,14 @@ const selectFonction = (state, fonctionId) => {
 
 <template>
   <div>
-    <div class="modal-header">
-      <h5 class="modal-title">Suppression des groupes, exercices et fonctions</h5>
+    <div class="dialog-header">
+      <h5 class="dialog-title">Suppression des groupes, exercices et fonctions</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
-    <div class="modal-body">
+    <div class="dialog-body">
       <form
         v-if="sapFonctions.length || activeSapeurExercice.length"
-        class="row g-3 align-items-center mb-2"
+        class="row g-5 align-items-center mb-3"
       >
         <div class="col-auto">
           <label for="fin">Date</label>
@@ -214,7 +214,7 @@ const selectFonction = (state, fonctionId) => {
             id="fin"
             v-model="mutationDate"
             type="date"
-            class="form-control mx-sm-3"
+            class="form-control sm:mx-5"
             :class="{ 'is-invalid': errors.date }"
           />
         </div>
@@ -313,9 +313,14 @@ const selectFonction = (state, fonctionId) => {
         </tbody>
       </table>
     </div>
-    <div class="modal-footer">
-      <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="button" class="btn btn-primary" @click="save()">
+    <div class="dialog-footer">
+      <button type="button" class="btn-solid theme-secondary" @click="closeModal()">Fermer</button>
+      <button
+        :disabled="isSubmitting"
+        type="button"
+        class="btn-solid theme-primary"
+        @click="save()"
+      >
         Traitement
       </button>
     </div>

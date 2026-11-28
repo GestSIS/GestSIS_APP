@@ -88,10 +88,10 @@ const deleteStat = async (stat) => {
 
 <template>
   <div class="row">
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="Type d'intervention">
         <template #header>
-          <button type="button" class="btn btn-primary" @click="ajoutType()">
+          <button type="button" class="btn-solid theme-primary" @click="ajoutType()">
             Ajouter un type
           </button>
         </template>
@@ -106,7 +106,7 @@ const deleteStat = async (stat) => {
               <button
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 @click="updateType(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -115,7 +115,7 @@ const deleteStat = async (stat) => {
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="deleteType(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -125,10 +125,10 @@ const deleteStat = async (stat) => {
         </template>
       </base-card>
     </div>
-    <div class="col-sm-12 col-xl-6">
+    <div class="sm:col-12 xl:col-6">
       <base-card title="Statistiques">
         <template #header>
-          <button type="button" class="btn btn-primary" @click="ajoutStat()">
+          <button type="button" class="btn-solid theme-primary" @click="ajoutStat()">
             Ajouter un type de statistique
           </button>
         </template>
@@ -138,7 +138,7 @@ const deleteStat = async (stat) => {
               <button
                 aria-label="Modifier"
                 type="button"
-                class="btn btn-outline-primary border-0"
+                class="btn-sm btn-outline theme-primary border-0"
                 @click="updateStat(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'edit']" />
@@ -147,7 +147,7 @@ const deleteStat = async (stat) => {
                 aria-label="Supprimer"
                 :disabled="isSubmitting"
                 type="button"
-                class="btn btn-outline-danger border-0"
+                class="btn-sm btn-outline theme-danger border-0"
                 @click="deleteStat(rowData)"
               >
                 <font-awesome-icon :icon="['far', 'trash-alt']" />

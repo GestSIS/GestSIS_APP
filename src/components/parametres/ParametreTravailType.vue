@@ -98,7 +98,7 @@ const deleteTravailType = async (travailType) => {
 <template>
   <base-card title="Travaux types">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutTravailType">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutTravailType">
         Ajouter un travail type
       </button>
     </template>
@@ -117,7 +117,7 @@ const deleteTravailType = async (travailType) => {
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="updateTravailType(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -126,7 +126,7 @@ const deleteTravailType = async (travailType) => {
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteTravailType(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />

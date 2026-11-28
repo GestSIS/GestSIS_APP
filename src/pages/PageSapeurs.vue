@@ -172,7 +172,7 @@ const badgeRole = (libelle, statut) =>
     ? null
     : {
         libelle: `${libelle} ${statut === STATUT.ACTIF ? "actif" : "inactif"}`,
-        classe: statut === STATUT.ACTIF ? "text-bg-success" : "text-bg-secondary",
+        classe: statut === STATUT.ACTIF ? "theme-success" : "theme-secondary",
       };
 const enTete = computed(() => {
   const s = activeSapeur.value;
@@ -393,34 +393,37 @@ const deleteSapeur = async () => {
 <template>
   <div class="container-fluid custom-container">
     <div class="row">
-      <div class="col-sm-6">
+      <div class="sm:col-6">
         <nav aria-label="breadcrumb">
-          <ol class="breadcrumb m-3">
+          <ol class="breadcrumb m-5">
             <li class="breadcrumb-item">
-              <router-link :to="{ name: 'accueil' }">Accueil</router-link>
+              <router-link class="breadcrumb-link" :to="{ name: 'accueil' }">Accueil</router-link>
             </li>
-            <li class="breadcrumb-item active" aria-current="page">Sapeurs</li>
+            <li class="breadcrumb-divider" aria-hidden="true"></li>
+            <li class="breadcrumb-item active" aria-current="page">
+              <span class="breadcrumb-link active">Sapeurs</span>
+            </li>
           </ol>
         </nav>
       </div>
-      <div class="col-sm-6 d-flex justify-content-end">
+      <div class="sm:col-6 d-flex justify-content-end">
         <exercice-comptable />
       </div>
     </div>
     <div class="row nested-container">
-      <div class="col-3 d-none d-sm-block custom-scroll-column">
-        <base-card title="Effectif" header-class="d-flex flex-column gap-2">
+      <div class="col-3 d-none sm:d-block custom-scroll-column">
+        <base-card title="Effectif" header-class="d-flex flex-column gap-3">
           <!-- Espacement unique (gap-2) entre tous les blocs : pas de marge propre aux éléments -->
           <template #header>
-            <div v-if="hasEditPermission" class="d-flex gap-2">
-              <button type="button" class="btn btn-primary w-50" @click="addSapeur">
+            <div v-if="hasEditPermission" class="d-flex gap-3">
+              <button type="button" class="btn-solid theme-primary w-50" @click="addSapeur">
                 <font-awesome-icon :icon="['fas', 'plus']" />
                 Ajouter
               </button>
               <button
                 type="button"
                 title="Lien d'inscription recrues"
-                class="btn btn-outline-secondary w-50"
+                class="btn-outline theme-secondary w-50"
                 @click="lienInscription"
               >
                 <font-awesome-icon :icon="['fas', 'link']" />
@@ -497,18 +500,18 @@ const deleteSapeur = async () => {
           </template>
         </base-card>
       </div>
-      <div class="col-12 col-sm-9 custom-scroll-column">
-        <base-card title="Effectif" class="d-sm-none" header-class="d-flex flex-column gap-2">
+      <div class="col-12 sm:col-9 custom-scroll-column">
+        <base-card title="Effectif" class="sm:d-none" header-class="d-flex flex-column gap-3">
           <template #header>
-            <div v-if="hasEditPermission" class="d-flex gap-2">
-              <button type="button" class="btn btn-primary flex-fill" @click="addSapeur">
+            <div v-if="hasEditPermission" class="d-flex gap-3">
+              <button type="button" class="btn-solid theme-primary flex-fill" @click="addSapeur">
                 <font-awesome-icon :icon="['fas', 'plus']" />
                 Ajouter
               </button>
               <button
                 type="button"
                 title="Lien d'inscription recrues"
-                class="btn btn-outline-secondary flex-fill"
+                class="btn-outline theme-secondary flex-fill"
                 @click="lienInscription"
               >
                 <font-awesome-icon :icon="['fas', 'link']" />
@@ -570,29 +573,31 @@ const deleteSapeur = async () => {
         </base-card>
         <div
           v-else-if="erreurChargement"
-          class="alert alert-danger d-flex flex-wrap align-items-center gap-2 mb-3"
+          class="alert theme-danger d-flex flex-wrap align-items-center gap-3 mb-5"
           role="alert"
         >
-          Impossible de charger ce sapeur.
-          <button
-            type="button"
-            class="btn btn-sm btn-outline-danger"
-            @click="chargerSapeur(sapeurStore.active.id)"
-          >
-            Réessayer
-          </button>
+          <div class="flex-grow-1">
+            Impossible de charger ce sapeur.
+            <button
+              type="button"
+              class="btn-sm btn-outline theme-danger"
+              @click="chargerSapeur(sapeurStore.active.id)"
+            >
+              Réessayer
+            </button>
+          </div>
         </div>
         <base-card
           v-else-if="enTete"
           tag="section"
           aria-labelledby="fiche-sapeur-nom"
-          body-class="d-flex flex-wrap align-items-center gap-3"
+          body-class="d-flex flex-row flex-wrap align-items-center gap-5"
         >
           <template #body>
             <div class="identite-sapeur d-flex flex-column gap-1">
-              <div class="d-flex flex-wrap align-items-center gap-2">
+              <div class="d-flex flex-wrap align-items-center gap-3">
                 <h4 id="fiche-sapeur-nom" class="mb-0">{{ enTete.nomPrenom }}</h4>
-                <span v-if="isRecrue" class="badge text-bg-warning">Recrue à valider</span>
+                <span v-if="isRecrue" class="badge theme-warning">Recrue à valider</span>
                 <span
                   v-for="role in enTete.roles"
                   :key="role.libelle"
@@ -602,10 +607,10 @@ const deleteSapeur = async () => {
                   {{ role.libelle }}
                 </span>
               </div>
-              <div v-if="enTete.details" class="text-body-secondary">{{ enTete.details }}</div>
+              <div v-if="enTete.details" class="fg-secondary">{{ enTete.details }}</div>
               <div
                 v-if="telephonesEnTete.length || activeSapeur.email"
-                class="d-flex flex-wrap column-gap-3 row-gap-1 small"
+                class="d-flex flex-wrap column-gap-5 row-gap-1 small"
               >
                 <a
                   v-for="t in telephonesEnTete"
@@ -615,7 +620,7 @@ const deleteSapeur = async () => {
                 >
                   <font-awesome-icon :icon="['fas', 'phone']" />
                   {{ t.numero }}
-                  <span v-if="t.type" class="text-body-secondary">({{ t.type }})</span>
+                  <span v-if="t.type" class="fg-secondary">({{ t.type }})</span>
                 </a>
                 <a
                   v-if="activeSapeur.email"
@@ -632,11 +637,11 @@ const deleteSapeur = async () => {
                 {{ enTete.adresse }}
               </div>
             </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
+            <div class="d-flex flex-wrap align-items-center gap-3">
               <button
                 v-if="!isRecrue"
                 type="button"
-                class="btn btn-outline-primary"
+                class="btn-outline theme-primary"
                 @click="ficheSapeur"
               >
                 <font-awesome-icon :icon="['fas', 'id-card-clip']" />
@@ -645,18 +650,18 @@ const deleteSapeur = async () => {
               <button
                 v-if="isRecrue && hasEditPermission"
                 type="button"
-                class="btn btn-success"
+                class="btn-solid theme-success"
                 @click="validerRecrue"
               >
                 <font-awesome-icon icon="check" />
                 Valider la recrue
               </button>
               <template v-if="hasEditPermission">
-                <div class="d-none d-md-block"></div>
+                <div class="d-none md:d-block"></div>
                 <button
                   :disabled="isSubmitting"
                   type="button"
-                  class="btn btn-outline-danger"
+                  class="btn-outline theme-danger"
                   @click="deleteSapeur"
                 >
                   <font-awesome-icon :icon="['far', 'trash-alt']" />
@@ -702,10 +707,7 @@ const deleteSapeur = async () => {
 </template>
 
 <style lang="scss" scoped>
-@import "bootstrap/scss/functions";
-@import "bootstrap/scss/variables";
-@import "bootstrap/scss/mixins/utilities";
-@import "bootstrap/scss/mixins/breakpoints";
+@use "bootstrap/scss/layout/breakpoints" as *;
 
 // Hauteur proche de celle de l'en-tête chargé : les onglets ne sautent pas à l'affichage
 .en-tete-chargement {

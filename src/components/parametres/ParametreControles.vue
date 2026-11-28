@@ -61,7 +61,7 @@ const fields = [
 <template>
   <base-card title="Contrôles">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutControle">
+      <button type="button" class="btn-solid theme-primary" @click="ajoutControle">
         Ajouter un contrôle
       </button>
     </template>
@@ -73,20 +73,20 @@ const fields = [
         no-data="Aucun contrôle défini"
       >
         <template #recurrence="{ rowData }">
-          <span class="badge bg-secondary me-2">{{
+          <span class="badge theme-secondary me-3">{{
             recurrenceTypeLabel(rowData.recurrence_type)
           }}</span>
           {{ recurrenceLabel(rowData) }}
         </template>
         <template #responsable="{ rowData }">
-          <span v-if="rowData.externe" class="badge bg-warning text-dark me-2">Externe</span>
+          <span v-if="rowData.externe" class="badge theme-warning me-3">Externe</span>
           {{ rowData.reparateur }}
         </template>
         <template #actions="{ rowData }">
           <button
             aria-label="Modifier"
             type="button"
-            class="btn btn-outline-primary border-0"
+            class="btn-sm btn-outline theme-primary border-0"
             @click="editControle(rowData)"
           >
             <font-awesome-icon :icon="['far', 'edit']" />
@@ -95,15 +95,15 @@ const fields = [
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="deleteControle(rowData)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
           </button>
         </template>
         <template #detail-row="{ rowData }">
-          <div class="p-3 bg-light border-top">
-            <strong class="d-block mb-2">Tâches — {{ rowData.nom }}</strong>
+          <div class="p-5 bg-1 border-top">
+            <strong class="d-block mb-3">Tâches — {{ rowData.nom }}</strong>
             <ParametreTachesControle :controle="rowData" />
           </div>
         </template>

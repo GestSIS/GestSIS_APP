@@ -201,7 +201,7 @@ const ajouter = () =>
       <button
         v-if="hasEditPermission"
         title="Ajouter"
-        class="btn btn-sm btn-primary"
+        class="btn-sm btn-solid theme-primary"
         @click="ajouter"
       >
         <font-awesome-icon :icon="['far', 'plus-square']" />
@@ -229,7 +229,7 @@ const ajouter = () =>
           <button
             v-if="hasEditPermission && rowData.lot"
             title="Supprimer"
-            class="btn btn-outline-danger border-0"
+            class="btn-sm btn-outline theme-danger border-0"
             @click="supprimerLot(rowData.lot)"
           >
             <font-awesome-icon :icon="['far', 'trash-alt']" />
