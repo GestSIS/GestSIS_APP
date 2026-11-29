@@ -72,7 +72,15 @@ export default defineConfig({
     sourcemap: true,
   },
   plugins: lazyPlugins(() => [
-    vue(),
+    vue({
+      template: {
+        compilerOptions: {
+          // <search> (HTML, 2023) n'est pas encore connu de Vue : sans ceci, il est résolu comme
+          // un composant introuvable. https://github.com/vuejs/core/issues/9247
+          isCustomElement: (tag) => tag === "search",
+        },
+      },
+    }),
     sentryVitePlugin({
       org: process.env.SENTRY_ORG,
       project: process.env.SENTRY_PROJECT,

@@ -5,17 +5,7 @@ const activeSapeur = defineModel();
 <template>
   <base-card title="Informations bancaires">
     <template #body>
-      <div class="mb-3">
-        <label for="f-sap-nom">IBAN</label>
-        <input
-          id="f-sap-nom"
-          v-model="activeSapeur.iban"
-          type="text"
-          class="form-control form-control-sm"
-          name="nom"
-          disabled
-        />
-      </div>
+      <base-input v-model="activeSapeur.iban" label="IBAN" disabled class="mb-3" />
     </template>
   </base-card>
 </template>

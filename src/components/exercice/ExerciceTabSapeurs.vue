@@ -545,6 +545,7 @@ const statuts = [
                    Un conteneur flex le fait explicitement. -->
               <div class="d-flex justify-content-center">
                 <base-checkbox
+                  aria-label="Convoqué"
                   :model-value="sap.convoque"
                   :true-value="1"
                   :false-value="0"

@@ -127,16 +127,14 @@ const permissionMapping = (key) => {
           >
             <td class="sticky">{{ r.nom }}</td>
             <td class="sticky">{{ r.description }}</td>
-            <td v-for="p in permissions" :key="p.id" class="text-center">
-              <input
-                :id="p.id + '-' + r.id"
-                type="checkbox"
-                class="form-check-input"
-                :checked="r.permissions.includes(p.id)"
-                readonly
-                disabled
-              />
-              <label class="form-check-label" :for="p.id + '-' + r.id"></label>
+            <td v-for="p in permissions" :key="p.id">
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  :model-value="r.permissions.includes(p.id)"
+                  :aria-label="p.permission"
+                  disabled
+                />
+              </div>
             </td>
             <td class="align-middle text-center">
               <button

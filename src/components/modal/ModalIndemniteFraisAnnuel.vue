@@ -58,28 +58,20 @@ const save = async () => {
         :required="true"
         disabled
       />
-      <div class="mb-3">
-        <label for="montant">Montant</label>
-        <input
-          id="montant"
-          v-model="form.montant"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['montant'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="quantite">Quantité</label>
-        <input
-          id="quantite"
-          v-model="form.quantite"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['quantite'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.montant"
+        label="Montant"
+        required
+        :error="errors['montant']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.quantite"
+        label="Quantité"
+        required
+        :error="errors['quantite']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.type_unite_id"
         :required="true"

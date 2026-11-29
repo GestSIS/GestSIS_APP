@@ -55,42 +55,24 @@ const duplicate = async () => {
         Une copie de <strong>{{ data.designation }}</strong> est créée à la date choisie. Les
         présences, excuses et travaux ne sont pas copiés.
       </p>
-      <div class="mb-3">
-        <label for="m-dup-exe-date">Date</label>
-        <input
-          id="m-dup-exe-date"
-          v-model="form.date"
-          type="date"
-          required
-          :min="exerciceComptable?.debut"
-          :max="exerciceComptable?.fin"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="m-dup-exe-des">Désignation</label>
-        <input
-          id="m-dup-exe-des"
-          v-model="form.designation"
-          type="text"
-          required
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="form-check form-switch">
-        <input
-          id="m-dup-exe-sapeurs"
-          v-model="form.garder_sapeurs"
-          class="form-check-input"
-          type="checkbox"
-          role="switch"
-        />
-        <label class="form-check-label" for="m-dup-exe-sapeurs">
-          Garder les sapeurs convoqués
-        </label>
-      </div>
+      <base-input
+        v-model="form.date"
+        label="Date"
+        type="date"
+        required
+        :min="exerciceComptable?.debut"
+        :max="exerciceComptable?.fin"
+        :error="errors['date']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-checkbox v-model="form.garder_sapeurs" switch label="Garder les sapeurs convoqués" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

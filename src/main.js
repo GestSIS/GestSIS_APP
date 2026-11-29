@@ -23,6 +23,8 @@ import "./composables/useTheme.js";
 import BaseDropdown from "/src/components/base/BaseDropdown.vue";
 import BaseSelect from "/src/components/base/BaseSelect.vue";
 import BaseInput from "/src/components/base/BaseInput.vue";
+import BaseInputFile from "/src/components/base/BaseInputFile.vue";
+import BaseTextarea from "/src/components/base/BaseTextarea.vue";
 import BaseCheckbox from "/src/components/base/BaseCheckbox.vue";
 import BaseRadio from "/src/components/base/BaseRadio.vue";
 import BaseMultiSelect from "/src/components/base/BaseMultiSelect.vue";
@@ -105,6 +107,8 @@ app
   .component("BaseDropdown", BaseDropdown)
   .component("BaseSelect", BaseSelect)
   .component("BaseInput", BaseInput)
+  .component("BaseInputFile", BaseInputFile)
+  .component("BaseTextarea", BaseTextarea)
   .component("BaseCheckbox", BaseCheckbox)
   .component("BaseRadio", BaseRadio)
   .component("BaseMultiSelect", BaseMultiSelect)

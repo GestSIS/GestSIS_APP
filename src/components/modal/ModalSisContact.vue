@@ -60,22 +60,15 @@ const save = async () => {
     </div>
     <div class="modal-body">
       <!-- NOM -->
-      <div class="mb-3">
-        <label for="m-sis-email">Email</label>
-        <input
-          id="m-sis-email"
-          v-model="form.email"
-          autofocus
-          type="email"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['email'] }"
-          name="email"
-          required
-        />
-        <div v-if="errors['email']" class="invalid-feedback">
-          {{ errors["email"] }}
-        </div>
-      </div>
+      <base-input
+        v-model="form.email"
+        label="Email"
+        autofocus
+        type="email"
+        required
+        :error="errors['email']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button :disabled="isSubmitting" type="submit" class="btn btn-primary">

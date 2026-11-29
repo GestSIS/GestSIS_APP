@@ -241,55 +241,76 @@ const fields = [
           </base-card>
         </div>
         <div class="col-md-6">
-          <base-card title="Filtres">
-            <template #body>
-              <div class="row">
-                <base-select
-                  class="mb-1 col-md-4"
-                  :options="filteredLocalites"
-                  base-option="<Localité>"
-                  :model-value="filters.localite_id"
-                  @update:model-value="(value) => setFilter('localite_id', value)"
-                />
-                <base-select
-                  class="mb-1 col-md-4"
-                  :options="filteredInterventionsTypes"
-                  base-option="<Type>"
-                  :model-value="filters.type_intervention_id"
-                  @update:model-value="(value) => setFilter('type_intervention_id', value)"
-                />
-                <base-select
-                  class="mb-1 col-md-4"
-                  :options="filteredStatFederal"
-                  base-option="<Statistique fédérale>"
-                  :model-value="filters.stat_federal_id"
-                  @update:model-value="(value) => setFilter('stat_federal_id', value)"
-                />
-                <base-select
-                  class="mb-1 col-md-4"
-                  :options="traitements"
-                  base-option="<Traitement>"
-                  :model-value="filters.intervention_traitement_id"
-                  @update:model-value="(value) => setFilter('intervention_traitement_id', value)"
-                />
-                <base-select
-                  class="mb-1 col-md-4"
-                  base-option="<Etendue>"
-                  :options="[
-                    { id: 1, designation: 'Fausse alarme' },
-                    { id: 2, designation: 'Petite' },
-                    { id: 3, designation: 'Moyenne' },
-                    { id: 4, designation: 'Grande' },
-                  ]"
-                  :model-value="filters.degre"
-                  @update:model-value="(value) => setFilter('degre', value)"
-                />
-                <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+          <search aria-label="Filtres">
+            <base-card title="Filtres">
+              <template #body>
+                <div class="row">
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredLocalites"
+                      base-option="<Localité>"
+                      aria-label="Localité"
+                      :model-value="filters.localite_id"
+                      @update:model-value="(value) => setFilter('localite_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredInterventionsTypes"
+                      base-option="<Type>"
+                      aria-label="Type"
+                      :model-value="filters.type_intervention_id"
+                      @update:model-value="(value) => setFilter('type_intervention_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredStatFederal"
+                      base-option="<Statistique fédérale>"
+                      aria-label="Statistique fédérale"
+                      :model-value="filters.stat_federal_id"
+                      @update:model-value="(value) => setFilter('stat_federal_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      :options="traitements"
+                      base-option="<Traitement>"
+                      aria-label="Traitement"
+                      :model-value="filters.intervention_traitement_id"
+                      @update:model-value="
+                        (value) => setFilter('intervention_traitement_id', value)
+                      "
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      base-option="<Etendue>"
+                      aria-label="Etendue"
+                      :options="[
+                        { id: 1, designation: 'Fausse alarme' },
+                        { id: 2, designation: 'Petite' },
+                        { id: 3, designation: 'Moyenne' },
+                        { id: 4, designation: 'Grande' },
+                      ]"
+                      :model-value="filters.degre"
+                      @update:model-value="(value) => setFilter('degre', value)"
+                    />
+                  </div>
+                  <div v-if="canReset" class="col-md-4">
+                    <button class="btn btn-sm btn-warning w-100" @click="reset">
+                      Réinitialiser
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </template>
-          </base-card>
+              </template>
+            </base-card>
+          </search>
         </div>
       </div>
       <div class="row">

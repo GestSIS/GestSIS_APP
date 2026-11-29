@@ -56,6 +56,7 @@ defineExpose({ focus: () => scan.value?.focus() });
       base-value=""
       display-key="label"
       base-option="Aucun article"
+      aria-label="Aucun article"
     />
   </div>
 </template>

@@ -87,48 +87,37 @@ const save = async () => {
     </div>
     <div class="modal-body">
       <div class="row">
-        <div class="col-sm-6 col-xl-6 mb-3">
-          <div class="mb-3">
-            <label for="m-int-date-debut">Début de la phase</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'calendar-alt']" />
-              </div>
-              <!-- // TODO: Migrate to datetime-local -->
-              <input
-                id="m-int-date-debut"
-                v-model="form.date"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['debut'] }"
-                type="date"
-                required
-                :min="data.min.slice(0, 10)"
-                :max="data.max.slice(0, 10)"
-                name="date_debut"
-              />
-            </div>
-          </div>
+        <div class="col-sm-6 col-xl-6">
+          <base-input
+            v-model="form.date"
+            label="Début de la phase"
+            type="date"
+            required
+            :min="data.min.slice(0, 10)"
+            :max="data.max.slice(0, 10)"
+            :error="errors['debut']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'calendar-alt']" />
+            </template>
+          </base-input>
         </div>
         <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
-            <label for="m-int-heure_debut">Heure</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'clock']" />
-              </div>
-              <input
-                id="m-int-heure_debut"
-                v-model="form.heure"
-                required
-                type="time"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['debut'] }"
-                name="heure_debut"
-                step="900"
-                @focusout="roundHour"
-              />
-            </div>
-          </div>
+          <base-input
+            v-model="form.heure"
+            label="Heure"
+            required
+            type="time"
+            step="900"
+            @focusout="roundHour"
+            :error="errors['debut']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'clock']" />
+            </template>
+          </base-input>
         </div>
       </div>
       <base-select

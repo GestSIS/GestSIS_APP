@@ -200,15 +200,14 @@ const save = async () => {
         v-if="lignesFixes && !data.materielTypeId"
         class="d-flex flex-wrap gap-2 align-items-end mb-2"
       >
-        <div class="flex-grow-1">
-          <base-select
-            v-model="typeId"
-            :options="typesProposes"
-            label="Type"
-            :required="true"
-            placeholder="Choisir…"
-          />
-        </div>
+        <base-select
+          class="flex-grow-1"
+          v-model="typeId"
+          :options="typesProposes"
+          label="Type"
+          :required="true"
+          placeholder="Choisir…"
+        />
         <button
           v-if="peutCreerType"
           type="button"
@@ -230,18 +229,12 @@ const save = async () => {
           class="mb-2"
           @update:model-value="changerEmplacementParDefaut"
         />
-        <div class="form-check form-switch mb-3">
-          <input
-            id="switch-plusieurs-emplacements"
-            v-model="plusieursEmplacements"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="switch-plusieurs-emplacements">
-            Répartir dans plusieurs emplacements
-          </label>
-        </div>
+        <base-checkbox
+          v-model="plusieursEmplacements"
+          switch
+          label="Répartir dans plusieurs emplacements"
+          class="mb-3"
+        />
         <table class="table table-sm">
           <thead>
             <tr>
@@ -263,58 +256,53 @@ const save = async () => {
                 <select-emplacement v-model="item.emplacement_id" :required="true" />
               </td>
               <td v-if="colonneCompartiment">
-                <input
+                <base-input
                   v-model="item.compartiment"
-                  class="form-control form-control-sm"
-                  type="text"
                   :disabled="!compartimentable(item)"
                   :aria-label="`Compartiment de la ligne ${index + 1}`"
                 />
               </td>
               <template v-if="type.est_numerote">
                 <td>
-                  <input
+                  <base-input
                     :ref="(el) => (numeroInputs[index] = el)"
                     v-model="item.numero"
-                    :required="true"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': numerosEnDouble.has(item.numero?.trim()) }"
-                    type="text"
+                    required
+                    aria-label="Numéro"
+                    :error="numerosEnDouble.has(item.numero?.trim()) ? 'Numéro en double' : ''"
                     @keydown.enter.prevent="numeroSuivant(index)"
                   />
                 </td>
                 <td>
-                  <div class="form-check">
-                    <input v-model="item.est_etiquete" type="checkbox" class="form-check-input" />
-                  </div>
+                  <base-checkbox v-model="item.est_etiquete" aria-label="Est etiqueté" />
                 </td>
               </template>
               <td v-else-if="!lignesFixes">
-                <input
+                <base-input
                   v-model="item.quantite"
-                  :required="true"
+                  aria-label="Quantité"
+                  required
                   min="1"
                   max="50"
-                  class="form-control form-control-sm"
                   type="number"
                 />
               </td>
               <td v-if="type.est_taillee">
-                <input v-model="item.taille" class="form-control form-control-sm" type="text" />
+                <base-input v-model="item.taille" aria-label="Taille" />
               </td>
               <td v-if="type.est_perimable">
-                <input
+                <base-input
                   v-model="item.date_peremption"
-                  :required="true"
-                  class="form-control form-control-sm"
+                  aria-label="Péremption"
+                  required
                   type="date"
                 />
               </td>
               <td>
-                <input v-model="item.achat" class="form-control form-control-sm" type="text" />
+                <base-input v-model="item.achat" aria-label="Achat" />
               </td>
               <td>
-                <input v-model="item.remarque" class="form-control form-control-sm" type="text" />
+                <base-input v-model="item.remarque" aria-label="Remarque" />
               </td>
               <td v-if="!lignesFixes">
                 <button

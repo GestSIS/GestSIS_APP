@@ -49,64 +49,45 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="annee">Année</label>
-        <input
-          id="annee"
-          v-model="form.annee"
-          required
-          type="number"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['annee'] }"
-          @focusout="presetDebutFin"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="debut">Début</label>
-        <input
-          id="debut"
-          v-model="form.debut"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['debut'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="fin">Fin</label>
-        <input
-          id="fin"
-          v-model="form.fin"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['fin'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="exercice-comptable-boucle-modal"
-            v-model="form.boucle"
-            type="checkbox"
-            class="form-check-input"
-            :true-value="1"
-            :false-value="0"
-          />
-          <label class="form-check-label" for="exercice-comptable-boucle-modal">Bouclé</label>
-        </div>
-      </div>
+      <base-input
+        v-model="form.annee"
+        label="Année"
+        required
+        type="number"
+        @focusout="presetDebutFin"
+        :error="errors['annee']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.debut"
+        label="Début"
+        required
+        type="date"
+        :error="errors['debut']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.fin"
+        label="Fin"
+        required
+        type="date"
+        :error="errors['fin']"
+        class="mb-3"
+      />
+      <base-checkbox
+        v-model="form.boucle"
+        label="Bouclé"
+        :true-value="1"
+        :false-value="0"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

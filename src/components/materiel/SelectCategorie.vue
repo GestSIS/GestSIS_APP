@@ -16,7 +16,7 @@ import {
 import { indexedData } from "../../tools/index.js";
 import TagCouleur from "./TagCouleur.vue";
 
-const { label, categorieIdToIgnore } = defineProps({
+const { label, categorieIdToIgnore, error } = defineProps({
   label: {
     type: String,
     default: () => "",
@@ -25,9 +25,13 @@ const { label, categorieIdToIgnore } = defineProps({
     type: Number,
     default: () => -1,
   },
+  // Format Laravel (tableau de messages) ou message seul
+  error: { type: [String, Array], default: "" },
 });
 
 const model = defineModel();
+
+const messages = computed(() => [error].flat().filter(Boolean));
 
 const couleurStore = useCouleurStore();
 const categorieStore = useMaterielCategorieStore();
@@ -66,7 +70,7 @@ const categorieParValeur = computed(() =>
 </script>
 
 <template>
-  <div data-assembled-select>
+  <div data-assembled-select class="select-categorie" :class="{ 'is-invalid': messages.length }">
     <label v-if="label">{{ label }}</label>
     <select-root v-model="model" :options="categories" clearable>
       <select-trigger>
@@ -106,5 +110,16 @@ const categorieParValeur = computed(() =>
         </select-listbox>
       </select-popover>
     </select-root>
+    <!-- d-block : le message n'est pas le frère d'un .form-control invalide -->
+    <div v-if="messages.length" class="invalid-feedback d-block">
+      <div v-for="message in messages" :key="message">{{ message }}</div>
+    </div>
   </div>
 </template>
+
+<style scoped>
+/* Bordure rouge du déclencheur, comme un .form-select.is-invalid */
+.select-categorie.is-invalid :deep([data-select-trigger]) {
+  --vs-border: 1px solid var(--bs-form-invalid-border-color);
+}
+</style>

@@ -39,44 +39,27 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="nom">Nom</label>
-        <input
-          id="nom"
-          v-model="form.nom"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['nom'] }"
+      <base-input v-model="form.nom" label="Nom" required :error="errors['nom']" class="mb-3" />
+      <base-input
+        v-model="form.description"
+        label="Description"
+        required
+        :error="errors['description']"
+        class="mb-3"
+      />
+      <fieldset class="mb-3">
+        <legend class="fs-6 mb-0">Permissions</legend>
+        <base-checkbox
+          v-for="permission in permissions"
+          :key="permission.id"
+          v-model="form.permissions"
+          :label="permission.nom"
+          :value="permission.id"
         />
-      </div>
-      <div class="mb-3">
-        <label for="description">Description</label>
-        <input
-          id="description"
-          v-model="form.description"
-          type="text"
-          required
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['description'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Permissions</label>
-        <div v-for="permission in permissions" :key="permission.id" class="form-check">
-          <input
-            :id="'r' + permission.id"
-            v-model="form.permissions"
-            type="checkbox"
-            class="form-check-input"
-            :value="permission.id"
-          />
-          <label class="form-check-label" :for="'r' + permission.id">{{ permission.nom }}</label>
-        </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['permissions'] }">
           {{ errors["permissions"] }}
         </div>
-      </div>
+      </fieldset>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

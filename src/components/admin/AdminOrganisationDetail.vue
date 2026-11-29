@@ -129,17 +129,7 @@ const fields = [
             readonly
             class="mb-3"
           />
-          <div class="mb-3">
-            <input
-              id="mobile"
-              v-model="organisation.mobile"
-              name="sis-mobile"
-              type="checkbox"
-              disabled
-              class="form-check-input"
-            />
-            <label for="mobile" class="ms-1">Mobile</label>
-          </div>
+          <base-checkbox v-model="organisation.mobile" label="Mobile" disabled class="mb-3" />
         </template>
       </base-card>
     </div>

@@ -155,16 +155,13 @@ const removeSelected = () => {
                   'table-primary': selected[item],
                 }"
               >
-                <td class="text-center">
-                  <div class="form-check d-inline-block ps-0">
-                    <input
-                      :id="item"
+                <td>
+                  <div class="d-flex justify-content-center">
+                    <base-checkbox
                       v-model="selected[item]"
-                      type="checkbox"
-                      class="form-check-input ms-0"
                       @click="select(item)"
+                      :aria-label="`Sélectionner ${indexedLocalite[item]?.designation}`"
                     />
-                    <label class="form-check-label" :for="item"></label>
                   </div>
                 </td>
                 <td>{{ indexedLocalite[item]?.npa }}</td>
@@ -209,16 +206,12 @@ const removeSelected = () => {
                 :class="{ 'table-primary': selected[item.id] }"
               >
                 <td>
-                  <div class="form-check d-inline-block">
-                    <input
-                      :id="item.id"
-                      v-model="selected[item.id]"
-                      type="checkbox"
-                      class="form-check-input"
-                      @click="select(item.id)"
-                    />
-                    <label class="form-check-label" :for="item.id"></label>
-                  </div>
+                  <base-checkbox
+                    :aria-label="`Sélectionner ${item.designation}`"
+                    v-model="selected[item.id]"
+                    class="d-inline-block"
+                    @click="select(item.id)"
+                  />
                 </td>
                 <td>{{ item.npa }}</td>
                 <td>{{ item.designation }}</td>

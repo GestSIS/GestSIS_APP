@@ -141,17 +141,13 @@ const save = async () => {
             'col-12': !form.par_fonction,
           }"
         >
-          <div class="mb-3">
-            <label for="designation">Désignation</label>
-            <input
-              id="designation"
-              v-model="form.designation"
-              required
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['designation'] }"
-            />
-          </div>
+          <base-input
+            v-model="form.designation"
+            label="Désignation"
+            required
+            :error="errors['designation']"
+            class="mb-3"
+          />
           <div class="mb-3">
             <table class="table table-sm">
               <thead>
@@ -167,6 +163,7 @@ const save = async () => {
                 <tr v-for="(indemnite, i) in base" :key="indemnite.id ?? `new-${i}`">
                   <td class="col-2">
                     <base-select
+                      aria-label="Type"
                       v-model="base[i].type"
                       :required="true"
                       :error="errors['base-type' + i]"
@@ -179,17 +176,16 @@ const save = async () => {
                     />
                   </td>
                   <td class="col-2">
-                    <input
-                      id="tarif"
+                    <base-input
                       v-model="base[i].tarif"
                       required
-                      type="text"
-                      class="form-control form-control-sm"
-                      :class="{ 'is-invalid': errors['base-tarif' + i] }"
+                      aria-label="Tarif"
+                      :error="errors['base-tarif' + i]"
                     />
                   </td>
                   <td class="col-2">
                     <base-select
+                      aria-label="Unité"
                       v-model="base[i].type_unite_id"
                       :required="true"
                       :error="errors['base-unite' + i]"
@@ -199,6 +195,7 @@ const save = async () => {
                   </td>
                   <td class="col-6">
                     <base-select
+                      aria-label="Compte"
                       v-model="base[i].compte_id"
                       :required="true"
                       :error="errors['base-compte' + i]"

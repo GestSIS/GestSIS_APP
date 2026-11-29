@@ -42,36 +42,26 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="nom">Désignation</label>
-        <input
-          id="nom"
-          v-model="activeItem.nom"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['nom'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="texte">Texte</label>
-        <input
-          id="texte"
-          v-model="activeItem.texte"
-          type="color"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['texte'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="fond">Fond</label>
-        <input
-          id="fond"
-          v-model="activeItem.fond"
-          type="color"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['fond'] }"
-        />
-      </div>
+      <base-input
+        v-model="activeItem.nom"
+        label="Désignation"
+        :error="errors['nom']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="activeItem.texte"
+        label="Texte"
+        type="color"
+        :error="errors['texte']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="activeItem.fond"
+        label="Fond"
+        type="color"
+        :error="errors['fond']"
+        class="mb-3"
+      />
       <base-checkbox v-model="activeItem.statut" class="mb-3" label="Actif" />
       <div class="mb-3">
         <label>Résultat</label>

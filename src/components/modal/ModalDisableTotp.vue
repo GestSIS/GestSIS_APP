@@ -44,36 +44,29 @@ const submit = async () => {
         Confirmez votre mot de passe et un code (ou un code de secours) pour désactiver
         l'application d'authentification.
       </p>
+      <base-input
+        v-model="password"
+        label="Mot de passe"
+        type="password"
+        autocomplete="off"
+        required
+        autofocus
+        class="mb-3"
+      />
       <div class="mb-3">
-        <label for="disable-totp-password">Mot de passe</label>
-        <input
-          id="disable-totp-password"
-          v-model="password"
-          type="password"
-          autocomplete="off"
-          required
-          autofocus
-          class="form-control form-control-sm"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="disable-totp-code">Code de votre application d'authentification</label>
-        <input
-          id="disable-totp-code"
+        <base-input
           v-model="code"
-          type="text"
+          label="Code de votre application d'authentification"
           autocomplete="one-time-code"
           autocapitalize="off"
           placeholder="123456"
           required
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': error }"
+          :error="error"
         />
         <div class="form-text">
           Le code à 6 chiffres actuellement affiché dans votre application, ou l'un de vos codes de
           secours.
         </div>
-        <div v-if="error" class="invalid-feedback">{{ error }}</div>
       </div>
     </div>
     <div class="modal-footer">

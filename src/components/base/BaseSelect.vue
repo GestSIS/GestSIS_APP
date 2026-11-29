@@ -10,11 +10,15 @@ const { placeholder, error } = defineProps({
   placeholder: { type: String, default: "" },
   required: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
-  // Format Laravel (tableau de messages) ou message seul
-  error: { type: [String, Array], default: "" },
+  // Format Laravel (tableau de messages), message seul, ou `true` pour marquer le champ
+  // invalide sans message (message affiché sous un champ voisin). String avant Boolean :
+  // sinon Vue convertit `error=""` en `true`.
+  error: { type: [String, Array, Boolean], default: "" },
   baseOption: { type: String, default: "" },
   baseValue: { type: [String, Number], default: undefined },
-  options: { type: Array, required: true },
+  // `options` (liste plate) ou `groupedOptions` ([{ label, options }], rendu en <optgroup>)
+  options: { type: Array, default: () => [] },
+  groupedOptions: { type: Array, default: null },
   valueKey: { type: String, default: "id" },
   displayKey: { type: String, default: "designation" },
   formatter: { type: Function, default: null },
@@ -24,7 +28,10 @@ if (placeholder != "" && !model.value) {
   model.value = "";
 }
 
-const messages = computed(() => [error].flat().filter(Boolean));
+const messages = computed(() =>
+  [error].flat().filter((message) => typeof message === "string" && message),
+);
+const invalid = computed(() => error === true || messages.value.length > 0);
 
 const id = useAttrs().id ?? useId();
 const errorId = `${id}-error`;
@@ -39,7 +46,9 @@ defineExpose({ focus });
 
 <template>
   <div :class="$attrs.class" :style="$attrs.style">
-    <label v-if="label" :for="id">{{ label }}</label>
+    <label v-if="label || $slots.label" :for="id">
+      <slot name="label">{{ label }}</slot>
+    </label>
     <select
       v-bind="{ ...$attrs, class: null, style: null }"
       :id="id"
@@ -48,17 +57,26 @@ defineExpose({ focus });
       :required="required"
       :disabled="disabled"
       class="form-select form-select-sm"
-      :class="{ 'is-invalid': messages.length }"
-      :aria-invalid="messages.length > 0"
+      :class="{ 'is-invalid': invalid }"
+      :aria-invalid="invalid"
       :aria-describedby="messages.length ? errorId : undefined"
     >
       <option v-if="placeholder !== ''" value="" disabled hidden>
         {{ placeholder }}
       </option>
       <option v-if="baseOption" :value="baseValue">{{ baseOption }}</option>
-      <option v-for="o in options" :key="o[valueKey]" :value="o[valueKey]">
-        {{ formatter ? formatter(o) : o[displayKey] }}
-      </option>
+      <template v-if="groupedOptions">
+        <optgroup v-for="group in groupedOptions" :key="group.label" :label="group.label">
+          <option v-for="o in group.options" :key="o[valueKey]" :value="o[valueKey]">
+            {{ formatter ? formatter(o) : o[displayKey] }}
+          </option>
+        </optgroup>
+      </template>
+      <template v-else>
+        <option v-for="o in options" :key="o[valueKey]" :value="o[valueKey]">
+          {{ formatter ? formatter(o) : o[displayKey] }}
+        </option>
+      </template>
     </select>
     <div v-if="messages.length" :id="errorId" class="invalid-feedback">
       <div v-for="message in messages" :key="message">{{ message }}</div>

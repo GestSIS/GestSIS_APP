@@ -246,22 +246,25 @@ const fields = [
         </base-card>
       </div>
       <div class="col-12 col-md-4 col-xl-3">
-        <base-card title="Filtres">
-          <template #body>
-            <form>
+        <search aria-label="Filtres">
+          <base-card title="Filtres">
+            <template #body>
               <base-select
                 display-key="nom_prenom"
                 base-option="&lt;Sapeur&gt;"
+                aria-label="Sapeur"
                 :options="filteredSapeurs"
                 :model-value="filters.id"
                 @update:model-value="(value) => setFilter('id', value)"
               />
               <div v-if="canReset" class="w-100 mt-2">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <button type="button" class="btn btn-sm btn-warning w-100" @click="reset">
+                  Réinitialiser
+                </button>
               </div>
-            </form>
-          </template>
-        </base-card>
+            </template>
+          </base-card>
+        </search>
       </div>
       <div class="col-sm-12 col-xl-12">
         <base-card title="Sapeurs">

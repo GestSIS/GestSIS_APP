@@ -63,38 +63,31 @@ const finish = () => {
           >
           pour régénérer vos codes de secours (les précédents seront invalidés).
         </p>
-        <div class="mb-3">
-          <label for="regen-password">Mot de passe</label>
-          <input
-            id="regen-password"
-            v-model="password"
-            type="password"
-            autocomplete="off"
-            required
-            autofocus
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': error }"
-          />
-          <div v-if="error && !data?.totpActive" class="invalid-feedback">{{ error }}</div>
-        </div>
+        <base-input
+          v-model="password"
+          type="password"
+          label="Mot de passe"
+          autocomplete="off"
+          required
+          autofocus
+          :error="data?.totpActive ? !!error : error"
+          class="mb-3"
+        />
         <div v-if="data?.totpActive" class="mb-3">
-          <label for="regen-code">Code de votre application d'authentification</label>
-          <input
-            id="regen-code"
+          <base-input
             v-model="code"
             type="text"
+            label="Code de votre application d'authentification"
             autocomplete="one-time-code"
             autocapitalize="off"
             placeholder="123456"
             required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': error }"
+            :error="error"
           />
           <div class="form-text">
             Le code à 6 chiffres actuellement affiché dans votre application, ou l'un de vos codes
             de secours.
           </div>
-          <div v-if="error" class="invalid-feedback">{{ error }}</div>
         </div>
       </template>
 

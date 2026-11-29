@@ -45,28 +45,20 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="adresse">Adresse</label>
-        <input
-          id="adresse"
-          v-model="form.adresse"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['adresse'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.adresse"
+        label="Adresse"
+        required
+        :error="errors['adresse']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.localite_id"
         placeholder="<Localité>"
@@ -76,18 +68,7 @@ const save = async () => {
         label="Localité"
         :options="localites"
       />
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="medecin-actif-modal"
-            v-model="form.actif"
-            type="checkbox"
-            class="form-check-input"
-            :true-value="1"
-          />
-          <label class="form-check-label" for="medecin-actif-modal">Actif</label>
-        </div>
-      </div>
+      <base-checkbox class="mb-3" v-model="form.actif" label="Actif" :true-value="1" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

@@ -152,10 +152,7 @@ const deleteFonction = async (type, fonction) => {
 <template>
   <base-card title="Frais &amp; indemnités annuels">
     <template #header>
-      <div class="form-check form-switch mb-2">
-        <input id="switch" v-model="detailsTypes" type="checkbox" class="form-check-input" />
-        <label class="form-check-label" for="switch">Afficher les détails</label>
-      </div>
+      <base-checkbox v-model="detailsTypes" switch label="Afficher les détails" class="mb-2" />
     </template>
     <template #body-table>
       <table id="frais-annuels" class="table table-sm">
@@ -213,8 +210,10 @@ const deleteFonction = async (type, fonction) => {
           </tr>
           <tr>
             <th>Cumulable</th>
-            <td v-for="type in typesAnnuel" :key="type.id" class="text-center">
-              <input type="checkbox" class="form-check-input" :checked="type.cumulable" disabled />
+            <td v-for="type in typesAnnuel" :key="type.id">
+              <div class="d-flex justify-content-center">
+                <base-checkbox :model-value="type.cumulable" aria-label="Cumulable" disabled />
+              </div>
             </td>
           </tr>
         </thead>

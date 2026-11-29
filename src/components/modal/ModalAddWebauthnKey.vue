@@ -83,47 +83,39 @@ const finish = () => {
         Donnez un nom à cette clé, puis suivez les instructions de votre navigateur (clé USB, Touch
         ID, Windows Hello, …).
       </p>
-      <div class="mb-3">
-        <label for="webauthn-key-name">Nom de la clé</label>
-        <input
-          id="webauthn-key-name"
-          v-model="name"
-          type="text"
-          required
-          autofocus
-          placeholder="ex. YubiKey bleue"
-          class="form-control form-control-sm"
-        />
-      </div>
+      <base-input
+        v-model="name"
+        label="Nom de la clé"
+        required
+        autofocus
+        placeholder="ex. YubiKey bleue"
+        class="mb-3"
+      />
       <template v-if="data?.requiresStepUp">
-        <div class="mb-3">
-          <label for="webauthn-key-password">Mot de passe</label>
-          <input
-            id="webauthn-key-password"
-            v-model="password"
-            type="password"
-            autocomplete="off"
-            required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': error }"
-          />
-        </div>
-        <div v-if="data?.totpActive" class="mb-3">
-          <label for="webauthn-key-code">Code de votre application d'authentification</label>
-          <input
-            id="webauthn-key-code"
-            v-model="code"
-            type="text"
-            autocomplete="one-time-code"
-            autocapitalize="off"
-            placeholder="123456"
-            required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': error }"
-          />
-        </div>
+        <base-input
+          v-model="password"
+          type="password"
+          label="Mot de passe"
+          autocomplete="off"
+          required
+          :error="data?.totpActive ? !!error : error"
+          class="mb-3"
+        />
+        <base-input
+          v-if="data?.totpActive"
+          v-model="code"
+          type="text"
+          label="Code de votre application d'authentification"
+          autocomplete="one-time-code"
+          autocapitalize="off"
+          placeholder="123456"
+          required
+          :error="error"
+          class="mb-3"
+        />
       </template>
-      <div v-if="error" class="invalid-feedback d-block">{{ error }}</div>
+      <!-- Sans confirmation d'identité, l'erreur vient de l'enregistrement de la clé -->
+      <div v-else-if="error" class="invalid-feedback d-block">{{ error }}</div>
     </div>
     <div class="modal-footer">
       <button

@@ -75,38 +75,32 @@ const reset = async () => {
     <form class="text-center form-signin d-grid" @submit.prevent="reset">
       <h1 class="h3 mb-3">Réinitialisation de votre mot de passe</h1>
       <template v-if="!reseted">
-        <label for="inputPassword" class="visually-hidden">Mot de passe</label>
-        <input
-          id="inputPassword"
+        <base-input
+          size="lg"
           v-model="password"
           type="password"
-          class="form-control form-control-sm"
+          aria-label="Mot de passe"
           placeholder="Mot de passe"
           required
           :minlength="PASSWORD_MIN_LENGTH"
           autocomplete="new-password"
-          :class="{ 'is-invalid': errors.password }"
+          :error="errors.password"
         />
-        <div v-if="errors.password" class="invalid-feedback">
-          {{ errors.password.join(" ") }}
-        </div>
-        <div v-else class="form-text text-start mb-2">{{ PASSWORD_HINT }}</div>
-        <label for="inputPasswordConfirmation" class="visually-hidden">Confirmation</label>
-        <input
-          id="inputPasswordConfirmation"
+        <div v-if="!errors.password" class="form-text text-start mb-2">{{ PASSWORD_HINT }}</div>
+        <base-input
+          size="lg"
           v-model="password_confirmation"
           type="password"
-          class="form-control form-control-sm"
+          aria-label="Confirmation"
           placeholder="Confirmation"
           required
           autocomplete="new-password"
-          :class="{
-            'is-invalid': errors.password_confirmation || password !== password_confirmation,
-          }"
+          :error="
+            password !== password_confirmation
+              ? 'Mot de passe différent'
+              : errors.password_confirmation
+          "
         />
-        <div v-if="password !== password_confirmation" class="invalid-feedback">
-          Mot de passe différent
-        </div>
         <div v-if="errors.message || errors.token" class="invalid-feedback d-block">
           {{ errors.message || "Jeton de réinitialisation manquant ou invalide" }}
         </div>
@@ -151,13 +145,5 @@ const reset = async () => {
   max-width: 330px;
   padding: 15px;
   margin: 0 auto;
-}
-
-.form-signin .form-control {
-  position: relative;
-  box-sizing: border-box;
-  height: auto;
-  padding: 10px;
-  font-size: 16px;
 }
 </style>

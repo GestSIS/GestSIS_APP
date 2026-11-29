@@ -57,16 +57,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="date">Date attribution</label>
-        <input
-          id="date"
-          v-model="form.date"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['attributions.0.date'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.date"
+        label="Date attribution"
+        type="date"
+        :error="errors['attributions.0.date']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.sapeur_id"
         class="mb-3"

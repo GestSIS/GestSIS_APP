@@ -87,11 +87,6 @@ const estAnnule = (exercice) => {
 const estConvoque = (exercice) => {
   return !!exercice.convoque;
 };
-const onFileChange = (event) => {
-  const files = event.target.files || event.dataTransfer.files;
-  if (!files.length) return;
-  activeExcuse.value.justificatif_file = files[0];
-};
 const validate = async () => {
   if (
     !activeExcuse.value.exercice_id ||
@@ -178,26 +173,18 @@ const close = () => {
           :options="excuseTypes"
           label="Excuse type"
         />
+        <base-textarea
+          v-model="activeExcuse.remarque"
+          label="Raison"
+          required
+          :error="errors['remarque']"
+          class="mb-3"
+        />
         <div class="mb-3">
-          <label for="remarque">Raison</label>
-          <textarea
-            id="remarque"
-            v-model="activeExcuse.remarque"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['remarque'] }"
-          ></textarea>
-          <div v-if="errors['remarque']" class="invalid-feedback">Trop long</div>
-        </div>
-        <div class="mb-3">
-          <label>Justificatif</label>
-          <input
-            ref="file-justificatif"
-            type="file"
-            class="form-control form-control-sm"
+          <base-input-file
+            v-model="activeExcuse.justificatif_file"
+            label="Justificatif"
             accept="application/pdf"
-            @change="onFileChange"
           />
         </div>
       </template>

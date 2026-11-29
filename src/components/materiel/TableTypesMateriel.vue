@@ -76,6 +76,7 @@ const fields = computed(() => [
   >
     <template #type-select="{ rowData }">
       <base-select
+        aria-label="Type de matériel"
         :ref="(el) => setTypeSelectRef(rowData._key, el)"
         v-model="rowData.materiel_type_id"
         :options="optionsPourLigne(rowData)"

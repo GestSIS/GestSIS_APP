@@ -202,26 +202,19 @@ const selectFonction = (state, fonctionId) => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <form
+      <div
         v-if="sapFonctions.length || activeSapeurExercice.length"
         class="row g-3 align-items-center mb-2"
       >
         <div class="col-auto">
-          <label for="fin">Date</label>
-        </div>
-        <div class="col-auto">
-          <input
-            id="fin"
+          <base-input
             v-model="mutationDate"
+            label="Date"
             type="date"
-            class="form-control mx-sm-3"
-            :class="{ 'is-invalid': errors.date }"
+            :error="errors.date ? 'Date requise' : ''"
           />
         </div>
-        <div class="col-auto">
-          <small v-if="errors.date" class="invalid-feedback"> Date requise </small>
-        </div>
-      </form>
+      </div>
       <table id="mutation-desactivation-table" class="table table-sm">
         <thead>
           <tr>
@@ -233,12 +226,10 @@ const selectFonction = (state, fonctionId) => {
         <tbody v-if="exercices && exercices.length">
           <tr>
             <td>
-              <input
-                id="sel-exercices-mut"
-                type="checkbox"
-                name="exercices"
+              <base-checkbox
+                :model-value="exercicesSelectedState.checked"
                 :indeterminate.prop="exercicesSelectedState.indeterminate"
-                :checked="exercicesSelectedState.checked"
+                aria-label="Tout sélectionner : Exercices"
                 @click="selectExercice($event.target.checked)"
               />
             </td>
@@ -247,9 +238,9 @@ const selectFonction = (state, fonctionId) => {
           </tr>
           <tr v-for="exercice in exercices" :key="exercice.id">
             <td>
-              <input
-                type="checkbox"
-                :checked="selectedExercices[exercice.id]"
+              <base-checkbox
+                :aria-label="`Sélectionner l'exercice du ${exercice.date}`"
+                :model-value="selectedExercices[exercice.id]"
                 @click="selectExercice($event.target.checked, exercice.id)"
               />
             </td>
@@ -260,12 +251,10 @@ const selectFonction = (state, fonctionId) => {
         <tbody v-if="sapGroupes && sapGroupes.length">
           <tr>
             <td>
-              <input
-                id="sel-groupes-mut"
-                type="checkbox"
-                name="groupes"
+              <base-checkbox
+                :model-value="groupesSelectedState.checked"
                 :indeterminate.prop="groupesSelectedState.indeterminate"
-                :checked="groupesSelectedState.checked"
+                aria-label="Tout sélectionner : Groupes"
                 @click="selectGroupe($event.target.checked)"
               />
             </td>
@@ -274,9 +263,9 @@ const selectFonction = (state, fonctionId) => {
           </tr>
           <tr v-for="groupe in sapGroupes" :key="groupe.id">
             <td>
-              <input
-                type="checkbox"
-                :checked="selectedGroupes[groupe.id]"
+              <base-checkbox
+                :aria-label="`Sélectionner ${groupe.designation}`"
+                :model-value="selectedGroupes[groupe.id]"
                 @click="selectGroupe($event.target.checked, groupe.id)"
               />
             </td>
@@ -287,12 +276,10 @@ const selectFonction = (state, fonctionId) => {
         <tbody v-if="sapFonctions && sapFonctions.length">
           <tr>
             <td>
-              <input
-                id="sel-fonctions-mut"
-                type="checkbox"
-                name="fonctions"
+              <base-checkbox
+                :model-value="fonctionsSelectedState.checked"
                 :indeterminate.prop="fonctionsSelectedState.indeterminate"
-                :checked="fonctionsSelectedState.checked"
+                aria-label="Tout sélectionner : Fonctions"
                 @click="selectFonction($event.target.checked)"
               />
             </td>
@@ -301,9 +288,9 @@ const selectFonction = (state, fonctionId) => {
           </tr>
           <tr v-for="fonction in sapFonctions" :key="fonction.id">
             <td>
-              <input
-                type="checkbox"
-                :checked="selectedFonctions[fonction.id]"
+              <base-checkbox
+                :aria-label="`Sélectionner ${fonction.nom}`"
+                :model-value="selectedFonctions[fonction.id]"
                 @click="selectFonction($event.target.checked, fonction.id)"
               />
             </td>

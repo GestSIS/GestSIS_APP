@@ -10,8 +10,10 @@ const { error } = defineProps({
   label: { type: String, default: "" },
   required: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
-  // Format Laravel (tableau de messages) ou message seul
-  error: { type: [String, Array], default: "" },
+  // Format Laravel (tableau de messages), message seul, ou `true` pour marquer le champ
+  // invalide sans message (message affiché sous un champ voisin). String avant Boolean :
+  // sinon Vue convertit `error=""` en `true`.
+  error: { type: [String, Array, Boolean], default: "" },
   baseOption: { type: String, default: "" },
   options: { type: Array, required: true },
   valueKey: { type: String, default: "id" },
@@ -19,7 +21,10 @@ const { error } = defineProps({
   formatter: { type: Function, default: null },
 });
 
-const messages = computed(() => [error].flat().filter(Boolean));
+const messages = computed(() =>
+  [error].flat().filter((message) => typeof message === "string" && message),
+);
+const invalid = computed(() => error === true || messages.value.length > 0);
 
 const id = useAttrs().id ?? useId();
 const errorId = `${id}-error`;
@@ -36,8 +41,8 @@ const errorId = `${id}-error`;
       :required="required"
       :disabled="disabled"
       class="form-select form-select-sm"
-      :class="{ 'is-invalid': messages.length }"
-      :aria-invalid="messages.length > 0"
+      :class="{ 'is-invalid': invalid }"
+      :aria-invalid="invalid"
       :aria-describedby="messages.length ? errorId : undefined"
     >
       <option v-if="baseOption" :value="null">{{ baseOption }}</option>

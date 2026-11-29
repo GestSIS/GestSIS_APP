@@ -111,115 +111,78 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <div class="form-check">
-          <input id="piquet" v-model="piquet" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="piquet">Piquet</label>
+      <base-checkbox class="mb-3" v-model="piquet" label="Piquet" />
+      <div class="row">
+        <div class="col-sm-6 col-xl-6">
+          <base-input
+            v-model="date_debut"
+            label="Date de début"
+            required
+            type="date"
+            :min="dateDebutMin"
+            :max="dateDebutMax"
+            :error="errors['sapeurs.0.debut']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'calendar-alt']" />
+            </template>
+          </base-input>
+        </div>
+        <div class="col-sm-6 col-xl-6">
+          <base-input
+            v-model="heure_debut"
+            label="Heure"
+            required
+            type="time"
+            step="900"
+            @focusout="roundDebut"
+            :error="errors['sapeurs.0.debut']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'clock']" />
+            </template>
+          </base-input>
         </div>
       </div>
       <div class="row">
         <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
-            <label for="m-int-date-debut">Date de début</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'calendar-alt']" />
-              </div>
-              <input
-                id="m-int-date-debut"
-                v-model="date_debut"
-                required
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['sapeurs.0.debut'] }"
-                type="date"
-                :min="dateDebutMin"
-                :max="dateDebutMax"
-                name="date_debut"
-              />
-            </div>
-          </div>
+          <base-input
+            v-model="date_fin"
+            label="Date de fin"
+            required
+            :min="dateFinMin"
+            :max="dateFinMax"
+            type="date"
+            :error="errors['sapeurs.0.fin']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'calendar-alt']" />
+            </template>
+          </base-input>
         </div>
         <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
-            <label for="m-int-heure_debut">Heure</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'clock']" />
-              </div>
-              <input
-                id="m-int-heure_debut"
-                v-model="heure_debut"
-                required
-                type="time"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['sapeurs.0.debut'] }"
-                name="heure_debut"
-                step="900"
-                @focusout="roundDebut"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
-            <label for="m-int-date-fin">Date de fin</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'calendar-alt']" />
-              </div>
-              <input
-                id="m-int-date-fin"
-                v-model="date_fin"
-                required
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['sapeurs.0.fin'] }"
-                :min="dateFinMin"
-                :max="dateFinMax"
-                type="date"
-                name="date_fin"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="col-sm-6 col-xl-6">
-          <div class="mb-3">
-            <label for="m-int-heure_fin">Heure</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'clock']" />
-              </div>
-              <input
-                id="m-int-heure_fin"
-                v-model="heure_fin"
-                required
-                type="time"
-                class="form-control form-control-sm"
-                :class="{
-                  'is-invalid': errors['sapeurs.0.fin'],
-                }"
-                name="heure_fin"
-                step="900"
-                @focusout="roundFin"
-              />
-            </div>
-          </div>
+          <base-input
+            v-model="heure_fin"
+            label="Heure"
+            required
+            type="time"
+            step="900"
+            @focusout="roundFin"
+            :error="errors['sapeurs.0.fin']"
+            class="mb-3"
+          >
+            <template #prepend-text>
+              <font-awesome-icon :icon="['far', 'clock']" />
+            </template>
+          </base-input>
         </div>
       </div>
       <ul v-if="!editMode" class="list-group">
         <li v-for="s in sapeurs" :key="s.id" class="list-group-item">
-          <div class="form-check">
-            <input
-              :id="'sp' + s.id"
-              v-model="selectedSapeurs[s.id]"
-              type="checkbox"
-              class="form-check-input"
-            />
-            <label class="form-check-label" :for="'sp' + s.id">
-              {{ s?.nom_prenom }}
-            </label>
-          </div>
+          <base-checkbox v-model="selectedSapeurs[s.id]" :label="s?.nom_prenom" />
         </li>
       </ul>
     </div>

@@ -230,49 +230,53 @@ const close = async () => {
                 {{ e.designation }}
               </component>
             </td>
-            <td class="text-center">
-              <input
-                v-model="e.convoque"
-                type="checkbox"
-                class="form-check-input"
-                :true-value="1"
-                :false-value="0"
-                :disabled="!canEditAbsence(e)"
-                @change="savePresence(e)"
-              />
+            <td>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  v-model="e.convoque"
+                  :true-value="1"
+                  :false-value="0"
+                  aria-label="Convoqué"
+                  :disabled="!canEditAbsence(e)"
+                  @change="savePresence(e)"
+                />
+              </div>
             </td>
-            <td class="text-center">
-              <input
-                v-model="e.present"
-                type="checkbox"
-                class="form-check-input"
-                :true-value="1"
-                :false-value="0"
-                :disabled="!canEditPresence(e)"
-                @change="selectPresent(e)"
-              />
+            <td>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  v-model="e.present"
+                  :true-value="1"
+                  :false-value="0"
+                  aria-label="Présent"
+                  :disabled="!canEditPresence(e)"
+                  @change="selectPresent(e)"
+                />
+              </div>
             </td>
-            <td class="text-center">
-              <input
-                v-model="e.absent"
-                type="checkbox"
-                class="form-check-input"
-                :true-value="1"
-                :false-value="0"
-                :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
-                @change="selectAbsent(e)"
-              />
+            <td>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  v-model="e.absent"
+                  :true-value="1"
+                  :false-value="0"
+                  aria-label="Absent"
+                  :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
+                  @change="selectAbsent(e)"
+                />
+              </div>
             </td>
-            <td class="text-center">
-              <input
-                v-model="e.remplace"
-                type="checkbox"
-                class="form-check-input"
-                :true-value="1"
-                :false-value="0"
-                :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
-                @change="selectRemplace(e)"
-              />
+            <td>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  v-model="e.remplace"
+                  :true-value="1"
+                  :false-value="0"
+                  aria-label="Remplacé"
+                  :disabled="!canEditAbsence(e) || (!canEditPresence(e) && e.present)"
+                  @change="selectRemplace(e)"
+                />
+              </div>
             </td>
             <td>
               <div class="text-center">

@@ -22,52 +22,14 @@ const civilites = computed(() => baseDataStore.civilites);
         disabled
         :options="civilites"
       />
-      <div class="mb-3">
-        <label for="m-sap-nom">Nom</label>
-        <input
-          id="m-sap-nom"
-          v-model="model.nom"
-          type="text"
-          readonly
-          disabled
-          class="form-control form-control-sm"
-          name="nom"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="m-sap-prenom">Prénom</label>
-        <input
-          id="m-sap-prenom"
-          v-model="model.prenom"
-          type="text"
-          readonly
-          disabled
-          class="form-control form-control-sm"
-          name="prenom"
-        />
-      </div>
+      <base-input v-model="model.nom" label="Nom" readonly disabled class="mb-3" />
+      <base-input v-model="model.prenom" label="Prénom" readonly disabled class="mb-3" />
       <div class="row mb-3">
         <div class="col-8">
-          <label for="m-sap-rue">Rue</label>
-          <input
-            id="m-sap-rue"
-            v-model="model.rue"
-            type="text"
-            disabled
-            class="form-control form-control-sm"
-            name="rue"
-          />
+          <base-input v-model="model.rue" label="Rue" disabled />
         </div>
         <div class="col-4">
-          <label for="m-sap-no-rue">N°</label>
-          <input
-            id="m-sap-no-rue"
-            v-model="model.no_rue"
-            type="text"
-            disabled
-            class="form-control form-control-sm"
-            name="no_rue"
-          />
+          <base-input v-model="model.no_rue" label="N°" disabled />
         </div>
       </div>
       <base-select
@@ -79,16 +41,8 @@ const civilites = computed(() => baseDataStore.civilites);
         :options="localites"
       />
       <div class="row">
-        <div class="mb-3 col-6">
-          <label for="m-sap-avs">N° AVS</label>
-          <input
-            id="m-sap-avs"
-            v-model="model.no_avs"
-            type="text"
-            disabled
-            class="form-control form-control-sm"
-            name="no_avs"
-          />
+        <div class="col-6">
+          <base-input v-model="model.no_avs" label="N° AVS" disabled class="mb-3" />
         </div>
         <div class="mb-3 col-6">
           <label for="m-sap-cotisation_avs">Cotisation AVS</label>
@@ -99,81 +53,58 @@ const civilites = computed(() => baseDataStore.civilites);
             class="ms-1"
             :icon="['far', 'question-circle']"
           />
-          <div class="form-check text-center col-6">
-            <input
-              id="m-sap-cotisation_avs"
+          <div class="col-6">
+            <base-checkbox
               v-model="model.cotisation_avs"
-              type="checkbox"
+              id="m-sap-cotisation_avs"
               disabled
-              class="form-check-input"
+              class="text-center"
             />
-            <label class="form-check-label" for="m-sap-cotisation_avs"></label>
           </div>
         </div>
       </div>
-      <div class="mb-3">
-        <label for="m-sap-email">Email</label>
-        <div class="input-group input-group-sm mb-3">
-          <div class="input-group-text">
-            <font-awesome-icon icon="envelope" />
-          </div>
-          <input
-            id="m-sap-email"
-            v-model="model.email"
-            class="form-control form-control-sm"
-            type="email"
-            disabled
-            name="email"
-          />
-        </div>
-      </div>
+      <base-input v-model="model.email" label="Email" type="email" disabled class="mb-3">
+        <template #prepend-text>
+          <font-awesome-icon icon="envelope" />
+        </template>
+      </base-input>
       <div v-if="model.statut_sapeur !== STATUT.JAMAIS" class="row mb-3">
         <div class="col-6">
-          <label for="m-sap-date-naissance">Date de naissance</label>
-          <div class="input-group input-group-sm">
-            <div class="input-group-text">
+          <base-input
+            v-model="model.date_naissance"
+            label="Date de naissance"
+            type="date"
+            readonly
+            disabled
+          >
+            <template #prepend-text>
               <font-awesome-icon :icon="['far', 'calendar-alt']" />
-            </div>
-            <input
-              id="m-sap-date-naissance"
-              v-model="model.date_naissance"
-              class="form-control form-control-sm"
-              type="date"
-              readonly
-              disabled
-              name="date_naissance"
-            />
-          </div>
+            </template>
+          </base-input>
         </div>
         <div class="col-6">
-          <label for="m-sap-suffixe">Suffixe</label>
-          <font-awesome-icon
-            v-tooltip.bottom="'Permet de différencier deux personnes ayant le même nom et prénom.'"
-            class="ms-1"
-            :icon="['far', 'question-circle']"
-          />
-          <input
-            id="m-sap-suffixe"
-            v-model="model.suffixe"
-            type="text"
-            disabled
-            class="form-control form-control-sm"
-            name="suffixe"
-          />
+          <base-input v-model="model.suffixe" disabled>
+            <template #label>
+              Suffixe
+              <font-awesome-icon
+                v-tooltip.bottom="
+                  'Permet de différencier deux personnes ayant le même nom et prénom.'
+                "
+                class="ms-1"
+                :icon="['far', 'question-circle']"
+              />
+            </template>
+          </base-input>
         </div>
       </div>
-      <div class="mb-3">
-        <label for="m-sap-remarques">Remarques</label>
-        <textarea
-          id="m-sap-remarques"
-          v-model="model.remarque"
-          readonly
-          disabled
-          class="form-control form-control-sm"
-          rows="3"
-          name="remarques"
-        ></textarea>
-      </div>
+      <base-textarea
+        v-model="model.remarque"
+        label="Remarques"
+        readonly
+        disabled
+        rows="3"
+        class="mb-3"
+      />
     </template>
   </base-card>
 </template>

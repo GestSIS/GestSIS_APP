@@ -82,15 +82,12 @@ const fields = [
           no-data="Aucun véhicule de disponible pour votre SIS, ajoutez-en dans configuration."
         >
           <template #check="{ rowData }">
-            <input
-              :id="'v-' + rowData.id"
+            <base-checkbox
+              :aria-label="`${rowData.designation} présent`"
               v-model="selected[rowData.id]"
               :disabled="!hasEditPermission || isSubmitting"
-              type="checkbox"
-              class="form-check-input"
               @change="editVehicule(rowData.id)"
             />
-            <label class="form-check-label" :for="'v-' + rowData.id"></label>
           </template>
         </base-table>
       </template>

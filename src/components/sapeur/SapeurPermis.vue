@@ -181,29 +181,28 @@ const isInvalid = (key) => {
               {{ permis.type }}
             </td>
             <td>
-              <div class="input-group input-group-sm">
-                <div class="input-group-text">
+              <base-input
+                v-model="permis.date"
+                type="date"
+                :aria-label="`Date du permis ${permis.type}`"
+                :readonly="!hasEditPermission"
+                :error="isInvalid(permis.permis_type_id)"
+              >
+                <template #prepend-text>
                   <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                </div>
-                <input
-                  v-model="permis.date"
-                  type="date"
-                  class="form-control form-control-sm"
-                  :readonly="!hasEditPermission"
-                  :class="{
-                    'is-invalid': isInvalid(permis.permis_type_id),
-                  }"
-                />
-                <button
-                  v-if="(permis.date || '') !== '' && hasEditPermission"
-                  aria-label="Supprimer"
-                  type="button"
-                  class="btn btn-outline-danger border-0"
-                  @click="supprimerPermis(permis)"
-                >
-                  <font-awesome-icon :icon="['far', 'trash-alt']" />
-                </button>
-              </div>
+                </template>
+                <template #append>
+                  <button
+                    v-if="(permis.date || '') !== '' && hasEditPermission"
+                    aria-label="Supprimer"
+                    type="button"
+                    class="btn btn-outline-danger border-0"
+                    @click="supprimerPermis(permis)"
+                  >
+                    <font-awesome-icon :icon="['far', 'trash-alt']" />
+                  </button>
+                </template>
+              </base-input>
             </td>
           </tr>
         </tbody>

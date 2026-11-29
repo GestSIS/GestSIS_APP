@@ -125,20 +125,19 @@ const cancel = () => {
         Impossible de scanner ? Entrez ce code manuellement : <code>{{ secret }}</code>
       </p>
       <form @submit.prevent="confirmTotp">
-        <label for="two-factor-setup-code" class="visually-hidden">Code</label>
-        <input
-          id="two-factor-setup-code"
+        <base-input
+          size="lg"
           v-model="code"
           type="text"
           inputmode="numeric"
           autocomplete="one-time-code"
-          class="form-control form-control-sm mb-2"
+          aria-label="Code"
           placeholder="Code à 6 chiffres"
           required
           autofocus
-          :class="{ 'is-invalid': codeError }"
+          :error="codeError"
+          class="mb-2"
         />
-        <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
         <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">
           Activer et continuer
         </button>
@@ -154,15 +153,15 @@ const cancel = () => {
         ID, Windows Hello, …).
       </p>
       <form @submit.prevent="registerWebauthn">
-        <label for="two-factor-setup-webauthn-name" class="visually-hidden">Nom de la clé</label>
-        <input
-          id="two-factor-setup-webauthn-name"
+        <base-input
+          size="lg"
           v-model="webauthnName"
           type="text"
-          class="form-control form-control-sm mb-2"
+          aria-label="Nom de la clé"
           placeholder="ex. YubiKey bleue"
           required
           autofocus
+          class="mb-2"
         />
         <button class="btn btn-lg btn-primary w-100 mb-2" type="submit" :disabled="webauthnLoading">
           {{ webauthnLoading ? "En attente du navigateur…" : "Activer et continuer" }}

@@ -219,39 +219,48 @@ const fields = [
         </base-card>
       </div>
       <div class="col-12 col-md-8 col-xl-9">
-        <base-card title="Filtres">
-          <template #body>
-            <form>
+        <search aria-label="Filtres">
+          <base-card title="Filtres">
+            <template #body>
               <div class="row">
-                <base-select
-                  class="col-md-4"
-                  display-key="nom_prenom"
-                  base-option="&lt;Sapeur&gt;"
-                  :options="filteredSapeurs"
-                  :model-value="filters.sapeur_id"
-                  @update:model-value="(value) => setFilter('sapeur_id', value)"
-                />
-                <base-select
-                  class="mb-1 col-md-4"
-                  :options="filteredTravailTypes"
-                  base-option="<Type>"
-                  :model-value="filters.travail_type_id"
-                  @update:model-value="(value) => setFilter('travail_type_id', value)"
-                />
-                <base-select
-                  class="col-md-4"
-                  base-option="<Statut>"
-                  :options="travailStatutOptions"
-                  :model-value="filters.statut"
-                  @update:model-value="(value) => setFilter('statut', value)"
-                />
+                <div class="col-md-4">
+                  <base-select
+                    display-key="nom_prenom"
+                    base-option="&lt;Sapeur&gt;"
+                    aria-label="Sapeur"
+                    :options="filteredSapeurs"
+                    :model-value="filters.sapeur_id"
+                    @update:model-value="(value) => setFilter('sapeur_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    class="mb-1"
+                    :options="filteredTravailTypes"
+                    base-option="<Type>"
+                    aria-label="Type"
+                    :model-value="filters.travail_type_id"
+                    @update:model-value="(value) => setFilter('travail_type_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    base-option="<Statut>"
+                    aria-label="Statut"
+                    :options="travailStatutOptions"
+                    :model-value="filters.statut"
+                    @update:model-value="(value) => setFilter('statut', value)"
+                  />
+                </div>
                 <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                  <button type="button" class="btn btn-sm btn-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
-            </form>
-          </template>
-        </base-card>
+            </template>
+          </base-card>
+        </search>
       </div>
       <div class="col-sm-12 col-xl-12">
         <base-card title="Fiches de travails">

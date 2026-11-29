@@ -114,11 +114,6 @@ const loadSisLogo = () => {
 };
 loadSisLogo();
 
-const onFileChange = (event) => {
-  const files = event.target.files || event.dataTransfer.files;
-  if (!files.length) return;
-  logo.value = files[0];
-};
 const awn = useNotification();
 const saveLogo = async () => {
   if (!logo.value) {
@@ -152,62 +147,46 @@ const saveLogo = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="nom">Nom du SIS</label>
-            <input
-              id="nom"
-              v-model="sisParam.nom"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['nom'] }"
-              :disabled="!hasConfigGeneralPermission"
-            />
-          </div>
+          <base-input
+            v-model="sisParam.nom"
+            label="Nom du SIS"
+            :disabled="!hasConfigGeneralPermission"
+            :error="errors['nom']"
+            class="mb-3"
+          />
           <div class="row mb-3">
             <div class="col-8">
-              <label for="district">District</label>
-              <input
-                id="district"
+              <base-input
                 v-model="sisParam.district"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['district'] }"
+                label="District"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['district']"
               />
             </div>
             <div class="col-4">
-              <label for="no_arrondissement">No arrondissement</label>
-              <input
-                id="no_arrondissement"
+              <base-input
                 v-model="sisParam.no_arrondissement"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['no_arrondissement'] }"
+                label="No arrondissement"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['no_arrondissement']"
               />
             </div>
           </div>
           <div class="row mb-3">
             <div class="col-8">
-              <label for="rue">Rue</label>
-              <input
-                id="rue"
+              <base-input
                 v-model="sisParam.rue"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['rue'] }"
+                label="Rue"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['rue']"
               />
             </div>
             <div class="col-4">
-              <label for="numero">Numéro</label>
-              <input
-                id="numero"
+              <base-input
                 v-model="sisParam.numero"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['numero'] }"
+                label="Numéro"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['numero']"
               />
             </div>
           </div>
@@ -231,49 +210,37 @@ const saveLogo = async () => {
           />
           <div class="row mb-3">
             <div class="col-6">
-              <label for="telephone">Téléphone</label>
-              <input
-                id="telephone"
+              <base-input
                 v-model="sisParam.telephone"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['telephone'] }"
+                label="Téléphone"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['telephone']"
               />
             </div>
             <div class="col-6">
-              <label for="email">Email</label>
-              <input
-                id="email"
+              <base-input
                 v-model="sisParam.email"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['email'] }"
+                label="Email"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['email']"
               />
             </div>
           </div>
           <div class="row mb-3">
             <div class="col-6">
-              <label for="iban">Iban</label>
-              <input
-                id="iban"
+              <base-input
                 v-model="sisParam.iban"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['iban'] }"
+                label="Iban"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['iban']"
               />
             </div>
             <div class="col-6">
-              <label for="bic">BIC</label>
-              <input
-                id="bic"
+              <base-input
                 v-model="sisParam.bic"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['bic'] }"
+                label="BIC"
                 :disabled="!hasConfigGeneralPermission"
+                :error="errors['bic']"
               />
             </div>
           </div>
@@ -324,10 +291,13 @@ const saveLogo = async () => {
     <div class="col-sm-12 col-xl-6">
       <base-card title="Logo">
         <template v-if="hasConfigGeneralPermission" #body>
-          <div class="input-group">
-            <input type="file" class="form-control" @change="onFileChange" />
-            <button :disabled="isSubmitting" class="btn btn-primary" @click="saveLogo">save</button>
-          </div>
+          <base-input-file v-model="logo" aria-label="Logo" accept="image/*">
+            <template #append>
+              <button :disabled="isSubmitting" class="btn btn-primary" @click="saveLogo">
+                save
+              </button>
+            </template>
+          </base-input-file>
         </template>
         <template #default>
           <div class="card-body d-flex justify-content-center">

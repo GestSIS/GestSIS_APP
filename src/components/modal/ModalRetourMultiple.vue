@@ -128,52 +128,41 @@ const save = async () => {
     </div>
     <div class="modal-body">
       <div class="row">
-        <div class="col-6 mb-3">
-          <label for="date">Date du retour</label>
-          <input
-            id="date"
+        <div class="col-6">
+          <base-input
             v-model="form.date"
+            label="Date du retour"
             required
             type="date"
             :min="dateMin"
             :max="toLocalIsoDate()"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['attributions.0.date'] }"
+            :error="errors['attributions.0.date']"
+            class="mb-3"
           />
         </div>
         <div v-if="!emplacementsMultiples" class="col-6 mb-3">
           <select-emplacement
             v-model="emplacement_id"
             label="Emplacement"
-            :class="{ 'is-invalid': errors['emplacement'] }"
+            :error="errors['emplacement']"
           />
-          <div v-if="errors['emplacement']" class="invalid-feedback d-block">
-            {{ errors["emplacement"][0] }}
-          </div>
         </div>
-        <div class="col-md-12 mb-3">
-          <div class="form-check form-switch">
-            <input
-              id="switch-mode-retour"
-              v-model="emplacementsMultiples"
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label" for="switch-mode-retour"
-              >Retourner à plusieurs emplacements différents
-            </label>
-          </div>
+        <div class="col-md-12">
+          <base-checkbox
+            class="mb-3"
+            v-model="emplacementsMultiples"
+            switch
+            label="Retourner à plusieurs emplacements différents"
+          />
         </div>
       </div>
       <table class="table table-sm table-striped">
         <thead>
           <tr>
             <th>
-              <input
-                type="checkbox"
-                class="form-check-input"
-                :checked="allSelected"
+              <base-checkbox
+                :model-value="allSelected"
+                aria-label="Tout sélectionner"
                 @change="toggleAll($event.target.checked)"
               />
             </th>
@@ -191,7 +180,10 @@ const save = async () => {
             :class="{ 'table-primary': selected[article.id] }"
           >
             <td>
-              <input v-model="selected[article.id]" type="checkbox" class="form-check-input" />
+              <base-checkbox
+                v-model="selected[article.id]"
+                :aria-label="`Sélectionner ${article.numero}`"
+              />
             </td>
             <td>{{ article.numero }}</td>
             <td>{{ indexedTypes[article.materiel_type_id]?.designation }}</td>
@@ -200,15 +192,16 @@ const save = async () => {
             <td v-if="emplacementsMultiples">
               <select-emplacement
                 v-model="articleEmplacements[article.id]"
-                :class="{ 'is-invalid': errors['emplacement'] }"
+                :error="
+                  selected[article.id] && !articleEmplacements[article.id]
+                    ? errors['emplacement']
+                    : ''
+                "
               />
             </td>
           </tr>
         </tbody>
       </table>
-      <div v-if="emplacementsMultiples && errors['emplacement']" class="invalid-feedback d-block">
-        {{ errors["emplacement"][0] }}
-      </div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

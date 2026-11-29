@@ -33,25 +33,19 @@ const refreshTokens = () =>
         </template>
         <template #body>
           <div v-for="token in tokens" :key="token.id" class="mb-3">
-            <label :for="token.id" class="form-label">{{ token.label }}</label>
-            <div class="input-group">
-              <input
-                :id="token.id"
-                type="text"
-                class="form-control"
-                :value="token.value"
-                readonly
-              />
-              <button
-                type="button"
-                class="btn btn-outline-secondary"
-                :title="`Copier le ${token.label}`"
-                :aria-label="`Copier le ${token.label}`"
-                @click="copy(token.value)"
-              >
-                <font-awesome-icon :icon="['far', 'clipboard']" />
-              </button>
-            </div>
+            <base-input :model-value="token.value" :label="token.label" readonly>
+              <template #append>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  :title="`Copier le ${token.label}`"
+                  :aria-label="`Copier le ${token.label}`"
+                  @click="copy(token.value)"
+                >
+                  <font-awesome-icon :icon="['far', 'clipboard']" />
+                </button>
+              </template>
+            </base-input>
           </div>
         </template>
       </base-card>

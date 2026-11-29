@@ -120,10 +120,12 @@ const permisTypesDisponibles = (index) => {
 // N° AVS et IBAN sont facultatifs (une recrue peut ne pas les avoir sous la main), mais le SIS en a
 // besoin : s'ils sont vides, on invite la recrue à les saisir avant de la laisser envoyer sans.
 // Résout `false` si elle choisit de compléter (le curseur est alors placé sur le premier champ vide).
+const avsInput = useTemplateRef("avs-input");
+const ibanInput = useTemplateRef("iban-input");
 const confirmerChampsFacultatifsVides = async () => {
   const manquants = [
-    { id: "r-avs", vide: !form.no_avs.trim(), libelle: "votre n° AVS" },
-    { id: "r-iban", vide: !form.iban.trim(), libelle: "votre IBAN" },
+    { input: avsInput, vide: !form.no_avs.trim(), libelle: "votre n° AVS" },
+    { input: ibanInput, vide: !form.iban.trim(), libelle: "votre IBAN" },
   ].filter((champ) => champ.vide);
   if (manquants.length === 0) {
     return true;
@@ -136,7 +138,7 @@ const confirmerChampsFacultatifsVides = async () => {
     { annuler: "Compléter", confirmer: "Je n'ai pas ces informations" },
   );
   if (!continuer) {
-    document.getElementById(manquants[0].id)?.focus();
+    manquants[0].input.value?.focus();
   }
   return continuer;
 };
@@ -230,66 +232,47 @@ const soumettre = async () => {
           </div>
 
           <div v-if="step === 1">
-            <div class="mb-3">
-              <base-select
-                v-model="form.civilite_id"
-                :required="true"
-                :error="errors['civilite_id']"
-                label="Civilité"
-                :options="civilites"
-              />
-            </div>
+            <base-select
+              class="mb-3"
+              v-model="form.civilite_id"
+              :required="true"
+              :error="errors['civilite_id']"
+              label="Civilité"
+              :options="civilites"
+            />
 
             <div class="mb-3 row">
               <div class="col-6">
-                <label for="r-nom">Nom</label>
-                <input
-                  id="r-nom"
+                <base-input
                   v-model="form.nom"
+                  label="Nom"
                   required
                   minlength="2"
                   maxlength="255"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'nom' in errors }"
+                  :error="errors['nom']"
                 />
-                <div v-if="errors['nom']" class="invalid-feedback d-block">
-                  {{ errors["nom"] }}
-                </div>
               </div>
               <div class="col-6">
-                <label for="r-prenom">Prénom</label>
-                <input
-                  id="r-prenom"
+                <base-input
                   v-model="form.prenom"
+                  label="Prénom"
                   required
                   minlength="2"
                   maxlength="255"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'prenom' in errors }"
+                  :error="errors['prenom']"
                 />
-                <div v-if="errors['prenom']" class="invalid-feedback d-block">
-                  {{ errors["prenom"] }}
-                </div>
               </div>
             </div>
 
-            <div class="mb-3">
-              <label for="r-date-naissance">Date de naissance</label>
-              <input
-                id="r-date-naissance"
-                v-model="form.date_naissance"
-                required
-                :max="aujourdhui"
-                type="date"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': 'date_naissance' in errors }"
-              />
-              <div v-if="errors['date_naissance']" class="invalid-feedback d-block">
-                {{ errors["date_naissance"] }}
-              </div>
-            </div>
+            <base-input
+              v-model="form.date_naissance"
+              label="Date de naissance"
+              required
+              :max="aujourdhui"
+              type="date"
+              :error="errors['date_naissance']"
+              class="mb-3"
+            />
 
             <div class="mb-3 row">
               <div class="col-4">
@@ -302,53 +285,35 @@ const soumettre = async () => {
                 />
               </div>
               <div class="col-6">
-                <label for="r-rue">Rue</label>
-                <input
-                  id="r-rue"
+                <base-input
                   v-model="form.rue"
+                  label="Rue"
                   required
                   minlength="3"
                   maxlength="255"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'rue' in errors }"
+                  :error="errors['rue']"
                 />
-                <div v-if="errors['rue']" class="invalid-feedback d-block">
-                  {{ errors["rue"] }}
-                </div>
               </div>
               <div class="col-2">
-                <label for="r-no-rue">N°</label>
-                <input
-                  id="r-no-rue"
+                <base-input
                   v-model="form.no_rue"
+                  label="N°"
                   required
                   maxlength="255"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'no_rue' in errors }"
+                  :error="errors['no_rue']"
                 />
-                <div v-if="errors['no_rue']" class="invalid-feedback d-block">
-                  {{ errors["no_rue"] }}
-                </div>
               </div>
             </div>
 
-            <div class="mb-3">
-              <label for="r-email">Email</label>
-              <input
-                id="r-email"
-                v-model="form.email"
-                required
-                maxlength="255"
-                type="email"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': 'email' in errors }"
-              />
-              <div v-if="errors['email']" class="invalid-feedback d-block">
-                {{ errors["email"] }}
-              </div>
-            </div>
+            <base-input
+              v-model="form.email"
+              label="Email"
+              required
+              maxlength="255"
+              type="email"
+              :error="errors['email']"
+              class="mb-3"
+            />
 
             <button type="button" class="btn btn-primary w-100 mt-3" @click="etapeSuivante">
               Suivant
@@ -356,85 +321,55 @@ const soumettre = async () => {
           </div>
 
           <div v-else>
-            <div class="mb-3">
-              <label for="r-avs">N° AVS</label>
-              <input
-                id="r-avs"
-                v-model="form.no_avs"
-                @blur="form.no_avs = formatAvs(form.no_avs)"
-                maxlength="255"
-                type="text"
-                placeholder="756.XXXX.XXXX.XX"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': 'no_avs' in errors }"
-              />
-              <div v-if="errors['no_avs']" class="invalid-feedback d-block">
-                {{ errors["no_avs"] }}
-              </div>
-            </div>
+            <base-input
+              ref="avs-input"
+              v-model="form.no_avs"
+              label="N° AVS"
+              @blur="form.no_avs = formatAvs(form.no_avs)"
+              maxlength="255"
+              placeholder="756.XXXX.XXXX.XX"
+              :error="errors['no_avs']"
+              class="mb-3"
+            />
 
             <div class="mb-3 row">
               <div class="col-4">
-                <label for="r-profession">Profession</label>
-                <input
-                  id="r-profession"
+                <base-input
                   v-model="form.profession"
+                  label="Profession"
                   required
                   maxlength="80"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'profession' in errors }"
+                  :error="errors['profession']"
                 />
-                <div v-if="errors['profession']" class="invalid-feedback d-block">
-                  {{ errors["profession"] }}
-                </div>
               </div>
               <div class="col-4">
-                <label for="r-employeur">Employeur</label>
-                <input
-                  id="r-employeur"
+                <base-input
                   v-model="form.employeur"
+                  label="Employeur"
                   required
                   maxlength="150"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'employeur' in errors }"
+                  :error="errors['employeur']"
                 />
-                <div v-if="errors['employeur']" class="invalid-feedback d-block">
-                  {{ errors["employeur"] }}
-                </div>
               </div>
               <div class="col-4">
-                <label for="r-lieu-travail">Lieu de travail</label>
-                <input
-                  id="r-lieu-travail"
+                <base-input
                   v-model="form.lieu_de_travail"
+                  label="Lieu de travail"
                   required
                   maxlength="100"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': 'lieu_de_travail' in errors }"
+                  :error="errors['lieu_de_travail']"
                 />
-                <div v-if="errors['lieu_de_travail']" class="invalid-feedback d-block">
-                  {{ errors["lieu_de_travail"] }}
-                </div>
               </div>
             </div>
 
-            <div class="mb-3">
-              <label for="r-iban">IBAN</label>
-              <input
-                id="r-iban"
-                v-model="form.iban"
-                maxlength="100"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': 'iban' in errors }"
-              />
-              <div v-if="errors['iban']" class="invalid-feedback d-block">
-                {{ errors["iban"] }}
-              </div>
-            </div>
+            <base-input
+              ref="iban-input"
+              v-model="form.iban"
+              label="IBAN"
+              maxlength="100"
+              :error="errors['iban']"
+              class="mb-3"
+            />
 
             <div class="mb-3">
               <label class="d-block mb-2">Téléphones</label>
@@ -449,41 +384,26 @@ const soumettre = async () => {
                 <tbody>
                   <tr v-for="(telephone, index) in form.telephones" :key="index">
                     <td>
-                      <input
+                      <base-input
                         v-model="telephone.numero"
-                        @blur="telephone.numero = formatPhoneNumber(telephone.numero)"
                         required
-                        type="text"
-                        class="form-control form-control-sm"
                         maxlength="255"
                         placeholder="+41 ..."
-                        :class="{ 'is-invalid': `telephones.${index}.numero` in errors }"
+                        aria-label="Numéro"
+                        :error="errors[`telephones.${index}.numero`]"
+                        @blur="telephone.numero = formatPhoneNumber(telephone.numero)"
                       />
-                      <div
-                        v-if="errors[`telephones.${index}.numero`]"
-                        class="invalid-feedback d-block"
-                      >
-                        {{ errors[`telephones.${index}.numero`] }}
-                      </div>
                     </td>
                     <td>
-                      <select
+                      <base-select
                         v-model="telephone.telephone_type_id"
                         required
-                        class="form-select form-select-sm"
-                        :class="{ 'is-invalid': `telephones.${index}.telephone_type_id` in errors }"
-                      >
-                        <option :value="null" disabled>Choisir…</option>
-                        <option v-for="type in telephoneTypes" :key="type.id" :value="type.id">
-                          {{ type.type }}
-                        </option>
-                      </select>
-                      <div
-                        v-if="errors[`telephones.${index}.telephone_type_id`]"
-                        class="invalid-feedback d-block"
-                      >
-                        {{ errors[`telephones.${index}.telephone_type_id`] }}
-                      </div>
+                        placeholder="Choisir…"
+                        aria-label="Type"
+                        :options="telephoneTypes"
+                        display-key="type"
+                        :error="errors[`telephones.${index}.telephone_type_id`]"
+                      />
                     </td>
                     <td v-if="form.telephones.length > 1" class="align-middle text-center">
                       <button
@@ -524,40 +444,25 @@ const soumettre = async () => {
                 <tbody>
                   <tr v-for="(permis, index) in form.permis" :key="index">
                     <td>
-                      <select
+                      <base-select
                         v-model="permis.permis_type_id"
                         required
-                        class="form-select form-select-sm"
-                        :class="{ 'is-invalid': `permis.${index}.permis_type_id` in errors }"
-                      >
-                        <option :value="null" disabled>Choisir…</option>
-                        <option
-                          v-for="type in permisTypesDisponibles(index)"
-                          :key="type.id"
-                          :value="type.id"
-                        >
-                          {{ type.type }}
-                        </option>
-                      </select>
-                      <div
-                        v-if="errors[`permis.${index}.permis_type_id`]"
-                        class="invalid-feedback d-block"
-                      >
-                        {{ errors[`permis.${index}.permis_type_id`] }}
-                      </div>
+                        placeholder="Choisir…"
+                        aria-label="Catégorie"
+                        :options="permisTypesDisponibles(index)"
+                        display-key="type"
+                        :error="errors[`permis.${index}.permis_type_id`]"
+                      />
                     </td>
                     <td>
-                      <input
+                      <base-input
                         v-model="permis.date"
                         required
                         :max="aujourdhui"
                         type="date"
-                        class="form-control form-control-sm"
-                        :class="{ 'is-invalid': `permis.${index}.date` in errors }"
+                        aria-label="Date d'obtention"
+                        :error="errors[`permis.${index}.date`]"
                       />
-                      <div v-if="errors[`permis.${index}.date`]" class="invalid-feedback d-block">
-                        {{ errors[`permis.${index}.date`] }}
-                      </div>
                     </td>
                     <td class="align-middle text-center">
                       <button

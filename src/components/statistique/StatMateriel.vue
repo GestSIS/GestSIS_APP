@@ -52,18 +52,12 @@ const filteredMateriel = computed(() => {
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats matériel pour interventions">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-materiel"
-            v-model="allMateriels"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-materiel"
-            >Afficher le matériel disponible mais pas référencé durant au moins une
-            intervention</label
-          >
-        </div>
+        <base-checkbox
+          v-model="allMateriels"
+          switch
+          label="Afficher le matériel disponible mais pas référencé durant au moins une intervention"
+          class="mb-2"
+        />
       </template>
       <template #body-table>
         <base-table

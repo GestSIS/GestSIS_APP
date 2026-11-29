@@ -49,27 +49,21 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="date">Date du retour</label>
-        <input
-          id="date"
-          v-model="date"
-          type="date"
-          :min="dateMin"
-          :max="toLocalIsoDate()"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['attributions.0.date'] }"
-        />
-      </div>
+      <base-input
+        v-model="date"
+        label="Date du retour"
+        type="date"
+        :min="dateMin"
+        :max="toLocalIsoDate()"
+        :error="errors['attributions.0.date']"
+        class="mb-3"
+      />
       <select-emplacement
         v-model="emplacement_id"
         label="Emplacement"
         class="mb-3"
-        :class="{ 'is-invalid': errors['emplacement'] }"
+        :error="errors['emplacement']"
       />
-      <div v-if="errors['emplacement']" class="invalid-feedback d-block">
-        {{ errors["emplacement"][0] }}
-      </div>
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

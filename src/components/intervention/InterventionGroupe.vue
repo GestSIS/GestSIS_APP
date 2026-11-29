@@ -94,15 +94,12 @@ const fields = [
           no-data="Aucun groupe de disponible pour votre SIS, ajoutez-en dans oragnisation."
         >
           <template #check="{ rowData }">
-            <input
-              :id="'v-' + rowData.pseudo_id"
+            <base-checkbox
+              :aria-label="`Alarmer ${rowData.label}`"
               v-model="selected[rowData.pseudo_id]"
               :disabled="!hasEditPermission"
-              type="checkbox"
-              class="form-check-input"
               @change="editGroupe(rowData.pseudo_id)"
             />
-            <label class="form-check-label" :for="'v-' + rowData.pseudo_id"></label>
           </template>
         </base-table>
       </template>

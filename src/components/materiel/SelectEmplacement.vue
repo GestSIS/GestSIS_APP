@@ -16,8 +16,8 @@ import {
 import { indexedData } from "../../tools/index.js";
 import TagCouleur from "./TagCouleur.vue";
 
-const { label, emplacementIdToIgnore, emplacementRacine, filtre, disabled, required } = defineProps(
-  {
+const { label, emplacementIdToIgnore, emplacementRacine, filtre, disabled, required, error } =
+  defineProps({
     label: {
       type: String,
       default: () => "",
@@ -42,10 +42,13 @@ const { label, emplacementIdToIgnore, emplacementRacine, filtre, disabled, requi
       type: Function,
       default: () => true,
     },
-  },
-);
+    // Format Laravel (tableau de messages) ou message seul
+    error: { type: [String, Array], default: "" },
+  });
 
 const model = defineModel();
+
+const messages = computed(() => [error].flat().filter(Boolean));
 
 const couleurStore = useCouleurStore();
 const emplacementStore = useEmplacementStore();
@@ -102,7 +105,12 @@ const cheminSelectionne = computed(() =>
 </script>
 
 <template>
-  <div data-assembled-select class="select-emplacement" :title="cheminSelectionne">
+  <div
+    data-assembled-select
+    class="select-emplacement"
+    :class="{ 'is-invalid': messages.length }"
+    :title="cheminSelectionne"
+  >
     <label v-if="label">{{ label }}</label>
     <select-root v-model="model" :options="emplacements" :disabled="disabled" clearable>
       <select-trigger>
@@ -154,6 +162,10 @@ const cheminSelectionne = computed(() =>
       aria-hidden="true"
       class="emplacement-required-proxy"
     />
+    <!-- d-block : le message n'est pas le frère d'un .form-control invalide -->
+    <div v-if="messages.length" class="invalid-feedback d-block">
+      <div v-for="message in messages" :key="message">{{ message }}</div>
+    </div>
   </div>
 </template>
 
@@ -176,6 +188,11 @@ const cheminSelectionne = computed(() =>
 .chemin-selectionne > * {
   flex-shrink: 0;
   white-space: nowrap;
+}
+
+/* Bordure rouge du déclencheur, comme un .form-select.is-invalid */
+.select-emplacement.is-invalid :deep([data-select-trigger]) {
+  --vs-border: 1px solid var(--bs-form-invalid-border-color);
 }
 
 /* Input proxy pour conserver la validation `required` native sans être visible

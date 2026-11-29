@@ -71,27 +71,14 @@ const types = [
       <button type="button" class="btn-close" aria-label="Fermer" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="agriculteur">Agriculteur</label>
-        <input
-          id="agriculteur"
-          v-model="form.agriculteur"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['agriculteur'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="lieudit">Lieu-dit</label>
-        <input
-          id="lieudit"
-          v-model="form.lieudit"
-          type="lieudit"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['lieudit'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.agriculteur"
+        label="Agriculteur"
+        required
+        :error="errors['agriculteur']"
+        class="mb-3"
+      />
+      <base-input v-model="form.lieudit" label="Lieu-dit" :error="errors['lieudit']" class="mb-3" />
       <base-select v-model="form.communes" class="mb-3" label="Commune(s)" :options="communes" />
       <div class="mb-3">
         <label>Capacités</label>
@@ -105,18 +92,15 @@ const types = [
           <tbody v-for="(capacite, index) in form.capacites">
             <tr>
               <td>
-                <div class="input-group input-group-sm">
-                  <input
-                    v-model="capacite.capacite"
-                    required
-                    type="adresse"
-                    class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['capacites[' + index + '].capacite'],
-                    }"
-                  />
-                  <span class="input-group-text">litres</span>
-                </div>
+                <base-input
+                  v-model="capacite.capacite"
+                  required
+                  type="number"
+                  aria-label="Capacité"
+                  :error="errors[`capacites.${index}.capacite`]"
+                >
+                  <template #append-text>litres</template>
+                </base-input>
               </td>
               <td v-if="form.capacites.length > 1">
                 <button
@@ -160,6 +144,7 @@ const types = [
             <tr>
               <td>
                 <base-select
+                  aria-label="Type de contact"
                   v-model="moyenContact.type"
                   :options="types"
                   :required="true"
@@ -167,15 +152,12 @@ const types = [
                 />
               </td>
               <td>
-                <input
+                <base-input
                   v-model="moyenContact.numero"
                   required
                   placeholder="+41 ..."
-                  type="adresse"
-                  class="form-control form-control-sm"
-                  :class="{
-                    'is-invalid': errors['moyens_contact[' + index + '].numero'],
-                  }"
+                  aria-label="Numéro"
+                  :error="errors['moyens_contact[' + index + '].numero']"
                 />
               </td>
               <td>

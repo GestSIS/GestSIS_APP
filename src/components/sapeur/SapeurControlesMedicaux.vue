@@ -53,25 +53,23 @@ const fields = [
 <template>
   <base-card title="Contrôles médicaux">
     <template #body-table>
-      <form role="form">
-        <base-table
-          :loading="loading"
-          :fields="fields"
-          :data="controles"
-          no-data="Aucun contrôle médical"
-        >
-          <template #doc="{ rowData }">
-            <button
-              v-if="rowData.filename"
-              aria-label="Télécharger le justificatif"
-              class="btn"
-              @click="downloadJustificatif(rowData)"
-            >
-              <font-awesome-icon :icon="['far', 'file-pdf']" />
-            </button>
-          </template>
-        </base-table>
-      </form>
+      <base-table
+        :loading="loading"
+        :fields="fields"
+        :data="controles"
+        no-data="Aucun contrôle médical"
+      >
+        <template #doc="{ rowData }">
+          <button
+            v-if="rowData.filename"
+            aria-label="Télécharger le justificatif"
+            class="btn"
+            @click="downloadJustificatif(rowData)"
+          >
+            <font-awesome-icon :icon="['far', 'file-pdf']" />
+          </button>
+        </template>
+      </base-table>
     </template>
   </base-card>
 </template>

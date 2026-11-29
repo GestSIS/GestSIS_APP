@@ -81,20 +81,24 @@ const save = async () => {
     </template>
     <template #body>
       <div class="row">
-        <base-select
-          v-model="params.compte_id"
-          class="mb-3 col-6"
-          :error="errors['compte_id']"
-          label="Compte"
-          :options="listeCompte.map((c) => ({ ...c, designation: c?.label }))"
-        />
-        <base-select
-          v-model="params.ecriture_categorie_id"
-          class="mb-3 col-6"
-          :error="errors['ecriture_categorie_id']"
-          label="Catégorie comptable"
-          :options="listeCategorie"
-        />
+        <div class="col-6">
+          <base-select
+            v-model="params.compte_id"
+            class="mb-3"
+            :error="errors['compte_id']"
+            label="Compte"
+            :options="listeCompte.map((c) => ({ ...c, designation: c?.label }))"
+          />
+        </div>
+        <div class="col-6">
+          <base-select
+            v-model="params.ecriture_categorie_id"
+            class="mb-3"
+            :error="errors['ecriture_categorie_id']"
+            label="Catégorie comptable"
+            :options="listeCategorie"
+          />
+        </div>
       </div>
       <base-table
         id="indemnites-anuelles"
@@ -106,10 +110,9 @@ const save = async () => {
         :hide-download="true"
       >
         <template #montant="{ rowData }">
-          <input
-            class="form-control form-control-sm"
-            type="text"
-            :value="rowData.montant"
+          <base-input
+            :model-value="rowData.montant"
+            aria-label="Montant"
             @change="(e) => updateAmende(rowData.idx, e)"
           />
         </template>

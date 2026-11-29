@@ -76,39 +76,33 @@ const regenerate = async (sisKey) => {
       <div v-if="loading" class="text-center py-3">Chargement...</div>
       <template v-else>
         <div v-for="link in links" :key="link.sis_key" class="mb-3">
-          <label class="form-label">{{ sisName(link.sis_key) }}</label>
-          <div class="input-group">
-            <input
-              type="text"
-              class="form-control"
-              :value="link.url"
-              readonly
-              aria-label="Copier dans le presse-papier"
-            />
-            <a
-              class="btn btn-outline-secondary"
-              :href="webcalUrl(link.url)"
-              title="S'abonner directement (ouvre l'app calendrier)"
-            >
-              <font-awesome-icon :icon="['far', 'calendar-alt']" />
-            </a>
-            <button
-              class="btn btn-outline-secondary"
-              type="button"
-              title="Copier"
-              @click="copyToClipboard(link.url)"
-            >
-              <font-awesome-icon :icon="['far', 'clipboard']" />
-            </button>
-            <button
-              class="btn btn-outline-secondary"
-              type="button"
-              title="Régénérer"
-              @click="confirmingSisKey = link.sis_key"
-            >
-              <font-awesome-icon :icon="['fas', 'rotate']" />
-            </button>
-          </div>
+          <base-input :model-value="link.url" :label="sisName(link.sis_key)" readonly>
+            <template #append>
+              <a
+                class="btn btn-outline-secondary"
+                :href="webcalUrl(link.url)"
+                title="S'abonner directement (ouvre l'app calendrier)"
+              >
+                <font-awesome-icon :icon="['far', 'calendar-alt']" />
+              </a>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                title="Copier"
+                @click="copyToClipboard(link.url)"
+              >
+                <font-awesome-icon :icon="['far', 'clipboard']" />
+              </button>
+              <button
+                class="btn btn-outline-secondary"
+                type="button"
+                title="Régénérer"
+                @click="confirmingSisKey = link.sis_key"
+              >
+                <font-awesome-icon :icon="['fas', 'rotate']" />
+              </button>
+            </template>
+          </base-input>
           <div v-if="confirmingSisKey === link.sis_key" class="alert alert-warning mt-2 p-2">
             Régénérer ce lien cassera l'abonnement existant dans votre calendrier. Continuer ?
             <div class="mt-2">

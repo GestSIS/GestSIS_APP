@@ -42,16 +42,12 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <base-checkbox v-model="form.est_etiquete" label="Est etiqueté" class="mb-3" />
       <base-checkbox v-model="form.est_compartimentable" label="Est compartimenté" class="mb-3" />
       <base-checkbox v-model="form.statut" label="Actif" class="mb-3" />
@@ -63,16 +59,12 @@ const save = async () => {
         class="mb-3"
       />
       <select-couleur v-model="form.couleur_id" label="Couleur" class="mb-3" />
-      <div class="mb-3">
-        <label for="remarque">Remarque</label>
-        <input
-          id="remarque"
-          v-model="form.remarque"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.remarque"
+        label="Remarque"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

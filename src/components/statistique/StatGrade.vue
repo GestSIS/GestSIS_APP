@@ -43,10 +43,7 @@ const filteredGrade = computed(() => {
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats grades">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input id="switch-grade" v-model="allGrades" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="switch-grade">Afficher tous les grades</label>
-        </div>
+        <base-checkbox v-model="allGrades" switch label="Afficher tous les grades" class="mb-2" />
       </template>
       <template #body-table>
         <base-table

@@ -36,64 +36,33 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <div class="form-check form-switch">
-              <input
-                id="module-excuse"
-                v-model="params.actif"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
+          <base-checkbox v-model="params.actif" switch class="mb-3">
+            <template #label>
+              Activer le module excuse<font-awesome-icon
+                v-tooltip.bottom="{
+                  content: 'Les utilisateurs pourront saisir des excuses individuelles',
+                }"
+                class="ms-1"
+                :icon="['far', 'question-circle']"
               />
-              <label class="form-check-label" for="module-excuse"
-                >Activer le module excuse<font-awesome-icon
-                  v-tooltip.bottom="{
-                    content: 'Les utilisateurs pourront saisir des excuses individuelles',
-                  }"
-                  class="ms-1"
-                  :icon="['far', 'question-circle']"
-              /></label>
-            </div>
-          </div>
-          <div class="mb-3">
-            <label for="delai_excuse"
-              >Délai pour excuse [Jour]<font-awesome-icon
+            </template>
+          </base-checkbox>
+          <base-input
+            v-model="params.delai_excuse"
+            type="number"
+            :error="errors['delai_excuse']"
+            class="mb-3"
+          >
+            <template #label>
+              Délai pour excuse [Jour]<font-awesome-icon
                 v-tooltip.bottom="{
                   content: 'Nb jour disponible pour s\'excuser à partir de l\'exercice',
                 }"
                 class="ms-1"
                 :icon="['far', 'question-circle']"
-            /></label>
-            <input
-              id="delai_excuse"
-              v-model="params.delai_excuse"
-              type="number"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['delai_excuse'] }"
-            />
-          </div>
-          <!-- <base-checkbox
-            v-model="params.email_rappel"
-            class="mb-3"
-            label="Envoyer email si non excusé"
-          />
-          <div class="mb-3">
-            <label for="texte_email_rappel"
-              >Email rappel<font-awesome-icon
-                v-tooltip.bottom="{
-                  content: 'Envoyer un email de rappel pour demande d\'excuse',
-                }"
-                class="ms-1"
-                :icon="['far', 'question-circle']"
-            /></label>
-            <textarea
-              id="texte_email_rappel"
-              v-model="params.texte_email_rappel"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['taux_ac'] }"
-            />
-          </div> -->
+              />
+            </template>
+          </base-input>
         </template>
       </base-card>
     </div>

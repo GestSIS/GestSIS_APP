@@ -190,28 +190,21 @@ const fields = [
             label="Catégorie"
             disabled
           />
-          <div class="mb-3">
-            <label for="designation">Désignation</label>
-            <input
-              id="designation"
-              :value="activeExercice?.designation"
-              type="text"
-              class="form-control form-control-sm"
-              disabled
-            />
-          </div>
+          <base-input
+            label="Désignation"
+            :model-value="activeExercice?.designation"
+            disabled
+            class="mb-3"
+          />
           <div class="row">
             <div class="col-6">
-              <div class="mb-3">
-                <label for="date">Date</label>
-                <input
-                  id="date"
-                  :value="activeExercice?.date"
-                  type="date"
-                  class="form-control form-control-sm"
-                  disabled
-                />
-              </div>
+              <base-input
+                label="Date"
+                :model-value="activeExercice?.date"
+                type="date"
+                disabled
+                class="mb-3"
+              />
             </div>
             <div class="col-6">
               <base-select
@@ -233,17 +226,9 @@ const fields = [
             label="Excuse type"
             disabled
           />
-          <div class="mb-3">
-            <label for="remarque">Raison <em>(optionnel)</em></label>
-            <input
-              id="remarque"
-              v-model="form.remarque"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['remarque'] }"
-              disabled
-            />
-          </div>
+          <base-input v-model="form.remarque" disabled :error="errors['remarque']" class="mb-3">
+            <template #label> Raison <em>(optionnel)</em> </template>
+          </base-input>
           <div class="mb-3">
             <label>Justificatif:</label>
             <button
@@ -261,17 +246,14 @@ const fields = [
             Excuse saisie le {{ new Date(form.date_excuse).toLocaleString("fr-CH").slice(0, -3) }}
           </p>
 
-          <div class="mb-3">
-            <label for="justification">Justification <em>(optionnel)</em></label>
-            <textarea
-              id="justification"
-              ref="justification"
-              rows="3"
-              v-model="form.justification"
-              class="form-control form-control-sm"
-              placeholder="Raison de l'acceptation ou du refus de l'excuse"
-            ></textarea>
-          </div>
+          <base-textarea
+            v-model="form.justification"
+            rows="3"
+            placeholder="Raison de l'acceptation ou du refus de l'excuse"
+            class="mb-3"
+          >
+            <template #label>Justification <em>(optionnel)</em></template>
+          </base-textarea>
           <div class="btn-group btn-group-sm mb-3" role="group" aria-label="Small button group">
             <button
               type="button"

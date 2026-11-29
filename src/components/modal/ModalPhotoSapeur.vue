@@ -28,12 +28,10 @@ const { closeModal } = useModalStore();
 const awn = useNotification();
 
 const cropperComponent = useTemplateRef("cropper");
-const loadFile = (event) => {
-  var files = event.target.files || event.dataTransfer.files;
-  if (!files.length) {
-    return;
+const loadFile = (file) => {
+  if (file) {
+    fileReader.value.readAsDataURL(file);
   }
-  fileReader.value.readAsDataURL(files[0]);
 };
 const save = () => {
   const { canvas } = cropperComponent.value.getResult();
@@ -63,16 +61,12 @@ const save = () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <div class="input-group input-group-sm">
-          <input
-            id="photoAjout"
-            type="file"
-            class="form-control form-control-sm"
-            @change="loadFile"
-          />
-        </div>
-      </div>
+      <base-input-file
+        aria-label="Photo"
+        accept="image/*"
+        class="mb-3"
+        @update:model-value="loadFile"
+      />
       <cropper
         ref="cropper"
         class="cropper"

@@ -41,16 +41,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="cours-date">Date de la promotion</label>
-        <input
-          id="cours-date"
-          v-model="form.date"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.date"
+        label="Date de la promotion"
+        type="date"
+        :error="errors['date']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.grade_id"
         class="mb-3"
@@ -58,16 +55,12 @@ const save = async () => {
         label="Grade"
         :options="grades"
       />
-      <div class="mb-3">
-        <label for="remarque">Remarque</label>
-        <input
-          id="remarque"
-          v-model="form.remarque"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.remarque"
+        label="Remarque"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

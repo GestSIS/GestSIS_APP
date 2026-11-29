@@ -213,6 +213,10 @@ watchEffect(() => {
   };
 });
 
+// `unselected` est inversé : true = sapeur exclu de la mutation
+const allSelected = computed(() => mutations.value.every((m) => !unselected.value[m.sapeur_id]));
+const noneSelected = computed(() => mutations.value.every((m) => unselected.value[m.sapeur_id]));
+
 const switchAll = (valeur) => {
   mutations.value.forEach((m) => (unselected.value[m.sapeur_id] = !valeur.target.checked));
 };
@@ -298,16 +302,14 @@ const mutate = async () => {
         <thead>
           <tr>
             <th class="text-center">
-              <input
-                id="select-all"
-                checked
-                type="checkbox"
-                class="form-check-input"
-                :false-value="true"
-                :true-value="false"
-                @change="switchAll"
-              />
-              <label class="form-check-label" for="select-all"></label>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  :model-value="allSelected"
+                  :indeterminate.prop="!allSelected && !noneSelected"
+                  aria-label="Tout sélectionner"
+                  @change="switchAll"
+                />
+              </div>
             </th>
             <th>Nom Prénom</th>
             <th>Date de naissance</th>
@@ -334,15 +336,14 @@ const mutate = async () => {
             }"
           >
             <td class="text-center">
-              <input
-                :id="'select-' + e.sapeur_id"
-                v-model="unselected[e.sapeur_id]"
-                type="checkbox"
-                class="form-check-input"
-                :false-value="true"
-                :true-value="false"
-              />
-              <label class="form-check-label" :for="'select-' + e.sapeur_id"></label>
+              <div class="d-flex justify-content-center">
+                <base-checkbox
+                  v-model="unselected[e.sapeur_id]"
+                  :false-value="true"
+                  :true-value="false"
+                  aria-label="Sélectionner"
+                />
+              </div>
             </td>
             <td
               :class="{

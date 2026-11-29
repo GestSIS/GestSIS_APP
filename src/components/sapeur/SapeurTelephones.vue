@@ -161,33 +161,25 @@ const fields = computed(() => [
           </thead>
         </template>
         <template #numero="{ rowData }">
-          <input
+          <base-input
             v-model="rowData.numero"
+            aria-label="Numéro"
             @blur="rowData.numero = formatPhoneNumber(rowData.numero)"
-            class="form-control form-control-sm"
-            type="text"
             :readonly="!hasEditPermission"
             placeholder="..."
           />
         </template>
         <template #type="{ rowData }">
-          <select
+          <base-select
             v-model="rowData.telephone_type_id"
-            class="form-select form-select-sm"
-            :disabled="!hasEditPermission"
-          >
-            <option v-for="telType in telephoneTypes" :key="telType.id" :value="telType.id">
-              {{ telType.type }}
-            </option>
-          </select>
-        </template>
-        <template #rta="{ rowData }">
-          <input
-            v-model="rowData.rta"
-            type="checkbox"
-            class="form-check-input"
+            aria-label="Type"
+            :options="telephoneTypes"
+            display-key="type"
             :disabled="!hasEditPermission"
           />
+        </template>
+        <template #rta="{ rowData }">
+          <base-checkbox v-model="rowData.rta" aria-label="RTA" :disabled="!hasEditPermission" />
         </template>
         <template #actions="{ rowData }">
           <button

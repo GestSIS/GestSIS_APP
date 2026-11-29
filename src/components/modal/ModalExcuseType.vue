@@ -38,50 +38,22 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="tri">Tri</label>
-        <input
-          id="tri"
-          v-model="form.tri"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['tri'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="abreviation">Abréviation</label>
-        <input
-          id="abreviation"
-          v-model="form.abreviation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['abreviation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="amendable-modal"
-            v-model="form.amende"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="amendable-modal">Amende</label>
-        </div>
-      </div>
+      <base-input v-model="form.tri" label="Tri" required :error="errors['tri']" class="mb-3" />
+      <base-input
+        v-model="form.abreviation"
+        label="Abréviation"
+        required
+        :error="errors['abreviation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-checkbox class="mb-3" v-model="form.amende" label="Amende" />
       <base-select
         v-model="form.statut"
         :required="true"

@@ -37,21 +37,13 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="f-sap-nom">IBAN</label>
-            <input
-              id="f-sap-nom"
-              v-model="activeSapeur.iban"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['iban'] }"
-              name="nom"
-              :readonly="!hasEditPermission"
-            />
-            <div v-if="errors['iban']" class="invalid-feedback d-block">
-              {{ errors["iban"] }}
-            </div>
-          </div>
+          <base-input
+            v-model="activeSapeur.iban"
+            label="IBAN"
+            :readonly="!hasEditPermission"
+            :error="errors['iban']"
+            class="mb-3"
+          />
         </template>
       </base-card>
     </div>

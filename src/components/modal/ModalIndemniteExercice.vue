@@ -212,17 +212,13 @@ const save = async () => {
             'col-12': !form.par_fonction,
           }"
         >
-          <div class="mb-3">
-            <label for="designation">Désignation</label>
-            <input
-              id="designation"
-              v-model="form.designation"
-              required
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['designation'] }"
-            />
-          </div>
+          <base-input
+            v-model="form.designation"
+            label="Désignation"
+            required
+            :error="errors['designation']"
+            class="mb-3"
+          />
           <base-select
             v-model="form.type_unite_id"
             :required="true"
@@ -246,6 +242,7 @@ const save = async () => {
                 <tr v-for="(indemnite, i) in base" :key="indemnite.id ?? `new-${i}`">
                   <td class="col-2">
                     <base-select
+                      aria-label="Type"
                       v-model="base[i].type"
                       :error="errors['base-type' + i]"
                       :required="true"
@@ -256,25 +253,22 @@ const save = async () => {
                     />
                   </td>
                   <td class="col-2">
-                    <input
+                    <base-input
                       v-model="base[i].tarif"
                       required
-                      type="text"
-                      class="form-control form-control-sm"
-                      :class="{ 'is-invalid': errors['base-tarif' + i] }"
+                      aria-label="Tarif"
+                      :error="errors['base-tarif' + i]"
                     />
                   </td>
                   <td class="col-6">
-                    <select
+                    <base-select
                       v-model="base[i].compte_id"
                       required
-                      class="form-select form-select-sm"
-                      :class="{ 'is-invalid': errors['base-compte' + i] }"
-                    >
-                      <option v-for="c in comptes" :key="c.id" :value="c.id">
-                        {{ compte(c) }}
-                      </option>
-                    </select>
+                      aria-label="Compte"
+                      :options="comptes"
+                      :formatter="compte"
+                      :error="errors['base-compte' + i]"
+                    />
                   </td>
                   <td v-if="base.length > 1" class="text-center col-1">
                     <button
@@ -298,17 +292,7 @@ const save = async () => {
               </tbody>
             </table>
           </div>
-          <div class="mb-3">
-            <div class="form-check">
-              <input
-                id="par-fonction-modal"
-                v-model="form.par_fonction"
-                type="checkbox"
-                class="form-check-input"
-              />
-              <label class="form-check-label" for="par-fonction-modal">Par fonction</label>
-            </div>
-          </div>
+          <base-checkbox class="mb-3" v-model="form.par_fonction" label="Par fonction" />
 
           <base-select
             v-model="form.ecriture_categorie_id"
@@ -339,6 +323,7 @@ const save = async () => {
                 <th>Type</th>
                 <th v-for="(column, i) in columns" :key="i">
                   <base-select
+                    :aria-label="`Type de la colonne ${i + 1}`"
                     v-model="columns[i].type"
                     :error="errors['type']"
                     :options="[
@@ -361,16 +346,13 @@ const save = async () => {
               <tr>
                 <th>Compte</th>
                 <th v-for="(column, i) in columns" :key="i">
-                  <select
-                    id="compte"
+                  <base-select
                     v-model="columns[i].compte_id"
-                    class="form-select form-select-sm"
-                    :class="{ 'is-invalid': errors['column-compte' + i] }"
-                  >
-                    <option v-for="c in comptes" :key="c.id" :value="c.id">
-                      {{ compte(c) }}
-                    </option>
-                  </select>
+                    aria-label="Compte"
+                    :options="comptes"
+                    :formatter="compte"
+                    :error="errors['column-compte' + i]"
+                  />
                 </th>
               </tr>
             </thead>
@@ -383,13 +365,10 @@ const save = async () => {
                   {{ fonction(f.id) }}
                 </td>
                 <td v-for="(column, i) in columns" :key="i">
-                  <input
-                    class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['column-tarif' + i + '-' + f.id],
-                    }"
-                    type="text"
-                    :value="columns[i].fonctions[f.id] || 0.0"
+                  <base-input
+                    :model-value="columns[i].fonctions[f.id] || 0.0"
+                    :aria-label="`Tarif ${fonction(f.id)}`"
+                    :error="errors['column-tarif' + i + '-' + f.id]"
                     @change="(e) => (columns[i].fonctions[f.id] = e.target.value)"
                   />
                 </td>

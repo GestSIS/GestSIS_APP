@@ -200,6 +200,8 @@ const TYPE_FORMATTERS = new Map([
 // CSV : les nombres restent bruts (1234.5) pour qu'Excel les lise comme des nombres.
 const CSV_RAW_TYPES = new Set(["number", Number]);
 const typeFormatter = (field) => TYPE_FORMATTERS.get(field.type);
+// Dates et heures rendues dans un <time datetime="valeur brute de l'API"> (lisible par machine)
+const TIME_TYPES = new Set(["date", Date, "datetime", "time"]);
 
 // Valeur d'une cellule typée : d'abord le `formatter` du champ (calcul, ex. amende en négatif),
 // puis la mise en forme du type (présentation). `brut` : sans mise en forme (export CSV des nombres).
@@ -331,7 +333,7 @@ defineExpose({
     <slot name="head">
       <thead>
         <tr>
-          <th v-if="detailRowColumn && (data.length || groupedData.length)">
+          <th v-if="detailRowColumn && (data.length || groupedData.length)" scope="col">
             <button
               v-if="allRows.every((d) => detailsRowVisibility[d[selectKey]])"
               aria-label="Replier toutes les lignes"
@@ -358,6 +360,7 @@ defineExpose({
           <th
             v-for="(f, index) in fields"
             :key="fieldKey(f, index)"
+            scope="col"
             :class="[f.titleClass, f.type === 'boolean' || f.type === Boolean ? 'text-center' : '']"
             :aria-sort="ariaSort(f)"
           >
@@ -400,7 +403,7 @@ defineExpose({
       </tr>
 
       <tr v-if="sortedGroupedData.length > 0" class="table-secondary">
-        <th :colspan="colspan">
+        <th :colspan="colspan" scope="rowgroup">
           <slot name="groupeHeader" v-bind="groupe">{{ groupe.label }}</slot>
         </th>
       </tr>
@@ -453,7 +456,13 @@ defineExpose({
             </template>
             <!-- Dates, heures, nombres : voir TYPE_FORMATTERS -->
             <template v-else-if="typeFormatter(f)">
-              {{ valeurTypee(f, r) }}
+              <time
+                v-if="TIME_TYPES.has(f.type) && !isEmpty(valeurTypee(f, r, { brut: true }))"
+                :datetime="valeurTypee(f, r, { brut: true })"
+              >
+                {{ valeurTypee(f, r) }}
+              </time>
+              <template v-else>{{ valeurTypee(f, r) }}</template>
             </template>
             <!-- Multiline types -->
             <template v-else-if="f.type === 'multiline'">

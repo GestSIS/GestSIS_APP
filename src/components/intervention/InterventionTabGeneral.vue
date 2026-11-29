@@ -129,125 +129,88 @@ const degre = [
         <template #body>
           <div class="row">
             <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
-                <label for="m-int-date-debut">Date de début</label>
-                <div class="input-group input-group-sm">
-                  <div class="input-group-text">
-                    <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                  </div>
-                  <input
-                    id="m-int-date-debut"
-                    v-model="form.date_debut"
-                    required
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['date_debut'] }"
-                    type="date"
-                    :readonly="!hasEditPermission"
-                    :min="dateDebutMin"
-                    :max="dateDebutMax"
-                    name="date_debut"
-                  />
-                </div>
-              </div>
+              <base-input
+                v-model="form.date_debut"
+                label="Date de début"
+                required
+                type="date"
+                :readonly="!hasEditPermission"
+                :min="dateDebutMin"
+                :max="dateDebutMax"
+                :error="errors['date_debut']"
+                class="mb-3"
+              >
+                <template #prepend-text>
+                  <font-awesome-icon :icon="['far', 'calendar-alt']" />
+                </template>
+              </base-input>
             </div>
             <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
-                <label for="m-int-heure_debut">Heure</label>
-                <div class="input-group input-group-sm">
-                  <div class="input-group-text">
-                    <font-awesome-icon :icon="['far', 'clock']" />
-                  </div>
-                  <input
-                    id="m-int-heure_debut"
-                    v-model="form.heure_debut"
-                    required
-                    type="time"
-                    :readonly="!hasEditPermission"
-                    class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['heure_debut'],
-                    }"
-                    name="heure_debut"
-                  />
-                </div>
-              </div>
+              <base-input
+                v-model="form.heure_debut"
+                label="Heure"
+                required
+                type="time"
+                :readonly="!hasEditPermission"
+                :error="errors['heure_debut']"
+                class="mb-3"
+              >
+                <template #prepend-text>
+                  <font-awesome-icon :icon="['far', 'clock']" />
+                </template>
+              </base-input>
             </div>
           </div>
           <div class="row">
             <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
-                <label for="m-int-date-fin">Date de fin</label>
-                <div class="input-group input-group-sm">
-                  <div class="input-group-text">
-                    <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                  </div>
-                  <input
-                    id="m-int-date-fin"
-                    v-model="form.date_fin"
-                    required
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['date_fin'] }"
-                    :min="dateFinMin"
-                    :max="dateFinMax"
-                    type="date"
-                    :readonly="!hasEditPermission"
-                    name="date_fin"
-                  />
-                </div>
-              </div>
+              <base-input
+                v-model="form.date_fin"
+                label="Date de fin"
+                required
+                :min="dateFinMin"
+                :max="dateFinMax"
+                type="date"
+                :readonly="!hasEditPermission"
+                :error="errors['date_fin']"
+                class="mb-3"
+              >
+                <template #prepend-text>
+                  <font-awesome-icon :icon="['far', 'calendar-alt']" />
+                </template>
+              </base-input>
             </div>
             <div class="col-sm-6 col-xl-6">
-              <div class="mb-3">
-                <label for="m-int-heure_fin">Heure</label>
-                <div class="input-group input-group-sm">
-                  <div class="input-group-text">
-                    <font-awesome-icon :icon="['far', 'clock']" />
-                  </div>
-                  <input
-                    id="m-int-heure_fin"
-                    v-model="form.heure_fin"
-                    required
-                    type="time"
-                    :readonly="!hasEditPermission"
-                    class="form-control form-control-sm"
-                    :class="{
-                      'is-invalid': errors['heure_fin'],
-                    }"
-                    name="heure_fin"
-                  />
-                </div>
-              </div>
+              <base-input
+                v-model="form.heure_fin"
+                label="Heure"
+                required
+                type="time"
+                :readonly="!hasEditPermission"
+                :error="errors['heure_fin']"
+                class="mb-3"
+              >
+                <template #prepend-text>
+                  <font-awesome-icon :icon="['far', 'clock']" />
+                </template>
+              </base-input>
             </div>
           </div>
-          <!-- OBJET -->
-          <div class="mb-3">
-            <label for="m-int-objet">Objet</label>
-            <input
-              id="m-int-objet"
-              v-model="form.objet"
-              type="text"
-              required
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['objet'] }"
-              name="objet"
-            />
-          </div>
+          <base-input
+            v-model="form.objet"
+            label="Objet"
+            required
+            :readonly="!hasEditPermission"
+            :error="errors['objet']"
+            class="mb-3"
+          />
 
-          <!-- LIEU -->
-          <div class="mb-3">
-            <label for="m-int-lieu">Lieu (Rue, N°)</label>
-            <input
-              id="m-int-lieu"
-              v-model="form.lieu"
-              type="text"
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['lieu'] }"
-              name="lieu"
-            />
-          </div>
-          <!-- NPA + LOCALITE -->
+          <base-input
+            v-model="form.lieu"
+            label="Lieu (Rue, N°)"
+            :readonly="!hasEditPermission"
+            :error="errors['lieu']"
+            class="mb-3"
+          />
           <base-select
             v-model="form.localite_id"
             label="Localité"
@@ -257,7 +220,6 @@ const degre = [
             :error="errors['localite_id']"
             class="mb-3"
           />
-          <!-- Chef d'intervention -->
           <base-select
             v-model="form.sapeur_id"
             label="Chef d'intervention"
@@ -268,64 +230,42 @@ const degre = [
             :error="errors['sapeur_id']"
             class="mb-3"
           />
-          <!-- Coordonées -->
-          <div class="mb-3">
-            <label for="m-int-wgs84">Coordonées (format wgs84)</label>
-            <div class="input-group input-group-sm">
-              <input
-                id="m-int-wgs84"
-                v-model="form.wgs84"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['wgs84'] }"
-                name="wgs84"
-              />
-              <button
-                v-if="!isValidWgs84"
-                id="button-addon2"
-                class="btn btn-outline-secondary"
-                type="button"
-                disabled
-              >
+          <base-input
+            v-model="form.wgs84"
+            label="Coordonées (format wgs84)"
+            :readonly="!hasEditPermission"
+            :error="errors['wgs84']"
+            class="mb-3"
+          >
+            <template #append>
+              <button v-if="!isValidWgs84" class="btn btn-outline-secondary" type="button" disabled>
                 GPS
               </button>
               <a
                 v-else
-                id="button-gps"
                 class="btn btn-outline-secondary"
                 target="_blank"
                 rel="noopener noreferrer"
                 :href="'https://www.google.com/maps/place/' + form.wgs84"
                 >GPS</a
               >
-            </div>
-          </div>
-          <!-- Rapport police -->
-          <div class="mb-3 row">
-            <label for="m-sap-cotisation_avs">Rapport police</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <input
-                  id="m-sap-cotisation_avs"
-                  v-model="form.rapport_police"
-                  type="checkbox"
-                  :disabled="!hasEditPermission"
-                  class="form-check-input"
-                />
-              </div>
-              <input
-                v-if="form.rapport_police"
-                id="m-int-agent"
-                v-model="form.agent"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['agent'] }"
-                name="agent"
-              />
-            </div>
-          </div>
+            </template>
+          </base-input>
+          <base-checkbox
+            v-model="form.rapport_police"
+            label="Rapport police"
+            :disabled="!hasEditPermission"
+            :class="form.rapport_police ? 'mb-1' : 'mb-3'"
+          />
+          <base-input
+            v-if="form.rapport_police"
+            v-model="form.agent"
+            aria-label="Agent"
+            placeholder="Agent"
+            :readonly="!hasEditPermission"
+            :error="errors['agent']"
+            class="mb-3"
+          />
         </template>
       </base-card>
     </div>
@@ -333,7 +273,6 @@ const degre = [
     <div class="col-sm-6">
       <base-card title="Statistiques">
         <template #body>
-          <!-- INTERVENTION TRAITEMENT -->
           <base-select
             v-model="form.intervention_traitement_id"
             class="mb-3"
@@ -344,35 +283,31 @@ const degre = [
             :disabled="!hasEditPermission"
           />
           <div class="row mb-3">
-            <base-select
-              v-model="form.type_intervention_id"
-              class="col-8"
-              :error="errors['type_intervention_id']"
-              label="Type d'intervention"
-              :options="typesIntervention"
-              :disabled="!hasEditPermission"
-              :required="true"
-            />
+            <div class="col-8">
+              <base-select
+                v-model="form.type_intervention_id"
+                :error="errors['type_intervention_id']"
+                label="Type d'intervention"
+                :options="typesIntervention"
+                :disabled="!hasEditPermission"
+                :required="true"
+              />
+            </div>
             <div class="col-4">
-              <label for="m-sap-suffixe">Nb intervention</label>
-              <font-awesome-icon
-                v-tooltip.bottom="{
-                  content:
-                    'Permet de créer un unique rapport d\'intervention pour plusieurs interventions,<br /> tout en ayant des statistiques d\'interventions correctes.',
-                  html: true,
-                }"
-                class="ms-1"
-                :icon="['far', 'question-circle']"
-              />
-              <input
-                id="m-sap-suffixe"
-                v-model="form.stat_nb"
-                type="number"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': false }"
-                name="suffixe"
-                required
-              />
+              <base-input v-model="form.stat_nb" type="number" :error="errors['stat_nb']" required>
+                <template #label>
+                  Nb intervention
+                  <font-awesome-icon
+                    v-tooltip.bottom="{
+                      content:
+                        'Permet de créer un unique rapport d\'intervention pour plusieurs interventions,<br /> tout en ayant des statistiques d\'interventions correctes.',
+                      html: true,
+                    }"
+                    class="ms-1"
+                    :icon="['far', 'question-circle']"
+                  />
+                </template>
+              </base-input>
             </div>
           </div>
           <base-select
@@ -384,36 +319,25 @@ const degre = [
             :disabled="!hasEditPermission"
             :required="true"
           />
-          <!-- Sauve personnes -->
-          <div class="mb-3">
-            <label for="m-int-save-pers">Nb de personnes sauvées</label>
-            <input
-              id="m-int-save-pers"
-              v-model="form.sauve_personne"
-              type="number"
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['sauve_personne'] }"
-              name="sauve_personne"
-              min="0"
-            />
-          </div>
-          <!-- Sauve animaux -->
-          <div class="mb-3">
-            <label for="m-int-save-ani">Nb d'animaux sauvés</label>
-            <input
-              id="m-int-save-ani"
-              v-model="form.sauve_animaux"
-              type="number"
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['sauve_animaux'] }"
-              name="sauve_animaux"
-              min="0"
-            />
-          </div>
+          <base-input
+            v-model="form.sauve_personne"
+            label="Nb de personnes sauvées"
+            type="number"
+            :readonly="!hasEditPermission"
+            min="0"
+            :error="errors['sauve_personne']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="form.sauve_animaux"
+            label="Nb d'animaux sauvés"
+            type="number"
+            :readonly="!hasEditPermission"
+            min="0"
+            :error="errors['sauve_animaux']"
+            class="mb-3"
+          />
 
-          <!-- DEGRE -->
           <base-select
             v-model="form.degre"
             class="mb-3"
@@ -433,34 +357,22 @@ const degre = [
         <template #body>
           <div class="row">
             <div class="col-sm-12 col-xl-12">
-              <!-- Proprio -->
-              <div class="mb-3">
-                <label for="m-int-proprietaire">Propriétaire</label>
-                <textarea
-                  id="m-int-proprietaire"
-                  v-model="form.proprietaire"
-                  type="text"
-                  :readonly="!hasEditPermission"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['proprietaire'] }"
-                  name="proprietaire"
-                  rows="5"
-                ></textarea>
-              </div>
-              <!-- Responsable -->
-              <div class="mb-3">
-                <label for="m-int-responsable">Responsable</label>
-                <textarea
-                  id="m-int-responsable"
-                  v-model="form.responsable"
-                  type="text"
-                  :readonly="!hasEditPermission"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['responsable'] }"
-                  name="responsable"
-                  rows="5"
-                ></textarea>
-              </div>
+              <base-textarea
+                v-model="form.proprietaire"
+                label="Propriétaire"
+                :readonly="!hasEditPermission"
+                rows="5"
+                :error="errors['proprietaire']"
+                class="mb-3"
+              />
+              <base-textarea
+                v-model="form.responsable"
+                label="Responsable"
+                :readonly="!hasEditPermission"
+                rows="5"
+                :error="errors['responsable']"
+                class="mb-3"
+              />
             </div>
           </div>
         </template>

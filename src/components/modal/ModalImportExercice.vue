@@ -178,11 +178,11 @@ const fieldsStep2 = [
       <template v-if="phase === 2">
         <div class="row">
           <div class="col-6">
-            <input
-              v-model.number="form.decallage"
-              type="number"
+            <base-input
+              v-model="form.decallage"
               label="Décalage en jours"
-              :required="true"
+              type="number"
+              required
               class="mb-3"
             />
           </div>
@@ -209,51 +209,38 @@ const fieldsStep2 = [
               <tr v-for="(exercice, i) in form.exercices" :key="i">
                 <td class="col-2">
                   <base-select
+                    aria-label="Catégorie"
                     v-model="exercice.exercice_categorie_id"
                     :options="categories"
                     :required="true"
                   />
                 </td>
                 <td class="col-2">
-                  <input
-                    v-model="exercice.date"
-                    type="date"
-                    required
-                    class="form-control form-control-sm"
-                  />
+                  <base-input v-model="exercice.date" aria-label="Date" type="date" required />
                 </td>
                 <td class="col-1">
-                  <input
-                    v-model="exercice.heure"
-                    type="time"
-                    required
-                    class="form-control form-control-sm"
-                  />
+                  <base-input v-model="exercice.heure" aria-label="Heure" type="time" required />
                 </td>
                 <td class="col-2">
                   <base-select
+                    aria-label="Localité"
                     v-model="exercice.localite_id"
                     :options="localites"
                     :required="true"
                   />
                 </td>
                 <td class="col-1">
-                  <input
-                    v-model.number="exercice.duree"
+                  <base-input
+                    v-model="exercice.duree"
+                    aria-label="Durée"
                     type="number"
                     min="1"
                     max="780"
                     required
-                    class="form-control form-control-sm"
                   />
                 </td>
                 <td class="col-3">
-                  <input
-                    v-model="exercice.designation"
-                    type="text"
-                    required
-                    class="form-control form-control-sm"
-                  />
+                  <base-input v-model="exercice.designation" aria-label="Désignation" required />
                 </td>
                 <td class="text-center">
                   <button

@@ -319,32 +319,35 @@ const toCvs = () => {
 <template>
   <div class="row">
     <div class="col-12 col-xl-6">
-      <base-card title="Filtres" body-class="p-2 pb-0">
-        <template #body>
-          <form>
+      <search aria-label="Filtres">
+        <base-card title="Filtres" body-class="p-2 pb-0">
+          <template #body>
             <div class="row">
-              <base-multi-select
-                v-model="selectedCategories"
-                class="col-md-4"
-                label="Catégorie :"
-                :options="categorieExercices"
-              />
-              <base-multi-select
-                v-model="selectedSapeurDe"
-                class="col-md-4"
-                label="Sapeur de :"
-                :options="localiteSapeurs"
-              />
-              <base-multi-select
-                v-model="selectedExerciceA"
-                class="col-md-4"
-                label="Exercice à :"
-                :options="localiteExercices"
-              />
+              <div class="col-md-4">
+                <base-multi-select
+                  v-model="selectedCategories"
+                  label="Catégorie :"
+                  :options="categorieExercices"
+                />
+              </div>
+              <div class="col-md-4">
+                <base-multi-select
+                  v-model="selectedSapeurDe"
+                  label="Sapeur de :"
+                  :options="localiteSapeurs"
+                />
+              </div>
+              <div class="col-md-4">
+                <base-multi-select
+                  v-model="selectedExerciceA"
+                  label="Exercice à :"
+                  :options="localiteExercices"
+                />
+              </div>
             </div>
-          </form>
-        </template>
-      </base-card>
+          </template>
+        </base-card>
+      </search>
     </div>
     <div class="col-12 col-xl-6">
       <base-card title="Légende">

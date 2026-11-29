@@ -1,5 +1,5 @@
 <script setup>
-import { computed, onBeforeUnmount, ref } from "vue";
+import { computed, nextTick, onBeforeUnmount, ref, useTemplateRef } from "vue";
 import { useInventaireStore } from "../../stores/materiel/Inventaire";
 import { useEmplacementStore } from "../../stores/materiel/Emplacement";
 import { useSubmit } from "../../composables/useSubmit.js";
@@ -58,12 +58,12 @@ const retirer = (article) =>
         : inventaireStore.retirerLigne(article.ligne.id),
     "Impossible de retirer le matériel",
   );
-const vFocus = { mounted: (el) => el.focus() };
-
 // Précision pour le responsable, éditée sur place ; celle d'un lot vaut pour toutes ses pièces
 const precision = ref({ id: null, texte: "" });
+const precisionInput = useTemplateRef("precision-input");
 const editerPrecision = (article) => {
   precision.value = { id: article.id, texte: article.ligne.remarque_sapeur ?? "" };
+  nextTick(() => precisionInput.value?.focus());
 };
 const enregistrerPrecision = async (article) => {
   if (precision.value.id !== article.id) return;
@@ -181,13 +181,12 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
           <span v-if="rowData.etiquette" class="badge text-bg-light border ms-1">
             {{ rowData.etiquette }}
           </span>
-          <input
+          <base-input
             v-if="precision.id === rowData.id"
+            ref="precision-input"
             v-model="precision.texte"
-            v-focus
-            type="text"
             maxlength="1000"
-            class="form-control form-control-sm mt-1"
+            class="mt-1"
             placeholder="Précision pour le responsable matériel"
             :aria-label="`Précision sur ${rowData.designation}`"
             @keydown.enter.prevent="enregistrerPrecision(rowData)"
@@ -200,38 +199,43 @@ onBeforeUnmount(() => [...envois.values()].forEach(({ lot }) => envoyer(lot)));
         </template>
         <template #constate="{ rowData }">
           <div class="d-flex gap-1 align-items-center">
-            <div v-if="rowData.estLot" class="input-group input-group-sm" style="width: 140px">
-              <button
-                type="button"
-                class="btn btn-outline-secondary"
-                :aria-label="`${rowData.designation} : une pièce de moins`"
-                :disabled="!modifiable || valeurLot(rowData) <= 0"
-                @click="ajuster(rowData, -1)"
-              >
-                −
-              </button>
-              <input
-                type="number"
-                min="0"
-                max="1000"
-                class="form-control text-center"
-                :value="comptage(rowData).quantite"
-                placeholder="?"
-                :aria-label="`Quantité constatée de ${rowData.designation}`"
-                :disabled="!modifiable"
-                @input="saisir(rowData, { quantite: $event.target.value })"
-                @blur="envoyer(rowData)"
-              />
-              <button
-                type="button"
-                class="btn btn-outline-secondary"
-                :aria-label="`${rowData.designation} : une pièce de plus`"
-                :disabled="!modifiable"
-                @click="ajuster(rowData, 1)"
-              >
-                +
-              </button>
-            </div>
+            <base-input
+              v-if="rowData.estLot"
+              :model-value="comptage(rowData).quantite"
+              type="number"
+              min="0"
+              max="1000"
+              placeholder="?"
+              :aria-label="`Quantité constatée de ${rowData.designation}`"
+              :disabled="!modifiable"
+              class="text-center"
+              style="width: 140px"
+              @input="saisir(rowData, { quantite: $event.target.value })"
+              @blur="envoyer(rowData)"
+            >
+              <template #prepend>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  :aria-label="`${rowData.designation} : une pièce de moins`"
+                  :disabled="!modifiable || valeurLot(rowData) <= 0"
+                  @click="ajuster(rowData, -1)"
+                >
+                  −
+                </button>
+              </template>
+              <template #append>
+                <button
+                  type="button"
+                  class="btn btn-outline-secondary"
+                  :aria-label="`${rowData.designation} : une pièce de plus`"
+                  :disabled="!modifiable"
+                  @click="ajuster(rowData, 1)"
+                >
+                  +
+                </button>
+              </template>
+            </base-input>
             <button
               v-if="rowData.estLot && rowData.prevu > 0"
               type="button"

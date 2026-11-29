@@ -84,147 +84,119 @@ const save = async () => {
 </script>
 
 <template>
-  <base-card tag="form" @submit.prevent="save">
-    <template #header>
-      <span></span>
-      <button
-        :disabled="isSubmitting"
-        v-if="hasEditPermission"
-        type="submit"
-        class="btn btn-outline-primary"
-      >
-        {{ (form.id || 0) === 0 ? "Ajouter" : "Sauvegarder" }}
-      </button>
-    </template>
-    <template #body>
-      <div class="mb-3">
-        <label for="m-exe-des">Designation</label>
-        <input
-          id="m-exe-des"
+  <form @submit.prevent="save">
+    <base-card>
+      <template #header>
+        <span></span>
+        <button
+          :disabled="isSubmitting"
+          v-if="hasEditPermission"
+          type="submit"
+          class="btn btn-outline-primary"
+        >
+          {{ (form.id || 0) === 0 ? "Ajouter" : "Sauvegarder" }}
+        </button>
+      </template>
+      <template #body>
+        <base-input
           v-model="form.designation"
+          label="Designation"
           required
-          type="text"
           :readonly="!hasEditPermission"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-          name="nom"
+          :error="errors['designation']"
+          class="mb-3"
         />
-      </div>
-      <base-select
-        v-model="form.exercice_categorie_id"
-        label="Catégorie"
-        :options="categories"
-        :disabled="!hasEditPermission"
-        :required="true"
-        class="mb-3"
-        :error="errors['exercice_categorie_id']"
-      />
-      <div class="row">
-        <div class="col-6">
-          <div class="mb-3">
-            <label for="m-exe-date">Date</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'calendar-alt']" />
-              </div>
-              <input
-                id="m-exe-date"
-                v-model="form.date"
-                type="date"
-                required
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['date'] }"
-                name="nom"
-              />
-            </div>
-          </div>
-        </div>
-        <div class="col-6">
-          <div class="mb-3">
-            <label for="m-exe-heure">Heure de début</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['far', 'clock']" />
-              </div>
-              <input
-                id="m-exe-heure"
-                v-model="form.heure"
-                type="time"
-                required
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['heure'] }"
-                name="nom"
-              />
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-6">
-          <div class="mb-3">
-            <label for="m-exe-duree">Durée</label>
-            <div class="input-group input-group-sm">
-              <div class="input-group-text">
-                <font-awesome-icon :icon="['fas', 'hourglass-end']" />
-              </div>
-              <input
-                id="m-exe-duree"
-                v-model="form.duree"
-                type="number"
-                required
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['duree'] }"
-                min="1"
-                max="780"
-                name="duree"
-              />
-              <span class="input-group-text">min</span>
-            </div>
-          </div>
-        </div>
-      </div>
-      <div class="row">
-        <div class="col-6">
-          <base-select
-            v-model="form.localite_id"
-            label="Localité"
-            :options="localites"
-            :disabled="!hasEditPermission"
-            :required="true"
-            :error="errors['localite_id']"
-            class="mb-3"
-          />
-        </div>
-        <div class="col-6">
-          <div class="mb-3">
-            <label for="m-exe-lieu">Lieu</label>
-            <input
-              id="m-exe-lieu"
-              v-model="form.lieu"
-              type="text"
+        <base-select
+          v-model="form.exercice_categorie_id"
+          label="Catégorie"
+          :options="categories"
+          :disabled="!hasEditPermission"
+          :required="true"
+          class="mb-3"
+          :error="errors['exercice_categorie_id']"
+        />
+        <div class="row">
+          <div class="col-6">
+            <base-input
+              v-model="form.date"
+              label="Date"
+              type="date"
+              required
               :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['lieu'] }"
-              name="nom"
+              :error="errors['date']"
+              class="mb-3"
+            >
+              <template #prepend-text>
+                <font-awesome-icon :icon="['far', 'calendar-alt']" />
+              </template>
+            </base-input>
+          </div>
+          <div class="col-6">
+            <base-input
+              v-model="form.heure"
+              label="Heure de début"
+              type="time"
+              required
+              :readonly="!hasEditPermission"
+              :error="errors['heure']"
+              class="mb-3"
+            >
+              <template #prepend-text>
+                <font-awesome-icon :icon="['far', 'clock']" />
+              </template>
+            </base-input>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <base-input
+              v-model="form.duree"
+              label="Durée"
+              type="number"
+              required
+              :readonly="!hasEditPermission"
+              min="1"
+              max="780"
+              :error="errors['duree']"
+              class="mb-3"
+            >
+              <template #prepend-text>
+                <font-awesome-icon :icon="['fas', 'hourglass-end']" />
+              </template>
+              <template #append-text> min </template>
+            </base-input>
+          </div>
+        </div>
+        <div class="row">
+          <div class="col-6">
+            <base-select
+              v-model="form.localite_id"
+              label="Localité"
+              :options="localites"
+              :disabled="!hasEditPermission"
+              :required="true"
+              :error="errors['localite_id']"
+              class="mb-3"
+            />
+          </div>
+          <div class="col-6">
+            <base-input
+              v-model="form.lieu"
+              label="Lieu"
+              :readonly="!hasEditPermission"
+              :error="errors['lieu']"
+              class="mb-3"
             />
           </div>
         </div>
-      </div>
-      <div class="mb-3">
-        <label for="m-sap-communication">Communications</label>
-        <textarea
-          id="m-sap-communication"
+        <base-textarea
           v-model="form.communications"
-          type="text"
+          label="Communications"
           :readonly="!hasEditPermission"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['communications'] }"
-          name="communications"
-        ></textarea>
-      </div>
-    </template>
-  </base-card>
+          :error="errors['communications']"
+          class="mb-3"
+        />
+      </template>
+    </base-card>
+  </form>
 </template>

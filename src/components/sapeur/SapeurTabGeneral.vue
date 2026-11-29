@@ -143,199 +143,184 @@ const editPhoto = () =>
 <template>
   <div class="row">
     <div class="col-sm-12 col-xl-6">
-      <base-card title="Données personnelles">
-        <template #header>
-          <button
-            :disabled="isSubmitting"
-            v-if="hasEditPermission"
-            class="btn btn-primary"
-            @click.prevent="saveSapeur"
-          >
-            Enregistrer
-          </button>
-        </template>
-        <template #body>
-          <base-select
-            v-model="activeSapeur.civilite_id"
-            class="mb-3"
-            label="Civilité"
-            :disabled="!hasEditPermission"
-            :options="civilites"
-          />
-          <base-input
-            v-model="activeSapeur.nom"
-            label="Nom"
-            :readonly="!hasEditPermission"
-            :error="errors['nom']"
-            name="nom"
-            class="mb-3"
-          />
-          <base-input
-            v-model="activeSapeur.prenom"
-            label="Prénom"
-            :readonly="!hasEditPermission"
-            :error="errors['prenom']"
-            name="prenom"
-            class="mb-3"
-          />
-          <div class="row mb-3">
-            <base-input
-              v-model="activeSapeur.rue"
-              label="Rue"
-              :readonly="!hasEditPermission"
-              :error="errors['rue']"
-              name="rue"
-              class="col-8"
-            />
-            <base-input
-              v-model="activeSapeur.no_rue"
-              label="N°"
-              :readonly="!hasEditPermission"
-              :error="errors['no_rue']"
-              name="no_rue"
-              class="col-4"
-            />
-          </div>
-          <base-select
-            v-model="activeSapeur.localite_id"
-            class="mb-3"
-            label="Localité"
-            required
-            :disabled="!hasEditPermission"
-            :options="localites"
-            display-key="npa_localite"
-          />
-          <div class="row">
-            <base-input
-              v-model="activeSapeur.no_avs"
-              label="N° AVS"
-              :readonly="!hasEditPermission"
-              :error="errors['no_avs']"
-              name="no_avs"
-              class="mb-3 col-6"
-            />
-            <base-checkbox
-              v-model="activeSapeur.cotisation_avs"
-              :disabled="!hasEditPermission"
-              class="mb-3 col-6 align-self-end"
+      <form @submit.prevent="hasEditPermission && saveSapeur()">
+        <base-card title="Données personnelles">
+          <template #header>
+            <button
+              v-if="hasEditPermission"
+              type="submit"
+              class="btn btn-primary"
+              :disabled="isSubmitting"
             >
-              <template #label>
-                Cotisation AVS
-                <font-awesome-icon
-                  v-tooltip.bottom="
-                    'A cocher si le sapeur veut côtiser à l\'avs dès le premier Franc au lieu de la franchise défini dans la loi.'
-                  "
-                  class="ms-1"
-                  :icon="['far', 'question-circle']"
+              Enregistrer
+            </button>
+          </template>
+          <template #body>
+            <base-select
+              v-model="activeSapeur.civilite_id"
+              class="mb-3"
+              label="Civilité"
+              :disabled="!hasEditPermission"
+              :options="civilites"
+            />
+            <base-input
+              v-model="activeSapeur.nom"
+              label="Nom"
+              :readonly="!hasEditPermission"
+              :error="errors['nom']"
+              class="mb-3"
+            />
+            <base-input
+              v-model="activeSapeur.prenom"
+              label="Prénom"
+              :readonly="!hasEditPermission"
+              :error="errors['prenom']"
+              class="mb-3"
+            />
+            <div class="row mb-3">
+              <div class="col-8">
+                <base-input
+                  v-model="activeSapeur.rue"
+                  label="Rue"
+                  :readonly="!hasEditPermission"
+                  :error="errors['rue']"
                 />
-              </template>
-            </base-checkbox>
-          </div>
-          <div class="mb-3">
-            <label for="m-sap-email">Email</label>
-            <div class="input-group input-group-sm mb-3">
-              <div class="input-group-text">
-                <font-awesome-icon icon="envelope" />
               </div>
-              <input
-                id="m-sap-email"
-                v-model="activeSapeur.email"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['email'] }"
-                type="email"
-                :readonly="!hasEditPermission"
-                name="email"
-              />
+              <div class="col-4">
+                <base-input
+                  v-model="activeSapeur.no_rue"
+                  label="N°"
+                  :readonly="!hasEditPermission"
+                  :error="errors['no_rue']"
+                />
+              </div>
             </div>
-          </div>
-          <div v-if="estSapeur || estRecrue" class="row mb-3">
-            <div class="col-6">
-              <label for="m-sap-date-naissance">Date de naissance</label>
-              <div class="input-group input-group-sm">
-                <div class="input-group-text">
-                  <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                </div>
-                <input
-                  id="m-sap-date-naissance"
+            <base-select
+              v-model="activeSapeur.localite_id"
+              class="mb-3"
+              label="Localité"
+              required
+              :disabled="!hasEditPermission"
+              :options="localites"
+              display-key="npa_localite"
+            />
+            <div class="row">
+              <div class="col-6">
+                <base-input
+                  v-model="activeSapeur.no_avs"
+                  label="N° AVS"
+                  :readonly="!hasEditPermission"
+                  :error="errors['no_avs']"
+                  class="mb-3"
+                />
+              </div>
+              <div class="col-6 align-self-end">
+                <base-checkbox
+                  v-model="activeSapeur.cotisation_avs"
+                  :disabled="!hasEditPermission"
+                  class="mb-3"
+                >
+                  <template #label>
+                    Cotisation AVS
+                    <font-awesome-icon
+                      v-tooltip.bottom="
+                        'A cocher si le sapeur veut côtiser à l\'avs dès le premier Franc au lieu de la franchise défini dans la loi.'
+                      "
+                      class="ms-1"
+                      :icon="['far', 'question-circle']"
+                    />
+                  </template>
+                </base-checkbox>
+              </div>
+            </div>
+            <base-input
+              v-model="activeSapeur.email"
+              label="Email"
+              type="email"
+              :readonly="!hasEditPermission"
+              :error="errors['email']"
+              class="mb-3"
+            >
+              <template #prepend-text><font-awesome-icon icon="envelope" /></template>
+            </base-input>
+            <div v-if="estSapeur || estRecrue" class="row mb-3">
+              <div class="col-6">
+                <base-input
                   v-model="activeSapeur.date_naissance"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['date_naissance'] }"
+                  label="Date de naissance"
                   type="date"
                   :readonly="!hasEditPermission"
-                  name="date_naissance"
-                />
+                  :error="errors['date_naissance']"
+                >
+                  <template #prepend-text
+                    ><font-awesome-icon :icon="['far', 'calendar-alt']"
+                  /></template>
+                </base-input>
+              </div>
+              <div class="col-6">
+                <base-input
+                  v-model="activeSapeur.suffixe"
+                  :readonly="!hasEditPermission"
+                  :error="errors['suffixe']"
+                >
+                  <template #label>
+                    Suffixe
+                    <font-awesome-icon
+                      v-tooltip.bottom="
+                        'Permet de différencier deux personnes ayant le même nom et prénom.'
+                      "
+                      class="ms-1"
+                      :icon="['far', 'question-circle']"
+                    />
+                  </template>
+                </base-input>
               </div>
             </div>
-            <base-input
-              v-model="activeSapeur.suffixe"
-              :readonly="!hasEditPermission"
-              :error="errors['suffixe']"
-              name="suffixe"
-              class="col-6"
-            >
-              <template #label>
-                Suffixe
-                <font-awesome-icon
-                  v-tooltip.bottom="
-                    'Permet de différencier deux personnes ayant le même nom et prénom.'
-                  "
-                  class="ms-1"
-                  :icon="['far', 'question-circle']"
-                />
-              </template>
-            </base-input>
-          </div>
-          <div class="mb-3">
-            <label for="m-sap-remarques">Remarques</label>
-            <textarea
-              id="m-sap-remarques"
+            <base-textarea
               v-model="activeSapeur.remarque"
+              label="Remarques"
               :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['remarque'] }"
               rows="3"
-              name="remarques"
-            ></textarea>
-          </div>
-        </template>
-      </base-card>
-      <base-card title="Références professionnelles" v-if="estSapeur || estRecrue">
-        <template #header>
-          <button
-            v-if="hasEditPermission"
-            class="btn btn-primary"
-            :disabled="isSubmitting"
-            @click.prevent="saveSapeurRefPro"
-          >
-            Enregistrer
-          </button>
-        </template>
-        <template #body>
-          <form role="form">
+              :error="errors['remarque']"
+              class="mb-3"
+            />
+          </template>
+        </base-card>
+      </form>
+      <form v-if="estSapeur || estRecrue" @submit.prevent="hasEditPermission && saveSapeurRefPro()">
+        <base-card title="Références professionnelles">
+          <template #header>
+            <button
+              v-if="hasEditPermission"
+              type="submit"
+              class="btn btn-primary"
+              :disabled="isSubmitting"
+            >
+              Enregistrer
+            </button>
+          </template>
+          <template #body>
             <base-input
               v-model="activeSapeur.profession"
               label="Profession"
               :readonly="!hasEditPermission"
-              name="profession"
               class="mb-3"
             />
             <base-input
               v-model="activeSapeur.employeur"
               label="Employeur"
               :readonly="!hasEditPermission"
-              name="employeur"
               class="mb-3"
             />
             <base-input
               v-model="activeSapeur.lieu_de_travail"
               label="Lieu de travail"
               :readonly="!hasEditPermission"
-              name="lieu_travail"
               class="mb-3"
             />
-          </form>
-        </template>
-      </base-card>
+          </template>
+        </base-card>
+      </form>
     </div>
     <div class="col-sm-12 col-xl-6">
       <base-card title="Photo" v-if="estSapeur" body-class="text-center">

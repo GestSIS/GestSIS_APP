@@ -47,74 +47,48 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="taux_avs"
-              >Taux AVS/AI/APG<font-awesome-icon
+          <base-input v-model="params.taux_avs" :error="errors['taux_avs']" class="mb-3">
+            <template #label>
+              Taux AVS/AI/APG<font-awesome-icon
                 v-tooltip.bottom="{
                   content: 'Taux disponible dans le memento AVS 2.01',
                   html: true,
                 }"
                 class="ms-1"
                 :icon="['far', 'question-circle']"
-            /></label>
-            <input
-              id="taux_avs"
-              v-model="params.taux_avs"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['taux_avs'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="taux_ac"
-              >Taux AC<font-awesome-icon
+              />
+            </template>
+          </base-input>
+          <base-input v-model="params.taux_ac" :error="errors['taux_ac']" class="mb-3">
+            <template #label>
+              Taux AC<font-awesome-icon
                 v-tooltip.bottom="{
                   content: 'Taux disponible dans le memento AC 2.08',
                   html: true,
                 }"
                 class="ms-1"
                 :icon="['far', 'question-circle']"
-            /></label>
-            <input
-              id="taux_ac"
-              v-model="params.taux_ac"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['taux_ac'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="franchise_avs">Franchise AVS</label>
-            <input
-              id="franchise_avs"
-              v-model="params.franchise_avs"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['franchise_avs'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="franchise_imposition">Franchise imposition fédéral</label>
-            <input
-              id="franchise_imposition"
-              v-model="params.franchise_imposition"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['franchise_imposition'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="franchise_imposition">Franchise imposition cantonale</label>
-            <input
-              id="franchise_imposition_cantonale"
-              v-model="params.franchise_imposition_cantonale"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{
-                'is-invalid': errors['franchise_imposition_cantonale'],
-              }"
-            />
-          </div>
+              />
+            </template>
+          </base-input>
+          <base-input
+            v-model="params.franchise_avs"
+            label="Franchise AVS"
+            :error="errors['franchise_avs']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="params.franchise_imposition"
+            label="Franchise imposition fédéral"
+            :error="errors['franchise_imposition']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="params.franchise_imposition_cantonale"
+            label="Franchise imposition cantonale"
+            :error="errors['franchise_imposition_cantonale']"
+            class="mb-3"
+          />
           <base-select
             v-model="params.compte_id"
             class="mb-3"

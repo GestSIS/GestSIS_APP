@@ -47,41 +47,37 @@ const estSapeur = computed(() => sapeur.value.statut_sapeur !== STATUT.JAMAIS);
 
       <base-card title="Informations" v-if="estSapeur">
         <template #body>
-          <form role="form">
-            <base-select
-              v-model="sapeur.fonction_id"
-              class="mb-3"
-              label="Fonction principale"
-              display-key="nom"
-              :options="fonctions"
-              disabled
-            />
-            <base-select
-              v-model="sapeur.grade_id"
-              class="mb-3"
-              label="Grade actuel"
-              :options="grades"
-              disabled
-            />
-            <div class="mb-3 form-check">
-              <input
-                id="actif"
-                :checked="sapeur.statut_sapeur === STATUT.ACTIF"
-                type="checkbox"
-                name="actif"
-                class="form-check-input"
-                disabled
-              />
-              <label for="actif">Actif</label>
+          <base-select
+            v-model="sapeur.fonction_id"
+            class="mb-3"
+            label="Fonction principale"
+            display-key="nom"
+            :options="fonctions"
+            disabled
+          />
+          <base-select
+            v-model="sapeur.grade_id"
+            class="mb-3"
+            label="Grade actuel"
+            :options="grades"
+            disabled
+          />
+          <base-checkbox
+            :model-value="sapeur.statut_sapeur === STATUT.ACTIF"
+            name="actif"
+            disabled
+            class="mb-3"
+          >
+            <template #label>
+              Actif
               <font-awesome-icon
                 v-if="hasEditPermission"
                 v-tooltip.bottom="'Pour désactiver un sapeur, utiliser l\'onglet Mutations !'"
                 class="ms-1"
                 :icon="['far', 'question-circle']"
               />
-              <!-- TODO Porteur checkbox -->
-            </div>
-          </form>
+            </template>
+          </base-checkbox>
         </template>
       </base-card>
     </div>

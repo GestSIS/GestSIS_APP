@@ -18,6 +18,16 @@ const { closeModal } = useModalStore();
 
 const { errors, isSubmitting, submit } = useSubmit();
 
+const recurrenceTypeOptions = [
+  { id: "PERIODIQUE", designation: "Périodique" },
+  { id: "NON_PERIODIQUE", designation: "Non périodique" },
+];
+const tacheTypeOptions = [
+  { id: "BOOLEAN", designation: "OK / KO" },
+  { id: "NUMERIC", designation: "Numérique" },
+  { id: "COMPOSANT", designation: "Composant (article à scanner)" },
+];
+
 const form = reactive({
   id: data?.id ?? null,
   nom: data?.nom ?? "",
@@ -191,24 +201,14 @@ const save = async () => {
       <!-- Informations générales -->
       <div class="row mb-3">
         <div class="col-md-8">
-          <label class="form-label">Nom <span class="text-danger">*</span></label>
-          <input
-            v-model="form.nom"
-            type="text"
-            required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['nom'] }"
-          />
-          <div v-if="errors['nom']" class="invalid-feedback">
-            {{ errors["nom"][0] }}
-          </div>
+          <base-input v-model="form.nom" required :error="errors['nom']">
+            <template #label> Nom <span class="text-danger">*</span> </template>
+          </base-input>
         </div>
         <div class="col-md-4">
-          <label class="form-label">Type de récurrence <span class="text-danger">*</span></label>
-          <select v-model="form.recurrence_type" class="form-select form-select-sm">
-            <option value="PERIODIQUE">Périodique</option>
-            <option value="NON_PERIODIQUE">Non périodique</option>
-          </select>
+          <base-select v-model="form.recurrence_type" :options="recurrenceTypeOptions">
+            <template #label>Type de récurrence <span class="text-danger">*</span></template>
+          </base-select>
         </div>
       </div>
 
@@ -216,80 +216,69 @@ const save = async () => {
       <fieldset class="border rounded p-3 mb-3">
         <div v-if="form.recurrence_type === 'PERIODIQUE'" class="row g-2">
           <div class="col-md-4">
-            <label class="form-label">Fréquence (mois) <span class="text-danger">*</span></label>
-            <input
+            <base-input
               v-model="form.recurrence_value"
               type="number"
               required
               min="1"
               step="1"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['recurrence_value'] }"
               placeholder="Ex : 6"
-            />
+              :error="errors['recurrence_value']"
+            >
+              <template #label> Fréquence (mois) <span class="text-danger">*</span> </template>
+            </base-input>
           </div>
           <div class="col-md-4">
-            <label class="form-label">Préavis (mois)</label>
-            <input
+            <base-input
               v-model="form.duree_preavis"
+              label="Préavis (mois)"
               type="number"
               min="1"
               step="1"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['duree_preavis'] }"
               placeholder="Ex : 1"
+              :error="errors['duree_preavis']"
             />
           </div>
         </div>
 
         <template v-else>
-          <div class="form-check form-switch mb-0">
-            <input
-              id="controle-limiter-executions"
-              v-model="limiterExecutions"
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label" for="controle-limiter-executions">
-              Limiter le nombre d'exécutions
-            </label>
-          </div>
+          <base-checkbox
+            v-model="limiterExecutions"
+            switch
+            label="Limiter le nombre d'exécutions"
+            class="mb-0"
+          />
 
           <div v-if="limiterExecutions" class="row g-2 mt-1">
             <div class="col-md-4">
-              <label class="form-label"
-                >Nombre d'exécutions maximum <span class="text-danger">*</span></label
+              <base-input
+                v-model="form.nb_execution_max"
+                type="number"
+                required
+                min="1"
+                step="1"
+                placeholder="Ex : 10"
+                :error="errors['nb_execution_max']"
               >
-              <div class="input-group input-group-sm">
-                <input
-                  v-model="form.nb_execution_max"
-                  type="number"
-                  required
-                  min="1"
-                  step="1"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors['nb_execution_max'] }"
-                  placeholder="Ex : 10"
-                />
-                <span class="input-group-text">exécutions</span>
-              </div>
+                <template #label>
+                  Nombre d'exécutions maximum <span class="text-danger">*</span>
+                </template>
+                <template #append-text> exécutions </template>
+              </base-input>
             </div>
             <div class="col-md-4">
-              <label class="form-label">Préavis dès</label>
-              <div class="input-group input-group-sm">
-                <input
-                  v-model="form.nb_execution_preavis"
-                  type="number"
-                  min="1"
-                  :max="form.nb_execution_max || undefined"
-                  step="1"
-                  class="form-control"
-                  :class="{ 'is-invalid': errors['nb_execution_preavis'] }"
-                  placeholder="Ex : 8"
-                />
-                <span class="input-group-text">exécutions</span>
-              </div>
+              <base-input
+                v-model="form.nb_execution_preavis"
+                label="Préavis dès"
+                type="number"
+                min="1"
+                :max="form.nb_execution_max || undefined"
+                step="1"
+                placeholder="Ex : 8"
+                :error="errors['nb_execution_preavis']"
+              >
+                <template #append-text> exécutions </template>
+              </base-input>
             </div>
             <div class="col-md-4 d-flex align-items-end">
               <span v-if="resumeLimiteExecutions" class="text-muted small">
@@ -308,37 +297,20 @@ const save = async () => {
       <fieldset class="border rounded p-3 pb-0 mb-3">
         <div class="row mb-3">
           <div class="col-md-3 d-flex align-items-center">
-            <div class="form-check">
-              <input
-                id="controle-externe"
-                v-model="form.externe"
-                type="checkbox"
-                class="form-check-input"
-              />
-              <label class="form-check-label" for="controle-externe">Contrôle externe</label>
-            </div>
+            <base-checkbox v-model="form.externe" label="Contrôle externe" />
           </div>
           <div class="col-md-6">
-            <label class="form-label">Responsable du contrôle</label>
-            <input
+            <base-input
               v-model="form.reparateur"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['reparateur'] }"
+              label="Responsable du contrôle"
               placeholder="Ex : Chef mat, ou nom du mandataire externe"
+              :error="errors['reparateur']"
             />
           </div>
         </div>
       </fieldset>
 
-      <div class="mb-3">
-        <label class="form-label">Description</label>
-        <textarea
-          v-model="form.description"
-          class="form-control form-control-sm"
-          rows="2"
-        ></textarea>
-      </div>
+      <base-textarea v-model="form.description" label="Description" rows="2" class="mb-3" />
 
       <hr />
 
@@ -379,40 +351,21 @@ const save = async () => {
       <template v-if="mode === 'mono'">
         <div class="row g-2 align-items-end">
           <div class="col-auto" style="width: 240px">
-            <label class="form-label form-label-sm">Type de résultat</label>
-            <select v-model="monoTache.type" class="form-select form-select-sm">
-              <option value="BOOLEAN">OK / KO</option>
-              <option value="NUMERIC">Numérique</option>
-              <option value="COMPOSANT">Composant (article à scanner)</option>
-            </select>
+            <base-select
+              v-model="monoTache.type"
+              label="Type de résultat"
+              :options="tacheTypeOptions"
+            />
           </div>
           <template v-if="monoTache.type === 'NUMERIC'">
             <div class="col-auto" style="width: 90px">
-              <label class="form-label form-label-sm">Unité</label>
-              <input
-                v-model="monoTache.unit"
-                type="text"
-                class="form-control form-control-sm"
-                placeholder="bar"
-              />
+              <base-input v-model="monoTache.unit" label="Unité" placeholder="bar" />
             </div>
             <div class="col-auto" style="width: 90px">
-              <label class="form-label form-label-sm">Min</label>
-              <input
-                v-model="monoTache.value_min"
-                type="number"
-                step="any"
-                class="form-control form-control-sm"
-              />
+              <base-input v-model="monoTache.value_min" label="Min" type="number" step="any" />
             </div>
             <div class="col-auto" style="width: 90px">
-              <label class="form-label form-label-sm">Max</label>
-              <input
-                v-model="monoTache.value_max"
-                type="number"
-                step="any"
-                class="form-control form-control-sm"
-              />
+              <base-input v-model="monoTache.value_max" label="Max" type="number" step="any" />
             </div>
             <div class="col-auto d-flex align-items-end pb-1">
               <base-checkbox v-model="monoTache.obligatoire" label="Obligatoire" />
@@ -423,8 +376,8 @@ const save = async () => {
           <div class="col">
             <table-types-materiel v-model="monoTache.materiel_type_ids" titre="Types acceptés" />
           </div>
-          <div class="col-auto pb-1">
-            <base-checkbox v-model="monoTache.obligatoire" label="Obligatoire" />
+          <div class="col-auto">
+            <base-checkbox class="pb-1" v-model="monoTache.obligatoire" label="Obligatoire" />
           </div>
         </div>
       </template>
@@ -435,64 +388,37 @@ const save = async () => {
           <template #body>
             <div class="row g-2 align-items-start">
               <div class="col-auto" style="width: 70px">
-                <label class="form-label form-label-sm">Ordre</label>
-                <input
+                <base-input
                   ref="tache-ordre"
-                  v-model.number="tache.order"
+                  v-model="tache.order"
+                  label="Ordre"
                   type="number"
                   min="1"
                   step="1"
-                  class="form-control form-control-sm"
                 />
               </div>
               <div class="col">
-                <label class="form-label form-label-sm"
-                  >Nom <span class="text-danger">*</span></label
-                >
-                <input
+                <base-input
                   v-model="tache.nom"
-                  type="text"
                   required
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors[`taches.${idx}.nom`] }"
+                  :error="errors[`taches.${idx}.nom`]"
                   placeholder="Nom de la tâche"
-                />
+                >
+                  <template #label>Nom <span class="text-danger">*</span></template>
+                </base-input>
               </div>
               <div class="col-auto" style="width: 240px">
-                <label class="form-label form-label-sm">Type</label>
-                <select v-model="tache.type" class="form-select form-select-sm">
-                  <option value="BOOLEAN">OK / KO</option>
-                  <option value="NUMERIC">Numérique</option>
-                  <option value="COMPOSANT">Composant (article à scanner)</option>
-                </select>
+                <base-select v-model="tache.type" label="Type" :options="tacheTypeOptions" />
               </div>
               <template v-if="tache.type === 'NUMERIC'">
                 <div class="col-auto" style="width: 90px">
-                  <label class="form-label form-label-sm">Unité</label>
-                  <input
-                    v-model="tache.unit"
-                    type="text"
-                    class="form-control form-control-sm"
-                    placeholder="bar"
-                  />
+                  <base-input v-model="tache.unit" label="Unité" placeholder="bar" />
                 </div>
                 <div class="col-auto" style="width: 90px">
-                  <label class="form-label form-label-sm">Min</label>
-                  <input
-                    v-model="tache.value_min"
-                    type="number"
-                    step="any"
-                    class="form-control form-control-sm"
-                  />
+                  <base-input v-model="tache.value_min" label="Min" type="number" step="any" />
                 </div>
                 <div class="col-auto" style="width: 90px">
-                  <label class="form-label form-label-sm">Max</label>
-                  <input
-                    v-model="tache.value_max"
-                    type="number"
-                    step="any"
-                    class="form-control form-control-sm"
-                  />
+                  <base-input v-model="tache.value_max" label="Max" type="number" step="any" />
                 </div>
                 <div class="col-auto d-flex align-items-end pb-1">
                   <base-checkbox
@@ -517,8 +443,9 @@ const save = async () => {
               <div class="col">
                 <table-types-materiel v-model="tache.materiel_type_ids" titre="Types acceptés" />
               </div>
-              <div class="col-auto pb-1">
+              <div class="col-auto">
                 <base-checkbox
+                  class="pb-1"
                   v-model="tache.obligatoire"
                   :label="`Obligatoire (tâche ${idx + 1})`"
                 />
@@ -526,10 +453,9 @@ const save = async () => {
             </div>
             <div class="row g-2 mt-1">
               <div class="col">
-                <input
+                <base-input
                   v-model="tache.description"
-                  type="text"
-                  class="form-control form-control-sm"
+                  aria-label="Description"
                   placeholder="Description (optionnel)"
                 />
               </div>

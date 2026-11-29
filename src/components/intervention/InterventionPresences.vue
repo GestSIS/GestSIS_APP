@@ -335,17 +335,17 @@ const heuresParSapeur = computed(() => {
                   </button>
                   {{ s?.nom_prenom }}
                 </th>
-                <td class="text-center">
-                  <input
-                    :id="s.id"
-                    type="checkbox"
-                    :disabled="!hasEditPermission"
-                    class="form-check-input"
-                    aria-label="Quittance"
-                    :checked="quittances.filter((q) => q.sapeur_id === parseInt(s.id)).length === 1"
-                    @click="(e) => editQuittance(e, s.id)"
-                  />
-                  <label class="form-check-label" :for="s.id"></label>
+                <td>
+                  <div class="d-flex justify-content-center">
+                    <base-checkbox
+                      :model-value="
+                        quittances.filter((q) => q.sapeur_id === parseInt(s.id)).length === 1
+                      "
+                      :disabled="!hasEditPermission"
+                      aria-label="Quittance"
+                      @click="(e) => editQuittance(e, s.id)"
+                    />
+                  </div>
                 </td>
                 <td class="text-end">{{ heuresParSapeur[s.id] }} h</td>
                 <td

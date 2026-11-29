@@ -114,17 +114,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.type_unite_id"
         class="mb-3"
@@ -148,6 +144,7 @@ const save = async () => {
             <tr v-for="(indemnite, i) in base" :key="indemnite.id ?? `new-${i}`">
               <td class="col-3">
                 <base-select
+                  aria-label="Type"
                   v-model="base[i].type"
                   :required="true"
                   :error="errors['base-type' + i]"
@@ -160,23 +157,20 @@ const save = async () => {
                 />
               </td>
               <td class="col-3">
-                <div class="input-group input-group-sm">
-                  <input
-                    id="tarif"
-                    v-model="base[i].tarif"
-                    required
-                    type="text"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['base-tarif' + i] }"
-                  />
-                  <span class="input-group-text">
-                    CHF /
-                    {{ unites.find((u) => u.id == form.type_unite_id)?.unite }}</span
-                  >
-                </div>
+                <base-input
+                  v-model="base[i].tarif"
+                  required
+                  aria-label="Tarif"
+                  :error="errors['base-tarif' + i]"
+                >
+                  <template #append-text>
+                    CHF / {{ unites.find((u) => u.id == form.type_unite_id)?.unite }}
+                  </template>
+                </base-input>
               </td>
               <td class="col-7">
                 <base-select
+                  aria-label="Compte"
                   v-model="base[i].compte_id"
                   :required="true"
                   :error="errors['base-compte' + i]"

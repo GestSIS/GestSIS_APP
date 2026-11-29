@@ -43,16 +43,13 @@ const save = async () => {
     <div class="modal-body">
       <div class="mb-3">
         <label>Rôles</label>
-        <div v-for="role in roles" :key="role.id" class="form-check">
-          <input
-            :id="'r' + role.id"
-            v-model="form.roles"
-            type="checkbox"
-            class="form-check-input"
-            :value="role.id"
-          />
-          <label class="form-check-label" :for="'r' + role.id">{{ role.nom }}</label>
-        </div>
+        <base-checkbox
+          v-for="role in roles"
+          :key="role.id"
+          v-model="form.roles"
+          :label="role.nom"
+          :value="role.id"
+        />
         <div class="invalid-feedback" :class="{ 'd-block': errors['roles'] }">
           {{ errors["roles"] }}
         </div>

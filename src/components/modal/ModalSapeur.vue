@@ -38,6 +38,11 @@ const baseDataStore = useBaseDataStore();
 const localites = computed(() => localiteStore.liste);
 const civilites = computed(() => baseDataStore.civilites);
 
+const natureOptions = [
+  { value: NATURE_MUTATION.SAPEUR, label: "Sapeur" },
+  { value: NATURE_MUTATION.CIVIL, label: "Civil" },
+];
+
 const { closeModal } = useModalStore();
 
 const save = async () => {
@@ -61,30 +66,7 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <div class="form-check form-check-inline">
-          <input
-            id="inlineRadio1"
-            v-model="form.nature"
-            class="form-check-input"
-            type="radio"
-            name="inlineRadioOptions"
-            :value="NATURE_MUTATION.SAPEUR"
-          />
-          <label class="form-check-label" for="inlineRadio1">Sapeur</label>
-        </div>
-        <div class="form-check form-check-inline">
-          <input
-            id="inlineRadio2"
-            v-model="form.nature"
-            class="form-check-input"
-            type="radio"
-            name="inlineRadioOptions"
-            :value="NATURE_MUTATION.CIVIL"
-          />
-          <label class="form-check-label" for="inlineRadio2">Civil</label>
-        </div>
-      </div>
+      <base-radio label="Type" v-model="form.nature" :options="natureOptions" inline class="mb-3" />
       <base-select
         v-model="form.civilite_id"
         :required="true"
@@ -95,169 +77,93 @@ const save = async () => {
       />
       <div class="mb-3 row">
         <div class="col-6">
-          <label for="m-sap-nom">Nom</label>
-          <input
-            id="m-sap-nom"
-            v-model="form.nom"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['nom'] }"
-            name="nom"
-          />
+          <base-input v-model="form.nom" label="Nom" required :error="errors['nom']" />
         </div>
         <div class="col-6">
-          <label for="m-sap-prenom">Prénom</label>
-          <input
-            id="m-sap-prenom"
-            v-model="form.prenom"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['prenom'] }"
-            name="prenom"
-          />
+          <base-input v-model="form.prenom" label="Prénom" required :error="errors['prenom']" />
         </div>
       </div>
       <div class="mb-3 row">
-        <base-select
-          v-model="form.localite_id"
-          :required="true"
-          class="col-4"
-          :error="errors['localite_id']"
-          label="Localité"
-          :options="localites"
-        />
-        <div class="col-6">
-          <label for="m-sap-rue">Rue</label>
-          <input
-            id="m-sap-rue"
-            v-model="form.rue"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['rue'] }"
-            name="rue"
+        <div class="col-4">
+          <base-select
+            v-model="form.localite_id"
+            :required="true"
+            :error="errors['localite_id']"
+            label="Localité"
+            :options="localites"
           />
+        </div>
+        <div class="col-6">
+          <base-input v-model="form.rue" label="Rue" :error="errors['rue']" />
         </div>
         <div class="col-2">
-          <label for="m-sap-no-rue">N°</label>
-          <input
-            id="m-sap-no-rue"
-            v-model="form.no_rue"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['no_rue'] }"
-            name="no_rue"
-          />
+          <base-input v-model="form.no_rue" label="N°" :error="errors['no_rue']" />
         </div>
       </div>
-      <div class="mb-3">
-        <label for="m-sap-avs">N° AVS</label>
-        <input
-          id="m-sap-avs"
-          v-model="form.no_avs"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['no_avs'] }"
-          name="no_avs"
-        />
-      </div>
+      <base-input v-model="form.no_avs" label="N° AVS" :error="errors['no_avs']" class="mb-3" />
       <div class="mb-3 row">
         <div class="col-6">
-          <label for="m-sap-email">Email</label>
-          <div class="input-group input-group-sm mb-3">
-            <div class="input-group-text">
+          <base-input v-model="form.email" label="Email" type="email" :error="errors['email']">
+            <template #prepend-text>
               <font-awesome-icon icon="envelope" />
-            </div>
-            <input
-              id="m-sap-email"
-              v-model="form.email"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['email'] }"
-              type="email"
-              name="email"
-            />
-          </div>
+            </template>
+          </base-input>
         </div>
         <div class="col-6">
-          <label for="m-sap-iban">Iban</label>
-          <div class="input-group input-group-sm mb-3">
-            <div class="input-group-text">
+          <base-input v-model="form.iban" label="Iban" :error="errors['iban']">
+            <template #prepend-text>
               <font-awesome-icon :icon="['fas', 'building-columns']" />
-            </div>
-            <input
-              id="m-sap-iban"
-              v-model="form.iban"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['iban'] }"
-              type="iban"
-              name="iban"
-            />
-          </div>
+            </template>
+          </base-input>
         </div>
       </div>
       <div v-if="form.nature === NATURE_MUTATION.SAPEUR" class="row mb-3">
         <div class="col-6">
-          <label for="m-sap-date-naissance">Date de naissance</label>
-          <div class="input-group input-group-sm">
-            <div class="input-group-text">
+          <base-input
+            v-model="form.date_naissance"
+            label="Date de naissance"
+            type="date"
+            :error="errors['date_naissance']"
+          >
+            <template #prepend-text>
               <font-awesome-icon :icon="['far', 'calendar-alt']" />
-            </div>
-            <input
-              id="m-sap-date-naissance"
-              v-model="form.date_naissance"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['date_naissance'] }"
-              type="date"
-              name="date_naissance"
-            />
-          </div>
+            </template>
+          </base-input>
         </div>
         <div class="col-6">
-          <label for="m-sap-suffixe">Suffixe</label>
-          <font-awesome-icon
-            v-tooltip.bottom="'Permet de différencier deux personnes ayant le même nom et prénom.'"
-            class="ms-1"
-            :icon="['far', 'question-circle']"
-          />
-          <input
-            id="m-sap-suffixe"
-            v-model="form.suffixe"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['suffixe'] }"
-            name="suffixe"
-          />
+          <base-input v-model="form.suffixe" :error="errors['suffixe']">
+            <template #label>
+              Suffixe
+              <font-awesome-icon
+                v-tooltip.bottom="
+                  'Permet de différencier deux personnes ayant le même nom et prénom.'
+                "
+                class="ms-1"
+                :icon="['far', 'question-circle']"
+              />
+            </template>
+          </base-input>
         </div>
       </div>
       <!-- Début de la mutation sapeur ou civile créée avec la personne -->
-      <div class="mb-3">
-        <label for="m-sap-incorporation">Date incorporation</label>
-        <div class="input-group input-group-sm mb-3">
-          <div class="input-group-text">
-            <font-awesome-icon :icon="['far', 'calendar-alt']" />
-          </div>
-          <input
-            id="m-sap-incorporation"
-            v-model="form.incorporation"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['incorporation'] }"
-            type="date"
-            name="date_incorporation"
-          />
-        </div>
-      </div>
-      <div class="mb-3">
-        <label for="m-sap-remarques">Remarques</label>
-        <textarea
-          id="m-sap-remarques"
-          v-model="form.remarque"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-          rows="3"
-          name="remarques"
-        ></textarea>
-      </div>
+      <base-input
+        v-model="form.incorporation"
+        label="Date incorporation"
+        type="date"
+        :error="errors['incorporation']"
+        class="mb-3"
+      >
+        <template #prepend-text>
+          <font-awesome-icon :icon="['far', 'calendar-alt']" />
+        </template>
+      </base-input>
+      <base-textarea
+        v-model="form.remarque"
+        label="Remarques"
+        rows="3"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Ajouter</button>

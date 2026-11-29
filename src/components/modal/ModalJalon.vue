@@ -81,28 +81,21 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="heure">Heure</label>
-        <input
-          id="heure"
-          v-model="form.date_time2"
-          type="datetime-local"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['jalons.0.date_time'] }"
-          :min="min"
-          :max="max"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="titre">Titre</label>
-        <input
-          id="titre"
-          v-model="form.titre"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['jalons.0.titre'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.date_time2"
+        label="Heure"
+        type="datetime-local"
+        :min="min"
+        :max="max"
+        :error="errors['jalons.0.date_time']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.titre"
+        label="Titre"
+        :error="errors['jalons.0.titre']"
+        class="mb-3"
+      />
       <div class="mb-3">
         <label class="form-label d-block">Responsable</label>
         <base-radio
@@ -114,6 +107,7 @@ const save = async () => {
         />
       </div>
       <base-select
+        aria-label="Sapeur responsable"
         v-if="responsableMode == 'sapeur_id'"
         v-model="form.sapeur_id"
         class="mb-3"
@@ -121,23 +115,19 @@ const save = async () => {
         display-key="nom_prenom"
         :options="listeSapeurs"
       />
-      <div v-if="responsableMode == 'sapeur'" class="mb-3">
-        <input
-          v-model="form.sapeur"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['jalons.0.sapeur'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="description">Description</label>
-        <textarea
-          id="description"
-          v-model="form.description"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['jalons.0.description'] }"
-        ></textarea>
-      </div>
+      <base-input
+        v-if="responsableMode == 'sapeur'"
+        v-model="form.sapeur"
+        aria-label="Responsable"
+        :error="errors['jalons.0.sapeur']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="form.description"
+        label="Description"
+        :error="errors['jalons.0.description']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

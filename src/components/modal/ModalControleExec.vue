@@ -211,6 +211,10 @@ const articlesPourResultat = (resultat) => {
     ? [...articles, labelArticle(resultat.article)]
     : articles;
 };
+const statutOptions = [
+  { id: "OK", designation: "OK" },
+  { id: "KO", designation: "KO" },
+];
 const resultatInputs = useTemplateRef("resultat-input");
 const scanInput = useTemplateRef("scan-input");
 
@@ -536,38 +540,27 @@ const save = async () => {
             />
           </div>
           <div v-else class="col-md-6">
-            <label>Contrôle</label>
-            <input
-              type="text"
-              class="form-control form-control-sm"
-              :value="controleImpose?.nom"
-              disabled
-            />
+            <base-input label="Contrôle" :model-value="controleImpose?.nom" disabled />
           </div>
           <div class="col-md-6">
-            <label>Exécuté le <span class="text-danger">*</span></label>
-            <input
+            <base-input
               v-model="form.executed_at"
               type="date"
               required
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['executed_at'] }"
-            />
+              :error="errors['executed_at']"
+            >
+              <template #label> Exécuté le <span class="text-danger">*</span> </template>
+            </base-input>
           </div>
           <div v-if="controle?.recurrence_type === 'PERIODIQUE'" class="col-md-6 mt-3">
-            <label>Échéance du prochain contrôle</label>
-            <input
+            <base-input
               v-model="form.date_echeance"
+              label="Échéance du prochain contrôle"
               type="date"
               required
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['date_echeance'] }"
+              :error="errors['date_echeance']"
               @input="dateEcheanceTouchee = true"
             />
-            <div class="form-text">
-              Pré-remplie à partir de la récurrence du contrôle, modifiable si besoin (ex : une
-              première échéance différente des suivantes).
-            </div>
           </div>
         </div>
         <template v-if="controle">
@@ -622,6 +615,7 @@ const save = async () => {
               </template>
               <template #article-select="{ rowData }">
                 <base-select
+                  aria-label="Article"
                   :ref="(el) => setArticleSelectRef(rowData._key, el)"
                   v-model="rowData.article_id"
                   :options="optionsPourLigneMultiple(rowData)"
@@ -629,10 +623,10 @@ const save = async () => {
                 />
               </template>
               <template #echeance-select="{ rowData }">
-                <input
+                <base-input
                   v-model="rowData.date_echeance"
                   type="date"
-                  class="form-control form-control-sm"
+                  aria-label="Échéance"
                   :disabled="!rowData.article_id"
                   :required="!!rowData.article_id"
                   @input="rowData.dateEcheanceTouchee = true"
@@ -656,24 +650,26 @@ const save = async () => {
                   />
                 </template>
                 <template v-else-if="tacheParId[tacheIdFromKey(key)].type === 'BOOLEAN'">
-                  <select
+                  <base-select
                     v-model="rowData.resultats[tacheIdFromKey(key)].statut"
-                    class="form-select form-select-sm"
+                    :options="statutOptions"
+                    placeholder="Résultat"
+                    :aria-label="tacheParId[tacheIdFromKey(key)].nom"
                     :disabled="!rowData.article_id"
                     :required="!!rowData.article_id"
-                  >
-                    <option value="" disabled>Résultat</option>
-                    <option value="OK">OK</option>
-                    <option value="KO">KO</option>
-                  </select>
+                  />
                 </template>
                 <template v-else>
-                  <input
+                  <base-input
                     v-model="rowData.resultats[tacheIdFromKey(key)].value_measured"
                     type="number"
                     step="any"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': horsPlageMultiple(rowData, tacheIdFromKey(key)) }"
+                    :aria-label="tacheParId[tacheIdFromKey(key)].nom"
+                    :error="
+                      horsPlageMultiple(rowData, tacheIdFromKey(key))
+                        ? `Hors plage (${plage(tacheParId[tacheIdFromKey(key)])})`
+                        : ''
+                    "
                     :disabled="!rowData.article_id"
                     :required="!!rowData.article_id && tacheParId[tacheIdFromKey(key)].obligatoire"
                     :placeholder="tacheParId[tacheIdFromKey(key)].unit || ''"
@@ -681,10 +677,8 @@ const save = async () => {
                 </template>
               </template>
               <template #remarque-cell="{ rowData }">
-                <input
+                <base-input
                   v-model="rowData.remarque"
-                  type="text"
-                  class="form-control form-control-sm"
                   aria-label="Remarque"
                   :disabled="!rowData.article_id"
                 />
@@ -738,59 +732,62 @@ const save = async () => {
                         {{ resultat.definition.description }}
                       </div>
                     </div>
-                    <div v-if="resultat.definition.type === 'COMPOSANT'" class="col-3">
-                      <composant-selecteur
-                        :ref="(el) => setComposantRef(resultat.key, el)"
-                        v-model="resultat.article_id"
-                        :articles="articlesPourResultat(resultat)"
-                        :articles-scan="articlesPourTypes(resultat.definition.materiel_types)"
-                        :deja-selectionnes="articlesDejaChoisis"
-                        :required="resultat.definition.obligatoire"
-                        @avancer="avancerResultat(resultat)"
-                      />
-                    </div>
-                    <div v-else-if="resultat.definition.type === 'BOOLEAN'" class="col-3">
-                      <select
-                        ref="resultat-input"
-                        v-model="resultat.statut"
-                        class="form-select form-select-sm"
-                        required
-                      >
-                        <option value="" disabled>Résultat</option>
-                        <option value="OK">OK</option>
-                        <option value="KO">KO</option>
-                      </select>
-                    </div>
-                    <template v-else>
-                      <div class="col-3">
-                        <input
-                          ref="resultat-input"
-                          v-model="resultat.value_measured"
-                          type="number"
-                          step="any"
-                          :required="resultat.definition.obligatoire"
-                          class="form-control form-control-sm"
-                          :class="{ 'is-invalid': horsPlage(resultat) }"
-                          :placeholder="resultat.definition.unit || ''"
-                        />
-                        <div class="form-text">
-                          <template v-if="plage(resultat.definition)">
-                            Plage : {{ plage(resultat.definition) }}
-                          </template>
+                    <div class="col-8">
+                      <div class="row g-2">
+                        <div v-if="resultat.definition.type === 'COMPOSANT'" class="col-6">
+                          <composant-selecteur
+                            :ref="(el) => setComposantRef(resultat.key, el)"
+                            v-model="resultat.article_id"
+                            :articles="articlesPourResultat(resultat)"
+                            :articles-scan="articlesPourTypes(resultat.definition.materiel_types)"
+                            :deja-selectionnes="articlesDejaChoisis"
+                            :required="resultat.definition.obligatoire"
+                            @avancer="avancerResultat(resultat)"
+                          />
+                        </div>
+                        <div v-else-if="resultat.definition.type === 'BOOLEAN'" class="col-6">
+                          <base-select
+                            ref="resultat-input"
+                            v-model="resultat.statut"
+                            :options="statutOptions"
+                            placeholder="Résultat"
+                            :aria-label="resultat.definition.nom"
+                            required
+                          />
+                        </div>
+                        <template v-else>
+                          <div class="col-6">
+                            <base-input
+                              ref="resultat-input"
+                              v-model="resultat.value_measured"
+                              type="number"
+                              step="any"
+                              :required="resultat.definition.obligatoire"
+                              :placeholder="resultat.definition.unit || ''"
+                              :aria-label="resultat.definition.nom"
+                              :error="
+                                horsPlage(resultat)
+                                  ? `Hors plage (${plage(resultat.definition)})`
+                                  : ''
+                              "
+                            />
+                          </div>
+                        </template>
+                        <div v-if="resultat.definition.type !== 'COMPOSANT'" class="col-6">
+                          <base-input
+                            v-model="resultat.remarque"
+                            aria-label="Remarque"
+                            :placeholder="
+                              resultat.statut === 'KO' || horsPlage(resultat)
+                                ? 'Remarque (recommandée)'
+                                : 'Remarque (optionnel)'
+                            "
+                          />
+                        </div>
+                        <div v-if="plage(resultat.definition)" class="col-12 form-text mt-0">
+                          Plage : {{ plage(resultat.definition) }}
                         </div>
                       </div>
-                    </template>
-                    <div v-if="resultat.definition.type !== 'COMPOSANT'" class="col-3">
-                      <input
-                        v-model="resultat.remarque"
-                        type="text"
-                        class="form-control form-control-sm"
-                        :placeholder="
-                          resultat.statut === 'KO' || horsPlage(resultat)
-                            ? 'Remarque (recommandée)'
-                            : 'Remarque (optionnel)'
-                        "
-                      />
                     </div>
                   </div>
                 </template>
@@ -798,14 +795,13 @@ const save = async () => {
             </template>
           </template>
 
-          <div v-if="!modeMultiple" class="mb-0">
-            <label class="form-label">Remarque globale</label>
-            <textarea
-              v-model="form.remarque_globale"
-              class="form-control form-control-sm"
-              rows="2"
-            ></textarea>
-          </div>
+          <base-textarea
+            v-if="!modeMultiple"
+            v-model="form.remarque_globale"
+            label="Remarque globale"
+            rows="2"
+            class="mb-0"
+          />
         </template>
       </template>
     </div>

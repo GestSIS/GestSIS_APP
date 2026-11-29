@@ -41,62 +41,23 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="tri">Tri</label>
-        <input
-          id="tri"
-          v-model="form.tri"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['tri'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="duree_base">Durée standard</label>
-        <input
-          id="duree_base"
-          v-model="form.duree_base"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['duree_base'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="amendable-modal"
-            v-model="form.amendable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="amendable-modal">Amendable</label>
-        </div>
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="status-modal"
-            v-model="form.statut"
-            type="checkbox"
-            class="form-check-input"
-            :true-value="1"
-          />
-          <label class="form-check-label" for="status-modal">Actif</label>
-        </div>
-      </div>
+      <base-input v-model="form.tri" label="Tri" required :error="errors['tri']" class="mb-3" />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.duree_base"
+        label="Durée standard"
+        required
+        :error="errors['duree_base']"
+        class="mb-3"
+      />
+      <base-checkbox v-model="form.amendable" label="Amendable" class="mb-3" />
+      <base-checkbox v-model="form.statut" label="Actif" :true-value="1" class="mb-3" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

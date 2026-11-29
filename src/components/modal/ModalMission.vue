@@ -40,17 +40,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="titre">Titre</label>
-        <input
-          id="titre"
-          v-model="form.titre"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['titre'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.titre"
+        label="Titre"
+        required
+        :error="errors['titre']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

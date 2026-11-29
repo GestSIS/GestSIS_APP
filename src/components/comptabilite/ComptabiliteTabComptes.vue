@@ -128,32 +128,38 @@ const fields = [
         </base-card>
       </div>
       <div class="col-12 col-md-8 col-xl-6">
-        <base-card title="Filtres">
-          <template #body>
-            <form>
+        <search aria-label="Filtres">
+          <base-card title="Filtres">
+            <template #body>
               <div class="row">
-                <base-select
-                  class="col-md-6"
-                  display-key="nom_prenom"
-                  base-option="&lt;Sapeur&gt;"
-                  :options="filteredSapeurs"
-                  :model-value="filters.sapeur_id"
-                  @update:model-value="(value) => setFilter('sapeur_id', value)"
-                />
-                <base-select
-                  class="col-md-6"
-                  base-option="&lt;Type&gt;"
-                  :options="ecritureTypeOptions"
-                  :model-value="filters.type"
-                  @update:model-value="(value) => setFilter('type', value)"
-                />
+                <div class="col-md-6">
+                  <base-select
+                    display-key="nom_prenom"
+                    base-option="&lt;Sapeur&gt;"
+                    aria-label="Sapeur"
+                    :options="filteredSapeurs"
+                    :model-value="filters.sapeur_id"
+                    @update:model-value="(value) => setFilter('sapeur_id', value)"
+                  />
+                </div>
+                <div class="col-md-6">
+                  <base-select
+                    base-option="&lt;Type&gt;"
+                    aria-label="Type"
+                    :options="ecritureTypeOptions"
+                    :model-value="filters.type"
+                    @update:model-value="(value) => setFilter('type', value)"
+                  />
+                </div>
                 <div v-if="canReset" class="col-md-6 mt-1">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                  <button type="button" class="btn btn-sm btn-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
-            </form>
-          </template>
-        </base-card>
+            </template>
+          </base-card>
+        </search>
       </div>
       <div class="col-12">
         <base-card>

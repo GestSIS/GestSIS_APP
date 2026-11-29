@@ -118,19 +118,14 @@ const resetSelection = () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="m-designation">Désignation</label>
-        <input
-          id="m-designation"
-          v-model="params.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-          name="designation"
-          :disabled="params.exercice_id || params.sapeur_id"
-        />
-      </div>
+      <base-input
+        v-model="params.designation"
+        label="Désignation"
+        required
+        :disabled="params.exercice_id || params.sapeur_id"
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <base-select
         v-if="!params.exercice_id"
         v-model="params.exercice_comptable_id"
@@ -140,123 +135,58 @@ const resetSelection = () => {
         label="Exercice comptable id"
         :options="listeExerciceComptable"
       />
-      <div class="mb-3">
-        <label for="m-date">Date</label>
-        <input
-          id="m-date"
-          v-model="params.date"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-          name="date"
-        />
-      </div>
+      <base-input
+        v-model="params.date"
+        label="Date"
+        required
+        type="date"
+        :error="errors['date']"
+        class="mb-3"
+      />
       <div v-if="config.mode === 'annuel'" class="mb-3">
         <label>Sélection des écritures</label>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-exercice"
-            v-model="params.ecrituresExercice"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-exercice">Exercices &amp; séances</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-intervention"
-            v-model="params.ecrituresIntervention"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-intervention">Interventions</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-cours"
-            v-model="params.ecrituresCours"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-cours">Cours</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-travail"
-            v-model="params.ecrituresTravail"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-travail">Fiches de travail</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-divers"
-            v-model="params.ecrituresDivers"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-divers">Ecritures diverses</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-annuel"
-            v-model="params.ecrituresAnnuel"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-annuel">Indemnités et frais annuels</label>
-        </div>
-        <div class="form-check form-switch">
-          <input
-            id="ecritures-amende"
-            v-model="params.ecrituresAmende"
-            class="form-check-input"
-            type="checkbox"
-            role="switch"
-          />
-          <label class="form-check-label" for="ecritures-amende">Amendes</label>
-        </div>
+        <base-checkbox v-model="params.ecrituresExercice" switch label="Exercices &amp; séances" />
+        <base-checkbox v-model="params.ecrituresIntervention" switch label="Interventions" />
+        <base-checkbox v-model="params.ecrituresCours" switch label="Cours" />
+        <base-checkbox v-model="params.ecrituresTravail" switch label="Fiches de travail" />
+        <base-checkbox v-model="params.ecrituresDivers" switch label="Ecritures diverses" />
+        <base-checkbox
+          v-model="params.ecrituresAnnuel"
+          switch
+          label="Indemnités et frais annuels"
+        />
+        <base-checkbox v-model="params.ecrituresAmende" switch label="Amendes" />
       </div>
       <hr v-if="!params.exercice_id" />
       <div v-if="!params.exercice_id" class="mb-3">
         <h5>Sélection des sapeurs</h5>
-        <div class="input-group mb-3">
-          <button type="button" class="btn btn-outline-primary" @click="select">Sélection</button>
-          <input
-            type="text"
-            disabled
-            class="form-control"
-            :value="
-              params.sapeurIds.length <= 0
-                ? 'Tous les sapeurs'
-                : params.sapeurIds.length + ' sapeurs sélectionnés'
-            "
-          />
-          <button type="button" class="btn btn-outline-danger" @click="resetSelection">
-            Reset
-          </button>
-        </div>
+        <base-input
+          :model-value="
+            params.sapeurIds.length <= 0
+              ? 'Tous les sapeurs'
+              : params.sapeurIds.length + ' sapeurs sélectionnés'
+          "
+          aria-label="Sapeurs sélectionnés"
+          disabled
+          class="mb-3"
+        >
+          <template #prepend>
+            <button type="button" class="btn btn-outline-primary" @click="select">Sélection</button>
+          </template>
+          <template #append>
+            <button type="button" class="btn btn-outline-danger" @click="resetSelection">
+              Reset
+            </button>
+          </template>
+        </base-input>
       </div>
 
-      <div v-if="params.exercice_id" class="mb-3">
-        <div class="form-check">
-          <input
-            id="m-sap-cotisation_avs"
-            v-model="params.deduction"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="m-sap-cotisation_avs">Déduction</label>
-        </div>
-      </div>
+      <base-checkbox
+        v-if="params.exercice_id"
+        class="mb-3"
+        v-model="params.deduction"
+        label="Déduction"
+      />
     </div>
     <div class="modal-footer">
       <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Créer</button>

@@ -135,18 +135,15 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="cours-date">Date du cours</label>
-        <input
-          id="cours-date"
-          v-model="form.date"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-          @focusout="dateChange"
-        />
-      </div>
+      <base-input
+        v-model="form.date"
+        label="Date du cours"
+        required
+        type="date"
+        @focusout="dateChange"
+        :error="errors['date']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.cours_id"
         :required="true"
@@ -155,20 +152,9 @@ const save = async () => {
         :error="errors['cours_id']"
         :options="filteredCours"
       />
-      <div class="mb-3">
-        <label for="duree">Durée</label>
-        <div class="input-group">
-          <input
-            id="duree"
-            v-model="form.duree"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['duree'] }"
-          />
-          <span class="input-group-text">jours</span>
-        </div>
-      </div>
+      <base-input v-model="form.duree" label="Durée" required :error="errors['duree']" class="mb-3">
+        <template #append-text>jours</template>
+      </base-input>
       <base-select
         v-model="form.localite_id"
         :required="true"
@@ -186,14 +172,12 @@ const save = async () => {
         base-value="0"
         :options="cours"
       />
-      <div class="mb-3">
-        <label>Grade</label>
-      </div>
-      <div class="row">
+      <div class="row align-items-end">
         <div class="col-md-8">
           <base-select
             v-model="form.grade_id"
-            :required="true"
+            label="Grade"
+            required
             class="mb-3"
             :error="errors['grade_id']"
             base-option="-"
@@ -202,25 +186,22 @@ const save = async () => {
           />
         </div>
         <div class="col-md-4">
-          <div class="mb-3">
-            <input
-              v-model="form.date_grade"
-              type="date"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['date_grade'] }"
-            />
-          </div>
+          <base-input
+            v-model="form.date_grade"
+            type="date"
+            aria-label="Date du grade"
+            :error="errors['date_grade']"
+            class="mb-3"
+          />
         </div>
       </div>
 
-      <div class="mb-3">
-        <label>Fonction</label>
-      </div>
-      <div class="row">
+      <div class="row align-items-end">
         <div class="col-md-8">
           <base-select
             v-model="form.fonction_id"
-            :required="true"
+            label="Fonction"
+            required
             class="mb-3"
             :error="errors['fonction_id']"
             base-option="-"
@@ -230,14 +211,13 @@ const save = async () => {
           />
         </div>
         <div class="col-md-4">
-          <div class="mb-3">
-            <input
-              v-model="form.date_fonction"
-              type="date"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['date_fonction'] }"
-            />
-          </div>
+          <base-input
+            v-model="form.date_fonction"
+            type="date"
+            aria-label="Date de la fonction"
+            :error="errors['date_fonction']"
+            class="mb-3"
+          />
         </div>
       </div>
 
@@ -253,6 +233,7 @@ const save = async () => {
             <tr v-for="(item, i) in form.sapeurs" :key="i">
               <td>
                 <base-select
+                  aria-label="Sapeur"
                   ref="sapeur-selecteur"
                   v-model="item.sapeur_id"
                   :required="true"

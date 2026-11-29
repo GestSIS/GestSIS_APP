@@ -66,30 +66,20 @@ const fields = [
 
 <template>
   <div class="col-12 col-md-6 col-xl-3">
-    <base-card title="Filtres">
-      <template #body>
-        <form>
+    <search aria-label="Filtres">
+      <base-card title="Filtres">
+        <template #body>
           <div class="row">
             <div class="col-md-6">
-              <input
-                v-model="filters.sapeur"
-                type="text"
-                placeholder="Sapeur"
-                class="form-control form-control-sm"
-              />
+              <base-input v-model="filters.sapeur" placeholder="Sapeur" aria-label="Sapeur" />
             </div>
             <div class="col-md-6">
-              <input
-                v-model="filters.email"
-                type="text"
-                placeholder="Email"
-                class="form-control form-control-sm"
-              />
+              <base-input v-model="filters.email" placeholder="Email" aria-label="Email" />
             </div>
           </div>
-        </form>
-      </template>
-    </base-card>
+        </template>
+      </base-card>
+    </search>
   </div>
   <div class="col-md-12">
     <base-card title="Liste des sapeurs n'ayant pas créé de compte">

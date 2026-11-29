@@ -121,37 +121,50 @@ const fields = [
           </base-card>
         </div>
         <div class="col-md-9">
-          <base-card title="Filtres">
-            <template #body>
-              <div class="row">
-                <base-select
-                  class="col-md-4 mb-1"
-                  base-option="<Cours>"
-                  :options="filteredCoursTypes"
-                  :model-value="filters.cours_id"
-                  @update:model-value="(value) => setFilter('cours_id', value)"
-                />
-                <base-select
-                  class="col-md-4 mb-1"
-                  display-key="nom_prenom"
-                  base-option="<Sapeur>"
-                  :options="filteredSapeurs"
-                  :model-value="filters.sapeur_id"
-                  @update:model-value="(value) => setFilter('sapeur_id', value)"
-                />
-                <base-select
-                  class="col-md-4 mb-1"
-                  base-option="<Localité>"
-                  :options="filteredLocalites"
-                  :model-value="filters.localite_id"
-                  @update:model-value="(value) => setFilter('localite_id', value)"
-                />
-                <div v-if="canReset" class="col-md-4 mb-1">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+          <search aria-label="Filtres">
+            <base-card title="Filtres">
+              <template #body>
+                <div class="row">
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      base-option="<Cours>"
+                      aria-label="Cours"
+                      :options="filteredCoursTypes"
+                      :model-value="filters.cours_id"
+                      @update:model-value="(value) => setFilter('cours_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      display-key="nom_prenom"
+                      base-option="<Sapeur>"
+                      aria-label="Sapeur"
+                      :options="filteredSapeurs"
+                      :model-value="filters.sapeur_id"
+                      @update:model-value="(value) => setFilter('sapeur_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-4">
+                    <base-select
+                      class="mb-1"
+                      base-option="<Localité>"
+                      aria-label="Localité"
+                      :options="filteredLocalites"
+                      :model-value="filters.localite_id"
+                      @update:model-value="(value) => setFilter('localite_id', value)"
+                    />
+                  </div>
+                  <div v-if="canReset" class="col-md-4 mb-1">
+                    <button class="btn btn-sm btn-warning w-100" @click="reset">
+                      Réinitialiser
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </template>
-          </base-card>
+              </template>
+            </base-card>
+          </search>
         </div>
       </div>
       <div class="row">

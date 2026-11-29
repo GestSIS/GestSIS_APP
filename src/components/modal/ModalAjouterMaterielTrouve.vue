@@ -233,14 +233,13 @@ if (data.numero) {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <base-select
-          v-model="form.inventaire_emplacement_id"
-          :options="computedData.noeuds"
-          label="1. Où l'avez-vous trouvé ?"
-          :required="true"
-        />
-      </div>
+      <base-select
+        class="mb-3"
+        v-model="form.inventaire_emplacement_id"
+        :options="computedData.noeuds"
+        label="1. Où l'avez-vous trouvé ?"
+        :required="true"
+      />
 
       <base-radio
         :model-value="form.numerote"
@@ -288,50 +287,46 @@ if (data.numero) {
           />
         </div>
         <div v-if="!form.numerote" class="col-auto">
-          <label for="ajout-quantite" class="form-label mb-1">Quantité trouvée</label>
-          <div class="input-group input-group-sm">
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              aria-label="Une de moins"
-              :disabled="form.quantite <= 1"
-              @click="form.quantite--"
-            >
-              −
-            </button>
-            <input
-              id="ajout-quantite"
-              v-model.number="form.quantite"
-              type="number"
-              min="1"
-              max="1000"
-              class="form-control text-center"
-              style="width: 70px"
-            />
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              aria-label="Une de plus"
-              @click="form.quantite++"
-            >
-              +
-            </button>
-          </div>
+          <base-input
+            v-model="form.quantite"
+            label="Quantité trouvée"
+            type="number"
+            min="1"
+            max="1000"
+            class="text-center"
+            style="width: 140px"
+          >
+            <template #prepend>
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-label="Une de moins"
+                :disabled="form.quantite <= 1"
+                @click="form.quantite--"
+              >
+                −
+              </button>
+            </template>
+            <template #append>
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                aria-label="Une de plus"
+                @click="form.quantite++"
+              >
+                +
+              </button>
+            </template>
+          </base-input>
         </div>
         <div v-if="computedData.nouveauType" class="col-12">
-          <label for="ajout-nouveau-type" class="form-label mb-1">Nom du nouveau type</label>
-          <input
-            id="ajout-nouveau-type"
+          <base-input
             v-model="form.nouveau_type"
-            type="text"
+            label="Nom du nouveau type"
             required
             maxlength="255"
-            class="form-control form-control-sm"
             placeholder="Ex. Seau pliable"
           />
-          <div class="form-text">
-            Le responsable matériel le créera dans le catalogue en traitant les écarts.
-          </div>
         </div>
         <div v-if="computedData.lotPrevu" class="col-12">
           <div class="alert alert-info py-2 mb-0">
@@ -343,45 +338,22 @@ if (data.numero) {
 
       <div v-if="computedData.ajout" class="row g-2 mt-1">
         <div v-if="computedData.compartimentable" class="col-md-4 col-6">
-          <label for="ajout-compartiment" class="form-label mb-1">Compartiment</label>
-          <input
-            id="ajout-compartiment"
-            v-model="form.compartiment"
-            type="text"
-            maxlength="255"
-            class="form-control form-control-sm"
-          />
+          <base-input v-model="form.compartiment" label="Compartiment" maxlength="255" />
         </div>
         <div v-if="computedData.taille" class="col-md-3 col-6">
-          <label for="ajout-taille" class="form-label mb-1">Taille</label>
-          <input
-            id="ajout-taille"
-            v-model="form.taille"
-            type="text"
-            maxlength="255"
-            class="form-control form-control-sm"
-          />
+          <base-input v-model="form.taille" label="Taille" maxlength="255" />
         </div>
         <div v-if="computedData.peremption" class="col-md-3 col-6">
-          <label for="ajout-peremption" class="form-label mb-1">Péremption</label>
-          <input
-            id="ajout-peremption"
-            v-model="form.date_peremption"
-            type="date"
-            class="form-control form-control-sm"
-          />
+          <base-input v-model="form.date_peremption" label="Péremption" type="date" />
         </div>
         <div v-if="computedData.etiquete" class="col-auto d-flex align-items-end">
           <base-checkbox v-model="form.est_etiquete" label="Étiqueté" />
         </div>
         <div class="col-12">
-          <label for="ajout-precision" class="form-label mb-1">Précision pour le responsable</label>
-          <input
-            id="ajout-precision"
+          <base-input
             v-model="form.remarque_sapeur"
-            type="text"
+            label="Précision pour le responsable"
             maxlength="1000"
-            class="form-control form-control-sm"
             placeholder="Ex. sous le siège passager"
           />
         </div>

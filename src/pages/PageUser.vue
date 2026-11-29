@@ -326,79 +326,60 @@ const fields = [
       <div class="col-sm-12 col-xl-9">
         <form v-if="tab == 'password'" @submit.prevent="changerMotDePasse">
           <!-- Tells password managers which saved account this password belongs to -->
-          <input
+          <base-input
+            :model-value="authStore.email"
             type="email"
-            class="d-none"
             autocomplete="username"
-            :value="authStore.email"
             readonly
             tabindex="-1"
+            class="d-none"
           />
           <base-card title="Changer mon mot de passe">
             <template #body>
+              <base-input
+                v-model="oldPassword"
+                label="Ancien mot de passe"
+                type="password"
+                placeholder="mot de passe"
+                required
+                autocomplete="current-password"
+                class="mb-3"
+              />
               <div class="mb-3">
-                <label for="old-password">Ancien mot de passe</label>
-                <input
-                  id="old-password"
-                  v-model="oldPassword"
-                  type="password"
-                  placeholder="mot de passe"
-                  required
-                  autocomplete="current-password"
-                  class="form-control form-control-sm"
-                />
-              </div>
-              <div class="mb-3">
-                <label for="new-password">Nouveau mot de passe</label>
-                <input
-                  id="new-password"
+                <base-input
                   v-model="newPassword"
+                  label="Nouveau mot de passe"
                   type="password"
                   placeholder="mot de passe"
                   :minlength="PASSWORD_MIN_LENGTH"
                   required
                   autocomplete="new-password"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors.password }"
+                  :error="errors.password"
                 />
-                <div v-if="errors.password" class="invalid-feedback">
-                  {{ errors.password.join(" ") }}
-                </div>
-                <div v-else class="form-text">{{ PASSWORD_HINT }}</div>
+                <div v-if="!errors.password" class="form-text">{{ PASSWORD_HINT }}</div>
               </div>
 
-              <div class="mb-3">
-                <label for="new-password-repeated">Répéter le nouveau mot de passe</label>
-                <input
-                  id="new-password-repeated"
-                  v-model="newPasswordRepeated"
-                  type="password"
-                  :minlength="PASSWORD_MIN_LENGTH"
-                  placeholder="répéter mot de passe"
-                  required
-                  autocomplete="new-password"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': !isPasswordIdentical }"
-                />
-                <div v-if="!isPasswordIdentical" class="invalid-feedback">
-                  Mot de passe différent
-                </div>
-              </div>
-              <div v-if="isTotpEnabled" class="mb-3">
-                <label for="password-change-code"
-                  >Code de votre application d'authentification</label
-                >
-                <input
-                  id="password-change-code"
-                  v-model="passwordChangeCode"
-                  type="text"
-                  autocomplete="one-time-code"
-                  autocapitalize="off"
-                  placeholder="123456 ou code de secours"
-                  required
-                  class="form-control form-control-sm"
-                />
-              </div>
+              <base-input
+                v-model="newPasswordRepeated"
+                label="Répéter le nouveau mot de passe"
+                type="password"
+                :minlength="PASSWORD_MIN_LENGTH"
+                placeholder="répéter mot de passe"
+                required
+                autocomplete="new-password"
+                :error="isPasswordIdentical ? '' : 'Mot de passe différent'"
+                class="mb-3"
+              />
+              <base-input
+                v-if="isTotpEnabled"
+                v-model="passwordChangeCode"
+                label="Code de votre application d'authentification"
+                autocomplete="one-time-code"
+                autocapitalize="off"
+                placeholder="123456 ou code de secours"
+                required
+                class="mb-3"
+              />
               <button type="submit" class="btn btn-primary">Changer</button>
             </template>
           </base-card>

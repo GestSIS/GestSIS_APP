@@ -56,27 +56,25 @@ const select = () => {
     <base-card title="Publipostage" class="col-sm-6">
       <template #body>
         <h5>Sélection des sapeurs</h5>
-        <div class="input-group mb-3">
-          <input
-            type="text"
-            disabled
-            class="form-control"
-            :value="
-              sapeurIds.length <= 0
-                ? 'Tous les sapeurs'
-                : sapeurIds.length + ' sapeurs sélectionnés'
-            "
-            @click="select"
-          />
-          <button class="btn btn-outline-primary" @click="select">Sélection</button>
-          <button
-            v-if="sapeurIds.length > 0"
-            class="btn btn-outline-danger"
-            @click="resetSelection"
-          >
-            Réinitialiser
-          </button>
-        </div>
+        <base-input
+          :model-value="
+            sapeurIds.length <= 0 ? 'Tous les sapeurs' : sapeurIds.length + ' sapeurs sélectionnés'
+          "
+          aria-label="Sapeurs sélectionnés"
+          disabled
+          class="mb-3"
+        >
+          <template #append>
+            <button class="btn btn-outline-primary" @click="select">Sélection</button>
+            <button
+              v-if="sapeurIds.length > 0"
+              class="btn btn-outline-danger"
+              @click="resetSelection"
+            >
+              Réinitialiser
+            </button>
+          </template>
+        </base-input>
         <button class="btn btn-primary mb-2" @click="publipostage">
           <font-awesome-icon :icon="['fas', 'download']" /> Fichier Excel
         </button>

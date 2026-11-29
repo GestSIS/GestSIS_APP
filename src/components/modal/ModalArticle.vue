@@ -172,20 +172,18 @@ const save = async () => {
           Créer un nouveau type
         </button>
       </div>
-      <div v-if="!form.id && type && !type.est_numerote" class="mb-3">
-        <label for="quantite">Quantité</label>
-        <input
-          id="quantite"
-          v-model="form.quantite"
-          :readonly="quantiteFixe"
-          required
-          min="1"
-          max="50"
-          type="number"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['quantite'] }"
-        />
-      </div>
+      <base-input
+        v-if="!form.id && type && !type.est_numerote"
+        v-model="form.quantite"
+        label="Quantité"
+        :readonly="quantiteFixe"
+        required
+        min="1"
+        max="50"
+        type="number"
+        :error="errors['quantite']"
+        class="mb-3"
+      />
       <select-emplacement
         v-if="!type?.est_emplacement && (!form.id || form.emplacement_id)"
         v-model="form.emplacement_id"
@@ -198,78 +196,50 @@ const save = async () => {
         <div class="col-6">
           <legend class="w-auto px-2 fs-6 mb-2">Véhicule</legend>
           <fieldset class="border rounded p-3 h-100">
-            <div class="mb-3">
-              <label for="designation">Désignation</label>
-              <input
-                id="designation"
-                v-model="form.designation"
-                required
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['designation'] }"
-              />
-            </div>
+            <base-input
+              v-model="form.designation"
+              label="Désignation"
+              required
+              :error="errors['designation']"
+              class="mb-3"
+            />
             <base-checkbox
               v-model="form.disponible_intervention"
               class="mb-3"
               label="Disponible en intervention"
             />
-            <div class="mb-3">
-              <label for="immatriculation">Immatriculation</label>
-              <input
-                id="immatriculation"
-                v-model="form.immatriculation"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['immatriculation'] }"
-              />
-            </div>
-            <div class="mb-3">
-              <label for="chassis">Chassis</label>
-              <input
-                id="chassis"
-                v-model="form.chassis"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['chassis'] }"
-              />
-            </div>
+            <base-input
+              v-model="form.immatriculation"
+              label="Immatriculation"
+              :error="errors['immatriculation']"
+              class="mb-3"
+            />
+            <base-input
+              v-model="form.chassis"
+              label="Chassis"
+              :error="errors['chassis']"
+              class="mb-3"
+            />
             <base-checkbox
               v-model="form.est_etiquete"
               class="mb-3"
               label="Est étiquetté correctement"
             />
-            <div v-if="type.est_numerote" class="mb-3">
-              <label for="numero">Numéro</label>
-              <input
-                id="numero"
-                v-model="form.numero"
-                required
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['numero'] }"
-              />
-            </div>
-            <div class="mb-3">
-              <label for="achat">Achat</label>
-              <input
-                id="achat"
-                v-model="form.achat"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['achat'] }"
-              />
-            </div>
-            <div class="mb-0">
-              <label for="remarque">Remarque</label>
-              <input
-                id="remarque"
-                v-model="form.remarque"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['remarque'] }"
-              />
-            </div>
+            <base-input
+              v-if="type.est_numerote"
+              v-model="form.numero"
+              label="Numéro"
+              required
+              :error="errors['numero']"
+              class="mb-3"
+            />
+            <base-input v-model="form.achat" label="Achat" :error="errors['achat']" class="mb-3" />
+            <base-input
+              v-model="form.remarque"
+              label="Remarque"
+              :error="errors['remarque']"
+              class="mb-0"
+            />
           </fieldset>
         </div>
         <div class="col-6">
@@ -302,73 +272,49 @@ const save = async () => {
       </div>
 
       <template v-else>
-        <div v-if="type && form.emplacement_id" class="mb-3">
-          <label for="compartiment">Compartiment</label>
-          <input
-            id="compartiment"
-            v-model="form.compartiment"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['compartiment'] }"
-          />
-        </div>
+        <base-input
+          v-if="type && form.emplacement_id"
+          v-model="form.compartiment"
+          label="Compartiment"
+          :error="errors['compartiment']"
+          class="mb-3"
+        />
         <base-checkbox
           v-model="form.est_etiquete"
           class="mb-3"
           label="Est étiquetté correctement"
         />
-        <div v-if="type && type.est_numerote" class="mb-3">
-          <label for="numero">Numéro</label>
-          <input
-            id="numero"
-            v-model="form.numero"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['numero'] }"
-          />
-        </div>
-        <div v-if="type && type.est_taillee" class="mb-3">
-          <label for="taille">Taille</label>
-          <input
-            id="taille"
-            v-model="form.taille"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['taille'] }"
-          />
-        </div>
-        <div v-if="type && type.est_perimable" class="mb-3">
-          <label for="date_peremption" class="form-label">Péremption</label>
-          <input
-            id="date_peremption"
-            v-model="form.date_peremption"
-            required
-            type="date"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['date_peremption'] }"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="achat">Achat</label>
-          <input
-            id="achat"
-            v-model="form.achat"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['achat'] }"
-          />
-        </div>
-        <div class="mb-3">
-          <label for="remarque">Remarque</label>
-          <input
-            id="remarque"
-            v-model="form.remarque"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['remarque'] }"
-          />
-        </div>
+        <base-input
+          v-if="type && type.est_numerote"
+          v-model="form.numero"
+          label="Numéro"
+          required
+          :error="errors['numero']"
+          class="mb-3"
+        />
+        <base-input
+          v-if="type && type.est_taillee"
+          v-model="form.taille"
+          label="Taille"
+          :error="errors['taille']"
+          class="mb-3"
+        />
+        <base-input
+          v-if="type && type.est_perimable"
+          v-model="form.date_peremption"
+          label="Péremption"
+          required
+          type="date"
+          :error="errors['date_peremption']"
+          class="mb-3"
+        />
+        <base-input v-model="form.achat" label="Achat" :error="errors['achat']" class="mb-3" />
+        <base-input
+          v-model="form.remarque"
+          label="Remarque"
+          :error="errors['remarque']"
+          class="mb-3"
+        />
       </template>
     </div>
     <div class="modal-footer">

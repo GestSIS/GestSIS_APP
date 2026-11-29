@@ -100,12 +100,12 @@ const fields = computed(() => {
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats interventions">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input id="switch" v-model="allCategories" type="checkbox" class="form-check-input" />
-          <label class="form-check-label" for="switch">
-            Afficher les {{ groupingLabel.toLowerCase() }} sans intervention
-          </label>
-        </div>
+        <base-checkbox
+          v-model="allCategories"
+          switch
+          :label="`Afficher les ${groupingLabel.toLowerCase()} sans intervention`"
+          class="mb-2"
+        />
       </template>
       <template #body-table>
         <base-table
@@ -118,15 +118,12 @@ const fields = computed(() => {
           <template #head>
             <tr>
               <th>
-                <select
-                  id="select-categorie"
+                <base-select
                   v-model="displayKey"
-                  class="form-select form-select-sm"
-                >
-                  <option v-for="(label, key) in grouping" :key="key" :value="key">
-                    {{ label }}
-                  </option>
-                </select>
+                  aria-label="Regrouper par"
+                  :options="Object.entries(grouping).map(([id, label]) => ({ id, label }))"
+                  display-key="label"
+                />
               </th>
               <th class="text-center">Nombre</th>
               <th v-if="displayKey != 'statistiquesInterventionTraitement'" class="text-center">

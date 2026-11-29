@@ -105,27 +105,21 @@ const selectedSapeurId = computed({
 
   <!-- Desktop : liste complète avec recherche externe. -->
   <div class="d-none d-md-block">
-    <div class="input-group mb-2">
-      <router-link
-        v-if="hasSapeurEditPermission"
-        aria-label="Modifier"
-        :to="{ name: 'sapeur-details', params: { id: id ?? 0 } }"
-        class="btn btn-sm btn-outline-primary"
-      >
-        <font-awesome-icon :icon="['far', 'edit']" />
-      </router-link>
-      <input
-        v-model="filtre"
-        type="text"
-        class="form-control form-control-sm"
-        placeholder="Chercher..."
-        aria-label="Chercher..."
-        aria-describedby="filtre emplacement"
-      />
-      <span id="basic-addon1" class="input-group-text">
+    <base-input v-model="filtre" placeholder="Chercher..." aria-label="Chercher..." class="mb-2">
+      <template #prepend>
+        <router-link
+          v-if="hasSapeurEditPermission"
+          aria-label="Modifier"
+          :to="{ name: 'sapeur-details', params: { id: id ?? 0 } }"
+          class="btn btn-sm btn-outline-primary"
+        >
+          <font-awesome-icon :icon="['far', 'edit']" />
+        </router-link>
+      </template>
+      <template #append-text>
         <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
-      </span>
-    </div>
+      </template>
+    </base-input>
     <base-card>
       <ul class="list-group list-group-flush">
         <li v-if="sapeurs.length === 0" class="list-group-item pt-1 pb-1">

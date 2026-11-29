@@ -349,36 +349,44 @@ const fields = [
         </base-card>
       </div>
       <div class="col-md-6">
-        <base-card title="Filtres">
-          <template #body>
-            <div class="row">
-              <base-select
-                class="col-md-4"
-                :options="filteredLocalites"
-                base-option="<Localité>"
-                :model-value="filters.localite_id"
-                @update:model-value="(value) => setFilter('localite_id', value)"
-              />
-              <base-select
-                class="col-md-4"
-                :options="filteredExercicesCategories"
-                base-option="<Catégorie>"
-                :model-value="filters.exercice_categorie_id"
-                @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
-              />
-              <base-select
-                class="col-md-4"
-                base-option="<Statut>"
-                :options="exerciceStatutOptions"
-                :model-value="filters.statut"
-                @update:model-value="(value) => setFilter('statut', value)"
-              />
-              <div v-if="canReset" class="col-md-4 mt-1">
-                <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+        <search aria-label="Filtres">
+          <base-card title="Filtres">
+            <template #body>
+              <div class="row">
+                <div class="col-md-4">
+                  <base-select
+                    :options="filteredLocalites"
+                    base-option="<Localité>"
+                    aria-label="Localité"
+                    :model-value="filters.localite_id"
+                    @update:model-value="(value) => setFilter('localite_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    :options="filteredExercicesCategories"
+                    base-option="<Catégorie>"
+                    aria-label="Catégorie"
+                    :model-value="filters.exercice_categorie_id"
+                    @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    base-option="<Statut>"
+                    aria-label="Statut"
+                    :options="exerciceStatutOptions"
+                    :model-value="filters.statut"
+                    @update:model-value="(value) => setFilter('statut', value)"
+                  />
+                </div>
+                <div v-if="canReset" class="col-md-4 mt-1">
+                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                </div>
               </div>
-            </div>
-          </template>
-        </base-card>
+            </template>
+          </base-card>
+        </search>
       </div>
     </div>
     <div class="row">

@@ -37,31 +37,23 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="cours-date">Départ</label>
-        <input
-          id="debut"
-          v-model="activeAbsence.debut"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['debut'] }"
-        />
-        <div v-if="errors['debut']" class="invalid-feedback">Date invalide</div>
-      </div>
-      <div class="mb-3">
-        <label for="cours-date">Retour</label>
-        <input
-          id="cours-date"
-          v-model="activeAbsence.fin"
-          required
-          type="date"
-          :min="activeAbsence.debut"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['fin'] }"
-        />
-        <div v-if="errors['fin']" class="invalid-feedback">Date invalide</div>
-      </div>
+      <base-input
+        v-model="activeAbsence.debut"
+        label="Départ"
+        required
+        type="date"
+        :error="errors['debut']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="activeAbsence.fin"
+        label="Retour"
+        required
+        type="date"
+        :min="activeAbsence.debut"
+        :error="errors['fin']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

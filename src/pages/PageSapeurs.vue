@@ -413,39 +413,37 @@ const deleteSapeur = async () => {
           <!-- Espacement unique (gap-2) entre tous les blocs : pas de marge propre aux éléments -->
           <template #header>
             <div v-if="hasEditPermission" class="d-flex gap-2">
-              <button type="button" class="btn btn-primary w-50" @click="addSapeur">
+              <button type="button" class="btn btn-sm btn-primary w-50" @click="addSapeur">
                 <font-awesome-icon :icon="['fas', 'plus']" />
                 Ajouter
               </button>
               <button
                 type="button"
                 title="Lien d'inscription recrues"
-                class="btn btn-outline-secondary w-50"
+                class="btn btn-sm btn-outline-secondary w-50"
                 @click="lienInscription"
               >
                 <font-awesome-icon :icon="['fas', 'link']" />
                 Lien recrues
               </button>
             </div>
-            <label for="recherche-sapeur" class="visually-hidden">Rechercher un sapeur</label>
-            <div class="input-group">
-              <input
-                id="recherche-sapeur"
-                v-model="recherche"
-                type="search"
-                class="form-control"
-                placeholder="Rechercher : nom, localité, fonction…"
-              />
-              <span class="input-group-text" aria-hidden="true">
+            <base-input
+              v-model="recherche"
+              type="search"
+              aria-label="Rechercher un sapeur"
+              placeholder="Rechercher : nom, localité, fonction…"
+            >
+              <template #append-text>
                 <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
-              </span>
-            </div>
+              </template>
+            </base-input>
             <base-radio
               v-model="typeFilter"
               class="w-100"
               button-style
               label="Type"
               :options="typeFilterOptions"
+              size="sm"
             />
             <base-radio
               v-if="typeFilter !== 'recrue'"
@@ -454,6 +452,7 @@ const deleteSapeur = async () => {
               button-style
               label="Statut"
               :options="actifFilterOptions"
+              size="sm"
             />
           </template>
           <template #default>
@@ -515,21 +514,16 @@ const deleteSapeur = async () => {
                 Lien recrues
               </button>
             </div>
-            <label for="recherche-sapeur-mobile" class="visually-hidden"
-              >Rechercher un sapeur</label
+            <base-input
+              v-model="recherche"
+              type="search"
+              aria-label="Rechercher un sapeur"
+              placeholder="Rechercher : nom, localité, fonction…"
             >
-            <div class="input-group">
-              <input
-                id="recherche-sapeur-mobile"
-                v-model="recherche"
-                type="search"
-                class="form-control"
-                placeholder="Rechercher : nom, localité, fonction…"
-              />
-              <span class="input-group-text" aria-hidden="true">
+              <template #append-text>
                 <font-awesome-icon :icon="['fas', 'magnifying-glass']" />
-              </span>
-            </div>
+              </template>
+            </base-input>
             <base-radio
               v-model="typeFilter"
               class="w-100"
@@ -551,6 +545,7 @@ const deleteSapeur = async () => {
           <template #default>
             <base-select
               base-option="&lt;Sapeur&gt;"
+              aria-label="Sapeur"
               :options="filteredSapeurs"
               display-key="nom_prenom"
               :model-value="activeSapeurId"
@@ -559,15 +554,17 @@ const deleteSapeur = async () => {
           </template>
         </base-card>
         <!-- Même indicateur que base-table pendant le chargement -->
-        <base-card v-if="chargementSapeur" tag="section" aria-busy="true">
-          <div
-            class="card-body en-tete-chargement d-flex justify-content-center align-items-center"
-          >
-            <div class="spinner-border" role="status">
-              <span class="visually-hidden">Chargement du sapeur…</span>
+        <section v-if="chargementSapeur" aria-busy="true">
+          <base-card>
+            <div
+              class="card-body en-tete-chargement d-flex justify-content-center align-items-center"
+            >
+              <div class="spinner-border" role="status">
+                <span class="visually-hidden">Chargement du sapeur…</span>
+              </div>
             </div>
-          </div>
-        </base-card>
+          </base-card>
+        </section>
         <div
           v-else-if="erreurChargement"
           class="alert alert-danger d-flex flex-wrap align-items-center gap-2 mb-3"
@@ -582,90 +579,87 @@ const deleteSapeur = async () => {
             Réessayer
           </button>
         </div>
-        <base-card
-          v-else-if="enTete"
-          tag="section"
-          aria-labelledby="fiche-sapeur-nom"
-          body-class="d-flex flex-wrap align-items-center gap-3"
-        >
-          <template #body>
-            <div class="identite-sapeur d-flex flex-column gap-1">
+        <section v-else-if="enTete" aria-labelledby="fiche-sapeur-nom">
+          <base-card body-class="d-flex flex-wrap align-items-center gap-3">
+            <template #body>
+              <div class="identite-sapeur d-flex flex-column gap-1">
+                <div class="d-flex flex-wrap align-items-center gap-2">
+                  <h4 id="fiche-sapeur-nom" class="mb-0">{{ enTete.nomPrenom }}</h4>
+                  <span v-if="isRecrue" class="badge text-bg-warning">Recrue à valider</span>
+                  <span
+                    v-for="role in enTete.roles"
+                    :key="role.libelle"
+                    class="badge"
+                    :class="role.classe"
+                  >
+                    {{ role.libelle }}
+                  </span>
+                </div>
+                <div v-if="enTete.details" class="text-body-secondary">{{ enTete.details }}</div>
+                <div
+                  v-if="telephonesEnTete.length || activeSapeur.email"
+                  class="d-flex flex-wrap column-gap-3 row-gap-1 small"
+                >
+                  <a
+                    v-for="t in telephonesEnTete"
+                    :key="t.id"
+                    :href="t.href"
+                    class="text-decoration-none"
+                  >
+                    <font-awesome-icon :icon="['fas', 'phone']" />
+                    {{ t.numero }}
+                    <span v-if="t.type" class="text-body-secondary">({{ t.type }})</span>
+                  </a>
+                  <a
+                    v-if="activeSapeur.email"
+                    :href="`mailto:${activeSapeur.email}`"
+                    class="text-decoration-none"
+                  >
+                    <font-awesome-icon :icon="['fas', 'envelope']" />
+                    {{ activeSapeur.email }}
+                  </a>
+                </div>
+                <!-- Toujours sur sa propre ligne, sous les numéros -->
+                <div v-if="enTete.adresse" class="small">
+                  <font-awesome-icon :icon="['fas', 'location-dot']" />
+                  {{ enTete.adresse }}
+                </div>
+              </div>
               <div class="d-flex flex-wrap align-items-center gap-2">
-                <h4 id="fiche-sapeur-nom" class="mb-0">{{ enTete.nomPrenom }}</h4>
-                <span v-if="isRecrue" class="badge text-bg-warning">Recrue à valider</span>
-                <span
-                  v-for="role in enTete.roles"
-                  :key="role.libelle"
-                  class="badge"
-                  :class="role.classe"
-                >
-                  {{ role.libelle }}
-                </span>
-              </div>
-              <div v-if="enTete.details" class="text-body-secondary">{{ enTete.details }}</div>
-              <div
-                v-if="telephonesEnTete.length || activeSapeur.email"
-                class="d-flex flex-wrap column-gap-3 row-gap-1 small"
-              >
-                <a
-                  v-for="t in telephonesEnTete"
-                  :key="t.id"
-                  :href="t.href"
-                  class="text-decoration-none"
-                >
-                  <font-awesome-icon :icon="['fas', 'phone']" />
-                  {{ t.numero }}
-                  <span v-if="t.type" class="text-body-secondary">({{ t.type }})</span>
-                </a>
-                <a
-                  v-if="activeSapeur.email"
-                  :href="`mailto:${activeSapeur.email}`"
-                  class="text-decoration-none"
-                >
-                  <font-awesome-icon :icon="['fas', 'envelope']" />
-                  {{ activeSapeur.email }}
-                </a>
-              </div>
-              <!-- Toujours sur sa propre ligne, sous les numéros -->
-              <div v-if="enTete.adresse" class="small">
-                <font-awesome-icon :icon="['fas', 'location-dot']" />
-                {{ enTete.adresse }}
-              </div>
-            </div>
-            <div class="d-flex flex-wrap align-items-center gap-2">
-              <button
-                v-if="!isRecrue"
-                type="button"
-                class="btn btn-outline-primary"
-                @click="ficheSapeur"
-              >
-                <font-awesome-icon :icon="['fas', 'id-card-clip']" />
-                Fiche sapeur
-              </button>
-              <button
-                v-if="isRecrue && hasEditPermission"
-                type="button"
-                class="btn btn-success"
-                @click="validerRecrue"
-              >
-                <font-awesome-icon icon="check" />
-                Valider la recrue
-              </button>
-              <template v-if="hasEditPermission">
-                <div class="d-none d-md-block"></div>
                 <button
-                  :disabled="isSubmitting"
+                  v-if="!isRecrue"
                   type="button"
-                  class="btn btn-outline-danger"
-                  @click="deleteSapeur"
+                  class="btn btn-outline-primary"
+                  @click="ficheSapeur"
                 >
-                  <font-awesome-icon :icon="['far', 'trash-alt']" />
-                  {{ isRecrue ? "Rejeter la recrue" : "Supprimer" }}
+                  <font-awesome-icon :icon="['fas', 'id-card-clip']" />
+                  Fiche sapeur
                 </button>
-              </template>
-            </div>
-          </template>
-        </base-card>
+                <button
+                  v-if="isRecrue && hasEditPermission"
+                  type="button"
+                  class="btn btn-success"
+                  @click="validerRecrue"
+                >
+                  <font-awesome-icon icon="check" />
+                  Valider la recrue
+                </button>
+                <template v-if="hasEditPermission">
+                  <div class="d-none d-md-block"></div>
+                  <button
+                    :disabled="isSubmitting"
+                    type="button"
+                    class="btn btn-outline-danger"
+                    @click="deleteSapeur"
+                  >
+                    <font-awesome-icon :icon="['far', 'trash-alt']" />
+                    {{ isRecrue ? "Rejeter la recrue" : "Supprimer" }}
+                  </button>
+                </template>
+              </div>
+            </template>
+          </base-card>
+        </section>
         <base-navigation-tab
           v-if="activeSapeur?.id"
           :routes="

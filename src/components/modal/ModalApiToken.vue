@@ -88,125 +88,86 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         </p>
       </div>
 
-      <label for="copy-to-clipboard" class="form-label">Access Token</label>
-      <div class="input-group">
-        <input
-          type="text"
-          class="form-control"
-          placeholder=""
-          :value="token"
-          readonly
-          aria-label="Copier dans le press-papier"
-          aria-describedby="copy-to-clipboard"
-        />
-        <button
-          aria-label="Copier le jeton"
-          id="copy-to-clipboard"
-          class="btn btn-outline-secondary"
-          type="button"
-          @click="copyToClipboard(token)"
-        >
-          <font-awesome-icon :icon="['far', 'clipboard']" />
-        </button>
-      </div>
+      <base-input :model-value="token" label="Access Token" readonly>
+        <template #append>
+          <button
+            aria-label="Copier le jeton"
+            class="btn btn-outline-secondary"
+            type="button"
+            @click="copyToClipboard(token)"
+          >
+            <font-awesome-icon :icon="['far', 'clipboard']" />
+          </button>
+        </template>
+      </base-input>
     </div>
     <div v-if="!token" class="modal-body">
-      <div class="mb-3">
-        <label for="nom">Nom</label>
-        <input
-          id="nom"
-          v-model="form.name"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['name'] }"
+      <base-input v-model="form.name" label="Nom" required :error="errors['name']" class="mb-3" />
+      <base-input
+        v-model="form.description"
+        label="Description"
+        required
+        :error="errors['description']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.expires_in_days"
+        label="Validité"
+        type="number"
+        min="1"
+        required
+        :error="errors['expires_in_days']"
+        class="mb-3"
+      >
+        <template #append-text> jours </template>
+      </base-input>
+      <fieldset v-if="!hasSingleSis" class="mb-3">
+        <legend class="fs-6 mb-0">Sis</legend>
+        <base-checkbox
+          v-for="sis in sisListe"
+          :key="sis.id"
+          v-model="form.organisation_ids"
+          :label="sis.nom"
+          :value="sis.id"
         />
-      </div>
-      <div class="mb-3">
-        <label for="description">Description</label>
-        <input
-          id="description"
-          v-model="form.description"
-          type="text"
-          required
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['description'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="description">Validité</label>
-        <div class="input-group">
-          <input
-            id="expires_in_days"
-            v-model="form.expires_in_days"
-            type="number"
-            min="1"
-            required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['expires_in_days'] }"
-          />
-          <span class="input-group-text">jours</span>
-        </div>
-      </div>
-      <div v-if="!hasSingleSis" class="mb-3">
-        <label for="designation">Sis</label>
-        <div v-for="sis in sisListe" :key="sis.id" class="form-check">
-          <input
-            :id="'s' + sis.id"
-            v-model="form.organisation_ids"
-            type="checkbox"
-            class="form-check-input"
-            :value="sis.id"
-          />
-          <label class="form-check-label" :for="'s' + sis.id">{{ sis.nom }}</label>
-        </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['organisation_ids'] }">
           {{ errors["organisation_ids"] }}
         </div>
-      </div>
-      <div class="mb-3">
-        <label for="designation">Permissions</label>
-        <div v-for="permission in permissions" :key="permission.id" class="form-check">
-          <input
-            :id="'r' + permission.id"
-            v-model="form.permission_ids"
-            type="checkbox"
-            class="form-check-input"
-            :value="permission.id"
-          />
-          <label class="form-check-label" :for="'r' + permission.id">{{ permission.nom }}</label>
-        </div>
+      </fieldset>
+      <fieldset class="mb-3">
+        <legend class="fs-6 mb-0">Permissions</legend>
+        <base-checkbox
+          v-for="permission in permissions"
+          :key="permission.id"
+          v-model="form.permission_ids"
+          :label="permission.nom"
+          :value="permission.id"
+        />
         <div class="invalid-feedback" :class="{ 'd-block': errors['permission_ids'] }">
           {{ errors["permission_ids"] }}
         </div>
-      </div>
+      </fieldset>
       <p class="text-body-secondary small mb-2">
         Confirmez votre identité pour créer ce jeton : il donne un accès durable à votre compte.
       </p>
-      <div class="mb-3">
-        <label for="api-token-password">Mot de passe</label>
-        <input
-          id="api-token-password"
-          v-model="form.password"
-          type="password"
-          autocomplete="off"
-          required
-          class="form-control form-control-sm"
-        />
-      </div>
-      <div v-if="totpActive" class="mb-3">
-        <label for="api-token-code">Code de votre application d'authentification</label>
-        <input
-          id="api-token-code"
-          v-model="form.code"
-          type="text"
-          autocomplete="one-time-code"
-          autocapitalize="off"
-          placeholder="123456"
-          required
-          class="form-control form-control-sm"
-        />
-      </div>
+      <base-input
+        v-model="form.password"
+        label="Mot de passe"
+        type="password"
+        autocomplete="off"
+        required
+        class="mb-3"
+      />
+      <base-input
+        v-if="totpActive"
+        v-model="form.code"
+        label="Code de votre application d'authentification"
+        autocomplete="one-time-code"
+        autocapitalize="off"
+        placeholder="123456"
+        required
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

@@ -54,32 +54,24 @@ const save = async () => {
         display-key="nom_prenom"
         :options="sapeurs"
       />
-      <div class="mb-3">
-        <label for="cours-date">Départ</label>
-        <input
-          id="debut"
-          v-model="form.debut"
-          required
-          :max="form.fin"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['debut'] }"
-        />
-        <div v-if="errors['debut']" class="invalid-feedback">Date invalide</div>
-      </div>
-      <div class="mb-3">
-        <label for="cours-date">Retour</label>
-        <input
-          id="cours-date"
-          v-model="form.fin"
-          required
-          :min="form.debut"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['fin'] }"
-        />
-        <div v-if="errors['fin']" class="invalid-feedback">Date invalide</div>
-      </div>
+      <base-input
+        v-model="form.debut"
+        label="Départ"
+        required
+        :max="form.fin"
+        type="date"
+        :error="errors['debut']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.fin"
+        label="Retour"
+        required
+        :min="form.debut"
+        type="date"
+        :error="errors['fin']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

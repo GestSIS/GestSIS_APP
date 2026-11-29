@@ -50,17 +50,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.type"
         :required="true"
@@ -89,17 +85,7 @@ const save = async () => {
         label="Catégorie comptable"
         :options="categories"
       />
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="fonction-actif-modal"
-            v-model="form.cumulable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="fonction-actif-modal">Cumulable</label>
-        </div>
-      </div>
+      <base-checkbox class="mb-3" v-model="form.cumulable" label="Cumulable" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

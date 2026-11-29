@@ -287,58 +287,74 @@ const fields = [
           </base-card>
         </div>
         <div class="col-md-6">
-          <base-card title="Filtres">
-            <template #body>
-              <div class="row">
-                <div class="col-md-12 mb-2">
-                  <base-checkbox v-model="latest" label="Derniers contrôles de chaque sapeurs" />
+          <search aria-label="Filtres">
+            <base-card title="Filtres">
+              <template #body>
+                <div class="row">
+                  <div class="col-md-12">
+                    <base-checkbox
+                      class="mb-2"
+                      v-model="latest"
+                      label="Derniers contrôles de chaque sapeurs"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      base-option="<Type>"
+                      aria-label="Type"
+                      :options="filteredTypes"
+                      :model-value="filters.controle_medical_type_id"
+                      @update:model-value="(v) => setFilter('controle_medical_type_id', v)"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      base-option="<Médecin>"
+                      aria-label="Médecin"
+                      :options="filteredMedecins"
+                      :model-value="filters.medecin_id"
+                      @update:model-value="(v) => setFilter('medecin_id', v)"
+                    />
+                  </div>
                 </div>
-                <base-select
-                  class="col-md-6"
-                  base-option="<Type>"
-                  :options="filteredTypes"
-                  :model-value="filters.controle_medical_type_id"
-                  @update:model-value="(v) => setFilter('controle_medical_type_id', v)"
-                />
-                <base-select
-                  class="col-md-6"
-                  base-option="<Médecin>"
-                  :options="filteredMedecins"
-                  :model-value="filters.medecin_id"
-                  @update:model-value="(v) => setFilter('medecin_id', v)"
-                />
-              </div>
-              <div class="row mt-2">
-                <base-select
-                  class="col-md-6"
-                  base-option="<Année de consultation>"
-                  :options="
-                    [...filteredAnneesConsultation].map((annee) => ({
-                      id: annee,
-                      designation: annee,
-                    }))
-                  "
-                  :model-value="filters.consultation"
-                  @update:model-value="(v) => onAnneeFilter(setFilter, 'consultation', v)"
-                />
-                <base-select
-                  class="col-md-6"
-                  base-option="<Année de validité>"
-                  :options="
-                    [...filteredAnneesExpiration].map((annee) => ({
-                      id: annee,
-                      designation: annee,
-                    }))
-                  "
-                  :model-value="filters.validite"
-                  @update:model-value="(v) => onAnneeFilter(setFilter, 'validite', v)"
-                />
-                <div v-if="canReset" class="col-md-6 mt-2">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                <div class="row mt-2">
+                  <div class="col-md-6">
+                    <base-select
+                      base-option="<Année de consultation>"
+                      aria-label="Année de consultation"
+                      :options="
+                        [...filteredAnneesConsultation].map((annee) => ({
+                          id: annee,
+                          designation: annee,
+                        }))
+                      "
+                      :model-value="filters.consultation"
+                      @update:model-value="(v) => onAnneeFilter(setFilter, 'consultation', v)"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      base-option="<Année de validité>"
+                      aria-label="Année de validité"
+                      :options="
+                        [...filteredAnneesExpiration].map((annee) => ({
+                          id: annee,
+                          designation: annee,
+                        }))
+                      "
+                      :model-value="filters.validite"
+                      @update:model-value="(v) => onAnneeFilter(setFilter, 'validite', v)"
+                    />
+                  </div>
+                  <div v-if="canReset" class="col-md-6 mt-2">
+                    <button class="btn btn-sm btn-warning w-100" @click="reset">
+                      Réinitialiser
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </template>
-          </base-card>
+              </template>
+            </base-card>
+          </search>
         </div>
       </div>
       <div class="row">

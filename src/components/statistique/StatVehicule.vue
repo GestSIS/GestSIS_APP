@@ -45,17 +45,12 @@ const filteredVehicules = computed(() =>
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats véhicules pour interventions">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-vehicule"
-            v-model="allVehicules"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-vehicule"
-            >Afficher les véhicules n'ayant pas effectué d'interventions</label
-          >
-        </div>
+        <base-checkbox
+          v-model="allVehicules"
+          switch
+          label="Afficher les véhicules n'ayant pas effectué d'interventions"
+          class="mb-2"
+        />
       </template>
       <template #body-table>
         <base-table

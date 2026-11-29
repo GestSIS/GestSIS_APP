@@ -104,14 +104,13 @@ const save = async () => {
     </div>
     <div class="modal-body">
       <div class="row">
-        <div class="col-6 mb-3">
-          <label for="date">Date attribution</label>
-          <input
-            id="date"
+        <div class="col-6">
+          <base-input
             v-model="form.date"
+            label="Date attribution"
             type="date"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['attributions.0.date'] }"
+            :error="errors['attributions.0.date']"
+            class="mb-3"
           />
         </div>
         <div class="col-6">
@@ -125,19 +124,13 @@ const save = async () => {
             :error="errors['attributions.0.sapeur_id']"
           />
         </div>
-        <div class="col-md-12 mb-3">
-          <div class="form-check form-switch">
-            <input
-              id="switch-mode-attribution"
-              v-model="depuisInventaire"
-              class="form-check-input"
-              type="checkbox"
-              role="switch"
-            />
-            <label class="form-check-label" for="switch-mode-attribution"
-              >Attribuer depuis l'inventaire
-            </label>
-          </div>
+        <div class="col-md-12">
+          <base-checkbox
+            class="mb-3"
+            v-model="depuisInventaire"
+            switch
+            label="Attribuer depuis l'inventaire"
+          />
         </div>
         <div class="col-md-12">
           <article-selecteur

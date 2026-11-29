@@ -103,41 +103,40 @@ const copyToClipboard = (value) => copy(value, "Lien copié dans le presse-papie
           Un jeton est actif (expire le {{ new Date(expireAt).toLocaleString() }}), mais son lien ne
           peut être ré-affiché — générez-en un nouveau si besoin.
         </div>
-        <div v-if="!lien" class="mb-3">
-          <label for="fin-validite">Valide jusqu'au (max {{ DUREE_MAX_JOURS }} jours)</label>
-          <input
-            id="fin-validite"
-            v-model="finValidite"
-            type="datetime-local"
-            :min="finValiditeMin"
-            :max="finValiditeMax"
-            required
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['expire_at'] }"
-          />
-        </div>
+        <base-input
+          v-if="!lien"
+          v-model="finValidite"
+          :label="`Valide jusqu'au (max ${DUREE_MAX_JOURS} jours)`"
+          type="datetime-local"
+          :min="finValiditeMin"
+          :max="finValiditeMax"
+          required
+          :error="errors['expire_at']"
+          class="mb-3"
+        />
         <div v-if="lien" class="text-center mb-3">
           <img :src="qrCodeDataUrl" alt="QR code d'inscription" class="img-fluid mb-2" />
-          <div class="input-group input-group-sm mb-2">
-            <input :value="lien" type="text" class="form-control form-control-sm" readonly />
-            <button
-              type="button"
-              class="btn btn-outline-secondary"
-              title="Copier dans le presse-papier"
-              @click="copyToClipboard(lien)"
-            >
-              <font-awesome-icon :icon="['fas', 'copy']" />
-            </button>
-            <a
-              :href="lien"
-              target="_blank"
-              rel="noopener noreferrer"
-              class="btn btn-outline-secondary"
-              title="Ouvrir le lien dans un nouvel onglet"
-            >
-              <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
-            </a>
-          </div>
+          <base-input :model-value="lien" aria-label="Lien d'inscription" readonly class="mb-2">
+            <template #append>
+              <button
+                type="button"
+                class="btn btn-outline-secondary"
+                title="Copier dans le presse-papier"
+                @click="copyToClipboard(lien)"
+              >
+                <font-awesome-icon :icon="['fas', 'copy']" />
+              </button>
+              <a
+                :href="lien"
+                target="_blank"
+                rel="noopener noreferrer"
+                class="btn btn-outline-secondary"
+                title="Ouvrir le lien dans un nouvel onglet"
+              >
+                <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
+              </a>
+            </template>
+          </base-input>
           <p class="text-muted mb-0">Valide jusqu'au {{ new Date(expireAt).toLocaleString() }}</p>
         </div>
       </template>

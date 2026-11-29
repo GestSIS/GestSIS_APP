@@ -62,42 +62,31 @@ const save = async () => {
     </div>
     <div class="modal-body">
       <p>L'article restera consultable dans l'historique.</p>
-      <div v-if="estLot" class="mb-3">
-        <label for="quantite">Quantité à supprimer (max. {{ data.lot.nbPieces }})</label>
-        <input
-          id="quantite"
-          v-model.number="quantite"
-          type="number"
-          min="1"
-          :max="data.lot.nbPieces"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['quantite'] }"
-        />
-        <div v-if="errors['quantite']" class="invalid-feedback">{{ errors["quantite"][0] }}</div>
-      </div>
-      <div class="mb-3">
-        <label for="date">Date de suppression</label>
-        <input
-          id="date"
-          v-model="date"
-          type="date"
-          :max="today"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-        <div v-if="errors['date']" class="invalid-feedback">{{ errors["date"][0] }}</div>
-      </div>
-      <div class="mb-3">
-        <label for="remarque">Remarque (facultative)</label>
-        <textarea
-          id="remarque"
-          v-model="remarque"
-          rows="2"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        ></textarea>
-        <div v-if="errors['remarque']" class="invalid-feedback">{{ errors["remarque"][0] }}</div>
-      </div>
+      <base-input
+        v-if="estLot"
+        v-model="quantite"
+        :label="`Quantité à supprimer (max. ${data.lot.nbPieces})`"
+        type="number"
+        min="1"
+        :max="data.lot.nbPieces"
+        :error="errors['quantite']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="date"
+        label="Date de suppression"
+        type="date"
+        :max="today"
+        :error="errors['date']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="remarque"
+        label="Remarque (facultative)"
+        rows="2"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

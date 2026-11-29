@@ -1,6 +1,6 @@
 <script setup>
 import { useDownload } from "../composables/useDownload.js";
-import { computed, ref, useTemplateRef, watch } from "vue";
+import { computed, ref, watch } from "vue";
 import { useRouter } from "vue-router";
 import { useSapeurStore } from "../stores/sapeur/Sapeur.js";
 import { useExerciceComptableStore } from "../stores/comptabilite/ExerciceComptable.js";
@@ -108,11 +108,6 @@ if (controleMedical.value.filename) {
   displayJustificatif();
 }
 
-const onFileChange = (event) => {
-  const files = event.target.files || event.dataTransfer.files;
-  if (!files.length) return;
-  file.value = files[0];
-};
 const downloadJustificatif = () => {
   download(
     () =>
@@ -140,14 +135,16 @@ const save = async () => {
     router.push({ name: "controle-medical", params: { id: data.id } });
   }
 };
-const fileComponent = useTemplateRef("file-justificatif");
 const ajoutJustificatif = async () => {
-  if (fileComponent.value.files.length > 0) {
-    const file = fileComponent.value.files[0];
-    await submit(
-      () => controleMedicalStore.addJustificatif(file),
+  if (file.value) {
+    const { ok } = await submit(
+      () => controleMedicalStore.addJustificatif(file.value),
       "Erreur lors de l'ajout du justificatif.",
     );
+    // Le champ réapparaît vide si le document est supprimé : ne pas garder l'ancien fichier
+    if (ok) {
+      file.value = null;
+    }
   }
 };
 const { confirm } = useModalStore();
@@ -211,18 +208,14 @@ const validite = (duree) => {
           </template>
           <template #body>
             <fieldset :disabled="!hasEditPermission">
-              <div v-if="!modeAjout" class="mb-3">
-                <label for="m-exe-des">Sapeur</label>
-                <input
-                  id="m-exe-des"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['designation'] }"
-                  name="nom"
-                  readonly
-                  :value="sapeurName"
-                />
-              </div>
+              <base-input
+                v-if="!modeAjout"
+                label="Sapeur"
+                readonly
+                :model-value="sapeurName"
+                :error="errors['designation']"
+                class="mb-3"
+              />
               <base-select
                 v-else
                 v-model="controleMedical.sapeur_id"
@@ -248,27 +241,20 @@ const validite = (duree) => {
                 label="Type"
                 :options="controleTypes"
               />
-              <div class="mb-3">
-                <base-checkbox v-model="controleMedical.accepter" label="Accepté" />
-              </div>
+              <base-checkbox class="mb-3" v-model="controleMedical.accepter" label="Accepté" />
               <div class="row">
-                <div class="col-12" :class="{ 'col-xl-6': expirable }">
-                  <div class="mb-3">
-                    <label for="m-exe-date-consultation">Consultation</label>
-                    <div class="input-group input-group-sm">
-                      <div class="input-group-text">
-                        <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                      </div>
-                      <input
-                        id="m-exe-date-consultation"
-                        v-model="controleMedical.consultation"
-                        type="date"
-                        class="form-control form-control-sm"
-                        :class="{ 'is-invalid': errors['date'] }"
-                        name="consultation"
-                      />
-                    </div>
-                  </div>
+                <div :class="{ 'col-xl-6': expirable }" class="col-12">
+                  <base-input
+                    v-model="controleMedical.consultation"
+                    label="Consultation"
+                    type="date"
+                    :error="errors['date']"
+                    class="mb-3"
+                  >
+                    <template #prepend-text>
+                      <font-awesome-icon :icon="['far', 'calendar-alt']" />
+                    </template>
+                  </base-input>
                 </div>
                 <div v-if="expirable" class="col-4 d-xl-none">
                   <div v-if="expirable" class="d-grid">
@@ -286,22 +272,17 @@ const validite = (duree) => {
                   </div>
                 </div>
                 <div v-if="expirable" class="col-12 col-xl-6">
-                  <div class="mb-3">
-                    <label for="m-exe-date-validite">Validité</label>
-                    <div class="input-group input-group-sm">
-                      <div class="input-group-text">
-                        <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                      </div>
-                      <input
-                        id="m-exe-date-validite"
-                        v-model="controleMedical.validite"
-                        type="date"
-                        class="form-control form-control-sm"
-                        :class="{ 'is-invalid': errors['date'] }"
-                        name="validite"
-                      />
-                    </div>
-                  </div>
+                  <base-input
+                    v-model="controleMedical.validite"
+                    label="Validité"
+                    type="date"
+                    :error="errors['date']"
+                    class="mb-3"
+                  >
+                    <template #prepend-text>
+                      <font-awesome-icon :icon="['far', 'calendar-alt']" />
+                    </template>
+                  </base-input>
                 </div>
                 <div v-if="expirable" class="col-4 d-none d-xl-block">
                   <div v-if="expirable" class="d-grid">
@@ -319,17 +300,12 @@ const validite = (duree) => {
                   </div>
                 </div>
               </div>
-              <div class="mb-3">
-                <label for="m-sap-communication">Désignation</label>
-                <textarea
-                  id="m-sap-communication"
-                  v-model="controleMedical.designation"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['communications'] }"
-                  name="communications"
-                ></textarea>
-              </div>
+              <base-textarea
+                v-model="controleMedical.designation"
+                label="Désignation"
+                :error="errors['communications']"
+                class="mb-3"
+              />
             </fieldset>
           </template>
         </base-card>
@@ -374,24 +350,24 @@ const validite = (duree) => {
             </div>
           </template>
           <template v-if="!controleMedical.filename && hasEditPermission" #body>
-            <div class="input-group input-group-sm mb-3">
-              <p class="w-100">Aucun document</p>
-              <input
-                ref="file-justificatif"
-                type="file"
-                class="form-control form-control-sm"
-                accept="application/pdf"
-                @change="onFileChange"
-              />
-              <button
-                v-if="!controleMedical.filename"
-                class="btn btn-outline-primary"
-                :disabled="isSubmitting || !file"
-                @click="ajoutJustificatif"
-              >
-                Ajouter
-              </button>
-            </div>
+            <p>Aucun document</p>
+            <base-input-file
+              v-model="file"
+              aria-label="Justificatif"
+              accept="application/pdf"
+              class="mb-3"
+            >
+              <template #append>
+                <button
+                  v-if="!controleMedical.filename"
+                  class="btn btn-outline-primary"
+                  :disabled="isSubmitting || !file"
+                  @click="ajoutJustificatif"
+                >
+                  Ajouter
+                </button>
+              </template>
+            </base-input-file>
           </template>
           <template #default>
             <pdf-viewer v-if="controleMedical.filename" :pdf-data="pdfData" />

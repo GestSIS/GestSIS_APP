@@ -119,19 +119,16 @@ const resetSelection = () => {
         <hr />
         <div class="col-12">
           <h6>Informations</h6>
-          <div class="input-group input-group-sm mb-3">
-            <span id="titre" class="input-group-text">Titre</span>
-            <input
-              v-model="params.titre"
-              required
-              type="text"
-              class="form-control form-control-sm"
-              placeholder="Convocation"
-              aria-label="Convocation"
-              aria-describedby="titre"
-              @blur="saveParam"
-            />
-          </div>
+          <base-input
+            v-model="params.titre"
+            required
+            placeholder="Convocation"
+            aria-label="Titre"
+            class="mb-3"
+            @blur="saveParam"
+          >
+            <template #prepend-text>Titre</template>
+          </base-input>
           <base-checkbox
             v-model="params.affichage_duree"
             class="mb-3"
@@ -144,9 +141,16 @@ const resetSelection = () => {
             label="Affichage des personnes 'Pour information'"
             @change="saveParam"
           />
-          <div class="input-group input-group-sm mb-3">
-            <span id="info" class="input-group-text"
-              >Info
+          <base-input
+            v-model="params.texte_pour_info"
+            :disabled="!params.affichage_pour_info"
+            placeholder="Pour information"
+            aria-label="Pour information"
+            class="mb-3"
+            @blur="saveParam"
+          >
+            <template #prepend-text>
+              Info
               <font-awesome-icon
                 v-tooltip.bottom="
                   'Ce texte sera affiché pour les sapeurs ajouté à un exercice mais qui ne sont pas convoqué officiellement.'
@@ -154,43 +158,27 @@ const resetSelection = () => {
                 class="ms-1"
                 :icon="['far', 'question-circle']"
               />
-            </span>
-            <input
-              v-model="params.texte_pour_info"
-              type="text"
-              class="form-control form-control-sm"
-              :disabled="!params.affichage_pour_info"
-              placeholder="Pour information"
-              aria-label="Pour information"
-              aria-describedby="info"
-              @blur="saveParam"
-            />
-          </div>
+            </template>
+          </base-input>
         </div>
       </div>
       <hr />
-      <div class="mb-3">
-        <label for="debut">Texte de début de convocation</label>
-        <textarea
-          id="debut"
-          v-model="params.texte_debut"
-          rows="4"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['texte_debut'] }"
-          @blur="saveParam"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="fin">Texte de fin de convocation</label>
-        <textarea
-          id="fin"
-          v-model="params.texte_fin"
-          rows="4"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['texte_fin'] }"
-          @blur="saveParam"
-        />
-      </div>
+      <base-textarea
+        v-model="params.texte_debut"
+        label="Texte de début de convocation"
+        rows="4"
+        @blur="saveParam"
+        :error="errors['texte_debut']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="params.texte_fin"
+        label="Texte de fin de convocation"
+        rows="4"
+        @blur="saveParam"
+        :error="errors['texte_fin']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

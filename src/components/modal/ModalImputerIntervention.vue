@@ -192,7 +192,7 @@ const ecritureFields = [
         </div>
         <base-table :data="ecritures" :fields="ecritureFields" :hide-download="true">
           <template #tarifMinProRata="{ rowData }">
-            <input v-model="rowData.tarif_min_pro_rata" type="checkbox" class="form-check-input" />
+            <base-checkbox v-model="rowData.tarif_min_pro_rata" aria-label="Tarif min. pro rata" />
           </template>
         </base-table>
       </div>

@@ -34,17 +34,14 @@ const submit = async () => {
     </div>
     <div class="modal-body">
       <p>La recrue devient un sapeur actif à partir de la date d'incorporation choisie.</p>
-      <div class="mb-3">
-        <label for="incorporation">Date d'incorporation</label>
-        <input
-          id="incorporation"
-          v-model="incorporation"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['incorporation'] }"
-        />
-      </div>
+      <base-input
+        v-model="incorporation"
+        label="Date d'incorporation"
+        required
+        type="date"
+        :error="errors['incorporation']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>

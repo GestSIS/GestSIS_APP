@@ -114,61 +114,49 @@ if (route.query?.confirm) {
   <div class="centered">
     <form v-if="step === 'form'" class="text-center form-signin d-grid" @submit.prevent="register">
       <h1 class="h3 mb-3">Veuillez-vous enregistrer</h1>
-      <label for="inputName" class="visually-hidden">Nom Prénom</label>
-      <input
-        id="inputName"
+      <base-input
+        size="lg"
         v-model="name"
         type="text"
-        class="form-control"
+        aria-label="Nom Prénom"
         placeholder="Nom Prénom"
         required
         autofocus
         autocomplete="given-name family-name"
-        :class="{ 'is-invalid': errors.name }"
+        :error="errors.name"
       />
-      <div v-if="errors.name" class="invalid-feedback">{{ errors.name.join(" ") }}</div>
-      <label for="inputEmail" class="visually-hidden">Email</label>
-      <input
-        id="inputEmail"
+      <base-input
+        size="lg"
         v-model="email"
         type="email"
-        class="form-control"
+        aria-label="Email"
         placeholder="Email"
         required
         autocomplete="username"
-        :class="{ 'is-invalid': errors.email }"
+        :error="errors.email"
       />
-      <div v-if="errors.email" class="invalid-feedback">{{ errors.email.join(" ") }}</div>
-      <label for="inputPassword" class="visually-hidden">Mot de passe</label>
-      <input
-        id="inputPassword"
+      <base-input
+        size="lg"
         v-model="password"
         type="password"
-        class="form-control"
+        aria-label="Mot de passe"
         placeholder="Mot de passe"
         :minlength="PASSWORD_MIN_LENGTH"
         required
         autocomplete="new-password"
-        :class="{ 'is-invalid': errors.password }"
+        :error="errors.password"
       />
-      <div v-if="errors.password" class="invalid-feedback">{{ errors.password.join(" ") }}</div>
-      <div v-else class="form-text text-start mb-2">{{ PASSWORD_HINT }}</div>
-      <label for="inputPasswordConfirmation" class="visually-hidden">Confirmation</label>
-      <input
-        id="inputPasswordConfirmation"
+      <div v-if="!errors.password" class="form-text text-start mb-2">{{ PASSWORD_HINT }}</div>
+      <base-input
+        size="lg"
         v-model="password_confirmation"
         type="password"
-        class="form-control"
+        aria-label="Confirmation"
         placeholder="Confirmation"
         required
         autocomplete="new-password"
-        :class="{
-          'is-invalid': errors.password_confirmation || password !== password_confirmation,
-        }"
+        :error="errors.password_confirmation || password !== password_confirmation"
       />
-      <div v-if="errors.password_confirmation" class="invalid-feedback">
-        {{ errors.password_confirmation.join(" ") }}
-      </div>
       <div v-if="errors.message" class="invalid-feedback d-block mt-2">{{ errors.message }}</div>
       <button class="btn btn-lg btn-primary mt-3" type="submit" :disabled="submitting">
         {{ submitting ? "Création…" : "Créer un compte" }}
@@ -188,20 +176,19 @@ if (route.query?.confirm) {
         Un code de 8 caractères a été envoyé à <strong>{{ email }}</strong> — saisissez-le
         ci-dessous pour terminer votre inscription.
       </p>
-      <label for="confirmation-code" class="visually-hidden">Code de confirmation</label>
-      <input
-        id="confirmation-code"
+      <base-input
+        size="lg"
         v-model="confirmationCode"
         type="text"
         autocapitalize="characters"
         autocomplete="one-time-code"
-        class="form-control mb-2"
+        aria-label="Code de confirmation"
         placeholder="Code à 8 caractères"
         required
         autofocus
-        :class="{ 'is-invalid': codeError }"
+        :error="codeError"
+        class="mb-2"
       />
-      <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
       <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
       <button type="button" class="btn btn-link" :disabled="resending" @click="resendCode">
         {{ resending ? "Envoi…" : "Renvoyer le code" }}
@@ -230,13 +217,5 @@ if (route.query?.confirm) {
   max-width: 330px;
   padding: 15px;
   margin: 0 auto;
-}
-
-.form-signin .form-control {
-  position: relative;
-  box-sizing: border-box;
-  height: auto;
-  padding: 10px;
-  font-size: 16px;
 }
 </style>

@@ -80,38 +80,25 @@ const save = async () => {
         :required="true"
         :filtre="(e) => !!e.statut"
         label="Emplacement"
+        :error="errors['emplacement_id']"
       />
-      <div v-if="errors['emplacement_id']" class="text-danger small mt-1">
-        {{ errors["emplacement_id"][0] }}
-      </div>
-      <div class="mb-3 mt-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          type="text"
-          required
-          maxlength="255"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-        <div v-if="errors['designation']" class="invalid-feedback">
-          {{ errors["designation"][0] }}
-        </div>
-      </div>
-      <div class="mb-3">
-        <label for="date">Date</label>
-        <input
-          id="date"
-          v-model="form.date"
-          type="date"
-          required
-          :max="today"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-        <div v-if="errors['date']" class="invalid-feedback">{{ errors["date"][0] }}</div>
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        maxlength="255"
+        :error="errors['designation']"
+        class="mb-3 mt-3"
+      />
+      <base-input
+        v-model="form.date"
+        label="Date"
+        type="date"
+        required
+        :max="today"
+        :error="errors['date']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal">Fermer</button>

@@ -28,6 +28,7 @@ const selectOrganisation = async (id) => {
       </p>
       <base-select
         v-else
+        aria-label="Organisation"
         :model-value="activeSisId"
         class="mb-3"
         display-key="nom"

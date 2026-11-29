@@ -327,9 +327,6 @@ const addSingleSapeur = (id) => {
 const removeSingleSapeur = (id) => {
   chosenSapeurs.value = chosenSapeurs.value.filter((item) => item != id);
 };
-const computeId = (item) => {
-  return item.leaf == true || item.leaf == undefined ? item.id : "g" + item.id;
-};
 
 const selectOptions = {
   none: {
@@ -410,39 +407,19 @@ const selectOptions = {
         <div class="col-6">
           <div class="mb-2 d-flex align-items-center">
             <label class="form-select-label mb-0 me-2" for="group-by">Afficher&nbsp;par</label>
-            <select id="group-by" v-model="groupBy" class="form-select form-select-sm">
-              <option
-                v-for="[key, { label }] in Object.entries(selectOptions)"
-                :key="key"
-                :value="key"
-              >
-                {{ label }}
-              </option>
-            </select>
+            <base-select
+              id="group-by"
+              v-model="groupBy"
+              :options="Object.entries(selectOptions).map(([id, { label }]) => ({ id, label }))"
+              display-key="label"
+              class="flex-grow-1"
+            />
           </div>
         </div>
         <div class="col-6">
           <div class="mb-2 d-flex align-items-center">
-            <div class="form-check form-switch">
-              <input
-                id="switch-civil"
-                v-model="civil"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="switch-civil">Inclure les civil</label>
-            </div>
-            <div class="form-check form-switch ms-3">
-              <input
-                id="switch-actif"
-                v-model="inactif"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="switch-actif">Inclure les inactif</label>
-            </div>
+            <base-checkbox v-model="civil" switch label="Inclure les civil" />
+            <base-checkbox v-model="inactif" switch label="Inclure les inactif" class="ms-3" />
           </div>
         </div>
       </div>
@@ -492,16 +469,13 @@ const selectOptions = {
                   'table-primary': selectedGeneric.sapeur[item.id],
                 }"
               >
-                <td class="text-center">
-                  <div class="form-check d-inline-block ps-0">
-                    <input
-                      :id="item.id"
+                <td>
+                  <div class="d-flex justify-content-center">
+                    <base-checkbox
+                      :aria-label="`Sélectionner ${item.nom_prenom}`"
                       v-model="selectedGeneric.sapeur[item.id]"
-                      type="checkbox"
-                      class="form-check-input ms-0"
                       @click="select(item.id, true)"
                     />
-                    <label class="form-check-label" :for="item.id"></label>
                   </div>
                 </td>
                 <td>
@@ -555,16 +529,12 @@ const selectOptions = {
                     @click="toggleGroupe(item.id)"
                   />
 
-                  <div class="form-check d-inline-block">
-                    <input
-                      :id="computeId(item)"
-                      v-model="selectedGeneric[item.leaf ? 'sapeur' : groupBy][item.id]"
-                      type="checkbox"
-                      class="form-check-input"
-                      @click="select(item.id, item.leaf)"
-                    />
-                    <label class="form-check-label" :for="computeId(item)"></label>
-                  </div>
+                  <base-checkbox
+                    :aria-label="`Sélectionner ${item.designation}`"
+                    v-model="selectedGeneric[item.leaf ? 'sapeur' : groupBy][item.id]"
+                    class="d-inline-block"
+                    @click="select(item.id, item.leaf)"
+                  />
                   {{ item.designation }}
                   <font-awesome-icon v-if="item.leaf && item.civil" :icon="['far', 'handshake']" />
                 </td>
@@ -603,16 +573,12 @@ const selectOptions = {
                 :class="{ 'table-primary': selectedGeneric.sapeur[item.id] }"
               >
                 <td>
-                  <div class="form-check d-inline-block">
-                    <input
-                      :id="item.id"
-                      v-model="selectedGeneric.sapeur[item.id]"
-                      type="checkbox"
-                      class="form-check-input"
-                      @click="select(item.id)"
-                    />
-                    <label class="form-check-label" :for="item.id"></label>
-                  </div>
+                  <base-checkbox
+                    :aria-label="`Sélectionner ${item.nom_prenom}`"
+                    v-model="selectedGeneric.sapeur[item.id]"
+                    class="d-inline-block"
+                    @click="select(item.id)"
+                  />
                 </td>
                 <td>
                   {{ item.nom_prenom }}

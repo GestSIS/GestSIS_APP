@@ -38,61 +38,17 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="tri">Tri</label>
-        <input
-          id="tri"
-          v-model="form.tri"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['tri'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="nom">Nom</label>
-        <input
-          id="nom"
-          v-model="form.nom"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['nom'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="abreviation">Abréviation</label>
-        <input
-          id="abreviation"
-          v-model="form.abreviation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['abreviation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="fonction-cumulable-modal"
-            v-model="form.cumulable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="fonction-cumulable-modal">Cumulable</label>
-        </div>
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="fonction-actif-modal"
-            v-model="form.actif"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="fonction-actif-modal">Actif</label>
-        </div>
-      </div>
+      <base-input v-model="form.tri" label="Tri" required :error="errors['tri']" class="mb-3" />
+      <base-input v-model="form.nom" label="Nom" required :error="errors['nom']" class="mb-3" />
+      <base-input
+        v-model="form.abreviation"
+        label="Abréviation"
+        required
+        :error="errors['abreviation']"
+        class="mb-3"
+      />
+      <base-checkbox class="mb-3" v-model="form.cumulable" label="Cumulable" />
+      <base-checkbox class="mb-3" v-model="form.actif" label="Actif" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

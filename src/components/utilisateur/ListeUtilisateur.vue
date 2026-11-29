@@ -111,9 +111,9 @@ const fields = [
 
 <template>
   <div class="col-12 col-md-12 col-xl-8">
-    <base-card title="Filtres">
-      <template #body>
-        <form>
+    <search aria-label="Filtres">
+      <base-card title="Filtres">
+        <template #body>
           <div class="row">
             <div class="col-md-3">
               <base-checkbox
@@ -130,25 +130,19 @@ const fields = [
               />
             </div>
             <div class="col-md-3">
-              <input
+              <base-input
                 v-model="filters.user"
-                type="text"
                 placeholder="Utilisateur"
-                class="form-control form-control-sm"
+                aria-label="Utilisateur"
               />
             </div>
             <div class="col-md-3">
-              <input
-                v-model="filters.sapeur"
-                type="text"
-                placeholder="Sapeur"
-                class="form-control form-control-sm"
-              />
+              <base-input v-model="filters.sapeur" placeholder="Sapeur" aria-label="Sapeur" />
             </div>
           </div>
-        </form>
-      </template>
-    </base-card>
+        </template>
+      </base-card>
+    </search>
   </div>
   <div class="col-md-12">
     <base-card title="Liste des utilisateurs">

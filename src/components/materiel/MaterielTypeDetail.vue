@@ -212,9 +212,3 @@ const editMateriel = () =>
     <template #body>Ce type n'existe pas dans cette organisation ou a été supprimé.</template>
   </base-card>
 </template>
-
-<style scoped>
-.form-check-input ~ .form-check-label {
-  opacity: 1;
-}
-</style>

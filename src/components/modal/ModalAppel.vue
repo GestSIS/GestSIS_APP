@@ -63,18 +63,15 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="heure">Heure</label>
-        <input
-          id="heure"
-          v-model="form.date2"
-          type="datetime-local"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['appels.0.date'] }"
-          :min="min"
-          :max="max"
-        />
-      </div>
+      <base-input
+        v-model="form.date2"
+        label="Heure"
+        type="datetime-local"
+        :min="min"
+        :max="max"
+        :error="errors['appels.0.date']"
+        class="mb-3"
+      />
       <div class="mb-3">
         <base-autocomplete
           v-model="form.nom"
@@ -83,25 +80,18 @@ const save = async () => {
           title="Correspondant"
         />
       </div>
-      <div class="mb-3">
-        <label for="numero">Numéro</label>
-        <input
-          id="numero"
-          v-model="form.numero"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['appels.0.numero'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="commentaire">Commentaire</label>
-        <textarea
-          id="commentaire"
-          v-model="form.commentaire"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['appels.0.commentaire'] }"
-        ></textarea>
-      </div>
+      <base-input
+        v-model="form.numero"
+        label="Numéro"
+        :error="errors['appels.0.numero']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="form.commentaire"
+        label="Commentaire"
+        :error="errors['appels.0.commentaire']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

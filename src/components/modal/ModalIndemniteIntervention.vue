@@ -90,26 +90,15 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <div class="row mb-3">
         <div :class="imputationType != 'taux' ? 'col-9' : 'col-12'">
-          <label for="tarif">Tarif</label>
-          <input
-            id="tarif"
-            v-model="form.tarif"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['tarif'] }"
-          />
+          <base-input v-model="form.tarif" label="Tarif" :error="errors['tarif']" />
         </div>
         <div :class="imputationType != 'taux' ? 'col-3' : 'd-none'">
           <label for="pro-rata">Pro-rata</label>
@@ -120,14 +109,8 @@ const save = async () => {
             class="ms-1"
             :icon="['far', 'question-circle']"
           />
-          <div class="form-check text-center col-6">
-            <input
-              id="pro-rata"
-              v-model="form.tarif_pro_rata"
-              type="checkbox"
-              class="form-check-input"
-            />
-            <label class="form-check-label" for="pro-rata"></label>
+          <div class="col-6">
+            <base-checkbox v-model="form.tarif_pro_rata" id="pro-rata" class="text-center" />
           </div>
         </div>
       </div>
@@ -143,28 +126,25 @@ const save = async () => {
       </div>
       <div class="container-fluid">
         <div v-if="imputationType != 'taux'" class="row">
-          <div class="mb-3 col-3">
-            <label for="tarif_min">Tarif min</label>
-            <input
-              id="tarif_min"
+          <div class="col-3">
+            <base-input
               v-model="form.tarif_min"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['tarif_min'] }"
+              label="Tarif min"
+              :error="errors['tarif_min']"
+              class="mb-3"
             />
           </div>
-          <div class="mb-3 col-2">
-            <label for="tarif_min_pour">Pour</label>
-            <input
-              id="tarif_min_pour"
+          <div class="col-2">
+            <base-input
               v-model="form.tarif_min_pour"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['tarif_min_pour'] }"
+              label="Pour"
+              :error="errors['tarif_min_pour']"
+              class="mb-3"
             />
           </div>
-          <div class="mb-3 col-4">
+          <div class="col-4">
             <base-select
+              class="mb-3"
               v-model="form.type_unite_id"
               :error="errors['type_unite_id']"
               label="Unité"
@@ -181,18 +161,17 @@ const save = async () => {
               class="ms-1"
               :icon="['far', 'question-circle']"
             />
-            <div class="form-check text-center col-6">
-              <input
-                id="min-pro-rata"
+            <div class="col-6">
+              <base-checkbox
                 v-model="form.tarif_min_pro_rata"
-                type="checkbox"
-                class="form-check-input"
+                id="min-pro-rata"
+                class="text-center"
               />
-              <label class="form-check-label" for="min-pro-rata"></label>
             </div>
           </div>
-          <div class="mb-3 col-12">
+          <div class="col-12">
             <base-select
+              class="mb-3"
               v-model="form.phase_id"
               :error="errors['phase_id']"
               label="Tarif min pour phase"
@@ -204,64 +183,56 @@ const save = async () => {
           </div>
         </div>
         <div v-if="imputationType == 'taux'" class="row">
-          <div class="mb-3 col-6">
-            <label for="taux_nuit">Taux nuit</label>
-            <input
-              id="taux_nuit"
+          <div class="col-6">
+            <base-input
               v-model="form.taux_nuit"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['taux_nuit'] }"
+              label="Taux nuit"
+              :error="errors['taux_nuit']"
+              class="mb-3"
             />
           </div>
-          <div class="mb-3 col-6">
-            <label for="taux_weekend">Taux weekend</label>
-            <input
-              id="taux_weekend"
+          <div class="col-6">
+            <base-input
               v-model="form.taux_weekend"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['taux_weekend'] }"
+              label="Taux weekend"
+              :error="errors['taux_weekend']"
+              class="mb-3"
             />
           </div>
-          <div class="mb-3 col-6">
-            <label for="debut">Début nuit</label>
-            <input
-              id="debut"
+          <div class="col-6">
+            <base-input
               v-model="form.debut"
+              label="Début nuit"
               type="time"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['debut'] }"
+              :error="errors['debut']"
+              class="mb-3"
             />
           </div>
-          <div class="mb-3 col-6">
-            <label for="fin">Fin nuit</label>
-            <input
-              id="fin"
+          <div class="col-6">
+            <base-input
               v-model="form.fin"
+              label="Fin nuit"
               type="time"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['fin'] }"
+              :error="errors['fin']"
+              class="mb-3"
             />
           </div>
         </div>
       </div>
-      <div class="mb-3">
-        <base-select
-          v-model="form.compte_id"
-          :error="errors['compte_id']"
-          label="Compte"
-          :options="comptes"
-        />
-      </div>
-      <div class="mb-3">
-        <base-select
-          v-model="form.ecriture_categorie_id"
-          :error="errors['ecriture_categorie_id']"
-          label="Catégorie comptable"
-          :options="categories"
-        />
-      </div>
+      <base-select
+        class="mb-3"
+        v-model="form.compte_id"
+        :error="errors['compte_id']"
+        label="Compte"
+        :options="comptes"
+      />
+      <base-select
+        class="mb-3"
+        v-model="form.ecriture_categorie_id"
+        :error="errors['ecriture_categorie_id']"
+        label="Catégorie comptable"
+        :options="categories"
+      />
       <base-select
         v-model="form.type"
         class="mb-3"

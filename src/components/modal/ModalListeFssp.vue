@@ -25,10 +25,7 @@ const confirmer = () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="numero">Date</label>
-        <input id="date" v-model="date" type="date" class="form-control form-control-sm" />
-      </div>
+      <base-input v-model="date" label="Date" id="date" type="date" class="mb-3" />
     </div>
     <div class="modal-footer">
       <button ref="cancelButton" type="button" class="btn btn-secondary" @click="closeModal">

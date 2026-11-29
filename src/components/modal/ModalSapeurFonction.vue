@@ -44,27 +44,15 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="debut">Début</label>
-        <input
-          id="debut"
-          v-model="form.debut"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['debut'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="fin">Fin</label>
-        <input
-          id="fin"
-          v-model="form.fin"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['fin'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.debut"
+        label="Début"
+        required
+        type="date"
+        :error="errors['debut']"
+        class="mb-3"
+      />
+      <base-input v-model="form.fin" label="Fin" type="date" :error="errors['fin']" class="mb-3" />
       <base-select
         v-model="form.fonction_id"
         :required="true"
@@ -74,16 +62,12 @@ const save = async () => {
         display-key="nom"
         :options="fonctions"
       />
-      <div class="mb-3">
-        <label for="remarque">Remarque</label>
-        <input
-          id="remarque"
-          v-model="form.remarque"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.remarque"
+        label="Remarque"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

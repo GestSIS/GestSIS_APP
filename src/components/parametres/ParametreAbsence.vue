@@ -31,25 +31,17 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <div class="form-check form-switch">
-              <input
-                id="module-absence"
-                v-model="params.actif"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
+          <base-checkbox v-model="params.actif" switch class="mb-3">
+            <template #label>
+              Activer le module absence<font-awesome-icon
+                v-tooltip.bottom="{
+                  content: 'Les utilisateurs pourront saisir des absences individuellement',
+                }"
+                class="ms-1"
+                :icon="['far', 'question-circle']"
               />
-              <label class="form-check-label" for="module-absence"
-                >Activer le module absence<font-awesome-icon
-                  v-tooltip.bottom="{
-                    content: 'Les utilisateurs pourront saisir des absences individuellement',
-                  }"
-                  class="ms-1"
-                  :icon="['far', 'question-circle']"
-              /></label>
-            </div>
-          </div>
+            </template>
+          </base-checkbox>
         </template>
       </base-card>
     </div>

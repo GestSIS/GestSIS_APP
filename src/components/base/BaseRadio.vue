@@ -6,7 +6,7 @@ const model = defineModel({
   default: undefined,
 });
 
-const { label, options, advancedLabel, buttonStyle, size, disabled } = defineProps({
+const { label, options, advancedLabel, buttonStyle, size, disabled, inline } = defineProps({
   // Désactive tout le groupe ; `option.disabled` désactive une seule option
   disabled: { type: Boolean, default: false },
   required: { type: Boolean, default: false },
@@ -19,6 +19,8 @@ const { label, options, advancedLabel, buttonStyle, size, disabled } = definePro
   buttonStyle: { type: Boolean, default: false },
   // Taille du groupe de boutons quand `buttonStyle` est actif (ex. "sm").
   size: { type: String, default: "" },
+  // Radios côte à côte (form-check-inline) plutôt qu'empilées
+  inline: { type: Boolean, default: false },
 });
 
 const generateQuickGuid = () => {
@@ -35,8 +37,15 @@ const splittedLabel = (label) => (label ?? "").split("\n");
 </script>
 
 <template>
-  <div v-if="!buttonStyle">
-    <div v-for="option in options" :key="option.value" class="form-check">
+  <!-- Radios classiques : le fieldset nomme le groupe (legend) pour les lecteurs d'écran -->
+  <fieldset v-if="!buttonStyle">
+    <legend v-if="label" class="fs-6 mb-0">{{ label }}</legend>
+    <div
+      v-for="option in options"
+      :key="option.value"
+      class="form-check"
+      :class="{ 'form-check-inline': inline }"
+    >
       <input
         :id="optionId(option.value)"
         v-model="model"
@@ -57,7 +66,7 @@ const splittedLabel = (label) => (label ?? "").split("\n");
         </template>
       </label>
     </div>
-  </div>
+  </fieldset>
   <div
     v-else
     class="btn-group"

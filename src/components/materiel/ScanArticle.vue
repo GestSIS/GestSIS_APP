@@ -55,19 +55,17 @@ defineExpose({ focus: () => input.value?.focus() });
 </script>
 
 <template>
-  <div class="input-group input-group-sm mb-2">
-    <span class="input-group-text">
+  <base-input
+    ref="input"
+    v-model="numeroScanne"
+    class="mb-2"
+    title="Scanner ou saisir un numéro d'article puis Entrée"
+    placeholder="Scanner ou saisir un numéro d'article puis Entrée"
+    aria-label="Scanner un article"
+    @keydown.enter.prevent="scanner"
+  >
+    <template #prepend-text>
       <font-awesome-icon :icon="['fas', 'barcode']" />
-    </span>
-    <input
-      ref="input"
-      v-model="numeroScanne"
-      type="text"
-      class="form-control"
-      title="Scanner ou saisir un numéro d'article puis Entrée"
-      placeholder="Scanner ou saisir un numéro d'article puis Entrée"
-      aria-label="Scanner un article"
-      @keydown.enter.prevent="scanner"
-    />
-  </div>
+    </template>
+  </base-input>
 </template>

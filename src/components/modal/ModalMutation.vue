@@ -81,28 +81,22 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3" :class="{ 'd-none': finDeService }">
-        <label for="cours-date">Incorporation</label>
-        <input
-          id="incorporation"
-          v-model="form.incorporation"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['incorporation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="cours-date">{{ estCivile ? "Fin" : "Fin de service" }}</label>
-        <input
-          id="cours-date"
-          v-model="form.sortie"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['sortie'] }"
-        />
-        <div v-if="errors['sortie']" class="invalid-feedback">Date invalide</div>
-      </div>
+      <base-input
+        :class="{ 'd-none': finDeService }"
+        v-model="form.incorporation"
+        label="Incorporation"
+        required
+        type="date"
+        :error="errors['incorporation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.sortie"
+        :label="estCivile ? 'Fin' : 'Fin de service'"
+        type="date"
+        :error="errors['sortie']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.localite_id"
         :required="true"
@@ -112,16 +106,7 @@ const save = async () => {
         label="Localité"
         :options="localites"
       />
-      <div class="mb-3">
-        <label for="motif">Motif</label>
-        <input
-          id="motif"
-          v-model="form.motif"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['motif'] }"
-        />
-      </div>
+      <base-input v-model="form.motif" label="Motif" :error="errors['motif']" class="mb-3" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

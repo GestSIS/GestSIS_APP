@@ -48,53 +48,24 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="tri">Tri</label>
-        <input
-          id="tri"
-          v-model="form.tri"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['tri'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="abreviation">Abréviation</label>
-        <input
-          id="abreviation"
-          v-model="form.abreviation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['abreviation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="duree">Durée</label>
-        <div class="input-group">
-          <input
-            id="duree"
-            v-model="form.duree"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['duree'] }"
-          />
-          <span class="input-group-text">jours</span>
-        </div>
-      </div>
+      <base-input v-model="form.tri" label="Tri" required :error="errors['tri']" class="mb-3" />
+      <base-input
+        v-model="form.abreviation"
+        label="Abréviation"
+        required
+        :error="errors['abreviation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-input v-model="form.duree" label="Durée" required :error="errors['duree']" class="mb-3">
+        <template #append-text> jours </template>
+      </base-input>
       <base-select
         v-model="form.precedent_id"
         class="mb-3"
@@ -123,26 +94,20 @@ const save = async () => {
         base-option="-"
         :base-value="null"
       />
-      <div class="mb-3">
-        <label for="validite_debut">Validité début</label>
-        <input
-          id="validite_debut"
-          v-model="form.validite_debut"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['validite_debut'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="validite_fin">Validité fin</label>
-        <input
-          id="validite_fin"
-          v-model="form.validite_fin"
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['validite_fin'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.validite_debut"
+        label="Validité début"
+        type="date"
+        :error="errors['validite_debut']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.validite_fin"
+        label="Validité fin"
+        type="date"
+        :error="errors['validite_fin']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

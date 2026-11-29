@@ -58,26 +58,14 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="abreviation">No</label>
-        <input
-          id="no"
-          v-model="form.no"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['no'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="abreviation">Nom</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input v-model="form.no" label="No" :error="errors['no']" class="mb-3" />
+      <base-input
+        v-model="form.designation"
+        label="Nom"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.parent_id"
         :required="true"
@@ -89,19 +77,13 @@ const save = async () => {
         display-key="label"
         :options="filteredGroupes"
       />
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="modal-type"
-            v-model="form.type"
-            type="checkbox"
-            class="form-check-input"
-            :true-value="1"
-            :false-value="0"
-          />
-          <label class="form-check-label" for="modal-type">Groupe d'alarme</label>
-        </div>
-      </div>
+      <base-checkbox
+        class="mb-3"
+        v-model="form.type"
+        label="Groupe d'alarme"
+        :true-value="1"
+        :false-value="0"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

@@ -69,17 +69,12 @@ const fields = [
 <template>
   <base-card title="Utilisateurs" class="col-12">
     <template #header>
-      <div class="form-check form-switch mb-2">
-        <input
-          id="switch-show-disabled"
-          v-model="showDisabled"
-          type="checkbox"
-          class="form-check-input"
-        />
-        <label class="form-check-label" for="switch-show-disabled"
-          >Afficher les comptes désactivés</label
-        >
-      </div>
+      <base-checkbox
+        v-model="showDisabled"
+        switch
+        label="Afficher les comptes désactivés"
+        class="mb-2"
+      />
     </template>
     <template #body-table>
       <base-table

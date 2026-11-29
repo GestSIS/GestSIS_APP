@@ -208,6 +208,7 @@ const showAbsences = (absences) =>
           <div class="row">
             <div class="col-6">
               <base-select
+                aria-label="Regrouper"
                 v-model="displayKey"
                 :options="[
                   { designation: 'Par fonction', id: 'fonction' },
@@ -218,7 +219,7 @@ const showAbsences = (absences) =>
               />
             </div>
             <div class="col-6">
-              <base-select v-model="displayMonth" :options="mois" />
+              <base-select v-model="displayMonth" :options="mois" aria-label="Mois" />
             </div>
           </div>
         </template>
@@ -239,6 +240,7 @@ const showAbsences = (absences) =>
               <tr>
                 <th rowspan="2" class="sticky">
                   <base-select
+                    aria-label="Regrouper"
                     v-model="displayKey"
                     style="min-width: 100px"
                     :options="[

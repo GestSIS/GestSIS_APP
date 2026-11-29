@@ -86,16 +86,13 @@ const valider = async () => {
         </div>
       </div>
 
-      <label for="remarque">Remarque générale</label>
-      <textarea
-        id="remarque"
+      <base-textarea
         v-model="form.remarque"
+        label="Remarque générale"
         rows="2"
-        class="form-control form-control-sm"
-        :class="{ 'is-invalid': errors['remarque'] }"
         placeholder="Ex. compartiment D1 humide, à vérifier"
-      ></textarea>
-      <div v-if="errors['remarque']" class="invalid-feedback">{{ errors["remarque"][0] }}</div>
+        :error="errors['remarque']"
+      />
       <p class="small text-body-secondary mt-2 mb-0">
         Après validation, la saisie n'est plus modifiable. Le stock n'est pas touché tant que le
         responsable n'a pas traité les écarts.

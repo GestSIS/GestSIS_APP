@@ -105,30 +105,25 @@ const fields = [
         </div>
         <div class="col-6">
           <base-checkbox v-model="params.differe" class="mb-3" label="Envoie différé" />
-          <div v-if="params.differe" class="mb-3">
-            <label for="date">Date</label>
-            <input
-              id="date"
-              v-model="params.date"
-              required
-              type="datetime-local"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['date'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="commentaire">Message ({{ 500 - params.message.length }})</label>
-            <textarea
-              id="commentaire"
-              v-model="params.message"
-              required
-              minlength="1"
-              maxlength="500"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['commentaire'] }"
-              rows="6"
-            ></textarea>
-          </div>
+          <base-input
+            v-if="params.differe"
+            v-model="params.date"
+            label="Date"
+            required
+            type="datetime-local"
+            :error="errors['date']"
+            class="mb-3"
+          />
+          <base-textarea
+            v-model="params.message"
+            :label="`Message (${500 - params.message.length})`"
+            required
+            minlength="1"
+            maxlength="500"
+            rows="6"
+            :error="errors['commentaire']"
+            class="mb-3"
+          />
           <p>
             Crédit : <span>{{ loadingCredit ? "chargement..." : credit }}</span>
           </p>

@@ -55,17 +55,12 @@ const filteredData = computed(() => {
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats catégories comptables">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-categorie-comptable"
-            v-model="allCategorie"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-categorie-comptable"
-            >Afficher les catégories sans écriture</label
-          >
-        </div>
+        <base-checkbox
+          v-model="allCategorie"
+          switch
+          label="Afficher les catégories sans écriture"
+          class="mb-2"
+        />
       </template>
       <template #body-table>
         <base-table

@@ -54,54 +54,24 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="m-sis-nom">Nom</label>
-        <input
-          id="m-sis-nom"
-          v-model="form.nom"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['nom'] }"
-          name="nom"
-          required
-        />
-      </div>
-      <div class="mb-3">
-        <label for="m-sis-abreviation">Abréviation</label>
-        <input
-          id="m-sis-abreviation"
-          v-model="form.abreviation"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['abreviation'] }"
-          name="m-sis-abreviation"
-          required
-        />
-      </div>
-      <div class="mb-3">
-        <label for="m-sis-org_key">ORG KEY</label>
-        <input
-          id="m-sis-org_key"
-          v-model="form.org_key"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['org_key'] }"
-          name="m-sis-org_key"
-          required
-          :readonly="form?.id"
-          :disabled="form?.id"
-        />
-      </div>
-      <div class="mb-3">
-        <input
-          id="sis-mobile"
-          v-model="form.mobile"
-          name="sis-mobile"
-          type="checkbox"
-          class="form-check-input"
-        />
-        <label for="sis-mobile" class="ms-1">Mobile</label>
-      </div>
+      <base-input v-model="form.nom" label="Nom" required :error="errors['nom']" class="mb-3" />
+      <base-input
+        v-model="form.abreviation"
+        label="Abréviation"
+        required
+        :error="errors['abreviation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.org_key"
+        label="ORG KEY"
+        required
+        :readonly="form?.id"
+        :disabled="form?.id"
+        :error="errors['org_key']"
+        class="mb-3"
+      />
+      <base-checkbox v-model="form.mobile" label="Mobile" class="mb-3" />
     </div>
     <div class="modal-footer">
       <button :disabled="isSubmitting" type="submit" class="btn btn-primary">

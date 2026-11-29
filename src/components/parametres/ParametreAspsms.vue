@@ -48,38 +48,27 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="user">Utilisateur</label>
-            <input
-              id="username"
-              v-model="params.username"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['username'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="password">Mot de passe</label>
-            <input
-              id="password"
-              v-model="params.password"
-              type="password"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['password'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="credit">Crédit actuel</label>
-            <input
-              id="credit"
-              type="number"
-              readonly
-              :value="credit"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': creditError }"
-            />
-            <div v-if="creditError" class="invalid-feedback">{{ creditError }}</div>
-          </div>
+          <base-input
+            v-model="params.username"
+            label="Utilisateur"
+            :error="errors['username']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="params.password"
+            label="Mot de passe"
+            type="password"
+            :error="errors['password']"
+            class="mb-3"
+          />
+          <base-input
+            :model-value="credit"
+            label="Crédit actuel"
+            type="number"
+            readonly
+            :error="creditError"
+            class="mb-3"
+          />
           <div class="mb-3">
             <a href="https://www.aspsms.com/en/login/" target="_blank" rel="noopener noreferrer"
               >Recharger des crédits</a

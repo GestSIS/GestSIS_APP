@@ -38,12 +38,7 @@ const save = async () => {
           <tbody v-for="(commune, index) in form" :key="index">
             <tr>
               <td>
-                <input
-                  v-model="form[index]"
-                  required
-                  type="adresse"
-                  class="form-control form-control-sm"
-                />
+                <base-input v-model="form[index]" required aria-label="Commune" />
               </td>
               <td v-if="form.length > 1">
                 <button

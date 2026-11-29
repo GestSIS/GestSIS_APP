@@ -62,17 +62,13 @@ const save = async () => {
     <div class="modal-body">
       <legend class="w-auto px-2 fs-6 mb-2">Emplacement</legend>
       <fieldset class="border rounded p-3 mb-3">
-        <div class="mb-3">
-          <label for="designation">Désignation</label>
-          <input
-            id="designation"
-            v-model="form.designation"
-            required
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['designation'] }"
-          />
-        </div>
+        <base-input
+          v-model="form.designation"
+          label="Désignation"
+          required
+          :error="errors['designation']"
+          class="mb-3"
+        />
         <div class="row mb-3">
           <select-couleur v-model="form.couleur_id" label="Couleur" class="col-6 mb-3" />
           <select-emplacement
@@ -88,39 +84,21 @@ const save = async () => {
           <base-checkbox v-model="form.est_compartimentable" label="Est compartimenté" />
           <base-checkbox v-model="form.statut" label="Actif" />
         </div>
-        <div class="mb-0">
-          <label for="remarque">Remarque</label>
-          <input
-            id="remarque"
-            v-model="form.remarque"
-            type="text"
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': errors['remarque'] }"
-          />
-        </div>
+        <base-input
+          v-model="form.remarque"
+          label="Remarque"
+          :error="errors['remarque']"
+          class="mb-0"
+        />
       </fieldset>
       <legend class="w-auto px-2 fs-6 mb-2">Hangar</legend>
       <fieldset class="border rounded p-3">
         <div class="row mb-3">
           <div class="col-7">
-            <label for="rue">Rue</label>
-            <input
-              id="rue"
-              v-model="form.hangar.rue"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['rue'] }"
-            />
+            <base-input v-model="form.hangar.rue" label="Rue" :error="errors['rue']" />
           </div>
           <div class="col-5">
-            <label for="no_rue">Numéro</label>
-            <input
-              id="no_rue"
-              v-model="form.hangar.no_rue"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['no_rue'] }"
-            />
+            <base-input v-model="form.hangar.no_rue" label="Numéro" :error="errors['no_rue']" />
           </div>
         </div>
         <base-select

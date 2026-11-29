@@ -32,22 +32,18 @@ const request = async () => {
   <div class="centered">
     <form class="text-center form-signin" @submit.prevent="request">
       <h1 class="h3 mb-3">Récupération de votre mot de passe</h1>
-      <label v-if="!sent" for="inputEmail" class="visually-hidden">Email</label>
-      <input
+      <base-input
         v-if="!sent"
-        id="inputEmail"
         v-model="email"
+        size="lg"
         type="email"
-        class="form-control form-control-sm"
+        aria-label="Email"
         placeholder="Email"
         required
         autofocus
         autocomplete="off"
-        :class="{ 'is-invalid': errors['email'] }"
+        :error="errors['email']"
       />
-      <div v-if="!sent && errors['email']" class="invalid-feedback">
-        {{ errors["email"][0] }}
-      </div>
       <button
         v-if="!sent"
         class="btn btn-lg btn-primary mt-3"
@@ -83,13 +79,5 @@ const request = async () => {
   max-width: 330px;
   padding: 15px;
   margin: 0 auto;
-}
-
-.form-signin .form-control {
-  position: relative;
-  box-sizing: border-box;
-  height: auto;
-  padding: 10px;
-  font-size: 16px;
 }
 </style>

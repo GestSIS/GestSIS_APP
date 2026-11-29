@@ -84,16 +84,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="debut">Début</label>
-        <input
-          id="debut"
-          v-model="form.debut2"
-          type="datetime-local"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['missions.0.debut'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.debut2"
+        label="Début"
+        type="datetime-local"
+        :error="errors['missions.0.debut']"
+        class="mb-3"
+      />
       <div class="mb-3">
         <base-autocomplete
           v-model="form.titre"
@@ -113,6 +110,7 @@ const save = async () => {
         />
       </div>
       <base-select
+        aria-label="Sapeur responsable"
         v-if="responsableMode == 'sapeur_id'"
         v-model="form.sapeur_id"
         class="mb-3"
@@ -120,35 +118,26 @@ const save = async () => {
         display-key="nom_prenom"
         :options="listeSapeurs"
       />
-      <div v-if="responsableMode == 'sapeur'" class="mb-3">
-        <input
-          v-model="form.sapeur"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['missions.0.sapeur'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="fin">Quittance</label>
-        <input
-          id="fin"
-          v-model="form.fin2"
-          type="datetime-local"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['missions.0.fin'] }"
-        />
-        <!-- :min="form.debut2 || min"
-        :max="max"-->
-      </div>
-      <div class="mb-3">
-        <label for="resume">Résumé</label>
-        <textarea
-          id="resume"
-          v-model="form.resume"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['missions.0.resume'] }"
-        ></textarea>
-      </div>
+      <base-input
+        v-if="responsableMode == 'sapeur'"
+        v-model="form.sapeur"
+        aria-label="Responsable"
+        :error="errors['missions.0.sapeur']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.fin2"
+        label="Quittance"
+        type="datetime-local"
+        :error="errors['missions.0.fin']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="form.resume"
+        label="Résumé"
+        :error="errors['missions.0.resume']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

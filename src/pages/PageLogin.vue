@@ -135,33 +135,32 @@ const backToCredentials = () => {
   <div class="centered">
     <form v-if="step === 'credentials'" class="text-center form-signin" @submit.prevent="login">
       <h1 class="h3 mb-3">Veuillez-vous connecter</h1>
-      <label for="inputEmail" class="visually-hidden">Email</label>
-      <input
-        id="inputEmail"
+      <base-input
+        size="lg"
         v-model="email"
         type="email"
-        class="form-control form-control-sm"
+        aria-label="Email"
         placeholder="Email"
         required
         autofocus
         autocomplete="username"
-        :class="{ 'is-invalid': errors }"
+        :error="!!errors"
       />
-      <label for="inputPassword" class="visually-hidden">Mot de passe</label>
-      <input
-        id="inputPassword"
+      <base-input
+        size="lg"
         v-model="password"
         type="password"
-        class="form-control form-control-sm"
+        aria-label="Mot de passe"
         placeholder="Mot de passe"
         required
         autocomplete="current-password"
-        :class="{ 'is-invalid': errors }"
+        :error="errors ? 'Informations de connexion invalides' : ''"
       />
-      <div v-if="errors" class="invalid-feedback">Informations de connexion invalides</div>
-      <div class="text-start mb-3 mt-2">
-        <base-checkbox v-model="rememberMe" label="Se souvenir de moi sur cet appareil" />
-      </div>
+      <base-checkbox
+        class="text-start mb-3 mt-2"
+        v-model="rememberMe"
+        label="Se souvenir de moi sur cet appareil"
+      />
       <button class="btn btn-lg btn-primary w-100" type="submit" :disabled="submitting">
         Se connecter
       </button>
@@ -202,20 +201,19 @@ const backToCredentials = () => {
           Entrez le code généré par votre application d'authentification, ou un de vos codes de
           secours.
         </p>
-        <label for="totp-code" class="visually-hidden">Code</label>
-        <input
-          id="totp-code"
+        <base-input
+          size="lg"
           v-model="code"
           type="text"
           autocomplete="one-time-code"
           autocapitalize="off"
-          class="form-control form-control-sm mb-2"
+          aria-label="Code"
           placeholder="Code à 6 chiffres"
           required
           autofocus
-          :class="{ 'is-invalid': codeError }"
+          :error="codeError"
+          class="mb-2"
         />
-        <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
         <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
         <button
           v-if="authStore.twoFactorAvailableMethods.length > 1"
@@ -257,20 +255,19 @@ const backToCredentials = () => {
 
       <form v-else-if="twoFactorMethod === 'recovery'" @submit.prevent="verifyChallenge">
         <p class="text-body-secondary">Entrez un de vos codes de secours.</p>
-        <label for="recovery-code" class="visually-hidden">Code de secours</label>
-        <input
-          id="recovery-code"
+        <base-input
+          size="lg"
           v-model="code"
           type="text"
           autocomplete="one-time-code"
           autocapitalize="off"
-          class="form-control form-control-sm mb-2"
+          aria-label="Code de secours"
           placeholder="xxxx-xxxx"
           required
           autofocus
-          :class="{ 'is-invalid': codeError }"
+          :error="codeError"
+          class="mb-2"
         />
-        <div v-if="codeError" class="invalid-feedback d-block mb-2">{{ codeError }}</div>
         <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">Valider</button>
         <button type="button" class="btn btn-link" @click="twoFactorMethod = 'webauthn'">
           Utiliser ma clé de sécurité
@@ -301,13 +298,5 @@ const backToCredentials = () => {
   max-width: 330px;
   padding: 15px;
   margin: 0 auto;
-}
-
-.form-signin .form-control {
-  position: relative;
-  box-sizing: border-box;
-  height: auto;
-  padding: 10px;
-  font-size: 16px;
 }
 </style>

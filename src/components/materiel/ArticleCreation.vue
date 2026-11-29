@@ -97,6 +97,7 @@ const addEmptyLine = () => {
       <tr v-for="(item, index) in articles" :key="index">
         <td>
           <base-select
+            aria-label="Matériel type"
             ref="articles-reference"
             v-model="item.materiel_type_id"
             :required="true"
@@ -105,12 +106,11 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneVehicule">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.type === 3"
             v-model="item.designation"
-            :required="true"
-            class="form-control form-control-sm"
-            type="text"
+            aria-label="Désignation"
+            required
           />
           <font-awesome-icon
             v-else
@@ -120,11 +120,10 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneVehicule">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.type === 3"
             v-model="item.immatriculation"
-            class="form-control form-control-sm"
-            type="text"
+            aria-label="Immatriculation"
           />
           <font-awesome-icon
             v-else
@@ -134,11 +133,10 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneVehicule">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.type === 3"
             v-model="item.chassis"
-            class="form-control form-control-sm"
-            type="text"
+            aria-label="Chassis"
           />
           <font-awesome-icon
             v-else
@@ -173,12 +171,11 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneNumero">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.est_numerote"
             v-model="item.numero"
-            :required="true"
-            class="form-control form-control-sm"
-            type="text"
+            aria-label="Numéro"
+            required
             @keydown.enter.prevent
           />
           <font-awesome-icon
@@ -189,13 +186,13 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneQuantite">
-          <input
+          <base-input
             v-if="!indexedTypes[item.materiel_type_id]?.est_numerote"
             v-model="item.quantite"
-            :required="true"
+            aria-label="Quantité"
+            required
             min="1"
             max="50"
-            class="form-control form-control-sm"
             type="number"
           />
           <font-awesome-icon
@@ -206,21 +203,17 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColoneNumero">
-          <div class="form-check">
-            <input
-              v-if="indexedTypes[item.materiel_type_id]?.est_numerote"
-              v-model="item.est_etiquete"
-              type="checkbox"
-              class="form-check-input"
-            />
-          </div>
+          <base-checkbox
+            v-if="indexedTypes[item.materiel_type_id]?.est_numerote"
+            v-model="item.est_etiquete"
+            aria-label="Est etiqueté"
+          />
         </td>
         <td v-if="afficherColoneTaille">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.est_taillee"
             v-model="item.taille"
-            class="form-control form-control-sm"
-            type="text"
+            aria-label="Taille"
           />
           <font-awesome-icon
             v-else
@@ -230,12 +223,12 @@ const addEmptyLine = () => {
           />
         </td>
         <td v-if="afficherColonePeremption">
-          <input
+          <base-input
             v-if="indexedTypes[item.materiel_type_id]?.est_perimable"
             v-model="item.date_peremption"
+            aria-label="Péremption"
             required
             type="date"
-            class="form-control form-control-sm"
           />
           <font-awesome-icon
             v-else
@@ -245,10 +238,10 @@ const addEmptyLine = () => {
           />
         </td>
         <td>
-          <input v-model="item.achat" class="form-control form-control-sm" type="text" />
+          <base-input v-model="item.achat" aria-label="Achat" />
         </td>
         <td>
-          <input v-model="item.remarque" class="form-control form-control-sm" type="text" />
+          <base-input v-model="item.remarque" aria-label="Remarque" />
         </td>
         <td>
           <button

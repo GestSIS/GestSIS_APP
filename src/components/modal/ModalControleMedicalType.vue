@@ -42,59 +42,27 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="tri">Tri</label>
-        <input
-          id="tri"
-          v-model="form.tri"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['tri'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="remarque">Remarque</label>
-        <textarea
-          id="remarque"
-          v-model="form.remarque"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="validite">Validité</label>
-        <input
-          id="validite"
-          v-model="form.duree_validite"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['validite'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <div class="form-check">
-          <input
-            id="type-expirable-modal"
-            v-model="form.expirable"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="type-expirable-modal">Expirable</label>
-        </div>
-      </div>
+      <base-input v-model="form.tri" label="Tri" required :error="errors['tri']" class="mb-3" />
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
+      <base-textarea
+        v-model="form.remarque"
+        label="Remarque"
+        :error="errors['remarque']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.duree_validite"
+        label="Validité"
+        :error="errors['validite']"
+        class="mb-3"
+      />
+      <base-checkbox class="mb-3" v-model="form.expirable" label="Expirable" />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>

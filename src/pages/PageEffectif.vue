@@ -277,69 +277,88 @@ const fields = [
           </base-card>
         </div>
         <div class="col-md-6">
-          <base-card title="Filtres">
-            <template #body>
-              <div class="row">
-                <base-select
-                  class="col-md-6 mb-1"
-                  :options="filteredLocalites"
-                  base-option="<Localité>"
-                  :model-value="filters.localite_id"
-                  @update:model-value="(value) => setFilter('localite_id', value)"
-                />
-                <base-select
-                  class="col-md-6 mb-1"
-                  :options="filteredFonctions"
-                  display-key="nom"
-                  base-option="<Fonction>"
-                  :model-value="filters.fonctions"
-                  @update:model-value="
-                    (value) =>
-                      setFilter(
-                        'fonctions',
-                        parseInt(value)
-                          ? (fonctions) =>
-                              fonctions.find((f) => f.fonction_id == value) != undefined
-                          : null,
-                      )
-                  "
-                />
-                <base-select
-                  class="col-md-6 mb-1"
-                  :options="civilites"
-                  base-option="<Civilité>"
-                  :model-value="filters.civilite_id"
-                  @update:model-value="(value) => setFilter('civilite_id', value)"
-                />
-                <base-select
-                  class="col-md-6 mb-1"
-                  :options="filteredGrades"
-                  base-option="<Grade>"
-                  :model-value="filters.grade_id"
-                  @update:model-value="(value) => setFilter('grade_id', value)"
-                />
-                <base-select
-                  class="col-md-6 mb-1"
-                  :options="filteredGroupes"
-                  display-key="label"
-                  base-option="<Groupe>"
-                  :model-value="filters.groupes"
-                  @update:model-value="
-                    (value) =>
-                      setFilter(
-                        'groupes',
-                        parseInt(value)
-                          ? (groupes) => groupes.find((f) => f.groupe_id == value) != undefined
-                          : undefined,
-                      )
-                  "
-                />
-                <div v-if="canReset" class="col-md-6">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+          <search aria-label="Filtres">
+            <base-card title="Filtres">
+              <template #body>
+                <div class="row">
+                  <div class="col-md-6">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredLocalites"
+                      base-option="<Localité>"
+                      aria-label="Localité"
+                      :model-value="filters.localite_id"
+                      @update:model-value="(value) => setFilter('localite_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredFonctions"
+                      display-key="nom"
+                      base-option="<Fonction>"
+                      aria-label="Fonction"
+                      :model-value="filters.fonctions"
+                      @update:model-value="
+                        (value) =>
+                          setFilter(
+                            'fonctions',
+                            parseInt(value)
+                              ? (fonctions) =>
+                                  fonctions.find((f) => f.fonction_id == value) != undefined
+                              : null,
+                          )
+                      "
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      class="mb-1"
+                      :options="civilites"
+                      base-option="<Civilité>"
+                      aria-label="Civilité"
+                      :model-value="filters.civilite_id"
+                      @update:model-value="(value) => setFilter('civilite_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredGrades"
+                      base-option="<Grade>"
+                      aria-label="Grade"
+                      :model-value="filters.grade_id"
+                      @update:model-value="(value) => setFilter('grade_id', value)"
+                    />
+                  </div>
+                  <div class="col-md-6">
+                    <base-select
+                      class="mb-1"
+                      :options="filteredGroupes"
+                      display-key="label"
+                      base-option="<Groupe>"
+                      aria-label="Groupe"
+                      :model-value="filters.groupes"
+                      @update:model-value="
+                        (value) =>
+                          setFilter(
+                            'groupes',
+                            parseInt(value)
+                              ? (groupes) => groupes.find((f) => f.groupe_id == value) != undefined
+                              : undefined,
+                          )
+                      "
+                    />
+                  </div>
+                  <div v-if="canReset" class="col-md-6">
+                    <button class="btn btn-sm btn-warning w-100" @click="reset">
+                      Réinitialiser
+                    </button>
+                  </div>
                 </div>
-              </div>
-            </template>
-          </base-card>
+              </template>
+            </base-card>
+          </search>
         </div>
       </div>
       <div class="row">
@@ -364,7 +383,12 @@ const fields = [
                   </tr>
                 </template>
                 <template v-for="n in 3" :key="n" #[`tel_${n}`]="{ value, rowData }">
-                  <input type="checkbox" class="form-check-input" :checked="value" disabled />
+                  <base-checkbox
+                    :model-value="value"
+                    aria-label="Téléphone RTA"
+                    disabled
+                    class="d-inline-block"
+                  />
                   <a
                     v-if="rowData[`tel_${n}`]"
                     class="d-inline-block text-reset text-decoration-none"

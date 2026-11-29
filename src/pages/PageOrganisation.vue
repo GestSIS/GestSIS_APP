@@ -226,16 +226,12 @@ const addSapeurs = (node) => {
       <div class="col-md-12">
         <base-card title="Groupes">
           <template #header>
-            <div v-if="hasEditPermission" class="form-check form-switch">
-              <input
-                id="modeEdition"
-                v-model="editMode"
-                class="form-check-input"
-                type="checkbox"
-                role="switch"
-              />
-              <label class="form-check-label" for="modeEdition">Mode édition</label>
-            </div>
+            <base-checkbox
+              v-if="hasEditPermission"
+              v-model="editMode"
+              switch
+              label="Mode édition"
+            />
           </template>
           <template #body>
             <groupe-edition

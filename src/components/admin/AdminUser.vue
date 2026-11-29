@@ -232,17 +232,7 @@ const fieldsSapeurs = [
           <base-input v-model="user.id" label="id" disabled readonly class="mb-3" />
           <base-input v-model="user.name" label="name" disabled readonly class="mb-3" />
           <base-input v-model="user.email" label="Email" disabled readonly class="mb-3" />
-          <div class="mb-3">
-            <input
-              id="admin"
-              v-model="user.admin"
-              name="user-admin"
-              type="checkbox"
-              disabled
-              class="form-check-input"
-            />
-            <label for="admin" class="ms-1">Admin</label>
-          </div>
+          <base-checkbox v-model="user.admin" label="Admin" disabled class="mb-3" />
           <base-input
             :model-value="formatDate(user.pending_deactivation_at)"
             label="pending_deactivation_at"

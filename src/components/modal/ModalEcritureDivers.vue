@@ -79,17 +79,13 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation']"
+        class="mb-3"
+      />
 
       <base-select
         v-model="form.sapeur_id"
@@ -100,17 +96,14 @@ const save = async () => {
         display-key="nom_prenom"
         :options="sapeurs"
       />
-      <div class="mb-3">
-        <label for="date">Date</label>
-        <input
-          id="date"
-          v-model="form.date"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.date"
+        label="Date"
+        required
+        type="date"
+        :error="errors['date']"
+        class="mb-3"
+      />
       <base-select
         v-model="form.type_unite_id"
         :required="true"
@@ -121,53 +114,48 @@ const save = async () => {
         :options="unites"
       />
       <div class="row">
-        <div v-if="activeUnite?.comptable" class="mb-3 col-4">
-          <label for="quantite">Quantité</label>
-          <div class="input-group input-group-sm">
-            <input
-              id="quantite"
-              v-model="form.quantite"
-              required
-              type="number"
-              step=".01"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['tarif'] }"
-            />
-            <span class="input-group-text">{{ activeUnite.abreviation }}</span>
-          </div>
+        <div v-if="activeUnite?.comptable" class="col-4">
+          <base-input
+            v-model="form.quantite"
+            label="Quantité"
+            required
+            type="number"
+            step=".01"
+            :error="errors['tarif']"
+            class="mb-3"
+          >
+            <template #append-text>
+              {{ activeUnite.abreviation }}
+            </template>
+          </base-input>
         </div>
-        <div class="mb-3 col-4" :class="activeUnite?.comptable ? 'col-4' : 'col-12'">
-          <label for="tarif">Tarif</label>
-          <div class="input-group input-group-sm">
-            <input
-              id="tarif"
-              v-model="form.tarif"
-              required
-              type="number"
-              step=".05"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['tarif'] }"
-            />
-            <span class="input-group-text">CHF</span>
-          </div>
+        <div :class="activeUnite?.comptable ? 'col-4' : 'col-12'" class="col-4">
+          <base-input
+            v-model="form.tarif"
+            label="Tarif"
+            required
+            type="number"
+            step=".05"
+            :error="errors['tarif']"
+            class="mb-3"
+          >
+            <template #append-text> CHF </template>
+          </base-input>
         </div>
         <div
           v-if="activeUnite?.comptable"
-          class="mb-3 col-4"
           :class="activeUnite?.comptable ? 'col-4' : 'col-12'"
+          class="col-4"
         >
-          <label for="total">Total</label>
-          <div class="input-group input-group-sm">
-            <input
-              id="total"
-              type="text"
-              readonly
-              :value="form?.quantite * form?.tarif || 0"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['tarif'] }"
-            />
-            <span class="input-group-text">CHF</span>
-          </div>
+          <base-input
+            label="Total"
+            readonly
+            :model-value="form?.quantite * form?.tarif || 0"
+            :error="errors['tarif']"
+            class="mb-3"
+          >
+            <template #append-text> CHF </template>
+          </base-input>
         </div>
       </div>
       <base-select

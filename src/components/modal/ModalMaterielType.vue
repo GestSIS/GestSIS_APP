@@ -72,17 +72,13 @@ const save = async () => {
     <div class="modal-body">
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
-            <label for="designation">Désignation</label>
-            <input
-              id="designation"
-              v-model="activeItem.designation"
-              required
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['designation'] }"
-            />
-          </div>
+          <base-input
+            v-model="activeItem.designation"
+            label="Désignation"
+            required
+            :error="errors['designation']"
+            class="mb-3"
+          />
           <base-select
             v-model="activeItem.type"
             :required="true"
@@ -96,60 +92,35 @@ const save = async () => {
           />
           <select-categorie
             v-model="activeItem.materiel_categorie_id"
-            :class="{ 'is-invalid': errors['materiel_categorie_id'] }"
+            :error="errors['materiel_categorie_id']"
             label="Catégorie"
             class="mb-3"
           />
-          <div class="mb-3">
-            <label for="fournisseur">Fournisseur</label>
-            <input
-              id="fournisseur"
-              v-model="activeItem.fournisseur"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['fournisseur'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="numero_fournisseur">Numéro d'article fournisseur</label>
-            <input
-              id="numero_fournisseur"
-              v-model="activeItem.numero_fournisseur"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['numero_fournisseur'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="prix">Prix</label>
-            <input
-              id="prix"
-              v-model="activeItem.prix"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['prix'] }"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="reparateur">Réparateur</label>
-            <input
-              id="reparateur"
-              v-model="activeItem.reparateur"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['reparateur'] }"
-            />
-          </div>
-          <div class="mb-0">
-            <label for="remarque">Remarque</label>
-            <input
-              id="remarque"
-              v-model="activeItem.remarque"
-              type="text"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['remarque'] }"
-            />
-          </div>
+          <base-input
+            v-model="activeItem.fournisseur"
+            label="Fournisseur"
+            :error="errors['fournisseur']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="activeItem.numero_fournisseur"
+            label="Numéro d'article fournisseur"
+            :error="errors['numero_fournisseur']"
+            class="mb-3"
+          />
+          <base-input v-model="activeItem.prix" label="Prix" :error="errors['prix']" class="mb-3" />
+          <base-input
+            v-model="activeItem.reparateur"
+            label="Réparateur"
+            :error="errors['reparateur']"
+            class="mb-3"
+          />
+          <base-input
+            v-model="activeItem.remarque"
+            label="Remarque"
+            :error="errors['remarque']"
+            class="mb-0"
+          />
         </div>
         <div class="col-6">
           <base-checkbox v-model="activeItem.statut" class="mb-3" label="Actif" />
@@ -172,33 +143,27 @@ const save = async () => {
               :class="activeItem.est_numerote ? 'mb-3' : 'mb-0'"
               label="Est numéroté"
             />
-            <div v-if="activeItem.est_numerote" class="mb-3">
-              <label for="designation">Préfix (numérotation)</label>
-              <input
-                id="prefix"
-                v-model="activeItem.prefix"
-                type="text"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['prefix'] }"
-              />
-            </div>
+            <base-input
+              v-if="activeItem.est_numerote"
+              v-model="activeItem.prefix"
+              label="Préfix (numérotation)"
+              :error="errors['prefix']"
+              class="mb-3"
+            />
             <base-checkbox v-model="activeItem.est_perimable" class="mb-0" label="Est périmable" />
           </fieldset>
           <template v-if="activeItem.type === 1">
             <legend class="w-auto px-2 fs-6 mb-2">Tuyau</legend>
             <fieldset class="border rounded p-3">
-              <div class="mb-3">
-                <label for="longeur">Longeur (m)</label>
-                <input
-                  id="longeur"
-                  v-model="activeItem.tuyau.longeur"
-                  type="number"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['longeur'] }"
-                  placeholder="20"
-                  required
-                />
-              </div>
+              <base-input
+                v-model="activeItem.tuyau.longeur"
+                label="Longeur (m)"
+                type="number"
+                placeholder="20"
+                required
+                :error="errors['longeur']"
+                class="mb-3"
+              />
               <base-select
                 v-model="activeItem.tuyau.tuyau_diametre_id"
                 label="Diamètre"
@@ -222,18 +187,15 @@ const save = async () => {
           <template v-if="activeItem.a_batterie">
             <legend class="w-auto px-2 fs-6 mb-2">Batterie</legend>
             <fieldset class="border rounded p-3">
-              <div class="mb-3">
-                <label for="nombre">Nombre</label>
-                <input
-                  id="nombre"
-                  v-model="activeItem.batterie.nombre"
-                  type="number"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['nombre'] }"
-                  min="1"
-                  required
-                />
-              </div>
+              <base-input
+                v-model="activeItem.batterie.nombre"
+                label="Nombre"
+                type="number"
+                min="1"
+                required
+                :error="errors['nombre']"
+                class="mb-3"
+              />
               <base-select
                 v-model="activeItem.batterie.batterie_type_id"
                 label="Modèle"

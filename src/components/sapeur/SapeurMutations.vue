@@ -137,31 +137,29 @@ const fields = [
       </div>
     </template>
     <template #body>
-      <form role="form">
-        <base-table :loading="loading" :fields="fields" :data="mutations" no-data="Aucune mutation">
-          <template #actions="{ rowData }">
-            <button
-              v-if="hasEditPermission"
-              aria-label="Modifier"
-              type="button"
-              class="btn btn-outline-primary border-0"
-              @click="editMutation(rowData)"
-            >
-              <font-awesome-icon :icon="['far', 'edit']" />
-            </button>
-            <button
-              aria-label="Supprimer"
-              :disabled="isSubmitting"
-              v-if="hasEditPermission && !isLastMutation"
-              type="button"
-              class="btn btn-outline-danger border-0"
-              @click="removeMutation(rowData)"
-            >
-              <font-awesome-icon :icon="['far', 'trash-alt']" />
-            </button>
-          </template>
-        </base-table>
-      </form>
+      <base-table :loading="loading" :fields="fields" :data="mutations" no-data="Aucune mutation">
+        <template #actions="{ rowData }">
+          <button
+            v-if="hasEditPermission"
+            aria-label="Modifier"
+            type="button"
+            class="btn btn-outline-primary border-0"
+            @click="editMutation(rowData)"
+          >
+            <font-awesome-icon :icon="['far', 'edit']" />
+          </button>
+          <button
+            aria-label="Supprimer"
+            :disabled="isSubmitting"
+            v-if="hasEditPermission && !isLastMutation"
+            type="button"
+            class="btn btn-outline-danger border-0"
+            @click="removeMutation(rowData)"
+          >
+            <font-awesome-icon :icon="['far', 'trash-alt']" />
+          </button>
+        </template>
+      </base-table>
     </template>
   </base-card>
 </template>

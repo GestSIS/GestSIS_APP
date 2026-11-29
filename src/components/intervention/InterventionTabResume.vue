@@ -57,15 +57,13 @@ const save = async () => {
           </button>
         </template>
         <template #body>
-          <label for="m-int-resume">Description</label>
-          <textarea
-            id="m-int-resume"
+          <base-textarea
             v-model="form.description"
+            label="Description"
             :readonly="!hasEditPermission"
-            class="form-control form-control-sm"
             rows="30"
             @blur="save"
-          ></textarea>
+          />
         </template>
       </base-card>
     </div>

@@ -31,11 +31,6 @@ const hasValidationPermission = useHasPermission(permissions.EXERCICE.VALIDATION
 
 const { closeModal } = useModalStore();
 
-const onFileChange = (event) => {
-  const files = event.target.files || event.dataTransfer.files;
-  if (!files.length) return;
-  form.justificatif_file = files[0];
-};
 const close = () => {
   (callback(null) ?? Promise.resolve()).then((close) => {
     if (close ?? true) {
@@ -71,32 +66,18 @@ const save = () => {
         :options="listeExcuseTypes"
         label="Excuse type"
       />
-      <div class="mb-3">
-        <label for="remarque">Raison <em>(optionnel)</em></label>
-        <input
-          id="remarque"
-          v-model="form.remarque"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['remarque'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label>Justificatif <em>(optionnel)</em></label>
-        <input
-          ref="file-justificatif"
-          type="file"
-          class="form-control form-control-sm"
-          accept="application/pdf"
-          @change="onFileChange"
-        />
-      </div>
+      <base-input v-model="form.remarque" :error="errors['remarque']" class="mb-3">
+        <template #label> Raison <em>(optionnel)</em> </template>
+      </base-input>
+      <base-input-file v-model="form.justificatif_file" accept="application/pdf" class="mb-3">
+        <template #label>Justificatif <em>(optionnel)</em></template>
+      </base-input-file>
       <base-select
         v-if="hasValidationPermission"
         v-model="form.excuse_statut"
         :required="true"
         class="mb-3"
-        :error="errors['excuse_type_id']"
+        :error="errors['excuse_statut']"
         :options="[
           { designation: 'Amendée', id: -2 },
           { designation: 'Refusée', id: -1 },
@@ -105,16 +86,14 @@ const save = () => {
         ]"
         label="Statut"
       />
-      <div v-if="hasValidationPermission" class="mb-3">
-        <label for="justification">Justification de la décision <em>(optionnel)</em></label>
-        <input
-          id="justification"
-          v-model="form.justification"
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['justification'] }"
-        />
-      </div>
+      <base-input
+        v-if="hasValidationPermission"
+        v-model="form.justification"
+        :error="errors['justification']"
+        class="mb-3"
+      >
+        <template #label> Justification de la décision <em>(optionnel)</em> </template>
+      </base-input>
     </div>
     <div class="modal-footer">
       <button type="submit" class="btn btn-outline-primary">Valider</button>

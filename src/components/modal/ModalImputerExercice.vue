@@ -194,15 +194,14 @@ const formatType = ecritureTypeLabel;
                   }}
                 </td>
                 <td v-else>-</td>
-                <td class="text-center">
-                  <input
-                    :id="'par_fonction_' + index"
-                    type="checkbox"
-                    class="form-check-input"
-                    :checked="i.par_fonction"
-                    disabled
-                  />
-                  <label class="form-check-label" :for="'par_fonction_' + index"></label>
+                <td>
+                  <div class="d-flex justify-content-center">
+                    <base-checkbox
+                      :model-value="i.par_fonction"
+                      aria-label="Par fonction"
+                      disabled
+                    />
+                  </div>
                 </td>
               </tr>
             </tbody>

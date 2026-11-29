@@ -103,20 +103,16 @@ const finish = () => {
         <p class="text-body-secondary">
           Confirmez votre mot de passe pour ajouter cette méthode à votre compte.
         </p>
-        <div class="mb-3">
-          <label for="totp-enable-password">Mot de passe</label>
-          <input
-            id="totp-enable-password"
-            v-model="password"
-            type="password"
-            autocomplete="off"
-            required
-            autofocus
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': codeError }"
-          />
-          <div v-if="codeError" class="invalid-feedback">{{ codeError }}</div>
-        </div>
+        <base-input
+          v-model="password"
+          label="Mot de passe"
+          type="password"
+          autocomplete="off"
+          required
+          autofocus
+          :error="codeError"
+          class="mb-3"
+        />
       </template>
 
       <div v-else-if="step === 'loading'" class="text-center py-3">Chargement…</div>
@@ -137,22 +133,17 @@ const finish = () => {
             Impossible de scanner ? Entrez ce code manuellement : <code>{{ secret }}</code>
           </p>
         </div>
-        <div class="mb-3">
-          <label for="totp-enable-code">Code affiché par l'application</label>
-          <input
-            id="totp-enable-code"
-            v-model="code"
-            type="text"
-            inputmode="numeric"
-            autocomplete="one-time-code"
-            placeholder="123456"
-            required
-            autofocus
-            class="form-control form-control-sm"
-            :class="{ 'is-invalid': codeError }"
-          />
-          <div v-if="codeError" class="invalid-feedback">{{ codeError }}</div>
-        </div>
+        <base-input
+          v-model="code"
+          label="Code affiché par l'application"
+          inputmode="numeric"
+          autocomplete="one-time-code"
+          placeholder="123456"
+          required
+          autofocus
+          :error="codeError"
+          class="mb-3"
+        />
       </template>
 
       <div v-else-if="step === 'recovery-codes'">

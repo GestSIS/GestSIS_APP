@@ -59,28 +59,10 @@ const review = async (accepte) => {
         label="Travail"
         disabled
       />
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          type="text"
-          class="form-control form-control-sm"
-          disabled
-        />
-      </div>
+      <base-input v-model="form.designation" label="Désignation" disabled class="mb-3" />
       <div class="row">
         <div class="col-6">
-          <div class="mb-3">
-            <label for="date">Date</label>
-            <input
-              id="date"
-              v-model="form.date"
-              type="date"
-              class="form-control form-control-sm"
-              disabled
-            />
-          </div>
+          <base-input v-model="form.date" label="Date" type="date" disabled class="mb-3" />
         </div>
         <div class="col-6">
           <base-select
@@ -93,25 +75,15 @@ const review = async (accepte) => {
           />
         </div>
       </div>
-      <label for="quantite">Quantité</label>
-      <div class="input-group input-group-sm mb-3">
-        <input
-          id="quantite"
-          v-model="form.quantite"
-          name="quantite"
-          type="number"
-          step=".01"
-          min="0"
-          class="form-control form-control-sm"
-        />
-        <span class="input-group-text">
+      <base-input v-model="form.quantite" label="Quantité" type="number" step=".01" min="0">
+        <template #append-text>
           {{
             unites.find(
               (u) => u.id == travailTypes.find((t) => t.id == form.travail_type_id)?.type_unite_id,
             )?.unite
-          }}</span
-        >
-      </div>
+          }}
+        </template>
+      </base-input>
       <div class="row">
         <div class="col-6">
           <base-select
@@ -124,33 +96,18 @@ const review = async (accepte) => {
           />
         </div>
         <div class="col-6">
-          <div class="mb-3">
-            <label for="date">Le</label>
-            <input
-              id="date"
-              v-model="form.date_demande"
-              type="date"
-              class="form-control form-control-sm"
-              disabled
-            />
-          </div>
+          <base-input v-model="form.date_demande" label="Le" type="date" disabled class="mb-3" />
         </div>
       </div>
-      <div class="mb-3">
-        <label for="justification">Justification</label>
-        <textarea
-          id="justification"
-          v-model="form.justification"
-          autofocus
-          class="form-control form-control-sm"
-          placeholder="(optionnel)"
-          :required="initialQuantite != form.quantite"
-        ></textarea>
-        <label v-if="initialQuantite != form.quantite" class="text-danger"
-          ><em>Quantité modifiée, justifiez ce changement pour plus de transparence</em></label
-        >
-      </div>
-
+      <base-textarea
+        v-model="form.justification"
+        label="Justification"
+        autofocus
+        placeholder="(optionnel)"
+        :required="initialQuantite != form.quantite"
+        :error="errors['justification']"
+        class="mb-3"
+      />
       <div class="row">
         <div class="col-6">
           <button :disabled="isSubmitting" type="submit" class="btn btn-primary col-12">

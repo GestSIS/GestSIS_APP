@@ -125,6 +125,26 @@ const optionsExercice = computed(() => {
   return options;
 });
 
+// Groupes du select « Lié à », selon les liens autorisés par le type de travail
+const lienGroupes = computed(() =>
+  [
+    typeActif.value?.lien_intervention && {
+      label: "Interventions",
+      options: optionsIntervention.value.map((o) => ({
+        ...o,
+        libelle: o.libelle + (o.valide ? " (validée)" : ""),
+      })),
+    },
+    typeActif.value?.lien_exercice && {
+      label: "Exercices",
+      options: optionsExercice.value.map((o) => ({
+        ...o,
+        libelle: o.libelle + (o.valide ? " (validé)" : ""),
+      })),
+    },
+  ].filter(Boolean),
+);
+
 const lien = computed({
   get: () =>
     form.intervention_id
@@ -253,21 +273,18 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
-      <div v-if="lienFixe" class="mb-3">
-        <label for="lien-fixe">{{ interventionLiee ? "Intervention" : "Exercice" }}</label>
-        <input
-          id="lien-fixe"
-          :value="lienFixeLibelle"
-          type="text"
-          class="form-control form-control-sm"
-          disabled
-        />
-      </div>
+      <base-input
+        v-if="lienFixe"
+        :label="interventionLiee ? 'Intervention' : 'Exercice'"
+        :model-value="lienFixeLibelle"
+        disabled
+        class="mb-3"
+      />
       <base-select
         v-model="form.travail_type_id"
         :required="true"
         class="mb-3"
-        :error="errors['travail_type_id']"
+        :error="errors['travail_type_id'] ?? errors['travaux.0.travail_type_id']"
         :options="travailTypes"
         label="Travail"
       />
@@ -275,26 +292,17 @@ const save = async () => {
         v-if="!lienFixe && (typeActif?.lien_intervention || typeActif?.lien_exercice)"
         class="mb-3"
       >
-        <label for="lien">Lié à</label>
-        <select
-          id="lien"
+        <base-select
           v-model="lien"
-          class="form-select form-select-sm"
+          label="Lié à"
+          :grouped-options="lienGroupes"
+          value-key="value"
+          display-key="libelle"
           :required="typeActif?.lien_obligatoire"
-        >
-          <option v-if="!typeActif?.lien_obligatoire" value="">Aucun</option>
-          <option v-else value="" disabled>Choisir un événement</option>
-          <optgroup v-if="typeActif?.lien_intervention" label="Interventions">
-            <option v-for="o in optionsIntervention" :key="o.value" :value="o.value">
-              {{ o.libelle }}{{ o.valide ? " (validée)" : "" }}
-            </option>
-          </optgroup>
-          <optgroup v-if="typeActif?.lien_exercice" label="Exercices">
-            <option v-for="o in optionsExercice" :key="o.value" :value="o.value">
-              {{ o.libelle }}{{ o.valide ? " (validé)" : "" }}
-            </option>
-          </optgroup>
-        </select>
+          :base-option="typeActif?.lien_obligatoire ? '' : 'Aucun'"
+          base-value=""
+          :placeholder="typeActif?.lien_obligatoire ? 'Choisir un événement' : ''"
+        />
         <div v-if="evenementValideRefuse" class="alert alert-danger py-2 mt-2 mb-0">
           {{ libelleEvenement }} est déjà validé{{ form.intervention_id ? "e" : "" }} : seule une
           personne disposant de {{ droitEvenement }} peut y ajouter une fiche.
@@ -304,28 +312,21 @@ const save = async () => {
           sera directement acceptée.
         </div>
       </div>
-      <div class="mb-3">
-        <label for="designation">Désignation</label>
-        <input
-          id="designation"
-          v-model="form.designation"
-          required
-          type="text"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['designation'] }"
-        />
-      </div>
-      <div class="mb-3">
-        <label for="date">Date</label>
-        <input
-          id="date"
-          v-model="form.date"
-          required
-          type="date"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['date'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.designation"
+        label="Désignation"
+        required
+        :error="errors['designation'] ?? errors['travaux.0.designation']"
+        class="mb-3"
+      />
+      <base-input
+        v-model="form.date"
+        label="Date"
+        required
+        type="date"
+        :error="errors['date'] ?? errors['travaux.0.date']"
+        class="mb-3"
+      />
       <base-select
         v-if="form?.id && hasSaisieCommunePermission"
         v-model="form.sapeurs[0].sapeur_id"
@@ -335,26 +336,25 @@ const save = async () => {
         display-key="nom_prenom"
         :options="sapeurs"
       />
-      <label v-if="form?.id || !hasSaisieCommunePermission" for="quantite">Quantité</label>
-      <div v-if="form?.id || !hasSaisieCommunePermission" class="input-group input-group-sm mb-3">
-        <input
-          id="quantite"
-          v-model="form.sapeurs[0].quantite"
-          required
-          name="quantite"
-          type="number"
-          min="0"
-          step=".01"
-          class="form-control form-control-sm"
-        />
-        <span class="input-group-text">
+      <base-input
+        v-if="form?.id || !hasSaisieCommunePermission"
+        v-model="form.sapeurs[0].quantite"
+        label="Quantité"
+        :error="errors['quantite'] ?? errors['travaux.0.quantite']"
+        required
+        type="number"
+        min="0"
+        step=".01"
+        class="mb-3"
+      >
+        <template #append-text>
           {{
             unites.find(
               (u) => u.id == travailTypes.find((t) => t.id == form.travail_type_id)?.type_unite_id,
             )?.unite
-          }}</span
-        >
-      </div>
+          }}
+        </template>
+      </base-input>
       <div v-if="!form?.id && hasSaisieCommunePermission" class="mb-3">
         <table class="table table-sm">
           <thead>
@@ -368,38 +368,31 @@ const save = async () => {
             <tr v-for="(item, i) in form.sapeurs" :key="i">
               <td class="col-8">
                 <base-select
+                  aria-label="Sapeur"
                   ref="sapeur-selecteur"
                   v-model="item.sapeur_id"
                   :required="true"
-                  :error="errors['base-type' + i]"
+                  :error="errors[`travaux.${i}.sapeur_id`]"
                   display-key="nom_prenom"
                   :options="sapeurs"
                 />
               </td>
               <td class="col-3">
-                <div class="input-group input-group-sm">
-                  <input
-                    v-if="activeUnite?.comptable"
-                    id="quantite"
-                    v-model="item.quantite"
-                    required
-                    type="number"
-                    min="0"
-                    step=".01"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['base-quantite' + i] }"
-                  />
-                  <input
-                    v-if="!activeUnite?.comptable"
-                    :value="1"
-                    required
-                    type="number"
-                    :disabled="true"
-                    class="form-control form-control-sm"
-                    :class="{ 'is-invalid': errors['base-quantite' + i] }"
-                  />
-                  <span class="input-group-text"> {{ activeUnite?.unite }}</span>
-                </div>
+                <base-input
+                  v-if="activeUnite?.comptable"
+                  v-model="item.quantite"
+                  required
+                  type="number"
+                  min="0"
+                  step=".01"
+                  aria-label="Quantité"
+                  :error="errors[`travaux.${i}.quantite`]"
+                >
+                  <template #append-text>{{ activeUnite?.unite }}</template>
+                </base-input>
+                <base-input v-else :model-value="1" type="number" disabled aria-label="Quantité">
+                  <template #append-text>{{ activeUnite?.unite }}</template>
+                </base-input>
               </td>
               <td class="text-center">
                 <button

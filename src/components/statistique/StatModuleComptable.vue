@@ -63,17 +63,12 @@ const filteredData = computed(() =>
   <div class="col-12 col-md-6 col-xl-4">
     <base-card title="Stats modules comptables">
       <template #header>
-        <div class="form-check form-switch mb-2">
-          <input
-            id="switch-module-comptable"
-            v-model="allModule"
-            type="checkbox"
-            class="form-check-input"
-          />
-          <label class="form-check-label" for="switch-module-comptable"
-            >Afficher les modules sans écriture</label
-          >
-        </div>
+        <base-checkbox
+          v-model="allModule"
+          switch
+          label="Afficher les modules sans écriture"
+          class="mb-2"
+        />
       </template>
       <template #body-table>
         <base-table

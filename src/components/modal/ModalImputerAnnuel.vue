@@ -119,17 +119,10 @@ const imputer = async () => {
               </tr>
               <tr>
                 <th>Cumulable</th>
-                <td
-                  v-for="type in typesAnnuel"
-                  :key="type.id + '-' + type.type"
-                  class="text-center"
-                >
-                  <input
-                    type="checkbox"
-                    class="form-check-input"
-                    :checked="type.cumulable"
-                    disabled
-                  />
+                <td v-for="type in typesAnnuel" :key="type.id + '-' + type.type">
+                  <div class="d-flex justify-content-center">
+                    <base-checkbox :model-value="type.cumulable" aria-label="Cumulable" disabled />
+                  </div>
                 </td>
               </tr>
             </thead>

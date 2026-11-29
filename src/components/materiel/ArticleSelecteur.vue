@@ -175,6 +175,7 @@ const selectMaterielTypeNumerote = (item, value) => {
       <tr v-for="(item, index) in selectedArticles" :key="index">
         <td>
           <base-select
+            aria-label="Matériel type"
             ref="articles-reference"
             v-model="item.materiel_type_id"
             :options="typesDisponible"
@@ -203,6 +204,7 @@ const selectMaterielTypeNumerote = (item, value) => {
         </td>
         <td v-if="item.materiel_type_id">
           <base-select
+            aria-label="Taille"
             v-if="indexedTypes[item.materiel_type_id]?.est_taillee"
             v-model="item.id"
             :options="

@@ -269,41 +269,49 @@ const fields = [
         </base-card>
       </div>
       <div class="col-12 col-md-8 col-xl-9">
-        <base-card title="Filtres">
-          <template #body>
-            <form>
+        <search aria-label="Filtres">
+          <base-card title="Filtres">
+            <template #body>
               <div class="row">
-                <base-select
-                  class="col-md-4"
-                  base-option="&lt;Localité&gt;"
-                  :options="filteredLocalites"
-                  :model-value="filters.localite_id"
-                  @update:model-value="(value) => setFilter('localite_id', value)"
-                />
-                <base-select
-                  class="col-md-4"
-                  base-option="&lt;Catégorie&gt;"
-                  :options="filteredCategories"
-                  :model-value="filters.exercice_categorie_id"
-                  @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
-                />
-                <base-select
-                  class="col-md-4"
-                  base-option="&lt;Statut&gt;"
-                  :options="[
-                    { id: '3', designation: 'Validé' },
-                    { id: '4', designation: 'Imputé' },
-                  ]"
-                  :model-value="filters.statut"
-                  @update:model-value="(value) => setFilter('statut', value)"
-                />
+                <div class="col-md-4">
+                  <base-select
+                    base-option="&lt;Localité&gt;"
+                    aria-label="Localité"
+                    :options="filteredLocalites"
+                    :model-value="filters.localite_id"
+                    @update:model-value="(value) => setFilter('localite_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    base-option="&lt;Catégorie&gt;"
+                    aria-label="Catégorie"
+                    :options="filteredCategories"
+                    :model-value="filters.exercice_categorie_id"
+                    @update:model-value="(value) => setFilter('exercice_categorie_id', value)"
+                  />
+                </div>
+                <div class="col-md-4">
+                  <base-select
+                    base-option="&lt;Statut&gt;"
+                    aria-label="Statut"
+                    :options="[
+                      { id: '3', designation: 'Validé' },
+                      { id: '4', designation: 'Imputé' },
+                    ]"
+                    :model-value="filters.statut"
+                    @update:model-value="(value) => setFilter('statut', value)"
+                  />
+                </div>
                 <div v-if="canReset" class="col-md-4">
-                  <button class="btn btn-sm btn-warning w-100" @click="reset">Réinitialiser</button>
+                  <button type="button" class="btn btn-sm btn-warning w-100" @click="reset">
+                    Réinitialiser
+                  </button>
                 </div>
               </div>
-            </form>
-          </template>
-        </base-card>
+            </template>
+          </base-card>
+        </search>
       </div>
       <div class="col-sm-12 col-xl-12">
         <base-card title="Exercices">
