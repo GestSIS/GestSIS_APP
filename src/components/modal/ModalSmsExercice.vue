@@ -173,7 +173,7 @@ const fields = [
             minlength="1"
             maxlength="500"
             rows="6"
-            :error="errors['commentaire']"
+            :error="errors['message']"
             class="mb-3"
           />
           <p>

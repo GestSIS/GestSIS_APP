@@ -1,5 +1,5 @@
 <script setup>
-import { ref } from "vue";
+import { useId } from "vue";
 
 const model = defineModel({
   type: [Boolean, Number, String],
@@ -23,15 +23,11 @@ const { label, options, advancedLabel, buttonStyle, size, disabled, inline } = d
   inline: { type: Boolean, default: false },
 });
 
-const generateQuickGuid = () => {
-  return Math.random().toString(36).substring(2, 15) + Math.random().toString(36).substring(2, 15);
-};
-
 // Préfixe les id pour éviter les collisions quand plusieurs base-radio de ce
 // composant partagent les mêmes valeurs d'options (ex. une ligne par sapeur
 // dans un tableau) : un id dupliqué casse l'association <label for="">.
-const uuid = ref(generateQuickGuid());
-const optionId = (value) => `${uuid.value}-${value}`;
+const groupId = useId();
+const optionId = (value) => `${groupId}-${value}`;
 
 const splittedLabel = (label) => (label ?? "").split("\n");
 </script>
@@ -51,7 +47,7 @@ const splittedLabel = (label) => (label ?? "").split("\n");
         v-model="model"
         class="form-check-input"
         type="radio"
-        :name="uuid"
+        :name="groupId"
         :value="option.value"
         :disabled="disabled || option.disabled"
         :required="required"
@@ -81,7 +77,7 @@ const splittedLabel = (label) => (label ?? "").split("\n");
         type="radio"
         class="btn-check"
         autocomplete="off"
-        :name="uuid"
+        :name="groupId"
         :value="option.value"
         :disabled="disabled || option.disabled"
         :required="required"

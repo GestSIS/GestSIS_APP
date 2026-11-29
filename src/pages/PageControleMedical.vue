@@ -14,6 +14,8 @@ import permissions from "../composables/permissions.js";
 import { useHasPermission } from "../composables/useHasPermission.js";
 import { useSubmit } from "../composables/useSubmit.js";
 import { STATUT } from "../tools/sapeur.js";
+import { parseDate } from "../tools/formatters.js";
+import { toLocalIsoDate } from "../tools/index.js";
 
 const sapeurStore = useSapeurStore();
 const exerciceComptableStore = useExerciceComptableStore();
@@ -163,14 +165,11 @@ const removeJustificatif = async () => {
   }
 };
 
-const validite = (duree) => {
-  var d = new Date(controleMedical.value.consultation || Date.now());
-  var year = d.getFullYear();
-  var month = d.getMonth() + 1;
-  var day = d.getDate();
-  controleMedical.value.validite = `${year + duree}-${("0" + month).slice(
-    -2,
-  )}-${("0" + day).slice(-2)}`;
+// Validité = consultation (ou aujourd'hui) + `years` ans
+const validite = (years) => {
+  const date = parseDate(controleMedical.value.consultation) ?? new Date();
+  date.setFullYear(date.getFullYear() + years);
+  controleMedical.value.validite = toLocalIsoDate(date);
 };
 </script>
 
@@ -213,7 +212,6 @@ const validite = (duree) => {
                 label="Sapeur"
                 readonly
                 :model-value="sapeurName"
-                :error="errors['designation']"
                 class="mb-3"
               />
               <base-select
@@ -248,7 +246,7 @@ const validite = (duree) => {
                     v-model="controleMedical.consultation"
                     label="Consultation"
                     type="date"
-                    :error="errors['date']"
+                    :error="errors['consultation']"
                     class="mb-3"
                   >
                     <template #prepend-text>
@@ -256,54 +254,32 @@ const validite = (duree) => {
                     </template>
                   </base-input>
                 </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(1)">+1</button>
+                <!-- Mobile : boutons entre les deux dates ; xl : sous les deux dates -->
+                <template v-if="expirable">
+                  <div v-for="years in [1, 3, 5]" :key="years" class="col-4 order-xl-2 d-grid">
+                    <button type="button" class="btn btn-primary" @click="validite(years)">
+                      +{{ years }}
+                    </button>
                   </div>
-                </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(3)">+3</button>
+                  <div class="col-12 col-xl-6 order-xl-1">
+                    <base-input
+                      v-model="controleMedical.validite"
+                      label="Validité"
+                      type="date"
+                      :error="errors['validite']"
+                      class="mb-3"
+                    >
+                      <template #prepend-text>
+                        <font-awesome-icon :icon="['far', 'calendar-alt']" />
+                      </template>
+                    </base-input>
                   </div>
-                </div>
-                <div v-if="expirable" class="col-4 d-xl-none">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(5)">+5</button>
-                  </div>
-                </div>
-                <div v-if="expirable" class="col-12 col-xl-6">
-                  <base-input
-                    v-model="controleMedical.validite"
-                    label="Validité"
-                    type="date"
-                    :error="errors['date']"
-                    class="mb-3"
-                  >
-                    <template #prepend-text>
-                      <font-awesome-icon :icon="['far', 'calendar-alt']" />
-                    </template>
-                  </base-input>
-                </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(1)">+1</button>
-                  </div>
-                </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(3)">+3</button>
-                  </div>
-                </div>
-                <div v-if="expirable" class="col-4 d-none d-xl-block">
-                  <div v-if="expirable" class="d-grid">
-                    <button class="btn btn-primary" @click="validite(5)">+5</button>
-                  </div>
-                </div>
+                </template>
               </div>
               <base-textarea
                 v-model="controleMedical.designation"
                 label="Désignation"
-                :error="errors['communications']"
+                :error="errors['designation']"
                 class="mb-3"
               />
             </fieldset>

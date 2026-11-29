@@ -59,7 +59,7 @@ const save = async () => {
       <base-input
         v-model="form.duree_validite"
         label="Validité"
-        :error="errors['validite']"
+        :error="errors['duree_validite']"
         class="mb-3"
       />
       <base-checkbox class="mb-3" v-model="form.expirable" label="Expirable" />

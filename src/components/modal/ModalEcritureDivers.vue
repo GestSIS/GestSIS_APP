@@ -121,7 +121,7 @@ const save = async () => {
             required
             type="number"
             step=".01"
-            :error="errors['tarif']"
+            :error="errors['quantite']"
             class="mb-3"
           >
             <template #append-text>
@@ -151,7 +151,7 @@ const save = async () => {
             label="Total"
             readonly
             :model-value="form?.quantite * form?.tarif || 0"
-            :error="errors['tarif']"
+            :error="errors['total']"
             class="mb-3"
           >
             <template #append-text> CHF </template>
