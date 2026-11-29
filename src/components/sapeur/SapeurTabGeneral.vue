@@ -162,55 +162,39 @@ const editPhoto = () =>
             :disabled="!hasEditPermission"
             :options="civilites"
           />
-          <div class="mb-3">
-            <label for="m-sap-nom">Nom</label>
-            <input
-              id="m-sap-nom"
-              v-model="activeSapeur.nom"
-              type="text"
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['nom'] }"
-              name="nom"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="m-sap-prenom">Prénom</label>
-            <input
-              id="m-sap-prenom"
-              v-model="activeSapeur.prenom"
-              type="text"
-              :readonly="!hasEditPermission"
-              class="form-control form-control-sm"
-              :class="{ 'is-invalid': errors['prenom'] }"
-              name="prenom"
-            />
-          </div>
+          <base-input
+            v-model="activeSapeur.nom"
+            label="Nom"
+            :readonly="!hasEditPermission"
+            :error="errors['nom']?.[0]"
+            name="nom"
+            class="mb-3"
+          />
+          <base-input
+            v-model="activeSapeur.prenom"
+            label="Prénom"
+            :readonly="!hasEditPermission"
+            :error="errors['prenom']?.[0]"
+            name="prenom"
+            class="mb-3"
+          />
           <div class="row mb-3">
-            <div class="col-8">
-              <label for="m-sap-rue">Rue</label>
-              <input
-                id="m-sap-rue"
-                v-model="activeSapeur.rue"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['rue'] }"
-                name="rue"
-              />
-            </div>
-            <div class="col-4">
-              <label for="m-sap-no-rue">N°</label>
-              <input
-                id="m-sap-no-rue"
-                v-model="activeSapeur.no_rue"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['no_rue'] }"
-                name="no_rue"
-              />
-            </div>
+            <base-input
+              v-model="activeSapeur.rue"
+              label="Rue"
+              :readonly="!hasEditPermission"
+              :error="errors['rue']?.[0]"
+              name="rue"
+              class="col-8"
+            />
+            <base-input
+              v-model="activeSapeur.no_rue"
+              label="N°"
+              :readonly="!hasEditPermission"
+              :error="errors['no_rue']?.[0]"
+              name="no_rue"
+              class="col-4"
+            />
           </div>
           <base-select
             v-model="activeSapeur.localite_id"
@@ -222,18 +206,14 @@ const editPhoto = () =>
             display-key="npa_localite"
           />
           <div class="row">
-            <div class="mb-3 col-6">
-              <label for="m-sap-avs">N° AVS</label>
-              <input
-                id="m-sap-avs"
-                v-model="activeSapeur.no_avs"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['no_avs'] }"
-                name="no_avs"
-              />
-            </div>
+            <base-input
+              v-model="activeSapeur.no_avs"
+              label="N° AVS"
+              :readonly="!hasEditPermission"
+              :error="errors['no_avs']?.[0]"
+              name="no_avs"
+              class="mb-3 col-6"
+            />
             <div class="mb-3 col-6">
               <label for="m-sap-cotisation_avs">Cotisation AVS</label>
               <font-awesome-icon
@@ -290,25 +270,24 @@ const editPhoto = () =>
                 />
               </div>
             </div>
-            <div class="col-6">
-              <label for="m-sap-suffixe">Suffixe</label>
-              <font-awesome-icon
-                v-tooltip.bottom="
-                  'Permet de différencier deux personnes ayant le même nom et prénom.'
-                "
-                class="ms-1"
-                :icon="['far', 'question-circle']"
-              />
-              <input
-                id="m-sap-suffixe"
-                v-model="activeSapeur.suffixe"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                :class="{ 'is-invalid': errors['suffixe'] }"
-                name="suffixe"
-              />
-            </div>
+            <base-input
+              v-model="activeSapeur.suffixe"
+              :readonly="!hasEditPermission"
+              :error="errors['suffixe']?.[0]"
+              name="suffixe"
+              class="col-6"
+            >
+              <template #label>
+                Suffixe
+                <font-awesome-icon
+                  v-tooltip.bottom="
+                    'Permet de différencier deux personnes ayant le même nom et prénom.'
+                  "
+                  class="ms-1"
+                  :icon="['far', 'question-circle']"
+                />
+              </template>
+            </base-input>
           </div>
           <div class="mb-3">
             <label for="m-sap-remarques">Remarques</label>
@@ -337,39 +316,27 @@ const editPhoto = () =>
         </template>
         <template #body>
           <form role="form">
-            <div class="mb-3">
-              <label for="m-sap-profession">Profession</label>
-              <input
-                id="m-sap-profession"
-                v-model="activeSapeur.profession"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                name="profession"
-              />
-            </div>
-            <div class="mb-3">
-              <label for="m-sap-employeur">Employeur</label>
-              <input
-                id="m-sap-employeur"
-                v-model="activeSapeur.employeur"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                name="employeur"
-              />
-            </div>
-            <div class="mb-3">
-              <label for="m-sap-lieu-travail">Lieu de travail</label>
-              <input
-                id="m-sap-lieu-travail"
-                v-model="activeSapeur.lieu_de_travail"
-                type="text"
-                :readonly="!hasEditPermission"
-                class="form-control form-control-sm"
-                name="lieu_travail"
-              />
-            </div>
+            <base-input
+              v-model="activeSapeur.profession"
+              label="Profession"
+              :readonly="!hasEditPermission"
+              name="profession"
+              class="mb-3"
+            />
+            <base-input
+              v-model="activeSapeur.employeur"
+              label="Employeur"
+              :readonly="!hasEditPermission"
+              name="employeur"
+              class="mb-3"
+            />
+            <base-input
+              v-model="activeSapeur.lieu_de_travail"
+              label="Lieu de travail"
+              :readonly="!hasEditPermission"
+              name="lieu_travail"
+              class="mb-3"
+            />
           </form>
         </template>
       </base-card>
