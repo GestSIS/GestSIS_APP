@@ -46,11 +46,7 @@ const organisations = computed(() => adminStore.organisations);
 const roles = computed(() => adminStore.roles);
 
 const { showModal, confirm } = useModalStore();
-const { errors, isSubmitting, submit } = useSubmit();
-
-const twoFactorExemptStep = ref("status"); // status | grant
-const twoFactorExemptReason = ref("");
-const twoFactorExemptUntil = ref("");
+const { isSubmitting, submit } = useSubmit();
 
 // Une exemption dont la date de fin est passée reste enregistrée mais ne
 // s'applique plus (voir User::isTwoFactorExempt côté Auth) : elle doit pouvoir
@@ -62,28 +58,14 @@ const twoFactorExemptionActive = computed(
       new Date(user.value.two_factor_exempt_until) > new Date()),
 );
 
-const grantTwoFactorExemption = async () => {
-  const { ok, data } = await submit(
-    () =>
-      adminStore.grantTwoFactorExemption(
-        user.value.id,
-        twoFactorExemptReason.value,
-        // `<input type="date">` donne "YYYY-MM-DD", que `new Date()` lirait comme
-        // minuit UTC : l'exemption doit couvrir toute la journée choisie, en heure locale.
-        twoFactorExemptUntil.value
-          ? new Date(`${twoFactorExemptUntil.value}T23:59:59`).toISOString()
-          : null,
-      ),
-    "Erreur lors de l'octroi de l'exemption",
-    "Exemption accordée",
-  );
-  if (ok) {
-    user.value = { ...user.value, ...data };
-    twoFactorExemptStep.value = "status";
-    twoFactorExemptReason.value = "";
-    twoFactorExemptUntil.value = "";
-  }
-};
+const grantTwoFactorExemption = () =>
+  showModal({
+    component: "ModalTwoFactorExemption",
+    data: { user_id: user.value.id },
+    callback: (data) => {
+      user.value = { ...user.value, ...data };
+    },
+  });
 
 const revokeTwoFactorExemption = async () => {
   const { ok } = await submit(
@@ -247,42 +229,9 @@ const fieldsSapeurs = [
           </div>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="id">id</label>
-            <input
-              id="id"
-              v-model="user.id"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="id"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="name">name</label>
-            <input
-              id="name"
-              v-model="user.name"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="name"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="email">Email</label>
-            <input
-              id="email"
-              v-model="user.email"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="email"
-            />
-          </div>
+          <base-input v-model="user.id" label="id" disabled readonly class="mb-3" />
+          <base-input v-model="user.name" label="name" disabled readonly class="mb-3" />
+          <base-input v-model="user.email" label="Email" disabled readonly class="mb-3" />
           <div class="mb-3">
             <input
               id="admin"
@@ -294,30 +243,20 @@ const fieldsSapeurs = [
             />
             <label for="admin" class="ms-1">Admin</label>
           </div>
-          <div class="mb-3">
-            <label for="pending_deactivation_at">pending_deactivation_at</label>
-            <input
-              id="pending_deactivation_at"
-              :value="formatDate(user.pending_deactivation_at)"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="pending_deactivation_at"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="disabled_at">disabled_at</label>
-            <input
-              id="disabled_at"
-              :value="formatDate(user.disabled_at)"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="disabled_at"
-            />
-          </div>
+          <base-input
+            :model-value="formatDate(user.pending_deactivation_at)"
+            label="pending_deactivation_at"
+            disabled
+            readonly
+            class="mb-3"
+          />
+          <base-input
+            :model-value="formatDate(user.disabled_at)"
+            label="disabled_at"
+            disabled
+            readonly
+            class="mb-3"
+          />
           <div class="mb-3">
             <label>2FA</label>
             <div>
@@ -335,68 +274,23 @@ const fieldsSapeurs = [
             <p v-if="user.two_factor_exempt_reason" class="text-body-secondary small mb-1 mt-1">
               {{ user.two_factor_exempt_reason }}
             </p>
-            <template v-if="twoFactorExemptStep === 'status'">
-              <button
-                v-if="!twoFactorExemptionActive"
-                type="button"
-                class="btn btn-sm btn-outline-secondary mt-1 me-1"
-                @click="twoFactorExemptStep = 'grant'"
-              >
-                {{ user.two_factor_exempt ? "Renouveler l'exemption" : "Exempter du 2FA" }}
-              </button>
-              <button
-                v-if="user.two_factor_exempt"
-                :disabled="isSubmitting"
-                type="button"
-                class="btn btn-sm btn-outline-danger mt-1"
-                @click="revokeTwoFactorExemption"
-              >
-                Révoquer l'exemption
-              </button>
-            </template>
-            <template v-else>
-              <div class="mb-2 mt-2">
-                <label for="exempt-reason">Raison (obligatoire)</label>
-                <input
-                  id="exempt-reason"
-                  v-model="twoFactorExemptReason"
-                  type="text"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['reason'] }"
-                />
-                <div v-if="errors['reason']" class="invalid-feedback">
-                  {{ errors["reason"][0] }}
-                </div>
-              </div>
-              <div class="mb-2">
-                <label for="exempt-until">Jusqu'au (optionnel)</label>
-                <input
-                  id="exempt-until"
-                  v-model="twoFactorExemptUntil"
-                  type="date"
-                  class="form-control form-control-sm"
-                  :class="{ 'is-invalid': errors['until'] }"
-                />
-                <div v-if="errors['until']" class="invalid-feedback">
-                  {{ errors["until"][0] }}
-                </div>
-              </div>
-              <button
-                type="button"
-                class="btn btn-sm btn-primary me-1"
-                :disabled="isSubmitting || !twoFactorExemptReason"
-                @click="grantTwoFactorExemption"
-              >
-                Confirmer
-              </button>
-              <button
-                type="button"
-                class="btn btn-sm btn-link"
-                @click="twoFactorExemptStep = 'status'"
-              >
-                Annuler
-              </button>
-            </template>
+            <button
+              v-if="!twoFactorExemptionActive"
+              type="button"
+              class="btn btn-sm btn-outline-secondary mt-1 me-1"
+              @click="grantTwoFactorExemption"
+            >
+              {{ user.two_factor_exempt ? "Renouveler l'exemption" : "Exempter du 2FA" }}
+            </button>
+            <button
+              v-if="user.two_factor_exempt"
+              :disabled="isSubmitting"
+              type="button"
+              class="btn btn-sm btn-outline-danger mt-1"
+              @click="revokeTwoFactorExemption"
+            >
+              Révoquer l'exemption
+            </button>
           </div>
           <div class="mb-3">
             <base-select

@@ -63,15 +63,7 @@ const exemptionFields = [
             À partir de cette date, tout compte sans 2FA activé sera bloqué au login et devra le
             configurer avant de continuer. Les comptes exemptés ne sont jamais bloqués.
           </p>
-          <div class="mb-3">
-            <label for="enforced-at">Date d'échéance</label>
-            <input
-              id="enforced-at"
-              v-model="enforcedAtInput"
-              type="date"
-              class="form-control form-control-sm"
-            />
-          </div>
+          <base-input v-model="enforcedAtInput" label="Date d'échéance" type="date" class="mb-3" />
           <button
             :disabled="isSubmitting"
             class="btn btn-primary w-100 mb-2"

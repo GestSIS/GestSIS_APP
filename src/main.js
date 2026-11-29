@@ -22,6 +22,7 @@ import "./composables/useTheme.js";
 // Base components
 import BaseDropdown from "/src/components/base/BaseDropdown.vue";
 import BaseSelect from "/src/components/base/BaseSelect.vue";
+import BaseInput from "/src/components/base/BaseInput.vue";
 import BaseCheckbox from "/src/components/base/BaseCheckbox.vue";
 import BaseRadio from "/src/components/base/BaseRadio.vue";
 import BaseMultiSelect from "/src/components/base/BaseMultiSelect.vue";
@@ -103,6 +104,7 @@ app
   .use(FloatingVue)
   .component("BaseDropdown", BaseDropdown)
   .component("BaseSelect", BaseSelect)
+  .component("BaseInput", BaseInput)
   .component("BaseCheckbox", BaseCheckbox)
   .component("BaseRadio", BaseRadio)
   .component("BaseMultiSelect", BaseMultiSelect)

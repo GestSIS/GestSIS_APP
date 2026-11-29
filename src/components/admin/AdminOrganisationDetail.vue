@@ -113,54 +113,22 @@ const fields = [
           <button class="btn btn-primary" @click="editOrganisation">Modifier</button>
         </template>
         <template #body>
-          <div class="mb-3">
-            <label for="id">id</label>
-            <input
-              id="id"
-              v-model="organisation.id"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="id"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="org_key">org_key</label>
-            <input
-              id="org_key"
-              v-model="organisation.org_key"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="org_key"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="nom">Nom</label>
-            <input
-              id="nom"
-              v-model="organisation.nom"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="nom"
-            />
-          </div>
-          <div class="mb-3">
-            <label for="abreviation">Abréviation</label>
-            <input
-              id="abreviation"
-              v-model="organisation.abreviation"
-              type="text"
-              readonly
-              disabled
-              class="form-control form-control-sm"
-              name="abreviation"
-            />
-          </div>
+          <base-input v-model="organisation.id" label="id" disabled readonly class="mb-3" />
+          <base-input
+            v-model="organisation.org_key"
+            label="org_key"
+            disabled
+            readonly
+            class="mb-3"
+          />
+          <base-input v-model="organisation.nom" label="Nom" disabled readonly class="mb-3" />
+          <base-input
+            v-model="organisation.abreviation"
+            label="Abréviation"
+            disabled
+            readonly
+            class="mb-3"
+          />
           <div class="mb-3">
             <input
               id="mobile"
