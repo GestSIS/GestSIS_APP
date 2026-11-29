@@ -84,7 +84,11 @@ export const formatDate = (value) => {
 };
 
 /** « 14:30 », chaîne vide si la valeur est vide ou invalide. */
+// Heure seule (colonne SQL `time`, « 14:30:00 ») : pas de date à analyser, on garde HH:MM
+const TIME_ONLY = /^\d{2}:\d{2}(:\d{2})?$/;
+
 export const formatTime = (value) => {
+  if (typeof value === "string" && TIME_ONLY.test(value)) return value.slice(0, 5);
   const date = parseDate(value);
   return date ? timeFormat.format(date) : "";
 };

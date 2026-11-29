@@ -203,22 +203,9 @@ const detailRowOptions = {
   ],
 };
 const fields = [
-  {
-    title: "Date",
-    key: "date_debut",
-    type: Date,
-  },
-  {
-    title: "Heure",
-    key: "heure_debut",
-    formatter(value) {
-      return value.slice(0, 5);
-    },
-  },
-  {
-    title: "Type d'intervention",
-    key: "type_intervention",
-  },
+  { title: "Date", key: "date_debut", type: Date },
+  { title: "Heure", key: "heure_debut", type: "time" },
+  { title: "Type d'intervention", key: "type_intervention" },
   {
     title: "Localité",
     key: "localite_id",
@@ -226,10 +213,7 @@ const fields = [
       return localites.value.find((l) => l.id == value)?.designation;
     },
   },
-  {
-    title: "Lieu",
-    key: "lieu",
-  },
+  { title: "Lieu", key: "lieu" },
   {
     title: "Stat fédérale",
     key: "stat_federal_id",

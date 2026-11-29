@@ -142,11 +142,7 @@ const onRowClass = (dataItem, isSelected) => {
 
 const fields = [
   { title: "Date", key: "date_debut", type: Date },
-  {
-    title: "Heure",
-    key: "heure_debut",
-    formatter: (value) => value.slice(0, 5),
-  },
+  { title: "Heure", key: "heure_debut", type: "time" },
   { title: "Type d'intervention", key: "type_intervention" },
   { title: "Localité", key: "localite" },
   { title: "Lieu", key: "lieu", columnClass: "align-middle" },

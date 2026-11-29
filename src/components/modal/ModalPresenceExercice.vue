@@ -13,6 +13,7 @@ import { useExerciceStore } from "../../stores/exercice/Exercice.js";
 import { exportFileName } from "../../tools/index.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 import { EXERCICE_STATUT } from "../../tools/exercice.js";
+import { formatTime } from "../../tools/formatters.js";
 
 const localiteStore = useLocaliteStore();
 const sapeurStore = useSapeurStore();
@@ -44,7 +45,7 @@ const computeExercices = computed(() => {
       ...exercice,
       canceled: exercice.statut == EXERCICE_STATUT.ANNULE,
       date: new Date(exercice.date),
-      heure: exercice.heure.substr(0, 5),
+      heure: formatTime(exercice.heure),
       categorie: categories.value.find((e) => e.id == exercice.exercice_categorie_id)?.designation,
       localite: localites.value.find((l) => l.id == exercice.localite_id)?.designation,
       amendable: categories.value.find((c) => c.id == exercice.exercice_categorie_id)?.amendable,

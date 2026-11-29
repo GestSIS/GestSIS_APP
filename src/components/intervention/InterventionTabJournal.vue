@@ -6,6 +6,7 @@ import { useHasPermission } from "../../composables/useHasPermission.js";
 import { computed, ref, watchEffect } from "vue";
 import { useInterventionStore } from "../../stores/intervention/Intervention.js";
 import { useSubmit } from "../../composables/useSubmit.js";
+import { formatTime } from "../../tools/formatters.js";
 
 const sapeurStore = useSapeurStore();
 const interventionStore = useInterventionStore();
@@ -306,10 +307,6 @@ const icon = (type) => {
     end: ["fas", "stop"],
   };
   return icons[type];
-};
-const formatTime = (time) => {
-  const date = new Date(time);
-  return date.getHours() + ":" + ("0" + date.getMinutes()).slice(-2);
 };
 
 const fieldsMissions = [

@@ -115,7 +115,7 @@ const onRowClass = (dataItem) => (dataItem.statut == EXERCICE_STATUT.ANNULE ? "t
 
 const fields = [
   { title: "Date", key: "date", type: Date },
-  { title: "Heure", key: "heure", formatter: (h) => h?.slice(0, 5) },
+  { title: "Heure", key: "heure", type: "time" },
   { title: "Categorie", key: "categorie" },
   { title: "Exercice", key: "designation" },
   { title: "Durée [min]", key: "duree" },

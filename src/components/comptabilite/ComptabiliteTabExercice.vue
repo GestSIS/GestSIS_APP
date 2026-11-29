@@ -195,9 +195,7 @@ const fields = [
   {
     title: "Heure",
     key: "heure",
-    formatter(value) {
-      return value.slice(0, 5);
-    },
+    type: "time",
   },
   {
     title: "Duree",

@@ -11,6 +11,7 @@ import ExcuseTypeService from "../services/ExcuseTypeService.js";
 import ExcuseParamService from "../services/ExcuseParamService.js";
 import ExerciceService from "../services/ExerciceService.js";
 import { exportFileName } from "../tools/index.js";
+import { formatTime } from "../tools/formatters.js";
 import { useSubmit } from "../composables/useSubmit.js";
 import { EXERCICE_STATUT } from "../tools/exercice.js";
 
@@ -239,7 +240,7 @@ const prochainesConvocationsFields = computed(() =>
   [
     { title: "Date", key: "date", type: Date },
     { title: "Categorie", key: "categorie" },
-    { title: "Heure", key: "heure", formatter: (h) => h?.slice(0, 5) },
+    { title: "Heure", key: "heure", type: "time" },
     sapeurDansPlusieursSis.value ? { title: "SIS", key: "sis_nom" } : null,
     { title: "Désignation", key: "designation" },
     { title: "Communications", key: "communications" },
@@ -420,9 +421,13 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                   <div class="fw-bold mt-1">
                     <font-awesome-icon :icon="['far', 'calendar-alt']" />
                     {{ formatDateCourte(exercice.date) }}
-                    <span v-if="exercice.heure" class="text-muted fw-normal">
-                      {{ exercice.heure.slice(0, 5) }}
-                    </span>
+                    <time
+                      v-if="exercice.heure"
+                      :datetime="exercice.heure"
+                      class="text-muted fw-normal"
+                    >
+                      {{ formatTime(exercice.heure) }}
+                    </time>
                     <font-awesome-icon :icon="['fas', 'location-dot']" class="ms-2" />
                     <span v-if="exercice.localite || exercice.lieu" class="text-muted fw-normal">
                       {{ [exercice.localite, exercice.lieu].filter(Boolean).join(" · ") }}
