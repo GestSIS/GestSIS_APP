@@ -72,7 +72,7 @@ const save = async () => {
         placeholder="<Localité>"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['localite_id'] }"
+        :error="errors['localite_id']"
         label="Localité"
         :options="localites"
       />

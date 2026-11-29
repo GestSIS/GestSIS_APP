@@ -67,7 +67,7 @@ const save = () => {
         v-model="form.excuse_type_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['excuse_type_id'] }"
+        :error="errors['excuse_type_id']"
         :options="listeExcuseTypes"
         label="Excuse type"
       />
@@ -96,7 +96,7 @@ const save = () => {
         v-model="form.excuse_statut"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['excuse_type_id'] }"
+        :error="errors['excuse_type_id']"
         :options="[
           { designation: 'Amendée', id: -2 },
           { designation: 'Refusée', id: -1 },

@@ -135,7 +135,7 @@ const save = async () => {
         v-model="form.phase_type_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['phase_type_id'] }"
+        :error="errors['phase_type_id']"
         label="Type"
         :options="listePhaseType"
       />

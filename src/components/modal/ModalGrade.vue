@@ -73,7 +73,7 @@ const save = async () => {
         v-model="form.groupe"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['groupe'] }"
+        :error="errors['groupe']"
         label="Groupe"
         :options="[
           { id: 1, designation: 'Officier' },

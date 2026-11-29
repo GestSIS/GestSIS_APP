@@ -128,7 +128,7 @@ const save = async () => {
           :required="true"
           label="Localité"
           class="mb-0"
-          :class="{ 'is-invalid': errors['localite_id'] }"
+          :error="errors['localite_id']"
           :options="localiteStore.liste"
         />
       </fieldset>

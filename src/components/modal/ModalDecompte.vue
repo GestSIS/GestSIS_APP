@@ -136,7 +136,7 @@ const resetSelection = () => {
         v-model="params.exercice_comptable_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['exercice_comptable_id'] }"
+        :error="errors['exercice_comptable_id']"
         label="Exercice comptable id"
         :options="listeExerciceComptable"
       />

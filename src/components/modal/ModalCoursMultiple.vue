@@ -152,7 +152,7 @@ const save = async () => {
         :required="true"
         class="mb-3"
         label="Cours"
-        :class="{ 'is-invalid': errors['cours_id'] }"
+        :error="errors['cours_id']"
         :options="filteredCours"
       />
       <div class="mb-3">
@@ -173,7 +173,7 @@ const save = async () => {
         v-model="form.localite_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['localite_id'] }"
+        :error="errors['localite_id']"
         label="Localité"
         :options="localites"
       />
@@ -195,7 +195,7 @@ const save = async () => {
             v-model="form.grade_id"
             :required="true"
             class="mb-3"
-            :class="{ 'is-invalid': errors['grade_id'] }"
+            :error="errors['grade_id']"
             base-option="-"
             base-value="0"
             :options="grades"
@@ -222,7 +222,7 @@ const save = async () => {
             v-model="form.fonction_id"
             :required="true"
             class="mb-3"
-            :class="{ 'is-invalid': errors['fonction_id'] }"
+            :error="errors['fonction_id']"
             base-option="-"
             base-value="0"
             display-key="nom"
@@ -256,13 +256,10 @@ const save = async () => {
                   ref="sapeur-selecteur"
                   v-model="item.sapeur_id"
                   :required="true"
-                  :select-class="{ 'is-invalid': errors['sapeur_ids.' + i] }"
+                  :error="errors['sapeur_ids.' + i]"
                   display-key="nom_prenom"
                   :options="sapeursDisponibles(i)"
                 />
-                <div v-if="errors['sapeur_ids.' + i]" class="invalid-feedback d-block">
-                  {{ [errors["sapeur_ids." + i]].flat().join(" ") }}
-                </div>
               </td>
               <td class="text-center">
                 <button

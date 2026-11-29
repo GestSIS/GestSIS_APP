@@ -93,7 +93,7 @@ const save = async () => {
       <base-select
         v-model="form.type_unite_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['type_unite_id'] }"
+        :error="errors['type_unite_id']"
         label="Unité type"
         base-option="-"
         :required="true"

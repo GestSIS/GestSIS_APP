@@ -169,7 +169,7 @@ const save = async () => {
                     <base-select
                       v-model="base[i].type"
                       :required="true"
-                      :class="{ 'is-invalid': errors['base-type' + i] }"
+                      :error="errors['base-type' + i]"
                       :options="[
                         { id: 1, designation: 'Solde' },
                         { id: 2, designation: 'Indemnite' },
@@ -192,7 +192,7 @@ const save = async () => {
                     <base-select
                       v-model="base[i].type_unite_id"
                       :required="true"
-                      :class="{ 'is-invalid': errors['base-unite' + i] }"
+                      :error="errors['base-unite' + i]"
                       display-key="unite"
                       :options="unites"
                     />
@@ -201,7 +201,7 @@ const save = async () => {
                     <base-select
                       v-model="base[i].compte_id"
                       :required="true"
-                      :class="{ 'is-invalid': errors['base-compte' + i] }"
+                      :error="errors['base-compte' + i]"
                       display-key="label"
                       :options="comptes"
                     />
@@ -231,7 +231,7 @@ const save = async () => {
           <base-select
             v-model="form.ecriture_categorie_id"
             class="mb-3"
-            :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
+            :error="errors['ecriture_categorie_id']"
             :options="categories"
             label="Catégorie comptable"
           />

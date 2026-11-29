@@ -24,7 +24,7 @@ const errorId = `${id}-error`;
 
 <template>
   <div :class="$attrs.class" :style="$attrs.style">
-    <label v-if="label || $slots.label" class="form-label" :for="id">
+    <label v-if="label || $slots.label" :for="id">
       <slot name="label">{{ label }}</slot>
     </label>
     <input

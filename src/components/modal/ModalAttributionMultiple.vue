@@ -122,9 +122,7 @@ const save = async () => {
             label="Sapeur"
             display-key="nom_prenom"
             :options="sapeurs"
-            :select-class="{
-              'is-invalid': errors['attributions.0.sapeur_id'],
-            }"
+            :error="errors['attributions.0.sapeur_id']"
           />
         </div>
         <div class="col-md-12 mb-3">

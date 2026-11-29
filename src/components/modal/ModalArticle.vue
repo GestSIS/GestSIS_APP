@@ -150,7 +150,7 @@ const save = async () => {
         placeholder="<Sélectionnez un type de matériel>"
         :disabled="form.id && !type?.est_emplacement"
         class="mb-3"
-        :class="{ 'is-invalid': errors['materiel_type_id'] }"
+        :error="errors['materiel_type_id']"
         label="Matériel type"
         display-key="designation"
         :options="typeOptions"

@@ -69,7 +69,7 @@ const save = async () => {
       <base-select
         v-model="form.user_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['user_id'] }"
+        :error="errors['user_id']"
         :options="users"
         display-key="name"
         label="Utilisateur"
@@ -77,7 +77,7 @@ const save = async () => {
       <base-select
         v-model="form.role_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['role_id'] }"
+        :error="errors['role_id']"
         :options="roles"
         display-key="designation"
         label="Rôle"

@@ -54,7 +54,7 @@ const save = async () => {
       <base-select
         v-model="form.grade_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['grade_id'] }"
+        :error="errors['grade_id']"
         label="Grade"
         :options="grades"
       />

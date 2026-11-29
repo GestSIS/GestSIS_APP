@@ -118,14 +118,14 @@ const save = async () => {
           <base-select
             v-model="params.compte_id"
             class="mb-3"
-            :class="{ 'is-invalid': errors['compte_id'] }"
+            :error="errors['compte_id']"
             label="Compte"
             :options="listeCompte.map((c) => ({ ...c, designation: c?.label }))"
           />
           <base-select
             v-model="params.ecriture_categorie_id"
             class="mb-3"
-            :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
+            :error="errors['ecriture_categorie_id']"
             label="Catégorie comptable"
             :options="listeCategorie"
           />

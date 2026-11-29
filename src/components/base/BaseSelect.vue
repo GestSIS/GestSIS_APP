@@ -1,24 +1,17 @@
 <script setup>
-import { useTemplateRef } from "vue";
+import { computed, useAttrs, useId, useTemplateRef } from "vue";
 
-const {
-  label,
-  placeholder,
-  required,
-  disabled,
-  selectClass,
-  baseOption,
-  baseValue,
-  options,
-  formatter,
-  valueKey,
-  displayKey,
-} = defineProps({
+// class et style restent sur le conteneur (marges, colonnes) ; tous les autres attributs
+// (name, @change, aria-*…) vont sur le <select>
+defineOptions({ inheritAttrs: false });
+
+const { placeholder, error } = defineProps({
+  label: { type: String, default: "" },
+  placeholder: { type: String, default: "" },
   required: { type: Boolean, default: false },
   disabled: { type: Boolean, default: false },
-  placeholder: { type: String, default: () => "" },
-  label: { type: String, default: () => "" },
-  selectClass: { type: [String, Array, Object], default: "" },
+  // Format Laravel (tableau de messages) ou message seul
+  error: { type: [String, Array], default: "" },
   baseOption: { type: String, default: "" },
   baseValue: { type: [String, Number], default: undefined },
   options: { type: Array, required: true },
@@ -31,6 +24,11 @@ if (placeholder != "" && !model.value) {
   model.value = "";
 }
 
+const messages = computed(() => [error].flat().filter(Boolean));
+
+const id = useAttrs().id ?? useId();
+const errorId = `${id}-error`;
+
 const input = useTemplateRef("input");
 const focus = () => {
   input.value.focus();
@@ -40,16 +38,19 @@ defineExpose({ focus });
 </script>
 
 <template>
-  <div>
-    <label v-if="label" :for="label">{{ label }}</label>
+  <div :class="$attrs.class" :style="$attrs.style">
+    <label v-if="label" :for="id">{{ label }}</label>
     <select
-      :id="label"
+      v-bind="{ ...$attrs, class: null, style: null }"
+      :id="id"
       ref="input"
       v-model="model"
       :required="required"
       :disabled="disabled"
-      :class="['form-select form-select-sm', selectClass]"
-      v-bind="{ ...$attrs }"
+      class="form-select form-select-sm"
+      :class="{ 'is-invalid': messages.length }"
+      :aria-invalid="messages.length > 0"
+      :aria-describedby="messages.length ? errorId : undefined"
     >
       <option v-if="placeholder !== ''" value="" disabled hidden>
         {{ placeholder }}
@@ -59,6 +60,9 @@ defineExpose({ focus });
         {{ formatter ? formatter(o) : o[displayKey] }}
       </option>
     </select>
+    <div v-if="messages.length" :id="errorId" class="invalid-feedback">
+      <div v-for="message in messages" :key="message">{{ message }}</div>
+    </div>
   </div>
 </template>
 

@@ -107,7 +107,8 @@ const save = async () => {
         v-model="form.localite_id"
         :required="true"
         class="mb-3"
-        :class="{ 'd-none': finDeService, 'is-invalid': errors['localite_id'] }"
+        :class="{ 'd-none': finDeService }"
+        :error="errors['localite_id']"
         label="Localité"
         :options="localites"
       />

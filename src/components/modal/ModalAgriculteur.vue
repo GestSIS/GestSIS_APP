@@ -163,9 +163,7 @@ const types = [
                   v-model="moyenContact.type"
                   :options="types"
                   :required="true"
-                  :class="{
-                    'is-invalid': errors['moyen_contacts[' + index + '].type'],
-                  }"
+                  :error="errors['moyen_contacts[' + index + '].type']"
                 />
               </td>
               <td>

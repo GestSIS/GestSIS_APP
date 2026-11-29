@@ -82,7 +82,7 @@ const save = async () => {
         v-model="form.parent_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['parent_id'] }"
+        :error="errors['parent_id']"
         label="Groupe parent"
         base-option="-"
         :base-value="null"

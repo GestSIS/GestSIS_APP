@@ -267,7 +267,7 @@ const save = async () => {
         v-model="form.travail_type_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['travail_type_id'] }"
+        :error="errors['travail_type_id']"
         :options="travailTypes"
         label="Travail"
       />
@@ -371,7 +371,7 @@ const save = async () => {
                   ref="sapeur-selecteur"
                   v-model="item.sapeur_id"
                   :required="true"
-                  :class="{ 'is-invalid': errors['base-type' + i] }"
+                  :error="errors['base-type' + i]"
                   display-key="nom_prenom"
                   :options="sapeurs"
                 />

@@ -117,7 +117,7 @@ const save = async () => {
         :disabled="!hasEditPermission"
         :required="true"
         class="mb-3"
-        :select-class="{ 'is-invalid': errors['exercice_categorie_id'] }"
+        :error="errors['exercice_categorie_id']"
       />
       <div class="row">
         <div class="col-6">
@@ -194,7 +194,7 @@ const save = async () => {
             :options="localites"
             :disabled="!hasEditPermission"
             :required="true"
-            :select-class="{ 'is-invalid': errors['localite_id'] }"
+            :error="errors['localite_id']"
             class="mb-3"
           />
         </div>

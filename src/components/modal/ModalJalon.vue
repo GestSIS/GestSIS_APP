@@ -117,7 +117,7 @@ const save = async () => {
         v-if="responsableMode == 'sapeur_id'"
         v-model="form.sapeur_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['jalons.0.sapeur_id'] }"
+        :error="errors['jalons.0.sapeur_id']"
         display-key="nom_prenom"
         :options="listeSapeurs"
       />

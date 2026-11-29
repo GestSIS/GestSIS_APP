@@ -217,7 +217,7 @@ const saveLogo = async () => {
             label="Localité"
             :formatter="formatLocalite"
             :options="localites"
-            :select-class="{ 'is-invalid': errors['localite_id'] }"
+            :error="errors['localite_id']"
             :disabled="!hasConfigGeneralPermission"
           />
           <base-select
@@ -226,7 +226,7 @@ const saveLogo = async () => {
             label="Commandant"
             display-key="nom_prenom"
             :options="sapeurs"
-            :select-class="{ 'is-invalid': errors['sapeur_id'] }"
+            :error="errors['sapeur_id']"
             :disabled="!hasConfigGeneralPermission"
           />
           <div class="row mb-3">

@@ -89,7 +89,7 @@ const save = async () => {
         v-model="form.civilite_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['civilite_id'] }"
+        :error="errors['civilite_id']"
         label="Civilité"
         :options="civilites"
       />
@@ -124,7 +124,7 @@ const save = async () => {
           v-model="form.localite_id"
           :required="true"
           class="col-4"
-          :class="{ 'is-invalid': errors['localite_id'] }"
+          :error="errors['localite_id']"
           label="Localité"
           :options="localites"
         />

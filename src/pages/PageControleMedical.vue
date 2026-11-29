@@ -227,7 +227,7 @@ const validite = (duree) => {
                 v-else
                 v-model="controleMedical.sapeur_id"
                 class="mb-3"
-                :class="{ 'is-invalid': errors['sapeur_id'] }"
+                :error="errors['sapeur_id']"
                 label="Sapeur"
                 display-key="nom_prenom"
                 :formatter="(s) => `${s?.nom_prenom} (${s?.age} ans)`"
@@ -236,7 +236,7 @@ const validite = (duree) => {
               <base-select
                 v-model="controleMedical.medecin_id"
                 class="mb-3"
-                :class="{ 'is-invalid': errors['medecin_id'] }"
+                :error="errors['medecin_id']"
                 label="Médecin"
                 :options="medecins"
                 required
@@ -244,7 +244,7 @@ const validite = (duree) => {
               <base-select
                 v-model="controleMedical.controle_medical_type_id"
                 class="mb-3"
-                :class="{ 'is-invalid': errors['controle_medical_type_id'] }"
+                :error="errors['controle_medical_type_id']"
                 label="Type"
                 :options="controleTypes"
               />

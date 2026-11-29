@@ -234,13 +234,10 @@ const soumettre = async () => {
               <base-select
                 v-model="form.civilite_id"
                 :required="true"
-                :select-class="{ 'is-invalid': 'civilite_id' in errors }"
+                :error="errors['civilite_id']"
                 label="Civilité"
                 :options="civilites"
               />
-              <div v-if="errors['civilite_id']" class="invalid-feedback d-block">
-                {{ errors["civilite_id"] }}
-              </div>
             </div>
 
             <div class="mb-3 row">
@@ -299,13 +296,10 @@ const soumettre = async () => {
                 <base-select
                   v-model="form.localite_id"
                   :required="true"
-                  :select-class="{ 'is-invalid': 'localite_id' in errors }"
+                  :error="errors['localite_id']"
                   label="Localité"
                   :options="localites"
                 />
-                <div v-if="errors['localite_id']" class="invalid-feedback d-block">
-                  {{ errors["localite_id"] }}
-                </div>
               </div>
               <div class="col-6">
                 <label for="r-rue">Rue</label>

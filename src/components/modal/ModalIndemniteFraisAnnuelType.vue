@@ -65,7 +65,7 @@ const save = async () => {
         v-model="form.type"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['type'] }"
+        :error="errors['type']"
         label="Type"
         :options="[
           { id: 2, designation: 'Indemnité' },
@@ -76,7 +76,7 @@ const save = async () => {
         v-model="form.compte_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['compte_id'] }"
+        :error="errors['compte_id']"
         label="Compte"
         display-key="label"
         :options="comptes"
@@ -85,7 +85,7 @@ const save = async () => {
         v-model="form.ecriture_categorie_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['ecriture_categorie_id'] }"
+        :error="errors['ecriture_categorie_id']"
         label="Catégorie comptable"
         :options="categories"
       />

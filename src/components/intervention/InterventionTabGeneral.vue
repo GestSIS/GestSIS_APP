@@ -254,7 +254,7 @@ const degre = [
             :options="localites"
             :disabled="!hasEditPermission"
             required
-            :select-class="{ 'is-invalid': errors['localite_id'] }"
+            :error="errors['localite_id']"
             class="mb-3"
           />
           <!-- Chef d'intervention -->
@@ -265,7 +265,7 @@ const degre = [
             :disabled="!hasEditPermission"
             display-key="nom_prenom"
             required
-            :select-class="{ 'is-invalid': errors['sapeur_id'] }"
+            :error="errors['sapeur_id']"
             class="mb-3"
           />
           <!-- Coordonées -->
@@ -337,9 +337,7 @@ const degre = [
           <base-select
             v-model="form.intervention_traitement_id"
             class="mb-3"
-            :class="{
-              'is-invalid': errors['intervention_traitement_id'],
-            }"
+            :error="errors['intervention_traitement_id']"
             label="Traitement"
             :required="true"
             :options="interventionTraitements"
@@ -349,7 +347,7 @@ const degre = [
             <base-select
               v-model="form.type_intervention_id"
               class="col-8"
-              :class="{ 'is-invalid': errors['type_intervention_id'] }"
+              :error="errors['type_intervention_id']"
               label="Type d'intervention"
               :options="typesIntervention"
               :disabled="!hasEditPermission"
@@ -380,7 +378,7 @@ const degre = [
           <base-select
             v-model="form.stat_federal_id"
             class="mb-3"
-            :class="{ 'is-invalid': errors['stat_federal_id'] }"
+            :error="errors['stat_federal_id']"
             label="Statistique fédérale"
             :options="statsFederales"
             :disabled="!hasEditPermission"
@@ -419,9 +417,7 @@ const degre = [
           <base-select
             v-model="form.degre"
             class="mb-3"
-            :class="{
-              'is-invalid': errors['degre'],
-            }"
+            :error="errors['degre']"
             label="Traitement"
             display-key="type"
             :required="true"

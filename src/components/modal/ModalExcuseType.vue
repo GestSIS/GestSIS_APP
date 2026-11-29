@@ -86,7 +86,7 @@ const save = async () => {
         v-model="form.statut"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['compte_id'] }"
+        :error="errors['compte_id']"
         label="Disponibilité"
         :options="[
           { id: 0, designation: 'Désactivé' },

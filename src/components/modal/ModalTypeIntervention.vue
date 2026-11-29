@@ -75,7 +75,7 @@ const save = async () => {
         v-model="form.stat_intervention_id"
         :required="true"
         class="mb-3"
-        :class="{ 'is-invalid': errors['stat_intervention_id'] }"
+        :error="errors['stat_intervention_id']"
         label="Statistique"
         :options="listeStatIntervention"
       />

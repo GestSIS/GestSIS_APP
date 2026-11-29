@@ -133,9 +133,7 @@ const close = () => {
       <base-select
         v-model="selectedUid"
         class="mb-3"
-        :class="{
-          'is-invalid': errors['exercice_id'],
-        }"
+        :error="errors['exercice_id']"
         :options="excuses"
         :formatter="
           (e) =>
@@ -176,7 +174,7 @@ const close = () => {
         <base-select
           v-model="activeExcuse.excuse_type_id"
           class="mb-3"
-          :class="{ 'is-invalid': errors['excuse_type_id'] }"
+          :error="errors['excuse_type_id']"
           :options="excuseTypes"
           label="Excuse type"
         />

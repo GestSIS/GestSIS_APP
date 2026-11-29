@@ -55,24 +55,21 @@ const save = async () => {
       <base-select
         v-model="form.materiel_id"
         class="mb-3"
-        :class="{ 'is-invalid': errors['materiels.0.materiel_id'] }"
+        :error="errors['materiels.0.materiel_id']"
         label="Matériel"
         :options="listeMateriels"
         :disabled="!!form.id"
-        :required="true"
+        required
       />
-      <div class="mb-3">
-        <label for="remarque">Quantité</label>
-        <input
-          id="remarque"
-          v-model="form.quantite"
-          min="1"
-          required
-          type="number"
-          class="form-control form-control-sm"
-          :class="{ 'is-invalid': errors['materiels.0.quantite'] }"
-        />
-      </div>
+      <base-input
+        v-model="form.quantite"
+        label="Quantité"
+        type="number"
+        min="1"
+        required
+        :error="errors['materiels.0.quantite']"
+        class="mb-3"
+      />
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
