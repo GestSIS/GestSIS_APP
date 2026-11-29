@@ -57,14 +57,14 @@ const save = async () => {
         v-model="form.reason"
         label="Raison"
         required
-        :error="errors['reason']?.[0]"
+        :error="errors['reason']"
         class="mb-3"
       />
       <base-input
         v-model="form.until"
         label="Jusqu'au (optionnel)"
         type="date"
-        :error="errors['until']?.[0]"
+        :error="errors['until']"
       />
     </div>
     <div class="modal-footer">

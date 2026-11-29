@@ -5,6 +5,7 @@ const {
   label,
   placeholder,
   required,
+  disabled,
   selectClass,
   baseOption,
   baseValue,
@@ -13,46 +14,17 @@ const {
   valueKey,
   displayKey,
 } = defineProps({
-  required: {
-    type: Boolean,
-    default: false,
-  },
-  placeholder: {
-    type: String,
-    default: () => "",
-  },
-  label: {
-    type: String,
-    default: () => "",
-  },
-  selectClass: {
-    type: [String, Array, Object],
-    default: "",
-  },
-  baseOption: {
-    type: String,
-    default: "",
-  },
-  baseValue: {
-    type: [String, Number],
-    default: undefined,
-  },
-  options: {
-    type: Array,
-    required: true,
-  },
-  valueKey: {
-    type: String,
-    default: "id",
-  },
-  displayKey: {
-    type: String,
-    default: "designation",
-  },
-  formatter: {
-    type: Function,
-    default: null,
-  },
+  required: { type: Boolean, default: false },
+  disabled: { type: Boolean, default: false },
+  placeholder: { type: String, default: () => "" },
+  label: { type: String, default: () => "" },
+  selectClass: { type: [String, Array, Object], default: "" },
+  baseOption: { type: String, default: "" },
+  baseValue: { type: [String, Number], default: undefined },
+  options: { type: Array, required: true },
+  valueKey: { type: String, default: "id" },
+  displayKey: { type: String, default: "designation" },
+  formatter: { type: Function, default: null },
 });
 const model = defineModel();
 if (placeholder != "" && !model.value) {
@@ -75,6 +47,7 @@ defineExpose({ focus });
       ref="input"
       v-model="model"
       :required="required"
+      :disabled="disabled"
       :class="['form-select form-select-sm', selectClass]"
       v-bind="{ ...$attrs }"
     >

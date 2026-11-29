@@ -6,33 +6,19 @@ const model = defineModel({
   default: undefined,
 });
 
-const { label, options, advancedLabel, buttonStyle, size } = defineProps({
-  label: {
-    type: String,
-    default: () => "",
-  },
-  // Chaque option : { value, label, disabled?, color? }. `color` (variante
-  // Bootstrap : success, danger, warning, ...) et `disabled` ne sont utilisés
-  // qu'en mode `buttonStyle`.
-  options: {
-    required: true,
-    type: Array,
-  },
-  advancedLabel: {
-    type: Boolean,
-    default: false,
-  },
+const { label, options, advancedLabel, buttonStyle, size, disabled } = defineProps({
+  // Désactive tout le groupe ; `option.disabled` désactive une seule option
+  disabled: { type: Boolean, default: false },
+  required: { type: Boolean, default: false },
+  label: { type: String, default: () => "" },
+  // Chaque option : { value, label, disabled?, color? }. `color` (variante // Bootstrap : success, danger, warning, ...) et `disabled` ne sont utilisé // qu'en mode `buttonStyle`.
+  options: { required: true, type: Array },
+  advancedLabel: { type: Boolean, default: false },
   // Rendu en groupe de boutons Bootstrap (segment visuel façon iOS) plutôt
   // qu'en radios empilées classiques.
-  buttonStyle: {
-    type: Boolean,
-    default: false,
-  },
+  buttonStyle: { type: Boolean, default: false },
   // Taille du groupe de boutons quand `buttonStyle` est actif (ex. "sm").
-  size: {
-    type: String,
-    default: "",
-  },
+  size: { type: String, default: "" },
 });
 
 const generateQuickGuid = () => {
@@ -58,7 +44,8 @@ const splittedLabel = (label) => (label ?? "").split("\n");
         type="radio"
         :name="uuid"
         :value="option.value"
-        :disabled="option.disabled"
+        :disabled="disabled || option.disabled"
+        :required="required"
       />
       <label v-if="!advancedLabel" class="form-check-label" :for="optionId(option.value)">
         {{ option.label }}
@@ -87,7 +74,8 @@ const splittedLabel = (label) => (label ?? "").split("\n");
         autocomplete="off"
         :name="uuid"
         :value="option.value"
-        :disabled="option.disabled"
+        :disabled="disabled || option.disabled"
+        :required="required"
       />
       <label
         class="btn"

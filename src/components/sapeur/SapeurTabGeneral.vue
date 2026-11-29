@@ -166,7 +166,7 @@ const editPhoto = () =>
             v-model="activeSapeur.nom"
             label="Nom"
             :readonly="!hasEditPermission"
-            :error="errors['nom']?.[0]"
+            :error="errors['nom']"
             name="nom"
             class="mb-3"
           />
@@ -174,7 +174,7 @@ const editPhoto = () =>
             v-model="activeSapeur.prenom"
             label="Prénom"
             :readonly="!hasEditPermission"
-            :error="errors['prenom']?.[0]"
+            :error="errors['prenom']"
             name="prenom"
             class="mb-3"
           />
@@ -183,7 +183,7 @@ const editPhoto = () =>
               v-model="activeSapeur.rue"
               label="Rue"
               :readonly="!hasEditPermission"
-              :error="errors['rue']?.[0]"
+              :error="errors['rue']"
               name="rue"
               class="col-8"
             />
@@ -191,7 +191,7 @@ const editPhoto = () =>
               v-model="activeSapeur.no_rue"
               label="N°"
               :readonly="!hasEditPermission"
-              :error="errors['no_rue']?.[0]"
+              :error="errors['no_rue']"
               name="no_rue"
               class="col-4"
             />
@@ -210,30 +210,26 @@ const editPhoto = () =>
               v-model="activeSapeur.no_avs"
               label="N° AVS"
               :readonly="!hasEditPermission"
-              :error="errors['no_avs']?.[0]"
+              :error="errors['no_avs']"
               name="no_avs"
               class="mb-3 col-6"
             />
-            <div class="mb-3 col-6">
-              <label for="m-sap-cotisation_avs">Cotisation AVS</label>
-              <font-awesome-icon
-                v-tooltip.bottom="
-                  'A cocher si le sapeur veut côtiser à l\'avs dès le premier Franc au lieu de la franchise défini dans la loi.'
-                "
-                class="ms-1"
-                :icon="['far', 'question-circle']"
-              />
-              <div class="form-check text-center col-6">
-                <input
-                  id="m-sap-cotisation_avs"
-                  v-model="activeSapeur.cotisation_avs"
-                  type="checkbox"
-                  :disabled="!hasEditPermission"
-                  class="form-check-input"
+            <base-checkbox
+              v-model="activeSapeur.cotisation_avs"
+              :disabled="!hasEditPermission"
+              class="mb-3 col-6 align-self-end"
+            >
+              <template #label>
+                Cotisation AVS
+                <font-awesome-icon
+                  v-tooltip.bottom="
+                    'A cocher si le sapeur veut côtiser à l\'avs dès le premier Franc au lieu de la franchise défini dans la loi.'
+                  "
+                  class="ms-1"
+                  :icon="['far', 'question-circle']"
                 />
-                <label class="form-check-label" for="m-sap-cotisation_avs"></label>
-              </div>
-            </div>
+              </template>
+            </base-checkbox>
           </div>
           <div class="mb-3">
             <label for="m-sap-email">Email</label>
@@ -273,7 +269,7 @@ const editPhoto = () =>
             <base-input
               v-model="activeSapeur.suffixe"
               :readonly="!hasEditPermission"
-              :error="errors['suffixe']?.[0]"
+              :error="errors['suffixe']"
               name="suffixe"
               class="col-6"
             >

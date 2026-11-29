@@ -47,7 +47,7 @@ const save = async () => {
       <base-select
         v-model="form.sapeur_id"
         :required="true"
-        :disabled="form?.id"
+        :disabled="!!form?.id"
         placeholder="<sapeur>"
         class="mb-3"
         label="Sapeur"

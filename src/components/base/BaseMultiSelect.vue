@@ -4,30 +4,14 @@ const model = defineModel({
   default: [],
 });
 const { label, baseOption, options, valueKey, displayKey, formatter } = defineProps({
-  label: {
-    type: String,
-    default: () => "",
-  },
-  baseOption: {
-    type: String,
-    default: "",
-  },
-  options: {
-    type: Array,
-    required: true,
-  },
-  valueKey: {
-    type: String,
-    default: "id",
-  },
-  displayKey: {
-    type: String,
-    default: "designation",
-  },
-  formatter: {
-    type: Function,
-    default: null,
-  },
+  disabled: { type: Boolean, default: false },
+  required: { type: Boolean, default: false },
+  label: { type: String, default: () => "" },
+  baseOption: { type: String, default: "" },
+  options: { type: Array, required: true },
+  valueKey: { type: String, default: "id" },
+  displayKey: { type: String, default: "designation" },
+  formatter: { type: Function, default: null },
 });
 </script>
 
@@ -38,6 +22,8 @@ const { label, baseOption, options, valueKey, displayKey, formatter } = definePr
       :id="label"
       v-model="model"
       multiple
+      :disabled="disabled"
+      :required="required"
       class="form-select form-select-sm"
       v-bind="{
         ...$attrs,

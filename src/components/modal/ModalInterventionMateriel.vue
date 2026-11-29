@@ -58,7 +58,7 @@ const save = async () => {
         :class="{ 'is-invalid': errors['materiels.0.materiel_id'] }"
         label="Matériel"
         :options="listeMateriels"
-        :disabled="form.id"
+        :disabled="!!form.id"
         :required="true"
       />
       <div class="mb-3">
