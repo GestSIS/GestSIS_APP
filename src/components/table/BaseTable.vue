@@ -17,6 +17,7 @@ const {
   detailRowColumnHideButton,
   hideDownload,
   showCount,
+  sortable,
 } = defineProps({
   data: {
     type: Array,
@@ -73,6 +74,11 @@ const {
     // Pour afficher le nombre de lignes dans le pied du tableau
     type: Boolean,
     default: false,
+  },
+  sortable: {
+    // false : pas de tri par colonne, et les groupes gardent l'ordre de groupedData
+    type: Boolean,
+    default: true,
   },
 });
 const emit = defineEmits(["selected"]);
@@ -144,7 +150,7 @@ const sortedGroupedData = computed(() => {
         return compareRows(a1, a2, key, sorted.value.func, sorted.value.asc);
       }),
     }))
-    .sort((a, b) => a.label?.localeCompare(b.label));
+    .sort((a, b) => (sortable ? a.label?.localeCompare(b.label) : 0));
 });
 
 const actions = computed(() => {
@@ -254,7 +260,7 @@ const fieldKey = (field, index) => field.key ?? field.slot ?? index;
 // Colonnes triables uniquement (même condition que sort() et le bouton de tri).
 const ariaSort = (field) => {
   const sortKey = field.sortKey ?? field.key;
-  if (!sortKey) return undefined;
+  if (!sortable || !sortKey) return undefined;
   if (sorted.value.key !== sortKey) return "none";
   return sorted.value.asc ? "ascending" : "descending";
 };
@@ -366,7 +372,7 @@ defineExpose({
           >
             <!-- Bouton sans apparence propre (reset Bootstrap) : accessible au clavier et lecteur d'écran -->
             <button
-              v-if="f.sortKey ?? f.key"
+              v-if="sortable && (f.sortKey ?? f.key)"
               type="button"
               class="border-0 bg-transparent p-0 text-reset"
               @click="sort(f)"

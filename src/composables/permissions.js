@@ -75,5 +75,4 @@ export default {
   SIS: {
     CONFIG: "sis.config",
   },
-  ADMIN: { TOUT: "admin.tout" },
 };

@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "date": "30.11.2026",
+      "version": "1.0",
+      "app": "GestSIS Mobile 2.6.17",
+      "changes": ["Refonte de l'interface de configuration des rôles"]
+    },
+    {
       "date": "28.11.2026",
       "version": "1.0",
       "app": "GestSIS Mobile 2.6.17",

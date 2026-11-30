@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref } from "vue";
+import { computed } from "vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useAuthStore } from "../../stores/auth/Auth.js";
 import { useSubmit } from "../../composables/useSubmit.js";
@@ -11,35 +11,71 @@ const loadRoles = authStore.fetchRoles();
 
 await Promise.all([loadPermissions, loadRoles]);
 
-const selectedId = ref(null);
-const permissions = computed(() => authStore.permissions.slice().sort((a, b) => a.tri - b.tri));
+const moduleMapping = (key) => {
+  // Permet d'améliorer certains textes à afficher
+  const mapping = {
+    controle_medical: "Contrôles médicaux",
+    comptabilite: "Comptabilité",
+    organisation: "Groupes",
+    sis: "Config générale",
+    materiel: "Matériel",
+    fiche_travail: "Fiche de travail",
+  };
+  return mapping[key] ?? key;
+};
+const permissionMapping = (key) => {
+  // Permet d'améliorer certains textes à afficher
+  const mapping = {
+    saisie_perso: "Saisie perso",
+    saisie_commune: "Saisie commune",
+  };
+  return mapping[key] ?? key;
+};
 
-const formattedRoles = computed(() => {
-  return authStore.roles.map((r) => ({
-    ...r,
-    permissions: r.permission_roles.map((p) => parseInt(p.permission_id)),
-  }));
-});
-const groupedPermissions = computed(() => {
-  return Object.entries(
-    permissions.value.reduce((acc, p) => {
-      const keyParts = p.api_key.split(".");
-      const key = keyParts[0];
-      const permission = keyParts[1];
-      if (!(key in acc)) {
-        acc[key] = [];
-      }
-      acc[key].push({ ...p, permission });
-      return acc;
-    }, {}),
-  );
-});
+// Une ligne par permission, groupée par module, une colonne booléenne par rôle
+const computedData = computed(() =>
+  Object.values(
+    authStore.permissions
+      .slice()
+      .sort((a, b) => a.tri - b.tri)
+      .reduce((acc, p) => {
+        const [module, permission] = p.api_key.split(".");
+        acc[module] ??= { key: module, label: moduleMapping(module), data: [] };
+        acc[module].data.push({
+          id: p.id,
+          permission: permissionMapping(permission),
+          description: p.description,
+          ...Object.fromEntries(
+            authStore.roles.map((r) => [
+              `role-${r.id}`,
+              r.permission_roles.some((rp) => parseInt(rp.permission_id) === p.id),
+            ]),
+          ),
+        });
+        return acc;
+      }, {}),
+  ),
+);
+
+const fields = computed(() => [
+  {
+    title: "Permission",
+    key: "permission",
+    slot: "permission",
+    // Garde la colonne dans l'export CSV (les colonnes slot sans formatter en sont exclues)
+    formatter: (value, row) => `${value} - ${row.description}`,
+  },
+  ...authStore.roles.map((r) => ({ title: r.nom, key: `role-${r.id}`, type: Boolean })),
+]);
 
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const selectRole = (role) => (selectedId.value = role.id);
 
-const edit = (role) => showModal({ component: "ModalRole", data: role });
+const edit = (role) =>
+  showModal({
+    component: "ModalRole",
+    data: { ...role, permissions: role.permission_roles.map((p) => parseInt(p.permission_id)) },
+  });
 const newRole = () => showModal({ component: "ModalRole", data: {} });
 const remove = async (role) => {
   if (
@@ -55,143 +91,76 @@ const remove = async (role) => {
     );
   }
 };
-
-const moduleMapping = (key) => {
-  // Permet d'améliorer certains textes à afficher
-  const mapping = {
-    controle_medical: "Contrôles médicaux",
-    comptabilite: "Comptabilité",
-    organisation: "Groupes",
-    sis: "Config générale",
-    mat_perso: "Matériel personnel",
-    fiche_travail: "Fiche de travail",
-  };
-  if (key in mapping) {
-    return mapping[key];
-  }
-  return key;
-};
-const permissionMapping = (key) => {
-  // Permet d'améliorer certains textes à afficher
-  const mapping = {
-    saisie_perso: "Saisie perso",
-    saisie_commune: "Saisie commune",
-  };
-  if (key in mapping) {
-    return mapping[key];
-  }
-  return key;
-};
 </script>
 
 <template>
-  <base-card title="Rôles">
+  <base-card title="Rôles" class="carte-roles">
     <template #header>
       <button type="button" class="btn btn-primary" @click="newRole">Nouveau rôle</button>
     </template>
     <template #body-table>
-      <table id="sap-cours" class="table table-sm table-bordered" cellspacing="0" width="100%">
-        <thead>
-          <tr>
-            <th colspan="2" class="sticky"></th>
-            <th
-              v-for="[key, perms] in groupedPermissions"
-              :key="key"
-              class="text-center text-capitalize"
-              :colspan="perms.length"
-              :rowspan="perms.length === 1 ? 2 : 1"
-            >
-              {{ moduleMapping(key) }}
-            </th>
-            <th data-field="actions" rowspan="2">Actions</th>
-          </tr>
-          <tr>
-            <th class="sticky" data-field="date">Rôle</th>
-            <th class="sticky" data-field="designation">Désignation</th>
-            <template
-              v-for="[key, perms] in groupedPermissions.filter(([, perms]) => perms.length !== 1)"
-              :key="key"
-            >
-              <th v-for="p in perms" :key="p.id" class="text-center text-capitalize">
-                {{ permissionMapping(p.permission) }}
+      <base-table
+        class="tableau-roles"
+        :grouped-data="computedData"
+        :fields="fields"
+        :sortable="false"
+      >
+        <template #head>
+          <thead>
+            <tr>
+              <th scope="col" class="align-bottom">Permission</th>
+              <th v-for="r in authStore.roles" :key="r.id" scope="col" class="text-center">
+                <div>{{ r.nom }}</div>
+                <div class="small fw-normal text-body-secondary">{{ r.description }}</div>
               </th>
-            </template>
-          </tr>
-        </thead>
-        <tbody>
-          <tr
-            v-for="r in formattedRoles"
-            :key="r.id"
-            :class="{ 'table-primary': selectedId == r.id }"
-            @click="selectRole(r)"
-          >
-            <td class="sticky">{{ r.nom }}</td>
-            <td class="sticky">{{ r.description }}</td>
-            <td v-for="p in permissions" :key="p.id">
-              <div class="d-flex justify-content-center">
-                <base-checkbox
-                  :model-value="r.permissions.includes(p.id)"
-                  :aria-label="p.permission"
-                  disabled
-                />
-              </div>
-            </td>
-            <td class="align-middle text-center">
-              <button
-                aria-label="Modifier"
-                type="button"
-                class="btn btn-outline-primary border-0"
-                @click="edit(r)"
-              >
-                <font-awesome-icon :icon="['far', 'edit']" />
-              </button>
-              <button
-                aria-label="Supprimer"
-                :disabled="isSubmitting"
-                type="button"
-                class="btn btn-outline-danger border-0"
-                @click="remove(r)"
-              >
-                <font-awesome-icon :icon="['far', 'trash-alt']" />
-              </button>
-            </td>
-          </tr>
-        </tbody>
-      </table>
+            </tr>
+            <tr>
+              <th scope="row"></th>
+              <td v-for="r in authStore.roles" :key="r.id" class="text-center text-nowrap">
+                <button
+                  :aria-label="`Modifier ${r.nom}`"
+                  type="button"
+                  class="btn btn-outline-primary border-0"
+                  @click="edit(r)"
+                >
+                  <font-awesome-icon :icon="['far', 'edit']" />
+                </button>
+                <button
+                  :aria-label="`Supprimer ${r.nom}`"
+                  :disabled="isSubmitting"
+                  type="button"
+                  class="btn btn-outline-danger border-0"
+                  @click="remove(r)"
+                >
+                  <font-awesome-icon :icon="['far', 'trash-alt']" />
+                </button>
+              </td>
+            </tr>
+          </thead>
+        </template>
+        <template #groupeHeader="{ label }">
+          <span class="text-capitalize">{{ label }}</span>
+        </template>
+        <template #permission="{ value, rowData }">
+          <div class="text-capitalize">{{ value }}</div>
+          <div class="small text-body-secondary">{{ rowData.description }}</div>
+        </template>
+      </base-table>
     </template>
   </base-card>
 </template>
 
 <style scoped>
-table {
-  border-collapse: separate; /* Don't collapse */
+/* Le tableau défile dans la carte : l'en-tête sticky reste visible quel que soit le navigateur */
+.carte-roles :deep(.table-responsive) {
+  max-height: 75vh;
+  overflow: auto;
 }
 
-td,
-th {
-  border-width: 1px 1px 0px 0px !important;
-}
-td:first-child,
-th:first-child {
-  border-left-width: 1px !important;
-}
-
-tr:last-child td,
-tr:last-child td {
-  border-bottom-width: 1px !important;
-}
-
-.sticky {
+.tableau-roles :deep(thead) {
   position: sticky;
-  left: 0px;
-  width: 100px;
+  top: 0;
+  z-index: 12;
   background-color: var(--bs-table-bg);
-  z-index: 1;
-}
-
-th:nth-child(2).sticky,
-td:nth-child(2).sticky {
-  position: sticky;
-  left: 56px;
 }
 </style>
