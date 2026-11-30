@@ -6,6 +6,7 @@ import { useBaseDataStore } from "../../stores/common/BaseData.js";
 import { useModalStore } from "../../stores/common/Modal.js";
 import permissions from "/src/composables/permissions.js";
 import { useHasPermission } from "../../composables/useHasPermission.js";
+import PermisIcon from "./PermisIcon.vue";
 
 const sapeurStore = useSapeurStore();
 const baseDataStore = useBaseDataStore();
@@ -16,7 +17,6 @@ watchEffect(() => {
 
 await baseDataStore.fetchPermisType();
 
-const publicPath = import.meta.env.BASE_URL;
 const permisData = ref({});
 const errors = ref({});
 
@@ -166,18 +166,16 @@ const isInvalid = (key) => {
             :key="permis.permis_type_id"
             :class="{ 'table-primary': permis.date }"
           >
-            <td class="text-end col-1">
+            <td class="text-end col-1 align-middle">
               <font-awesome-icon
                 v-if="permis.type.toLowerCase().includes('118')"
                 class="text-danger"
                 style="font-size: 1.7em"
                 :icon="['fab', 'gripfire']"
               />
-              <img
-                :src="`${publicPath}permis/${permis.type.toLowerCase().replace(' ', '_')}.gif`"
-              />
+              <permis-icon :type="permis.type" />
             </td>
-            <td class="col-1">
+            <td class="col-1 align-middle">
               {{ permis.type }}
             </td>
             <td>

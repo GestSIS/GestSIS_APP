@@ -1,6 +1,7 @@
 <script setup>
 import { useBaseDataStore } from "../../stores/common/BaseData";
 import { useMesInfosStore } from "../../stores/mesinfos/MesInfos";
+import PermisIcon from "../sapeur/PermisIcon.vue";
 import { computed } from "vue";
 
 const baseDataStore = useBaseDataStore();
@@ -30,21 +31,21 @@ const permisData = computed(() => {
   return Object.values(permisData);
 });
 
-const publicPath = import.meta.env.BASE_URL;
 const fields = [
   {
     title: "Permis",
     slot: "logo",
     key: "type",
-    columnClass: "col-1 text-end",
+    columnClass: "col-1 text-end align-middle",
   },
   {
     key: "type",
-    columnClass: "col-1 ",
+    columnClass: "col-1 align-middle",
   },
   {
     title: "date",
     key: "date",
+    columnClass: "align-middle",
     type: Date,
   },
 ];
@@ -67,7 +68,7 @@ const fields = [
             style="font-size: 1.7em"
             :icon="['fab', 'gripfire']"
           />
-          <img :src="`${publicPath}permis/${rowData.type.toLowerCase().replace(' ', '_')}.gif`" />
+          <permis-icon :type="rowData.type" />
         </template>
       </base-table>
     </template>
