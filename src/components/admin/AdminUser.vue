@@ -119,7 +119,14 @@ const revokeAllSessions = async () => {
   }
 };
 
-const editUser = (user) => showModal({ component: "ModalUser", data: user });
+const editUser = () =>
+  showModal({
+    component: "ModalUser",
+    data: user.value,
+    callback: (data) => {
+      user.value = { ...user.value, ...data };
+    },
+  });
 const impersonateUser = async (user) => {
   const { ok } = await submit(() => authStore.impersonate(user.id), "Erreur lors de l'usurpation");
   if (ok) {
@@ -225,7 +232,7 @@ const fieldsSapeurs = [
             >
               <font-awesome-icon :icon="['fas', 'user-secret']" />
             </button>
-            <button class="btn btn-primary" @click="editUser(user)">Modifier</button>
+            <button class="btn btn-primary" @click="editUser">Modifier</button>
           </div>
         </template>
         <template #body>

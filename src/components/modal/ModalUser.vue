@@ -35,8 +35,9 @@ const save = async () => {
   if (!form?.id) {
     return awn.alert("Impossible d'ajouter un utilisateur pour le moment");
   }
-  const { ok } = await submit(() => adminStore.editUser(form));
+  const { ok, data: user } = await submit(() => adminStore.editUser(form));
   if (ok) {
+    callback(user);
     closeModal();
   }
 };
