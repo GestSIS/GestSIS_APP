@@ -51,6 +51,7 @@ const save = async () => {
           <base-input
             v-model="params.username"
             label="Utilisateur"
+            autocomplete="off"
             :error="errors['username']"
             class="mb-3"
           />
@@ -58,6 +59,7 @@ const save = async () => {
             v-model="params.password"
             label="Mot de passe"
             type="password"
+            autocomplete="off"
             :error="errors['password']"
             class="mb-3"
           />

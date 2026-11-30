@@ -154,7 +154,7 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         v-model="form.password"
         label="Mot de passe"
         type="password"
-        autocomplete="off"
+        autocomplete="current-password"
         required
         class="mb-3"
       />

@@ -96,7 +96,7 @@ const finish = () => {
           v-model="password"
           type="password"
           label="Mot de passe"
-          autocomplete="off"
+          autocomplete="current-password"
           required
           :error="data?.totpActive ? !!error : error"
           class="mb-3"

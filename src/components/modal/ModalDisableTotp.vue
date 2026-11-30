@@ -48,7 +48,7 @@ const submit = async () => {
         v-model="password"
         label="Mot de passe"
         type="password"
-        autocomplete="off"
+        autocomplete="current-password"
         required
         autofocus
         class="mb-3"

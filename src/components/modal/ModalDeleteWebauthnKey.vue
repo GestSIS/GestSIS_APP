@@ -62,7 +62,7 @@ const submit = async () => {
         v-model="password"
         type="password"
         label="Mot de passe"
-        autocomplete="off"
+        autocomplete="current-password"
         required
         autofocus
         :error="data?.totpActive ? !!error : error"

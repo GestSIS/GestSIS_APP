@@ -41,7 +41,7 @@ const request = async () => {
         placeholder="Email"
         required
         autofocus
-        autocomplete="off"
+        autocomplete="username"
         :error="errors['email']"
       />
       <button
