@@ -408,7 +408,7 @@ defineExpose({
         </td>
       </tr>
 
-      <tr v-if="sortedGroupedData.length > 0" class="table-secondary">
+      <tr v-if="sortedGroupedData.length > 0" class="groupe-header">
         <th :colspan="colspan" scope="rowgroup">
           <slot name="groupeHeader" v-bind="groupe">{{ groupe.label }}</slot>
         </th>
@@ -553,6 +553,12 @@ defineExpose({
 th,
 tr {
   cursor: pointer;
+}
+
+/* En-tête de groupe : table-secondary a des couleurs fixes (très claires en mode
+   sombre), --bs-secondary-bg suit le thème. */
+.groupe-header {
+  --bs-table-bg-type: var(--bs-secondary-bg);
 }
 
 .details-width {
