@@ -292,19 +292,16 @@ const fields = [
                   <status-badge :status="travailStatut(value)" />
                 </template>
                 <template #lien="{ rowData }">
-                  <router-link v-if="lienTravail(rowData)" :to="lienTravail(rowData).route">
+                  <router-link
+                    class="badge bg-primary text-decoration-none"
+                    v-if="lienTravail(rowData)"
+                    :to="lienTravail(rowData).route"
+                  >
                     {{ lienTravail(rowData).libelle }}
+                    <font-awesome-icon :icon="['fas', 'up-right-from-square']" class="ms-1" />
                   </router-link>
                 </template>
                 <template #actions="{ rowData }">
-                  <router-link
-                    v-if="lienTravail(rowData)"
-                    :to="lienTravail(rowData).route"
-                    title="Voir l'intervention"
-                    class="btn btn-outline-secondary border-0"
-                  >
-                    <font-awesome-icon :icon="['fas', 'up-right-from-square']" />
-                  </router-link>
                   <button
                     v-if="
                       hasEditPermission &&
