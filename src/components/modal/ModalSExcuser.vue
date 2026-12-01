@@ -78,30 +78,41 @@ const estDansLeDelai = (date) => {
   delay.setDate(delay.getDate() + excuseParams.value.delai_excuse);
   return now <= delay;
 };
-const estDejaExcuse = (exercice) => {
-  return !!exercice.excuse_type_id;
-};
-const estAnnule = (exercice) => {
-  return exercice.statut === EXERCICE_STATUT.ANNULE;
-};
-const estConvoque = (exercice) => {
-  return !!exercice.convoque;
-};
-const validate = async () => {
-  if (
-    !activeExcuse.value.exercice_id ||
-    !activeExercice.value ||
-    !excuseParams.value?.actif ||
-    estAnnule(activeExercice.value) ||
-    !estConvoque(activeExercice.value) ||
-    estDejaExcuse(activeExercice.value) ||
-    !estDansLeDelai(activeExercice.value?.date)
-  ) {
-    closeModal();
-    notify.warning("Excuse non-enregistrée");
-    return;
-  }
 
+// Raison pour laquelle on ne peut pas s'excuser pour l'exercice sélectionné (null = possible).
+const blocage = computed(() => {
+  const exercice = activeExercice.value;
+  if (!exercice) {
+    return { classe: "text-warning", message: "Sélectionnez un exercice" };
+  }
+  if (!excuseParams.value?.actif) {
+    return {
+      classe: "text-danger",
+      message: "Les excuses via GestSIS ne sont pas activées pour ce SIS.",
+    };
+  }
+  if (exercice.statut === EXERCICE_STATUT.ANNULE) {
+    return { classe: "text-warning", message: "Exercice annulé" };
+  }
+  if (!exercice.convoque) {
+    return {
+      classe: "text-warning",
+      message: "Vous n'êtes pas convoqué à cet exercice, vous ne pouvez pas vous excuser.",
+    };
+  }
+  if (exercice.excuse_type_id) {
+    return { classe: "text-success", message: "Excuse déjà saisie" };
+  }
+  if (!estDansLeDelai(exercice.date)) {
+    return {
+      classe: "text-warning",
+      message: `Délai d'excuse (${excuseParams.value.delai_excuse} jours) dépassé pour cet exercice !`,
+    };
+  }
+  return null;
+});
+
+const validate = async () => {
   const { ok } = await submit(
     () => infosStore.addMonExcuse(activeExcuse.value, sisKey.value),
     "Erreur lors de la création de l'excuse",
@@ -142,29 +153,9 @@ const close = () => {
         "
         value-key="uid"
         label="Exercice"
+        required
       />
-      <template v-if="!activeExcuse.exercice_id">
-        <p class="text-warning">Sélectionnez un exercice</p>
-      </template>
-      <template v-else-if="!excuseParams?.actif">
-        <p class="text-danger">Les excuses via GestSIS ne sont pas activées pour ce SIS.</p>
-      </template>
-      <template v-else-if="estAnnule(activeExercice)">
-        <p class="text-warning">Exercice annulé</p>
-      </template>
-      <template v-else-if="!estConvoque(activeExercice)">
-        <p class="text-warning">
-          Vous n'êtes pas convoqué à cet exercice, vous ne pouvez pas vous excuser.
-        </p>
-      </template>
-      <template v-else-if="estDejaExcuse(activeExercice)">
-        <p class="text-success">Excuse déjà saisie</p>
-      </template>
-      <template v-else-if="!estDansLeDelai(activeExercice?.date)">
-        <p class="text-warning">
-          Délai d'excuse ({{ excuseParams.delai_excuse }} jours) dépassé pour cet exercice !
-        </p>
-      </template>
+      <p v-if="blocage" :class="blocage.classe">{{ blocage.message }}</p>
       <template v-else>
         <base-select
           v-model="activeExcuse.excuse_type_id"
@@ -172,6 +163,7 @@ const close = () => {
           :error="errors['excuse_type_id']"
           :options="excuseTypes"
           label="Excuse type"
+          required
         />
         <base-textarea
           v-model="activeExcuse.remarque"
@@ -190,7 +182,7 @@ const close = () => {
       </template>
     </div>
     <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-outline-primary">
+      <button :disabled="isSubmitting || !!blocage" type="submit" class="btn btn-outline-primary">
         Valider
       </button>
       <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
