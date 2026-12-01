@@ -69,7 +69,9 @@ export default defineConfig({
   },
   build: {
     // Needed so error reports on the deployed app can be symbolicated against the original source.
-    sourcemap: true,
+    // Only when the Sentry plugin uploads them (CI): generating them costs ~2s per build.
+    // "hidden": no sourceMappingURL in the bundles, the maps are deleted after upload anyway.
+    sourcemap: process.env.SENTRY_AUTH_TOKEN ? "hidden" : false,
   },
   plugins: lazyPlugins(() => [
     vue({
