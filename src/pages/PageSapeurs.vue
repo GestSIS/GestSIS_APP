@@ -698,7 +698,6 @@ const deleteSapeur = async () => {
 <style lang="scss" scoped>
 @import "bootstrap/scss/functions";
 @import "bootstrap/scss/variables";
-@import "bootstrap/scss/mixins/utilities";
 @import "bootstrap/scss/mixins/breakpoints";
 
 // Hauteur proche de celle de l'en-tête chargé : les onglets ne sautent pas à l'affichage

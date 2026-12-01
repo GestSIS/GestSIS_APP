@@ -495,146 +495,127 @@ const fieldsJalons = [
   </div>
 </template>
 
-<style scoped lang="scss">
+<style scoped>
 .timeline {
   list-style: none;
-  padding: 20px 0 0 0;
+  padding: 20px 0 0;
   position: relative;
   margin-bottom: 0;
-  padding-bottom: 0;
+}
 
-  &:before {
-    background-color: #eee;
-    bottom: 0;
-    content: " ";
-    left: 50px;
-    margin-left: -1.5px;
-    position: absolute;
-    top: 0;
-    width: 3px;
-    margin-bottom: 50px;
-    margin-top: 50px;
-  }
+.timeline:before {
+  background-color: #eee;
+  bottom: 0;
+  content: " ";
+  left: 50px;
+  margin-left: -1.5px;
+  position: absolute;
+  top: 0;
+  width: 3px;
+  margin-bottom: 50px;
+  margin-top: 50px;
+}
 
-  > li {
-    margin-bottom: 20px;
-    position: relative;
+.timeline > li {
+  margin-bottom: 20px;
+  position: relative;
+}
 
-    &:before,
-    &:after {
-      content: " ";
-      display: table;
-    }
+.timeline > li:before,
+.timeline > li:after {
+  content: " ";
+  display: table;
+}
 
-    &:after {
-      clear: both;
-    }
+.timeline > li:after {
+  clear: both;
+}
 
-    > .timeline-panel {
-      border-radius: 2px;
-      border: 1px solid #d4d4d4;
-      box-shadow: 0 1px 2px rgba(100, 100, 100, 0.2);
-      margin-left: 100px;
-      padding: 10px;
-      position: relative;
+.timeline-panel {
+  border-radius: 2px;
+  border: 1px solid #d4d4d4;
+  box-shadow: 0 1px 2px rgba(100, 100, 100, 0.2);
+  margin-left: 100px;
+  padding: 10px;
+  position: relative;
+}
 
-      .timeline-heading {
-        .timeline-panel-controls {
-          position: absolute;
-          right: 8px;
-          top: 5px;
+.timeline-panel-controls {
+  position: absolute;
+  right: 8px;
+  top: 5px;
+}
 
-          .timestamp {
-            display: inline-block;
-          }
+.timestamp {
+  display: inline-block;
+}
 
-          .controls {
-            display: inline-block;
-            padding-right: 5px;
-            border-right: 1px solid #aaa;
+.controls {
+  display: inline-block;
+  padding-right: 5px;
+  border-right: 1px solid #aaa;
+}
 
-            a {
-              color: #999;
-              font-size: 11px;
-              padding: 0 5px;
-
-              &:hover {
-                color: #333;
-                text-decoration: none;
-                cursor: pointer;
-              }
-            }
-          }
-
-          .controls + .timestamp {
-            padding-left: 5px;
-          }
-        }
-      }
-    }
-
-    .timeline-badge {
-      background-color: #999;
-      border-radius: 50%;
-      color: #fff;
-      font-size: 1.4em;
-      height: 50px;
-      left: 50px;
-      line-height: 52px;
-      margin-left: -25px;
-      position: absolute;
-      text-align: center;
-      top: 6px;
-      width: 50px;
-      z-index: 100;
-    }
-
-    .timeline-badge + .timeline-panel {
-      &:before {
-        border-bottom: 15px solid transparent;
-        border-left: 0 solid #ccc;
-        border-right: 15px solid #ccc;
-        border-top: 15px solid transparent;
-        content: " ";
-        display: inline-block;
-        position: absolute;
-        left: -15px;
-        right: auto;
-        top: 16px;
-      }
-
-      &:after {
-        border-bottom: 14px solid transparent;
-        border-left: 0 solid #fff;
-        border-right: 14px solid #fff;
-        border-top: 14px solid transparent;
-        content: " ";
-        display: inline-block;
-        position: absolute;
-        left: -14px;
-        right: auto;
-        top: 17px;
-      }
-    }
-  }
+.controls + .timestamp {
+  padding-left: 5px;
 }
 
 .timeline-badge {
-  &.mission-ended {
-    background-color: var(--bs-success) !important;
-  }
+  background-color: #999;
+  border-radius: 50%;
+  color: #fff;
+  font-size: 1.4em;
+  height: 50px;
+  left: 50px;
+  line-height: 52px;
+  margin-left: -25px;
+  position: absolute;
+  text-align: center;
+  top: 6px;
+  width: 50px;
+  z-index: 100;
+}
 
-  &.mission-running {
-    background-color: var(--bs-warning) !important;
-  }
+.timeline-badge + .timeline-panel:before {
+  border-bottom: 15px solid transparent;
+  border-left: 0 solid #ccc;
+  border-right: 15px solid #ccc;
+  border-top: 15px solid transparent;
+  content: " ";
+  display: inline-block;
+  position: absolute;
+  left: -15px;
+  right: auto;
+  top: 16px;
+}
 
-  &.appel {
-    background-color: var(--bs-primary) !important;
-  }
+.timeline-badge + .timeline-panel:after {
+  border-bottom: 14px solid transparent;
+  border-left: 0 solid #fff;
+  border-right: 14px solid #fff;
+  border-top: 14px solid transparent;
+  content: " ";
+  display: inline-block;
+  position: absolute;
+  left: -14px;
+  right: auto;
+  top: 17px;
+}
 
-  &.jalon {
-    background-color: var(--bs-info) !important;
-  }
+.timeline-badge.mission-ended {
+  background-color: var(--bs-success) !important;
+}
+
+.timeline-badge.mission-running {
+  background-color: var(--bs-warning) !important;
+}
+
+.timeline-badge.appel {
+  background-color: var(--bs-primary) !important;
+}
+
+.timeline-badge.jalon {
+  background-color: var(--bs-info) !important;
 }
 
 .timeline-title {
@@ -642,26 +623,12 @@ const fieldsJalons = [
   color: inherit;
 }
 
-.timeline-body {
-  > p,
-  > ul {
-    margin-bottom: 0;
-  }
-
-  > p + p {
-    margin-top: 5px;
-  }
+.timeline-body > p,
+.timeline-body > ul {
+  margin-bottom: 0;
 }
 
-.copy {
-  position: absolute;
-  top: 5px;
-  right: 5px;
-  color: #aaa;
-  font-size: 11px;
-
-  > * {
-    color: #444;
-  }
+.timeline-body > p + p {
+  margin-top: 5px;
 }
 </style>
