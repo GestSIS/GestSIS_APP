@@ -1,6 +1,5 @@
 <script setup>
 import AppNavbar from "/src/components/AppNavbar.vue";
-import AppModal from "/src/components/AppModal.vue";
 import AppTitrePage from "/src/components/AppTitrePage.vue";
 import { allerAuContenu } from "/src/tools/titrePage.js";
 </script>
@@ -23,7 +22,6 @@ import { allerAuContenu } from "/src/tools/titrePage.js";
         <slot />
       </main>
     </div>
-    <app-modal />
   </div>
 </template>
 

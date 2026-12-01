@@ -2,7 +2,6 @@
 import { computed, onMounted, onUnmounted, ref } from "vue";
 
 import AppNavbar from "/src/components/AppNavbar.vue";
-import AppModal from "/src/components/AppModal.vue";
 import AppSidebar from "/src/components/AppSidebar.vue";
 import AppTwoFactorBanner from "/src/components/AppTwoFactorBanner.vue";
 import AppTitrePage from "/src/components/AppTitrePage.vue";
@@ -67,7 +66,6 @@ const isMobile = computed(() => {
           <slot />
         </main>
       </div>
-      <app-modal />
     </div>
   </div>
 </template>

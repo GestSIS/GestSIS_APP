@@ -44,7 +44,7 @@ const rendreFocus = (element) => {
   });
 };
 
-// Les frères de l'AppModal dans le layout (sidebar, navbar, contenu de la page).
+// Les frères de l'AppModal dans App.vue : le layout (sidebar, navbar, contenu de la page).
 const setFondInerte = (inerte) => {
   const parent = racine.value?.parentElement;
   if (!parent) {

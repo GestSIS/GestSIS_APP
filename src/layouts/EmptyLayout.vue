@@ -1,5 +1,4 @@
 <script setup>
-import AppModal from "/src/components/AppModal.vue";
 import AppTitrePage from "/src/components/AppTitrePage.vue";
 </script>
 
@@ -9,7 +8,6 @@ import AppTitrePage from "/src/components/AppTitrePage.vue";
       <app-titre-page />
       <slot></slot>
     </main>
-    <app-modal />
   </div>
 </template>
 

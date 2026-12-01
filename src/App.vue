@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watchEffect } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import AppModal from "./components/AppModal.vue";
 import AppToasts from "./components/AppToasts.vue";
 import { allerAuContenu, titreDocument, titrePage } from "./tools/titrePage.js";
 
@@ -48,12 +49,15 @@ onUnmounted(retirerAfterEach);
 </script>
 
 <template>
-  <component :is="layout">
-    <suspense>
-      <router-view />
-      <template #fallback></template>
-    </suspense>
-  </component>
+  <div class="h-100">
+    <component :is="layout">
+      <suspense>
+        <router-view />
+        <template #fallback></template>
+      </suspense>
+    </component>
+    <app-modal />
+  </div>
   <app-toasts />
   <div class="visually-hidden" aria-live="polite" aria-atomic="true">{{ annonce }}</div>
 </template>
