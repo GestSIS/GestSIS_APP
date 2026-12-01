@@ -12,8 +12,9 @@ const remove = (id) => {
 
 const add = (type, message) => {
   const id = nextId++;
-  toasts.push({ id, type, message });
-  setTimeout(() => remove(id), 5000);
+  const duration = 5000;
+  toasts.push({ id, type, message, duration });
+  setTimeout(() => remove(id), duration);
 };
 
 const notify = {

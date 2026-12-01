@@ -25,7 +25,7 @@ const computedData = computed(() =>
     <div
       v-for="toast in computedData"
       :key="toast.id"
-      class="toast show"
+      class="toast show overflow-hidden"
       :class="`border-${toast.color}`"
       :role="toast.role"
       aria-atomic="true"
@@ -41,6 +41,11 @@ const computedData = computed(() =>
         ></button>
       </div>
       <div class="toast-body">{{ toast.message }}</div>
+      <div
+        class="toast-progress"
+        :class="`bg-${toast.color}`"
+        :style="{ animationDuration: `${toast.duration}ms` }"
+      ></div>
     </div>
   </TransitionGroup>
 </template>
@@ -53,5 +58,16 @@ const computedData = computed(() =>
 .toast-enter-from,
 .toast-leave-to {
   opacity: 0;
+}
+
+.toast-progress {
+  height: 4px;
+  transform-origin: left;
+  animation: toast-progress linear forwards;
+}
+@keyframes toast-progress {
+  to {
+    transform: scaleX(0);
+  }
 }
 </style>
