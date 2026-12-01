@@ -59,7 +59,7 @@ const computedIndemnites = computed(() => {
 });
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 
 const selectIndemnite = (indemnite) => {
@@ -75,7 +75,7 @@ const cancel = () => {
 };
 const imputer = async () => {
   if (activeIndemnite.value === null) {
-    awn.warning("Veuillez sélectionner une indemnité type");
+    notify.warning("Veuillez sélectionner une indemnité type");
     return;
   }
 

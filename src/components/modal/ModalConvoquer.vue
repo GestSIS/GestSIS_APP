@@ -9,7 +9,7 @@ import ConvocationService from "/src/services/ConvocationService.js";
 import { useNotification } from "../../composables/useNotification.js";
 import { useDownload } from "../../composables/useDownload.js";
 
-const awn = useNotification();
+const notify = useNotification();
 
 const { data } = defineProps({
   data: {
@@ -54,9 +54,11 @@ const saveParam = () => {
   if (hasEditPermission.value) {
     convocationParamStore
       .updateConvocationParams(params)
-      .then(() => awn.success("Paramètres de convocation enregistrés."))
+      .then(() => notify.success("Paramètres de convocation enregistrés."))
       .catch((err) =>
-        awn.alert(err?.message || "Erreur lors de l'enregistrement des paramètres de convocation."),
+        notify.alert(
+          err?.message || "Erreur lors de l'enregistrement des paramètres de convocation.",
+        ),
       );
   }
 };

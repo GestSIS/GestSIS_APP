@@ -28,12 +28,12 @@ const formatDate = (value) =>
   value ? new Date(value).toLocaleDateString("fr-CH").slice(0, 10) : "";
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 const adminStore = useAdminStore();
 
 const save = async () => {
   if (!form?.id) {
-    return awn.alert("Impossible d'ajouter un utilisateur pour le moment");
+    return notify.alert("Impossible d'ajouter un utilisateur pour le moment");
   }
   const { ok, data: user } = await submit(() => adminStore.editUser(form));
   if (ok) {

@@ -16,17 +16,17 @@ export function useClipboard() {
    * @returns {Promise<boolean>} true si la copie a réussi
    */
   const copy = async (text, successMessage = "Copié dans le presse-papiers") => {
-    const awn = useNotification();
+    const notify = useNotification();
     try {
       // Absent hors contexte sécurisé (http) ou sur d'anciens navigateurs
       if (!navigator.clipboard) {
         throw new Error("Presse-papiers indisponible");
       }
       await navigator.clipboard.writeText(text);
-      awn.success(successMessage);
+      notify.success(successMessage);
       return true;
     } catch {
-      awn.alert(
+      notify.alert(
         "Impossible de copier dans le presse-papiers, veuillez copier le texte manuellement.",
       );
       return false;

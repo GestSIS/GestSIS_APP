@@ -22,7 +22,7 @@ const { data, callback } = defineProps({
   },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 const { showModal, closeModal } = useModalStore();
 const peutCreerType = useHasPermission(permissions.MATERIEL.CONFIG);
@@ -123,19 +123,19 @@ const numerosEnDouble = computed(() => {
 
 const save = async () => {
   if (articles.value.length === 0) {
-    awn.warning("Veuillez ajouter au moins un article");
+    notify.warning("Veuillez ajouter au moins un article");
     return;
   }
   if (!plusieursEmplacements.value && !emplacementParDefaut.value) {
-    awn.warning("Veuillez sélectionner un emplacement");
+    notify.warning("Veuillez sélectionner un emplacement");
     return;
   }
   if (plusieursEmplacements.value && articles.value.some((a) => !a.emplacement_id)) {
-    awn.warning("Veuillez sélectionner un emplacement pour chaque article");
+    notify.warning("Veuillez sélectionner un emplacement pour chaque article");
     return;
   }
   if (numerosEnDouble.value.size > 0) {
-    awn.warning("Numéro saisi plusieurs fois : " + [...numerosEnDouble.value].join(", "));
+    notify.warning("Numéro saisi plusieurs fois : " + [...numerosEnDouble.value].join(", "));
     return;
   }
 

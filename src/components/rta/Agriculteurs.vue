@@ -32,7 +32,7 @@ const computedAgriculteurs = computed(() => {
   ]);
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 
@@ -60,7 +60,7 @@ const reorder = (agriculteur, priorite) =>
     .then(loadData)
     .catch((e) => {
       loadData();
-      awn.warning(
+      notify.warning(
         e?.message ??
           "Une erreur est survenue durant le changement de priorité. Veuillez réessayer ou contacter l'administrateur",
       );
@@ -111,7 +111,7 @@ const modifierListe = (communes, agriculteurs) =>
           .then(() => loadData())
           .catch(() => {
             loadData();
-            awn.warning(
+            notify.warning(
               "Une erreur est survenue durant la modification de la liste. Veuillez réessayer ou contacter l'administrateur",
             );
           });

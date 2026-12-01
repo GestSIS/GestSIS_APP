@@ -114,10 +114,10 @@ const loadSisLogo = () => {
 };
 loadSisLogo();
 
-const awn = useNotification();
+const notify = useNotification();
 const saveLogo = async () => {
   if (!logo.value) {
-    awn.warning("Veuillez sélectionner un logo");
+    notify.warning("Veuillez sélectionner un logo");
     return;
   }
   const { ok } = await submit(

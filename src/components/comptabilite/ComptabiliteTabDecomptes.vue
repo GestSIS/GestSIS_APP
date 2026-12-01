@@ -50,7 +50,7 @@ const computedData = computed(() =>
   })),
 );
 
-const awn = useNotification();
+const notify = useNotification();
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 const { download } = useDownload();
@@ -157,7 +157,7 @@ const exportEcritures = (decompteId) => {
 };
 const certificatsDeSalaire = () => {
   if (decomptes.value.length === 0) {
-    return awn.warning("Impossible de générer les certificats de salaire sans décompte !");
+    return notify.warning("Impossible de générer les certificats de salaire sans décompte !");
   }
 
   const annee = exercicesComptables.value.find(

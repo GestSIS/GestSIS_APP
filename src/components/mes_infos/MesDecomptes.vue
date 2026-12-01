@@ -33,7 +33,7 @@ const exerciceComptable = computed(() =>
 );
 
 const { download } = useDownload();
-const awn = useNotification();
+const notify = useNotification();
 
 const downloadDecompte = (paiement) => {
   const filename = exportFileName(["decompte", paiement.date], "pdf");
@@ -46,13 +46,13 @@ const downloadDecompte = (paiement) => {
 
 const resumeAnnuel = () => {
   if (paiements.value.length == 0) {
-    awn.alert(
+    notify.alert(
       "Veuillez attendre que votre SIS ait généré un décompte avant de pouvoir télécharger votre certificat de salaire",
     );
     return;
   }
   if (exerciceComptable.value && Date.now() < new Date(exerciceComptable.value.fin)) {
-    awn.warning(
+    notify.warning(
       "Attention, ce résumé n'est pas définitif et peut encore évoluer car l'année comptable n'est pas encore terminée !",
     );
   }
@@ -66,13 +66,13 @@ const resumeAnnuel = () => {
 
 const certificatSalaire = () => {
   if (paiements.value.length == 0) {
-    awn.alert(
+    notify.alert(
       "Veuillez attendre que votre SIS ait généré un décompte avant de pouvoir télécharger votre certificat de salaire",
     );
     return;
   }
   if (exerciceComptable.value && Date.now() < new Date(exerciceComptable.value.fin)) {
-    awn.warning(
+    notify.warning(
       "Attention, ce certificat de salaire n'est pas définitif et peut encore évoluer car l'année comptable n'est pas encore terminée !",
     );
   }

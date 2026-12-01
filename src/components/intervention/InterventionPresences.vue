@@ -11,7 +11,7 @@ import { useNotification } from "../../composables/useNotification.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 import { INTERVENTION_STATUT } from "../../tools/intervention.js";
 
-const awn = useNotification();
+const notify = useNotification();
 
 const sapeurStore = useSapeurStore();
 const interventionStore = useInterventionStore();
@@ -189,11 +189,13 @@ const editQuittance = (e, id) => {
   if (filteredQuittances.length === 1) {
     interventionStore
       .removeQuittance(filteredQuittances[0].id)
-      .catch((err) => awn.alert(err?.message || "Erreur lors de la suppression de la quittance."));
+      .catch((err) =>
+        notify.alert(err?.message || "Erreur lors de la suppression de la quittance."),
+      );
   } else {
     interventionStore
       .addQuittance(id)
-      .catch((err) => awn.alert(err?.message || "Erreur lors de l'ajout de la quittance."));
+      .catch((err) => notify.alert(err?.message || "Erreur lors de l'ajout de la quittance."));
   }
 };
 

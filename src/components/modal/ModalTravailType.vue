@@ -55,7 +55,7 @@ const comptes = computed(() => compteStore.liste);
 const categories = computed(() => ecritureCategorieStore.liste);
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const ajoutType = () => {
   base.value.push({
@@ -74,7 +74,7 @@ const save = async () => {
   // Contrôle qu'aucune colonne n'est dupliquée
   const baseSet = new Set(base.value.map((e) => e.type + " " + e.compte_id));
   if (baseSet.size != base.value.length) {
-    awn.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
+    notify.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
     return;
   }
 

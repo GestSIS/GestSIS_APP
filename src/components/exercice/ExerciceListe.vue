@@ -76,7 +76,7 @@ const filteredLocalites = computed(() => {
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 const { download } = useDownload();
-const awn = useNotification();
+const notify = useNotification();
 const convoquer = async () => {
   const convocationParamStore = useConvocationParamStore();
   const { ok } = await submit(
@@ -90,7 +90,7 @@ const convoquer = async () => {
 };
 const sms = ({ id }) => {
   if (!hasSmsEnvoiePermission.value) {
-    awn.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
+    notify.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
     return;
   }
   const exercice = exercices.value.find((e) => e.id == id);
@@ -200,7 +200,7 @@ const listeAppel = ({ id }) => {
 };
 const downloadIcs = (filteredExercices) => {
   if (filteredExercices.length <= 0) {
-    awn.alert("Aucun exercice à exporter");
+    notify.alert("Aucun exercice à exporter");
     return;
   }
   exercicesToIcs(filteredExercices, sisName.value, sisKey.value, annee.value);

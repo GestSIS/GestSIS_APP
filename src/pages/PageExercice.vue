@@ -18,7 +18,7 @@ const exerciceComptableStore = useExerciceComptableStore();
 
 const route = useRoute();
 const router = useRouter();
-const awn = useNotification();
+const notify = useNotification();
 
 await exerciceComptableStore.fetchExercicesComptables();
 watchEffect(async () => {
@@ -31,7 +31,7 @@ watchEffect(() => {
     exerciceStore.selectExercice(parseInt(id));
     exerciceStore.fetchExercice(parseInt(id)).catch(() => {
       // Lien vers un exercice supprimé (favori, ancien onglet…) : retour à la liste.
-      awn.alert("Cet exercice n'existe pas ou n'existe plus.");
+      notify.alert("Cet exercice n'existe pas ou n'existe plus.");
       router.replace({ name: "exercices" });
     });
   } else {

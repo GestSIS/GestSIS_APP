@@ -25,7 +25,7 @@ fileReader.value.onload = function () {
 };
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const cropperComponent = useTemplateRef("cropper");
 const loadFile = (file) => {
@@ -48,7 +48,7 @@ const save = () => {
         }
       })
       .catch((err) => {
-        awn.alert(err?.message || "Erreur lors de la modification de l'image");
+        notify.alert(err?.message || "Erreur lors de la modification de l'image");
       });
   }, "image/jpeg");
 };

@@ -67,12 +67,12 @@ const exercices = computed(() =>
 
 const { showModal, confirm } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const awn = useNotification();
+const notify = useNotification();
 const { download } = useDownload();
 
 const exportIcs = () => {
   if (exercices.value.length <= 0) {
-    awn.alert("Aucun exercice à exporter");
+    notify.alert("Aucun exercice à exporter");
     return;
   }
   exercicesToIcs(exercices.value, sisName.value, sisKey.value, annee.value);

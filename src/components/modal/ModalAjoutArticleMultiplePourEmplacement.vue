@@ -23,7 +23,7 @@ const { data, callback } = defineProps({
   },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 
 const activeAttribution = ref({
@@ -46,7 +46,7 @@ const indexedTypes = computed(() => indexedData(materielTypeStore.liste));
 const { closeModal } = useModalStore();
 const save = async () => {
   if (!activeAttribution.value.emplacement_id) {
-    awn.warning("Veuillez sélectionner un emplacement");
+    notify.warning("Veuillez sélectionner un emplacement");
     return;
   }
 

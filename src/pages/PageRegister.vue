@@ -9,7 +9,7 @@ import { PASSWORD_HINT, PASSWORD_MIN_LENGTH, passwordErrors } from "../tools/pas
 const route = useRoute();
 const router = useRouter();
 const authStore = useAuthStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const name = ref(null);
 // `?confirm=<email>` : arrivée depuis PageLogin sur un compte dont l'email
@@ -93,9 +93,9 @@ const resendCode = async () => {
   resending.value = true;
   try {
     await authStore.resendValidationEmail(email.value?.trim());
-    awn.success("Un nouveau code vous a été envoyé");
+    notify.success("Un nouveau code vous a été envoyé");
   } catch {
-    awn.alert("Erreur lors du renvoi du code");
+    notify.alert("Erreur lors du renvoi du code");
   } finally {
     resending.value = false;
   }

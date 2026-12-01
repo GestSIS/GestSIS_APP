@@ -22,7 +22,7 @@ const { data, callback } = defineProps({
   },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 
 // Options d'ouverture, hors champs de l'article :
 // - enregistrer(article) : remplace la création (ex. traitement d'un écart d'inventaire) ;
@@ -101,7 +101,7 @@ const save = async () => {
 
   if (type.value?.est_emplacement) {
     if (!form.emplacementRepresentee.couleur_id) {
-      awn.warning("Veuillez sélectionner une couleur");
+      notify.warning("Veuillez sélectionner une couleur");
       return;
     }
   } else if (!form.sapeur_id && !form.emplacement_id) {
@@ -109,7 +109,7 @@ const save = async () => {
     // Ici seul l'emplacement est saisissable (les articles attribués à un sapeur
     // masquent ce champ), donc le seul cas invalide possible est « ni l'un ni
     // l'autre » : on l'empêche pour ne pas envoyer un payload rejeté par l'API.
-    awn.warning("Veuillez sélectionner un emplacement");
+    notify.warning("Veuillez sélectionner un emplacement");
     return;
   }
 

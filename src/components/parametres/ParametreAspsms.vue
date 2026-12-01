@@ -24,10 +24,10 @@ watch(aspsmsParams, (value) => {
 
 params.value = aspsmsParams.value ? aspsmsParams.value : params.value;
 
-const awn = useNotification();
+const notify = useNotification();
 const save = async () => {
   if (params.value.password === "********") {
-    awn.success("Modifications enregistrées");
+    notify.success("Modifications enregistrées");
     return;
   }
   await submit(

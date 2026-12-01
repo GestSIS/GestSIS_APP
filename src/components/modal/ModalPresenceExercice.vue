@@ -57,7 +57,7 @@ const presences = ref(computeExercices.value.map((e) => ({ ...e.presence, ...e }
 
 const { closeModal, confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const awn = useNotification();
+const notify = useNotification();
 
 const canEditAbsence = (exercice) => {
   // Possible de l'éditer si permission de validation ou si pas encore validé
@@ -77,9 +77,9 @@ const canEditPresence = (exercice) => {
 const savePresence = async (sapeur) => {
   try {
     await exerciceStore.editPresenceExercice(sapeur?.presence?.id, sapeur);
-    awn.success("Modifications enregistrées");
+    notify.success("Modifications enregistrées");
   } catch (err) {
-    awn.alert(err?.message || "Erreur lors de l'enregistrement");
+    notify.alert(err?.message || "Erreur lors de l'enregistrement");
   }
 };
 const selectPresent = (sapeur) => {
@@ -169,7 +169,7 @@ const downloadJustificatif = (presence) => {
     presence.exercice_id,
     presence.sapeur_id,
     exportFileName(["justificatif", sapeur.value?.nom_prenom, presence.date], "pdf"),
-  ).catch((err) => awn.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
+  ).catch((err) => notify.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
 };
 const close = async () => {
   await callback();

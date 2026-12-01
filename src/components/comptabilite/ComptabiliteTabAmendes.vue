@@ -52,7 +52,7 @@ const filteredSapeurs = computed(() => {
   return sapeurs.value.filter((t) => ids.has(t.id));
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 const generer = async () => {
   const { ok, data: amendes } = await submit(
@@ -61,7 +61,7 @@ const generer = async () => {
   );
   if (ok) {
     // Message selon le résultat : pas de 3e argument à submit()
-    awn.success(
+    notify.success(
       amendes?.length == 0
         ? "Aucune amende requise pour cet exercice comptable"
         : "Amendes générées avec succès",

@@ -22,7 +22,7 @@ const estCibleValide = (e) => e.statut && !parentIds.value.has(e.id);
 const cibleId = ref(null);
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 const dupliquer = async () => {
   const { ok, data: crees } = await submit(
@@ -30,7 +30,7 @@ const dupliquer = async () => {
     "Erreur lors de la duplication",
   );
   if (ok) {
-    awn.success(`${crees.length} emplacement(s) dupliqué(s)`);
+    notify.success(`${crees.length} emplacement(s) dupliqué(s)`);
     closeModal();
   }
 };

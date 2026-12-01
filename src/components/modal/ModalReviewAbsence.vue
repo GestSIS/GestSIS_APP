@@ -47,7 +47,7 @@ const activeExerciceComptableId = computed(() => exerciceComptableStore.activeId
 const excuseTypes = computed(() => excuseTypeStore.liste);
 const localites = computed(() => localiteStore.liste);
 
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 
 const computedData = computed(() => {
@@ -84,7 +84,7 @@ if (data?.id) {
   form.value = computedAbsences.value.find((a) => a.id == data.id);
 } else if (!computedAbsences.value.length) {
   closeModal();
-  awn.warning("Attention, aucune absence à traiter");
+  notify.warning("Attention, aucune absence à traiter");
 } else {
   form.value = computedAbsences.value[0];
 }
@@ -100,7 +100,7 @@ watchEffect(async () => {
     activeSapeurExercices.value = res;
     loading.value = false;
   } catch {
-    awn.alert("Une erreur a eu lieu durant la récupération des exercices du sapeur");
+    notify.alert("Une erreur a eu lieu durant la récupération des exercices du sapeur");
   }
 });
 
@@ -154,7 +154,7 @@ const downloadJustificatif = (exercice) => {
     exercice.exercice_id,
     exercice.sapeur_id,
     exportFileName(["justificatif", sapeur?.nom_prenom, date], "pdf"),
-  ).catch((err) => awn.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
+  ).catch((err) => notify.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
 };
 const rowClass = (rowData) => {
   return rowData.id == form.value.exercice_id ? "table-primary" : "";

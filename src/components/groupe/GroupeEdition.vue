@@ -5,7 +5,7 @@ import { useSapeurStore } from "../../stores/sapeur/Sapeur.js";
 import { useGroupeStore } from "../../stores/groupe/Groupe.js";
 import { useNotification } from "../../composables/useNotification.js";
 
-const awn = useNotification();
+const notify = useNotification();
 
 const sapeurStore = useSapeurStore();
 const groupeStore = useGroupeStore();
@@ -85,7 +85,7 @@ const selected = (elem) => {
 const deplacerGroupe = (payload) =>
   groupeStore
     .updateGroupe(payload)
-    .catch((err) => awn.alert(err?.message || "Erreur lors du déplacement du groupe."));
+    .catch((err) => notify.alert(err?.message || "Erreur lors du déplacement du groupe."));
 
 const left = (node) => {
   const groupe = groupes.value.find((g) => g.id == node.data.id);

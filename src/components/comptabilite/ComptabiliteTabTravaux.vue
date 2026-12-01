@@ -82,7 +82,7 @@ const filteredTravailTypes = computed(() => {
   return travailTypes.value.filter((t) => ids.has(t.id));
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 
@@ -92,7 +92,7 @@ const imputer = async (travailId) => {
     : travaux.value.filter((t) => t.statut == TRAVAIL_STATUT.ACCEPTE).map((t) => t.id);
 
   if (!ids.length) {
-    awn.warning("Aucun travail à imputer");
+    notify.warning("Aucun travail à imputer");
     return;
   }
 

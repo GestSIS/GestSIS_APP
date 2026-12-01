@@ -91,7 +91,7 @@ const rowClass = (dataItem) => (ligneVisible.value[dataItem.globalId] ? "" : "d-
 
 const { showModal, confirm } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const awn = useNotification();
+const notify = useNotification();
 
 const ajoutCategorie = () => showModal({ component: "ModalMaterielCategorie", data: {} });
 const ajoutType = () => showModal({ component: "ModalMaterielType", data: {} });
@@ -119,7 +119,7 @@ const remove = async (elem) => {
     "Erreur lors de la suppression",
   );
   if (ok) {
-    awn.success(elem.estCategorie ? "Catégorie supprimée." : "Type supprimé.");
+    notify.success(elem.estCategorie ? "Catégorie supprimée." : "Type supprimé.");
   }
 };
 

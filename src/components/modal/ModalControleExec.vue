@@ -22,7 +22,7 @@ const { data, callback } = defineProps({
   callback: { type: Function, default: () => {} },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { closeModal, resize } = useModalStore();
 
 // Trois points d'entrée : depuis un article (data = l'article, le contrôle est
@@ -442,7 +442,7 @@ const save = async () => {
   const lignesValides = lignesMultiples.value.filter((l) => l.article_id !== null);
 
   if (modeMultiple.value && lignesValides.length === 0) {
-    awn.warning("Veuillez ajouter au moins un article à contrôler");
+    notify.warning("Veuillez ajouter au moins un article à contrôler");
     return;
   }
 
@@ -467,7 +467,7 @@ const save = async () => {
           }),
         })),
       });
-      awn.success("Contrôle enregistré");
+      notify.success("Contrôle enregistré");
     } else {
       const payload = {
         executed_at: form.executed_at,
@@ -486,13 +486,13 @@ const save = async () => {
 
       if (modeEdition.value) {
         await ControleExecService.modifierExec(data.execId, payload);
-        awn.success("Contrôle modifié");
+        notify.success("Contrôle modifié");
       } else {
         await ControleExecService.creerExec(form.controle_id, form.article_id, {
           ...payload,
           trigger_type: controle.value.recurrence_type,
         });
-        awn.success("Contrôle enregistré");
+        notify.success("Contrôle enregistré");
       }
     }
   }, "Erreur lors de l'enregistrement du contrôle");

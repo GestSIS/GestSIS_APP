@@ -16,7 +16,7 @@ const { data } = defineProps({
 });
 
 const authStore = useAuthStore();
-const awn = useNotification();
+const notify = useNotification();
 
 // `totpActive` : la création exige le mot de passe, et aussi un code TOTP si
 // c'est une méthode active du compte (même ré-authentification que pour les
@@ -59,7 +59,7 @@ const save = async () => {
   }
 
   if (!form.organisation_ids?.length && !authStore.admin) {
-    awn.alert("Veuillez sélectionner au moins un SIS");
+    notify.alert("Veuillez sélectionner au moins un SIS");
     return;
   }
   const { ok, data } = await submit(

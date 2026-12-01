@@ -29,7 +29,7 @@ const resendInterval = ref(null);
 const validated = computed(() => authStore.validated);
 const availableSisListe = computed(() => authStore.availableSisListe);
 
-const awn = useNotification();
+const notify = useNotification();
 const { download } = useDownload();
 
 if (!authStore.organisation.activeId && availableSisListe.value.length > 0) {
@@ -132,7 +132,7 @@ onUnmounted(() => {
 const refresh = () => {
   authStore.refreshToken().then(() => {
     if (!validated.value) {
-      awn.warning("Votre compte n'est toujours pas validé !");
+      notify.warning("Votre compte n'est toujours pas validé !");
       disableCounter.value = 5;
       disableInterval.value = setInterval(() => {
         disableCounter.value--;
@@ -158,11 +158,13 @@ const resend = () => {
   authStore
     .resendValidationEmail()
     .then((res) => {
-      awn.success(res?.message ?? "Un nouvel email vous a été envoyé, controllez votre boîte mail");
+      notify.success(
+        res?.message ?? "Un nouvel email vous a été envoyé, controllez votre boîte mail",
+      );
       callback();
     })
     .catch((err) => {
-      awn.alert(
+      notify.alert(
         err?.message ?? "Une erreur a eu lieu durant le renvoie de l'email de confirmation",
       );
       callback();

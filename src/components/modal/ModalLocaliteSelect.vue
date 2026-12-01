@@ -50,7 +50,7 @@ const canRemoveSelected = computed(() => {
 });
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const close = () => {
   (callback(null) ?? Promise.resolve()).then((close) => {
@@ -75,7 +75,7 @@ const save = () => {
     })
     // Le callback peut rejeter un message (string) ou une erreur de l'API ({ message })
     .catch((err) => {
-      awn.warning(err?.message ?? err ?? "Erreur lors de l'enregistrement");
+      notify.warning(err?.message ?? err ?? "Erreur lors de l'enregistrement");
     });
 };
 const select = (id) => {

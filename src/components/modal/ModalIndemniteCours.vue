@@ -65,7 +65,7 @@ if (!base.value.length) {
 }
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const unites = computed(() =>
   uniteStore.liste.filter((u) => new Set([1, 5, 6]).has(parseInt(u.id))),
@@ -91,7 +91,7 @@ const save = async () => {
   // Contrôle qu'aucune colonne n'est dupliquée
   const baseSet = new Set(base.value.map((e) => e.type + " " + e.compte_id));
   if (baseSet.size != base.value.length) {
-    awn.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
+    notify.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
     return;
   }
 

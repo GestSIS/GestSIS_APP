@@ -17,7 +17,7 @@ const { articles, dejaSelectionnes, accepteInconnu } = defineProps({
 });
 const emit = defineEmits(["scan", "vide", "inconnu"]);
 
-const awn = useNotification();
+const notify = useNotification();
 const numeroScanne = ref("");
 
 const scanner = () => {
@@ -37,14 +37,14 @@ const scanner = () => {
   if (tousCorrespondants.length === 0 && accepteInconnu) {
     emit("inconnu", saisi);
   } else if (tousCorrespondants.length === 0) {
-    awn.warning(`Aucun article avec le numéro « ${numero} »`);
+    notify.warning(`Aucun article avec le numéro « ${numero} »`);
   } else if (correspondants.length === 0) {
     const supprime = tousCorrespondants[0];
-    awn.warning(`Article supprimé le ${formatDate(supprime.supprime_le)}`);
+    notify.warning(`Article supprimé le ${formatDate(supprime.supprime_le)}`);
   } else if (disponibles.length === 0) {
-    awn.warning(`L'article « ${numero} » est déjà dans la liste`);
+    notify.warning(`L'article « ${numero} » est déjà dans la liste`);
   } else if (disponibles.length > 1) {
-    awn.warning(`Plusieurs articles portent le numéro « ${numero} », sélectionnez-le à la main`);
+    notify.warning(`Plusieurs articles portent le numéro « ${numero} », sélectionnez-le à la main`);
   } else {
     emit("scan", disponibles[0]);
   }

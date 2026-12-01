@@ -16,7 +16,7 @@ const groupesTypes = ref(["groupe", "groupeInter"]);
 
 const sapeurStore = useSapeurStore();
 const groupeStore = useGroupeStore();
-const awn = useNotification();
+const notify = useNotification();
 
 await groupeStore.fetchGroupes();
 await sapeurStore.fetchSapeurs();
@@ -71,7 +71,7 @@ const right = () => groupeEdition.value.right(active.value);
 const left = () => groupeEdition.value.left(active.value);
 const deleteGroupe = async () => {
   if (!activeIsGroupe.value) {
-    awn.warning("Sélectionnez un groupe afin de pouvoir le supprimer.");
+    notify.warning("Sélectionnez un groupe afin de pouvoir le supprimer.");
     return;
   }
   if (

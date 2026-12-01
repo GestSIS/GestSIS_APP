@@ -66,7 +66,7 @@ watch(
 );
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const sapeurSelecteurInputs = useTemplateRef("sapeur-selecteur");
 const ajoutSapeur = () => {
@@ -95,7 +95,7 @@ const save = async () => {
 
   const sapeurIds = form.sapeurs.map((s) => s.sapeur_id);
   if (new Set(sapeurIds).size != sapeurIds.length) {
-    awn.alert("Erreur, un sapeur a été saisi à double.");
+    notify.alert("Erreur, un sapeur a été saisi à double.");
     return;
   }
 
@@ -123,7 +123,7 @@ const save = async () => {
   // Erreurs par sapeur (ex. fonction déjà attribuée) : détail affiché sous chaque ligne. useSubmit
   // n'affiche pas de notification quand il y a des erreurs de champs, on la donne ici.
   if (Object.keys(errors.value).some((key) => key.startsWith("sapeur_ids."))) {
-    awn.alert("Aucun cours n'a été ajouté, certains sapeurs posent problème (voir le détail).");
+    notify.alert("Aucun cours n'a été ajouté, certains sapeurs posent problème (voir le détail).");
   }
 };
 </script>

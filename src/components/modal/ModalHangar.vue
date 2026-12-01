@@ -30,15 +30,15 @@ const form = reactive({
 
 const emplacementStore = useEmplacementStore();
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const save = async () => {
   if (!form.couleur_id) {
-    awn.warning("Veuillez sélectionner une couleur");
+    notify.warning("Veuillez sélectionner une couleur");
     return;
   }
   if (!form.hangar.localite_id) {
-    awn.warning("Veuillez sélectionner une localité");
+    notify.warning("Veuillez sélectionner une localité");
     return;
   }
 

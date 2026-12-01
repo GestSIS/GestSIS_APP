@@ -13,7 +13,7 @@ const rtaStore = useRtaStore();
 const localiteStore = useLocaliteStore();
 const groupeStore = useGroupeStore();
 const fonctionStore = useFonctionStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const loadError = ref(null);
 localiteStore.fetchLocalites();
@@ -225,11 +225,11 @@ const mutate = async () => {
   const sis = activeSisData.value.nom;
 
   if (mutations.value.length === 0) {
-    awn.alert("Aucune mutation détectée entre la base RTA et les données actuelles");
+    notify.alert("Aucune mutation détectée entre la base RTA et les données actuelles");
     return;
   }
   if (!Object.values(unselected.value).some((v) => v === false)) {
-    awn.alert("Aucun sapeur sélectionné pour la mutation RTA");
+    notify.alert("Aucun sapeur sélectionné pour la mutation RTA");
     return;
   }
 

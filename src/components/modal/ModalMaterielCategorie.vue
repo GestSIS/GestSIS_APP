@@ -25,10 +25,10 @@ const categorieStore = useMaterielCategorieStore();
 
 const { closeModal } = useModalStore();
 
-const awn = useNotification();
+const notify = useNotification();
 const save = async () => {
   if (activeItem.value.couleur_id == null) {
-    awn.alert("Veuillez sélectionnez une couleur");
+    notify.alert("Veuillez sélectionnez une couleur");
     return;
   }
   const action =

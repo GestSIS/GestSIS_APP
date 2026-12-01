@@ -24,7 +24,7 @@ const { data, callback } = defineProps({
   },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const sapeur = useTemplateRef("sapeur");
 onMounted(() => {
   sapeur.value.focus();
@@ -58,7 +58,7 @@ const typesAttribuables = computed(() => materielTypeStore.liste.filter((t) => t
 const { closeModal } = useModalStore();
 const save = async () => {
   if (!form.sapeur_id) {
-    awn.warning("Veuillez sélectionner un sapeur");
+    notify.warning("Veuillez sélectionner un sapeur");
     return;
   }
 

@@ -30,13 +30,13 @@ Promise.all([authStore.loadApiToken(), authStore.fetchPermissions()])
 const apiTokens = computed(() => authStore.apiTokens);
 
 const isPasswordIdentical = computed(() => newPassword.value === newPasswordRepeated.value);
-const awn = useNotification();
+const notify = useNotification();
 
 const refreshTokens = async () => {
   authStore
     .refreshToken()
-    .then(() => awn.success("Permissions rechargées"))
-    .catch(() => awn.alert("Vous avez été déconnecté, veuillez-vous reconnecter"));
+    .then(() => notify.success("Permissions rechargées"))
+    .catch(() => notify.alert("Vous avez été déconnecté, veuillez-vous reconnecter"));
 };
 const changerMotDePasse = async () => {
   // Longueur et lettre vérifiées ici ; la fuite de données connue par Auth,
@@ -58,7 +58,7 @@ const changerMotDePasse = async () => {
       code: isTotpEnabled.value ? passwordChangeCode.value : null,
     })
     .then((response) => {
-      awn.success(response?.message || "Mot de passe mis à jour");
+      notify.success(response?.message || "Mot de passe mis à jour");
       oldPassword.value = "";
       newPassword.value = "";
       newPasswordRepeated.value = "";
@@ -69,7 +69,7 @@ const changerMotDePasse = async () => {
         errors.value = { password: e.errors.new_password };
         return;
       }
-      awn.alert(e?.message || "Mot de passe incorrect");
+      notify.alert(e?.message || "Mot de passe incorrect");
     });
 };
 
@@ -156,7 +156,7 @@ const openDisableTotpModal = () =>
   showModal({
     component: "ModalDisableTotp",
     callback: () => {
-      awn.success("Application d'authentification désactivée");
+      notify.success("Application d'authentification désactivée");
       return loadTwoFactorInfo();
     },
   });
@@ -182,7 +182,7 @@ const openAddWebauthnKeyModal = () =>
     // (clé supplémentaire) : 2FA forcément déjà activé ici.
     data: { requiresStepUp: true, totpActive: isTotpEnabled.value },
     callback: () => {
-      awn.success("Clé de sécurité ajoutée");
+      notify.success("Clé de sécurité ajoutée");
       return Promise.all([loadTwoFactorInfo(), loadWebauthnCredentials()]);
     },
   });
@@ -192,7 +192,7 @@ const deleteWebauthnKey = (credential) =>
     component: "ModalDeleteWebauthnKey",
     data: { credential, totpActive: isTotpEnabled.value },
     callback: () => {
-      awn.success("Clé de sécurité supprimée");
+      notify.success("Clé de sécurité supprimée");
       return Promise.all([loadTwoFactorInfo(), loadWebauthnCredentials()]);
     },
   });

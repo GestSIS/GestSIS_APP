@@ -58,7 +58,7 @@ const typesAnnuel = computed(() =>
 
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const awn = useNotification();
+const notify = useNotification();
 const montantAnnuelTypePourFonction = (type, fonction) => {
   const elem = type.fonctions?.find((e) => e.fonction_id == fonction.id);
   return elem?.quantite * elem?.montant || "";
@@ -100,7 +100,7 @@ const deleteType = async (type) => {
     "Erreur lors de la suppression du type.",
   );
   if (ok) {
-    awn.success(type.type == "frais" ? "Frais type supprimé." : "Indemnité type supprimée.");
+    notify.success(type.type == "frais" ? "Frais type supprimé." : "Indemnité type supprimée.");
   }
 };
 
@@ -144,7 +144,7 @@ const deleteFonction = async (type, fonction) => {
     "Erreur lors de la suppression.",
   );
   if (ok) {
-    awn.success(type.type == "frais" ? "Frais supprimé." : "Indemnité supprimée.");
+    notify.success(type.type == "frais" ? "Frais supprimé." : "Indemnité supprimée.");
   }
 };
 </script>

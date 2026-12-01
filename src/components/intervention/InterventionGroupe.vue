@@ -54,7 +54,7 @@ const groupes = computed(() => {
 // TODO: Check si intervention pas déjà imputé
 const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION);
 
-const awn = useNotification();
+const notify = useNotification();
 
 const editGroupe = async (groupeId) => {
   // FIXME: Edit and add groupe again
@@ -66,8 +66,8 @@ const editGroupe = async (groupeId) => {
     ? interventionStore.addInterventionGroupes([groupe])
     : interventionStore.removeInterventionGroupes([groupe.id])
   )
-    .then(() => awn.success("Modifications enregistrées"))
-    .catch((err) => awn.alert(err.message ?? "Erreur lors de l'enregistrement"));
+    .then(() => notify.success("Modifications enregistrées"))
+    .catch((err) => notify.alert(err.message ?? "Erreur lors de l'enregistrement"));
 };
 
 const fields = [

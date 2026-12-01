@@ -46,7 +46,7 @@ watch(
   { immediate: true },
 );
 
-const awn = useNotification();
+const notify = useNotification();
 const { confirm } = useModalStore();
 
 const saveSuccessfull = (permis_type_id) => {
@@ -137,9 +137,9 @@ const savePermis = async () => {
   // Succès annoncé seulement une fois toutes les requêtes terminées
   const echecs = (await Promise.allSettled(requetes)).filter((r) => r.status === "rejected");
   if (echecs.length === 0) {
-    awn.success("Modifications enregistrées avec succès");
+    notify.success("Modifications enregistrées avec succès");
   } else {
-    awn.alert(echecs[0].reason?.message || "Erreur lors de l'enregistrement des permis");
+    notify.alert(echecs[0].reason?.message || "Erreur lors de l'enregistrement des permis");
   }
 };
 const isInvalid = (key) => {

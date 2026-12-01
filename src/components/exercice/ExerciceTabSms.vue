@@ -28,11 +28,11 @@ const smsListe = computed(() => exerciceStore.active.sms);
 const hasSmsEnvoiePermission = useHasPermission(permissions.SMS.ENVOIE);
 
 const { showModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const sendSms = () => {
   if (!hasSmsEnvoiePermission.value) {
-    awn.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
+    notify.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
     return;
   }
 

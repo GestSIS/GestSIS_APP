@@ -11,7 +11,7 @@ import { useClipboard } from "../../composables/useClipboard.js";
 const { copy } = useClipboard();
 
 const authStore = useAuthStore();
-const awn = useNotification();
+const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 const { closeModal } = useModalStore();
 
@@ -29,7 +29,7 @@ const load = () => {
       links.value = res ?? [];
     })
     .catch(() => {
-      awn.alert("Impossible de récupérer vos liens d'agenda");
+      notify.alert("Impossible de récupérer vos liens d'agenda");
     })
     .finally(() => {
       loading.value = false;

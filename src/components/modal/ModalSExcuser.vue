@@ -24,7 +24,7 @@ const infosStore = useMesInfosStore();
 const excuseParamStore = useExcuseParamStore();
 const excuseTypeStore = useExcuseTypeStore();
 const authStore = useAuthStore();
-const awn = useNotification();
+const notify = useNotification();
 
 // N'affiche le nom du SIS dans le select que si le sapeur a un profil dans plusieurs SIS.
 const sapeurDansPlusieursSis = computed(
@@ -98,7 +98,7 @@ const validate = async () => {
     !estDansLeDelai(activeExercice.value?.date)
   ) {
     closeModal();
-    awn.warning("Excuse non-enregistrée");
+    notify.warning("Excuse non-enregistrée");
     return;
   }
 
@@ -114,7 +114,7 @@ const validate = async () => {
 };
 const close = () => {
   closeModal();
-  awn.warning("Excuse non enregistrée");
+  notify.warning("Excuse non enregistrée");
 };
 </script>
 

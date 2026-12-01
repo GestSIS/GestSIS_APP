@@ -19,7 +19,7 @@ const { data, callback } = defineProps({
   },
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { errors, isSubmitting, submit } = useSubmit();
 const emplacement_id = ref(null);
 const emplacementsMultiples = ref(false);
@@ -68,7 +68,7 @@ const save = async () => {
     .map(([id]) => id);
 
   if (articleIds.length === 0) {
-    awn.warning("Veuillez sélectionner au moins un matériel à retourner");
+    notify.warning("Veuillez sélectionner au moins un matériel à retourner");
     return;
   }
 

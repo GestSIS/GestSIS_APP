@@ -40,7 +40,7 @@ const selectExerciceComptable = async () => {
     }));
     form.exercices.sort((a, b) => a.date?.localeCompare(b.date ?? "") ?? 0);
   } catch (err) {
-    awn.alert(err?.message ?? "Erreur lors du chargement des exercices");
+    notify.alert(err?.message ?? "Erreur lors du chargement des exercices");
   } finally {
     loading.value = false;
   }
@@ -78,7 +78,7 @@ const ajouterExercice = () => {
 const supprimerExercice = (i) => form.exercices.splice(i, 1);
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 const { errors, isSubmitting, submit } = useSubmit();
 
 // Erreurs de validation de l'import (clés « exercices.<index>.<champ> ») : useSubmit
@@ -90,7 +90,7 @@ const alerterErreurValidation = () => {
   }
   const index = Number(champ.split(".")[1]);
   const prefixe = Number.isInteger(index) ? `Ligne ${index + 1} : ` : "";
-  awn.alert(prefixe + (messages?.[0] ?? "Données invalides"));
+  notify.alert(prefixe + (messages?.[0] ?? "Données invalides"));
 };
 
 const importer = async () => {
@@ -115,7 +115,7 @@ const importer = async () => {
   if (!ok) {
     alerterErreurValidation();
   } else {
-    awn.success(`${form.exercices.length} exercice(s) importé(s) avec succès`);
+    notify.success(`${form.exercices.length} exercice(s) importé(s) avec succès`);
     closeModal();
   }
 };

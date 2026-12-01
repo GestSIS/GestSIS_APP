@@ -113,11 +113,11 @@ const downloadJustificatif = ({ id, filename }) =>
     "Erreur lors du téléchargement du justificatif.",
   );
 
-const awn = useNotification();
+const notify = useNotification();
 const { download } = useDownload();
 const sms = async (controleMedicaux) => {
   if (!hasSmsEnvoiePermission.value) {
-    awn.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
+    notify.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
     return;
   }
 

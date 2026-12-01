@@ -34,7 +34,7 @@ const columns = ref([]);
 const base = ref([]);
 
 const { closeModal, resize } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 watchEffect(() => resize(form.par_fonction ? 2 : 1));
 
@@ -125,7 +125,7 @@ const save = async () => {
   // Contrôle qu'aucune colonne n'est dupliquée
   const baseSet = new Set(base.value.map((e) => e.type + " " + e.compte_id));
   if (baseSet.size != base.value.length) {
-    awn.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
+    notify.alert("Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprises.");
     return;
   }
 
@@ -134,7 +134,7 @@ const save = async () => {
       Object.values(columns.value).map((e) => e.type + " " + e.compte_id),
     );
     if (columnsFonctionsSet.size != Object.keys(columns.value).length) {
-      awn.alert(
+      notify.alert(
         "Erreur, la même combinaison 'type' & 'compte' est utilisé à plusieurs reprise dans les fonctions.",
       );
       return;

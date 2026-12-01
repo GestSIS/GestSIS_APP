@@ -1,6 +1,7 @@
 <script setup>
 import { computed, nextTick, onUnmounted, ref, watchEffect } from "vue";
 import { useRoute, useRouter } from "vue-router";
+import AppToasts from "./components/AppToasts.vue";
 import { allerAuContenu, titreDocument, titrePage } from "./tools/titrePage.js";
 
 const default_layout = "default";
@@ -53,6 +54,7 @@ onUnmounted(retirerAfterEach);
       <template #fallback></template>
     </suspense>
   </component>
+  <app-toasts />
   <div class="visually-hidden" aria-live="polite" aria-atomic="true">{{ annonce }}</div>
 </template>
 

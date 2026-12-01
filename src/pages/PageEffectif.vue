@@ -138,7 +138,7 @@ SapeurService.getEffectif().then((effectif) => {
 
 const { showModal } = useModalStore();
 const { download } = useDownload();
-const awn = useNotification();
+const notify = useNotification();
 
 const selectSapeur = (id) => (selectedId.value = id);
 
@@ -161,7 +161,7 @@ const listeFoad = () =>
   });
 const sms = (sapeurs) => {
   if (!hasSmsEnvoiePermission.value) {
-    awn.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
+    notify.alert("Permission manquante, vous n'avez pas les droits suffisant pour l'envoie de SMS");
     return;
   }
   showModal({
@@ -174,7 +174,7 @@ const vcard = (sapeurs) => {
   try {
     downloadVcard(sapeurs, localites.value, sisNom.value, authStore.organisation.activeKey);
   } catch (err) {
-    awn.alert(err?.message || "Une erreur a eu lieu durant la génération du fichier VCard");
+    notify.alert(err?.message || "Une erreur a eu lieu durant la génération du fichier VCard");
   }
 };
 

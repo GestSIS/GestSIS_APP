@@ -44,11 +44,11 @@ const computedSapeurs = computed(() =>
 );
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const send = async () => {
   if (params.value.differe && new Date(params.value.date) < new Date()) {
-    return awn.alert("Date invalide");
+    return notify.alert("Date invalide");
   }
 
   const clonedParams = {
@@ -64,7 +64,7 @@ const send = async () => {
   };
 
   if (clonedParams.contacts.length == 0) {
-    return awn.alert("Aucun numéro disponible");
+    return notify.alert("Aucun numéro disponible");
   }
 
   const { ok } = await submit(

@@ -294,7 +294,7 @@ onMounted(() => {
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 const { download } = useDownload();
-const awn = useNotification();
+const notify = useNotification();
 
 const ficheSapeur = () => {
   const sapeur = sapeurs.value.find((s) => s.id == activeSapeurId.value);
@@ -316,10 +316,10 @@ const validerRecrue = () =>
         .then(async () => {
           await sapeurStore.fetchSapeurs();
           await sapeurStore.fetchSapeur(activeSapeur.value.id);
-          awn.success("Recrue validée avec succès");
+          notify.success("Recrue validée avec succès");
         })
         .catch((err) => {
-          awn.alert(err?.message ?? "Impossible de valider cette recrue");
+          notify.alert(err?.message ?? "Impossible de valider cette recrue");
           throw err;
         }),
   });
@@ -385,7 +385,7 @@ const deleteSapeur = async () => {
       name: "sapeur-details",
       params: { id: newSelectedSapeurId },
     });
-    awn.success(isRecrue.value ? "Recrue rejetée avec succès" : "Sapeur supprimé avec succès");
+    notify.success(isRecrue.value ? "Recrue rejetée avec succès" : "Sapeur supprimé avec succès");
   }
 };
 </script>

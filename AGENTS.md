@@ -6,7 +6,7 @@ Frontend web de GestSIS : SPA Vue 3 (Composition API, `<script setup>`).
 
 ## Stack
 
-Vue 3 (Composition API) · Vite · Pinia · Vue Router · Bootstrap · Axios · FontAwesome · Luxon · awesome-notifications. Versions exactes : voir `package.json`.
+Vue 3 (Composition API) · Vite · Pinia · Vue Router · Bootstrap · Axios · FontAwesome · Luxon. Notifications : toasts Bootstrap (`useNotification` + `AppToasts`). Versions exactes : voir `package.json`.
 
 ## Structure (`src/`)
 
@@ -98,7 +98,7 @@ Ne pas écrire de `.then/.catch` à la main pour une action utilisateur : passer
 - **Copie dans le presse-papiers** → `useClipboard()` : `copy(texte, "Lien copié dans le presse-papiers")` (succès annoncé seulement une fois la copie faite, échec signalé). Jamais `navigator.clipboard` directement.
 - **Stockage navigateur** → jamais `localStorage`/`sessionStorage` directement : `safeLocalStorage` / `safeSessionStorage` (`tools/storage.js`, non réactif) ou `useLocalStorage` / `useSessionStorage` (`composables/useStorage.js`, réactif, pour l'état d'interface). Les jetons passent par `TokenService`.
 
-### Message de succès (`awn.success`)
+### Message de succès (`notify.success`)
 
 - **Page ou onglet** (le formulaire reste affiché) : toujours un message (« Modifications enregistrées »).
 - **Modale** : pas de message, sa fermeture suffit — sauf si l'effet n'est pas visible à l'écran (envoi de SMS, import, traitement en lot, duplication).

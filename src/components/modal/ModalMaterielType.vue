@@ -44,10 +44,10 @@ await Promise.all([diametreStore.fetchTuyauDiametres(), batterieStore.fetchBatte
 
 const { closeModal, resize } = useModalStore();
 resize(1);
-const awn = useNotification();
+const notify = useNotification();
 const save = async () => {
   if (activeItem.value.materiel_categorie_id == null) {
-    awn.alert("Veuillez sélectionnez une catégorie");
+    notify.alert("Veuillez sélectionnez une catégorie");
     return;
   }
   const action =

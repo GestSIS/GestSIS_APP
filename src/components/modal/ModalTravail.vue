@@ -84,7 +84,7 @@ const evenements = ref({ interventions: [], exercices: [] });
 if (!lienFixe) {
   TravailService.getEvenements(form.exercice_comptable_id)
     .then((res) => (evenements.value = res))
-    .catch(() => awn.alert("Erreur lors du chargement des interventions et exercices"));
+    .catch(() => notify.alert("Erreur lors du chargement des interventions et exercices"));
 }
 
 const dateFr = (d) => new Date(d).toLocaleDateString("fr-CH");
@@ -199,7 +199,7 @@ const activeUnite = computed(() =>
 );
 
 const { closeModal } = useModalStore();
-const awn = useNotification();
+const notify = useNotification();
 
 const sapeurSelecteurInputs = useTemplateRef(`sapeur-selecteur`);
 const ajoutType = () => {
@@ -225,7 +225,7 @@ const save = async () => {
   // Contrôle qu'aucune colonne n'est dupliquée
   const sapeurIds = new Set(form.sapeurs.map((e) => e.sapeur_id));
   if (sapeurIds.size != form.sapeurs.length) {
-    awn.alert("Erreur, un sapeur a été saisie à double.");
+    notify.alert("Erreur, un sapeur a été saisie à double.");
     return;
   }
 

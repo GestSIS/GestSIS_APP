@@ -72,7 +72,7 @@ const filteredCategories = computed(() => {
   return categories.value.filter((t) => ids.has(t.id));
 });
 
-const awn = useNotification();
+const notify = useNotification();
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 
@@ -83,7 +83,7 @@ const editEcriture = (ecriture) => {
   if (!ecriture.decompte_id) {
     showModal({ component: "ModalEcritureDivers", data: ecriture });
   } else {
-    awn.alert("Impossible de modifier une écriture déjà présente dans un décompte");
+    notify.alert("Impossible de modifier une écriture déjà présente dans un décompte");
   }
 };
 const deleteEcriture = async (ecritureId) => {

@@ -125,7 +125,7 @@ const nbConvoquesSansPresence = computed(
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 const { download } = useDownload();
-const awn = useNotification();
+const notify = useNotification();
 
 // Colonnes du tableau : Nom + Convoqué + Présence (fusionne
 // Présent/Absent/Remplacé) + Excuse + Statut. `key` sert uniquement de clé
@@ -171,7 +171,7 @@ const selectAllConvoque = (status) => {
   }));
   Promise.all(presences.value.map((p) => savePresence(p, true)))
     .then(() => notifySuccess(presences.value.length))
-    .catch((err) => awn.alert(err?.message || "Erreur lors de l'enregistrement"));
+    .catch((err) => notify.alert(err?.message || "Erreur lors de l'enregistrement"));
 };
 const validate = async () => {
   if (
@@ -258,7 +258,7 @@ const manageSapeurs = () => {
   });
 };
 // Pendant un appel, un seul message à la fois : le premier succès s'affiche tout de suite,
-// les suivants sont regroupés en un message à la fin de la période (durée d'affichage AWN).
+// les suivants sont regroupés en un message à la fin de la période (durée d'affichage notify).
 const SUCCESS_NOTIFICATION_WINDOW_MS = 5500;
 let successNotificationTimer = null;
 let pendingSuccessCount = 0;
@@ -267,7 +267,7 @@ const notifySuccess = (count = 1) => {
     pendingSuccessCount += count;
     return;
   }
-  awn.success(count > 1 ? `${count} Modifications enregistrées` : "Modification enregistrée");
+  notify.success(count > 1 ? `${count} Modifications enregistrées` : "Modification enregistrée");
   successNotificationTimer = setTimeout(() => {
     successNotificationTimer = null;
     if (pendingSuccessCount > 0) {
@@ -284,7 +284,7 @@ const savePresence = async (sapeur, hideNotification) => {
       await promise;
       return notifySuccess();
     } catch (err) {
-      return awn.alert(err?.message || "Erreur lors de l'enregistrement");
+      return notify.alert(err?.message || "Erreur lors de l'enregistrement");
     }
   } else {
     return promise;
@@ -334,7 +334,7 @@ const selectPresenceStatut = (sap, statut) => {
 
 const detailExcuse = (sapeur) => {
   if (!hasPresencePermission.value) {
-    awn.warning("Permissions insuffisantes pour accéder au détails de l'excuse");
+    notify.warning("Permissions insuffisantes pour accéder au détails de l'excuse");
     return;
   }
   showModal({
@@ -348,7 +348,7 @@ const detailExcuse = (sapeur) => {
           await savePresence(presence, true);
         } catch (err) {
           // La modale reste ouverte : la liste n'affiche pas une excuse non enregistrée
-          awn.alert(err?.message || "Erreur lors de l'enregistrement de l'excuse.");
+          notify.alert(err?.message || "Erreur lors de l'enregistrement de l'excuse.");
           return false;
         }
         notifySuccess();
@@ -372,7 +372,7 @@ const addExcuse = (sapeur) =>
           await savePresence(presence, true);
         } catch (err) {
           // La modale reste ouverte : la liste n'affiche pas une excuse non enregistrée
-          awn.alert(err?.message || "Erreur lors de l'enregistrement de l'excuse.");
+          notify.alert(err?.message || "Erreur lors de l'enregistrement de l'excuse.");
           return false;
         }
         notifySuccess();
@@ -400,7 +400,7 @@ const removeExcuse = async (presence) => {
 
 const downloadJustificatif = (sapeur) => {
   if (!hasPresencePermission.value) {
-    awn.warning("Permissions insuffisantes pour accéder au détails de l'excuse");
+    notify.warning("Permissions insuffisantes pour accéder au détails de l'excuse");
     return;
   }
   download(
