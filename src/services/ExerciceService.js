@@ -57,6 +57,9 @@ export default {
       data: sapeursIds,
     });
   },
+  updateConvocations(exerciceId, data) {
+    return Api.api().put("/exercices/" + exerciceId + "/convocations", data);
+  },
   // Nouvelle API
   editPresence(presenceId, presence) {
     const form = new FormData();

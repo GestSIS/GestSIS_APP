@@ -164,14 +164,15 @@ const fields = computed(() => [
   },
 ]);
 
-const selectAllConvoque = (status) => {
-  presences.value = presences.value.map((p) => ({
-    ...p,
-    convoque: status ? 1 : 0,
-  }));
-  Promise.all(presences.value.map((p) => savePresence(p, true)))
-    .then(() => notifySuccess(presences.value.length))
-    .catch((err) => notify.alert(err?.message || "Erreur lors de l'enregistrement"));
+const selectAllConvoque = async (status) => {
+  // Les sapeurs avec seulement une fiche de travail n'ont pas de ligne de présence
+  const sapeurIds = presences.value.filter((p) => p.id).map((p) => p.sapeur_id);
+  try {
+    await exerciceStore.updateConvocations(id, sapeurIds, status);
+    notifySuccess(sapeurIds.length);
+  } catch (err) {
+    notify.alert(err?.message || "Erreur lors de l'enregistrement");
+  }
 };
 const validate = async () => {
   if (

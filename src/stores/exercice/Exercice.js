@@ -136,6 +136,18 @@ export const useExerciceStore = defineStore("exercice", {
       }
       return data;
     },
+    async updateConvocations(exerciceId, sapeurIds, convoque) {
+      const { statut, sapeurs } = await ExerciceService.updateConvocations(exerciceId, {
+        sapeurs: sapeurIds,
+        convoque,
+      });
+      if (this.active.id == exerciceId) {
+        this.active.sapeurs = sapeurs;
+        this.active.data.statut = statut;
+      }
+      this.liste = this.liste.map((e) => (e.id == exerciceId ? { ...e, statut } : e));
+      return sapeurs;
+    },
     async editPresenceExercice(presenceId, presence) {
       const { statut, sapeur } = await ExerciceService.editPresence(presenceId, presence);
       if (this.active.id == sapeur.exercice_id) {
