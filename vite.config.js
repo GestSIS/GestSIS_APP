@@ -94,6 +94,8 @@ export default defineConfig({
         name: process.env.SENTRY_RELEASE || process.env.npm_package_version,
         create: false,
         finalize: false,
+        // Bugsink has no releases/commits API: avoids 3 useless requests (404) on every build.
+        setCommits: false,
       },
       // No token outside CI (local/dev builds) -> skip upload instead of failing the build.
       disable: !process.env.SENTRY_AUTH_TOKEN,
