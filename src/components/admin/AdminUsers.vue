@@ -87,17 +87,19 @@ const fields = [
         no-data="Aucun utilisateur"
       >
         <template #liste="{ value }">
-          <span
+          <router-link
             v-for="item in value"
             :key="item.id"
-            class="badge me-1"
+            :to="{ name: 'admin-organisation-detail', params: { id: item.organisation_id } }"
+            class="badge text-decoration-none me-1"
             :class="{
               'bg-primary': item.deactivated_at == null && item.pending_deactivation_at == null,
               'bg-warning': item.deactivated_at == null && item.pending_deactivation_at != null,
               'bg-danger': item.deactivated_at != null,
             }"
-            >{{ organisations.find((o) => o.id == item.organisation_id)?.org_key }}</span
           >
+            {{ organisations.find((o) => o.id == item.organisation_id)?.org_key }}
+          </router-link>
         </template>
         <template #actions="{ rowData }">
           <router-link
