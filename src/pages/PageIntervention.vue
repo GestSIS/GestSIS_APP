@@ -1,5 +1,4 @@
 <script setup>
-import ExerciceComptable from "/src/components/exercice_comptable/ExerciceComptable.vue";
 import { watchEffect } from "vue";
 import { computed } from "vue";
 import { useRoute, useRouter } from "vue-router";

@@ -63,8 +63,13 @@ if (import.meta.env.VITE_SENTRY_DSN) {
     // Pas de Release Health côté Bugsink : évite le trafic inutile des sessions.
     integrations: (integrations) =>
       integrations.filter((integration) => integration.name !== "BrowserSession"),
-    beforeSend(event) {
+    beforeSend(event, hint) {
       if (isChunkReloadPending()) {
+        return null;
+      }
+      // Aucune réponse HTTP (hors ligne, réseau mobile, requête coupée par iOS en arrière-plan) :
+      // pas un bug de l'application.
+      if (hint.originalException?.code === "ERR_NETWORK") {
         return null;
       }
       if (event.request?.url) {
