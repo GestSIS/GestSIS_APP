@@ -91,6 +91,7 @@ const computedSapeurs = computed(() =>
     return {
       ...s,
       permisTypeIds: s.permis.map((p) => p.permis_type_id),
+      localiteSisId: localiteStore.listeSis.includes(s.localite_id) ? s.localite_id : undefined,
       mainFonctionId: fonctions.value.find((f) => fonctionsIds.has(f.id))?.id,
       groupeIds: groupes.value.map(
         (g) => g.sapeur_ids.find((gs) => gs.sapeur_id == s.id)?.groupe_id,
@@ -114,7 +115,7 @@ const referenceData = computed(() => {
 
   computedSapeurs.value.forEach((s) => {
     data.total++;
-    data.localites[s.localite_id] = (data.localites[s.localite_id] ?? 0) + 1;
+    data.localites[s.localiteSisId] = (data.localites[s.localiteSisId] ?? 0) + 1;
     data.fonctions[s.mainFonctionId] = (data.fonctions[s.mainFonctionId] ?? 0) + 1;
 
     s.groupeIds?.forEach(
@@ -171,8 +172,8 @@ const computedAbsences = computed(() => {
           record.fonctions[sapeur.mainFonctionId] = (
             record.fonctions[sapeur.mainFonctionId] ?? new Set()
           ).add(sapeur.id);
-          record.localites[sapeur.localite_id] = (
-            record.localites[sapeur.localite_id] ?? new Set()
+          record.localites[sapeur.localiteSisId] = (
+            record.localites[sapeur.localiteSisId] ?? new Set()
           ).add(sapeur.id);
 
           data[date.getDate() - 1] = record;
@@ -334,7 +335,10 @@ const showAbsences = (absences) =>
             </tbody>
 
             <tbody v-if="displayKey == 'localite'">
-              <tr v-for="l in localitesSis" :key="l.id">
+              <tr
+                v-for="l in [...localitesSis, { id: undefined, designation: 'Hors Localités SIS' }]"
+                :key="l.id"
+              >
                 <th class="sticky">{{ l.designation }}</th>
                 <td
                   v-for="({ jourSemaine, localites }, i) in computedAbsences"
