@@ -87,9 +87,10 @@ const hasEditPermission = useHasPermission(permissions.ABSENCE.MODIFICATION);
 
 const computedSapeurs = computed(() =>
   sapeurs.value.map((s) => {
-    const fonctionsIds = new Set(s.fonctions);
+    const fonctionsIds = new Set(s.fonctions.map((f) => f.fonction_id));
     return {
       ...s,
+      permisTypeIds: s.permis.map((p) => p.permis_type_id),
       mainFonctionId: fonctions.value.find((f) => fonctionsIds.has(f.id))?.id,
       groupeIds: groupes.value.map(
         (g) => g.sapeur_ids.find((gs) => gs.sapeur_id == s.id)?.groupe_id,
@@ -119,7 +120,9 @@ const referenceData = computed(() => {
     s.groupeIds?.forEach(
       (groupeId) => (data.groupes[groupeId] = (data.groupes[groupeId] ?? 0) + 1),
     );
-    s.permis.forEach((permisId) => (data.permis[permisId] = (data.permis[permisId] ?? 0) + 1));
+    s.permisTypeIds.forEach(
+      (permisId) => (data.permis[permisId] = (data.permis[permisId] ?? 0) + 1),
+    );
   });
   return data;
 });
@@ -157,7 +160,7 @@ const computedAbsences = computed(() => {
           const record = data[date.getDate() - 1];
           record.total++;
 
-          sapeur.permis.forEach(
+          sapeur.permisTypeIds.forEach(
             (permisId) =>
               (record.permis[permisId] = (record.permis[permisId] ?? new Set()).add(sapeur.id)),
           );
