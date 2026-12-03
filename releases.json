@@ -1,6 +1,16 @@
 {
   "releases": [
     {
+      "date": "03.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Écritures, désignation simplifiée pour les exercices, interventions et fiches de travail (sans « - » ni parenthèses vides)",
+        "Convocations, la localité « - » n'est plus affichée devant le lieu",
+        "PDF, meilleur alignement des dates et heures"
+      ]
+    },
+    {
       "date": "30.11.2026",
       "version": "1.0",
       "app": "GestSIS APP",
