@@ -27,6 +27,8 @@ const secret = ref("");
 const qrCodeDataUrl = ref("");
 const code = ref("");
 const codeError = ref(null);
+// Double clic ou auto-remplissage du code suivi d'un clic : un seul envoi
+const confirming = ref(false);
 const recoveryCodes = ref([]);
 
 const startEnrollment = async (stepUp = null) => {
@@ -59,6 +61,10 @@ const submitPassword = () => {
 };
 
 const confirm = async () => {
+  if (confirming.value) {
+    return;
+  }
+  confirming.value = true;
   codeError.value = null;
   try {
     const confirmData = await authStore.confirmTwoFactor(code.value);
@@ -73,6 +79,8 @@ const confirm = async () => {
     }
   } catch (e) {
     codeError.value = e?.message || "Code invalide";
+  } finally {
+    confirming.value = false;
   }
 };
 
@@ -164,7 +172,7 @@ const finish = () => {
       </template>
       <template v-else-if="step === 'qr'">
         <button type="button" class="btn btn-secondary" @click="closeModal()">Annuler</button>
-        <button type="submit" class="btn btn-primary">Confirmer</button>
+        <button type="submit" class="btn btn-primary" :disabled="confirming">Confirmer</button>
       </template>
       <button
         v-else-if="step === 'recovery-codes'"

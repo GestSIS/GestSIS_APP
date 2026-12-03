@@ -18,6 +18,8 @@ const authStore = useAuthStore();
 const step = ref("choose");
 const code = ref("");
 const codeError = ref(null);
+// Double clic ou auto-remplissage du code suivi d'un clic : un seul envoi
+const confirming = ref(false);
 const provisioningUri = ref("");
 const qrCodeDataUrl = ref("");
 const secret = ref("");
@@ -48,6 +50,10 @@ const chooseWebauthn = () => {
 };
 
 const confirmTotp = async () => {
+  if (confirming.value) {
+    return;
+  }
+  confirming.value = true;
   codeError.value = null;
   try {
     const data = await authStore.confirmTwoFactor(code.value);
@@ -55,6 +61,8 @@ const confirmTotp = async () => {
     step.value = "recovery-codes";
   } catch (err) {
     codeError.value = err?.message || "Code invalide";
+  } finally {
+    confirming.value = false;
   }
 };
 
@@ -138,7 +146,7 @@ const cancel = () => {
           :error="codeError"
           class="mb-2"
         />
-        <button class="btn btn-lg btn-primary w-100 mb-2" type="submit">
+        <button class="btn btn-lg btn-primary w-100 mb-2" type="submit" :disabled="confirming">
           Activer et continuer
         </button>
       </form>
