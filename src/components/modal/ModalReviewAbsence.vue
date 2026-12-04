@@ -13,6 +13,7 @@ import ExerciceService from "../../services/ExerciceService";
 import SapeurService from "../../services/SapeurService";
 import { exportFileName, toLocalIsoDate } from "../../tools/index.js";
 import { EXERCICE_STATUT } from "../../tools/exercice.js";
+import { formatDateTime } from "../../tools/formatters.js";
 
 const { data } = defineProps({
   data: {
@@ -79,6 +80,7 @@ const computedData = computed(() => {
     })
     ?.sort((e1, e2) => e1.date?.localeCompare(e2.date));
 });
+const activeSapeur = computed(() => sapeurs.value.find((s) => s.id == form.value?.sapeur_id));
 const activeExercice = computed(() => {
   return exercices.value.find((e) => e.id == form.value?.exercice_id);
 });
@@ -209,21 +211,9 @@ const fields = [
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
+      <h4 class="mb-3">{{ activeSapeur?.nom_prenom }}</h4>
       <div class="row">
         <div class="col-3">
-          <base-select
-            :model-value="activeExercice?.exercice_categorie_id"
-            class="mb-3"
-            :options="categories"
-            label="Catégorie"
-            disabled
-          />
-          <base-input
-            label="Désignation"
-            :model-value="activeExercice?.designation"
-            disabled
-            class="mb-3"
-          />
           <div class="row">
             <div class="col-6">
               <base-input
@@ -236,15 +226,20 @@ const fields = [
             </div>
             <div class="col-6">
               <base-select
-                v-model="form.sapeur_id"
+                :model-value="activeExercice?.exercice_categorie_id"
                 class="mb-3"
-                label="Sapeur"
-                display-key="nom_prenom"
-                :options="sapeurs"
+                :options="categories"
+                label="Catégorie"
                 disabled
               />
             </div>
           </div>
+          <base-input
+            label="Désignation"
+            :model-value="activeExercice?.designation"
+            disabled
+            class="mb-3"
+          />
           <base-select
             v-model="form.excuse_type_id"
             class="mb-3"
@@ -258,7 +253,7 @@ const fields = [
             <template #label> Raison <em>(optionnel)</em> </template>
           </base-input>
           <div class="mb-3">
-            <label>Justificatif:</label>
+            <label class="me-2">Justificatif :</label>
             <button
               v-if="form.justificatif_filename"
               type="button"
@@ -268,10 +263,10 @@ const fields = [
               Justificatif
               <font-awesome-icon :icon="['far', 'file-pdf']" />
             </button>
-            <span v-else> -</span>
+            <span v-else class="badge text-bg-secondary">Aucun</span>
           </div>
           <p v-if="form.date_excuse" class="text-muted small">
-            Excuse saisie le {{ new Date(form.date_excuse).toLocaleString("fr-CH").slice(0, -3) }}
+            Excuse saisie le {{ formatDateTime(form.date_excuse) }}
           </p>
 
           <base-textarea
