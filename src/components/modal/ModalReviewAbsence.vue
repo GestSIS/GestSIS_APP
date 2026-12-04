@@ -54,7 +54,7 @@ const today = toLocalIsoDate();
 // Raison affichée à la place du statut quand il n'y a rien à revoir
 const statutInfo = (e, categorie) => {
   if (e.date > today) return "À venir";
-  if (e.presence.present || e.presence.remplace) return null;
+  if (!e.presence || e.presence.present || e.presence.remplace) return null;
   if (!e.presence.convoque) return "Non convoqué";
   if (!categorie?.amendable) return "Non amendable";
   return null;
@@ -67,8 +67,8 @@ const computedData = computed(() => {
       return {
         ...e.presence,
         ...e,
-        presence_id: e.presence.id,
-        reviewable: absenceIds.has(e.presence.id),
+        presence_id: e.presence?.id,
+        reviewable: absenceIds.has(e.presence?.id),
         statut_info: statutInfo(e, categorie),
         excuse: excuseTypes.value.find((t) => t.id == e.excuse_type_id)?.designation,
         localite: localites.value.find((l) => l.id == e.localite_id)?.designation,
@@ -134,7 +134,7 @@ const review = async (state) => {
     return;
   }
   activeSapeurExercices.value = activeSapeurExercices.value.map((e) =>
-    e.presence.id === res.id ? { ...e, presence: res } : e,
+    e.presence?.id === res.id ? { ...e, presence: res } : e,
   );
 };
 const nextAbsence = () => {
