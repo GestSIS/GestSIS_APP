@@ -23,7 +23,6 @@ const { data } = defineProps({
 });
 
 const loading = ref(true);
-const errors = ref({});
 
 const activeSapeurId = ref(null);
 
@@ -249,9 +248,13 @@ const fields = [
             label="Excuse type"
             disabled
           />
-          <base-input v-model="form.remarque" disabled :error="errors['remarque']" class="mb-3">
-            <template #label> Raison <em>(optionnel)</em> </template>
-          </base-input>
+          <div class="mb-3">
+            <label>Raison <em>(optionnel)</em></label>
+            <!-- Lecture seule : texte affiché en entier, retours à la ligne compris -->
+            <div class="form-control form-control-sm bg-body-secondary text-break remarque">
+              {{ form.remarque || "\u00a0" }}
+            </div>
+          </div>
           <div class="mb-3">
             <label class="me-2">Justificatif :</label>
             <button
@@ -438,6 +441,10 @@ const fields = [
 /* Lignes sans absence à revoir : pas de curseur main, le clic ne fait rien */
 .review-table :deep(tr.not-reviewable) {
   cursor: default;
+}
+
+.remarque {
+  white-space: pre-line;
 }
 
 /* Seul le tableau défile, le formulaire de gauche reste en place */
