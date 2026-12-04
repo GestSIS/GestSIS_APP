@@ -13,6 +13,7 @@ import ExerciceService from "../../services/ExerciceService";
 import SapeurService from "../../services/SapeurService";
 import { exportFileName, toLocalIsoDate } from "../../tools/index.js";
 import { STATUT } from "../../tools/sapeur.js";
+import { EXERCICE_STATUT } from "../../tools/exercice.js";
 
 const { data } = defineProps({
   data: {
@@ -53,6 +54,7 @@ const { isSubmitting, submit } = useSubmit();
 const today = toLocalIsoDate();
 // Raison affichée à la place du statut quand il n'y a rien à revoir
 const statutInfo = (e, categorie) => {
+  if (e.statut == EXERCICE_STATUT.ANNULE) return "Annulé";
   if (e.date > today) return "À venir";
   if (!e.presence || e.presence.present || e.presence.remplace) return null;
   if (!e.presence.convoque) return "Non convoqué";
@@ -180,7 +182,10 @@ const downloadJustificatif = (exercice) => {
 };
 const rowClass = (rowData) => {
   if (rowData.id == form.value.exercice_id) return "table-primary";
-  return rowData.reviewable ? "" : "not-reviewable";
+  return [
+    rowData.reviewable ? "" : "not-reviewable",
+    rowData.statut == EXERCICE_STATUT.ANNULE ? "text-decoration-line-through text-muted" : "",
+  ];
 };
 
 const fields = [
