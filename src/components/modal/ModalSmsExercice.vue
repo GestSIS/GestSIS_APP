@@ -5,6 +5,7 @@ import { useLocaliteStore } from "../../stores/common/Localite.js";
 import { useExerciceCategorieStore } from "../../stores/exercice/ExerciceCategorie.js";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useAspsmsParamStore } from "../../stores/sms/AspsmsParam.js";
+import { useExerciceStore } from "../../stores/exercice/Exercice.js";
 import { formatDateMoyenne, formatTime } from "../../tools/formatters.js";
 
 import SapeurService from "../../services/SapeurService";
@@ -16,6 +17,7 @@ const localiteStore = useLocaliteStore();
 const exerciceCategorieStore = useExerciceCategorieStore();
 localiteStore.fetchLocalites();
 const aspsmsParamStore = useAspsmsParamStore();
+const exerciceStore = useExerciceStore();
 
 const { data } = defineProps({
   data: {
@@ -112,6 +114,7 @@ const send = async () => {
   );
   if (ok) {
     aspsmsParamStore.fetchCredit();
+    exerciceStore.fetchExerciceSms(data.id);
     closeModal();
   }
 };

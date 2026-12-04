@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "date": "04.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "SMS, annulation d'un SMS planifié depuis la liste des SMS",
+        "Exercices, les SMS planifiés des personnes retirées d'un exercice peuvent être annulés"
+      ]
+    },
+    {
       "date": "03.12.2026",
       "version": "1.0",
       "app": "GestSIS APP",

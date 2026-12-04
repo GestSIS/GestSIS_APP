@@ -5,6 +5,7 @@ import { useSapeurStore } from "../../stores/sapeur/Sapeur.js";
 import { useLocaliteStore } from "../../stores/common/Localite.js";
 import { useExerciceStore } from "../../stores/exercice/Exercice.js";
 import TravauxLies from "/src/components/travail/TravauxLies.vue";
+import ExerciceOrphanSmsWarning from "/src/components/exercice/ExerciceOrphanSmsWarning.vue";
 import { useExerciceCategorieStore } from "../../stores/exercice/ExerciceCategorie.js";
 import { useExcuseTypeStore } from "../../stores/exercice/ExcuseType.js";
 import { useExerciceComptableStore } from "../../stores/comptabilite/ExerciceComptable.js";
@@ -455,6 +456,11 @@ const statuts = [
     ></button>
     Exercice déjà imputé, uniquement possible de modifier le type d'absence et la mise à l'amende.
   </div>
+  <exercice-orphan-sms-warning
+    v-if="!loading"
+    :exercice-id="id"
+    :presence-sapeur-ids="presences.map((p) => p.sapeur_id)"
+  />
   <div class="row">
     <div v-if="hasPresencePermission" class="col-12 col-sm-6 col-lg-4 col-xl-3">
       <base-card title="Actions" body-class="d-grid gap-1">
