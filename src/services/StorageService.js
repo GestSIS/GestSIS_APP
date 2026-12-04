@@ -6,6 +6,7 @@ const REFRESH_TOKEN_KEY = "refresh_token";
 const ADMIN_TOKEN_KEY = "admin_access_token";
 const ADMIN_USER_KEY = "admin_logged_user";
 const TWO_FACTOR_NUDGE_KEY = "two_factor_nudge";
+const ADMIN_TWO_FACTOR_NUDGE_KEY = "admin_two_factor_nudge";
 const ACTIVE_ORGANISATION_KEY = "active_organisation";
 
 /**
@@ -86,6 +87,17 @@ const TokenService = {
   },
   removeTwoFactorNudge() {
     safeLocalStorage.remove(TWO_FACTOR_NUDGE_KEY);
+  },
+
+  // Bandeau 2FA de l'admin, mis de côté pendant une usurpation.
+  getAdminTwoFactorNudge() {
+    return safeLocalStorage.getJson(ADMIN_TWO_FACTOR_NUDGE_KEY);
+  },
+  saveAdminTwoFactorNudge(nudge) {
+    safeLocalStorage.setJson(ADMIN_TWO_FACTOR_NUDGE_KEY, nudge);
+  },
+  removeAdminTwoFactorNudge() {
+    safeLocalStorage.remove(ADMIN_TWO_FACTOR_NUDGE_KEY);
   },
 
   // Organisation active : en sessionStorage pour rester propre à l'onglet (deux onglets

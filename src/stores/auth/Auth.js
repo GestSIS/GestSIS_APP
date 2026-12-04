@@ -311,6 +311,7 @@ export const useAuthStore = defineStore("auth", {
       // prochain utilisateur du poste pourrait la restaurer via stopImpersonation().
       TokenService.removeAdminAccessToken();
       TokenService.removeAdminUser();
+      TokenService.removeAdminTwoFactorNudge();
       TokenService.removeTwoFactorNudge();
       TokenService.removeActiveOrganisation();
       this.impersonating = false;
@@ -352,7 +353,7 @@ export const useAuthStore = defineStore("auth", {
         throw new Error("Vous ne pouvez pas usurper votre propre identité.");
       }
 
-      const [{ accessToken }, targetUser] = await Promise.all([
+      const [{ accessToken, twoFactorNudge }, targetUser] = await Promise.all([
         AdminService.getUserToken(userId),
         AdminService.getUser({ id: userId }),
       ]);
@@ -363,6 +364,7 @@ export const useAuthStore = defineStore("auth", {
       // silencieusement un token admin, ce qui termine l'usurpation).
       TokenService.saveAdminAccessToken(TokenService.getAccessToken());
       TokenService.saveAdminUser(TokenService.getUser());
+      TokenService.saveAdminTwoFactorNudge(this.twoFactorNudge);
       this.impersonating = true;
 
       this.clearCache();
@@ -370,7 +372,7 @@ export const useAuthStore = defineStore("auth", {
         accessToken,
         refreshToken: TokenService.getRefreshToken(),
         user: targetUser,
-        twoFactorNudge: null,
+        twoFactorNudge: twoFactorNudge ?? null,
       });
     },
     async stopImpersonation() {
@@ -379,15 +381,18 @@ export const useAuthStore = defineStore("auth", {
         return;
       }
       const adminUser = TokenService.getAdminUser();
+      const adminTwoFactorNudge = TokenService.getAdminTwoFactorNudge();
 
       TokenService.removeAdminAccessToken();
       TokenService.removeAdminUser();
+      TokenService.removeAdminTwoFactorNudge();
       this.impersonating = false;
 
       await this.setAuthSuccessful({
         accessToken: adminAccessToken,
         refreshToken: TokenService.getRefreshToken(),
         user: adminUser,
+        twoFactorNudge: adminTwoFactorNudge,
       });
 
       // Comme logout() : quitter la page de l'utilisateur usurpé (admin rétabli,
@@ -488,6 +493,7 @@ export const useAuthStore = defineStore("auth", {
             // croyait encore active et « Arrêter » restaurait un jeton périmé.
             TokenService.removeAdminAccessToken();
             TokenService.removeAdminUser();
+            TokenService.removeAdminTwoFactorNudge();
             this.impersonating = false;
             this.clearCache();
           }
