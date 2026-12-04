@@ -12,7 +12,6 @@ import { useModalStore } from "../../stores/common/Modal.js";
 import ExerciceService from "../../services/ExerciceService";
 import SapeurService from "../../services/SapeurService";
 import { exportFileName, toLocalIsoDate } from "../../tools/index.js";
-import { STATUT } from "../../tools/sapeur.js";
 import { EXERCICE_STATUT } from "../../tools/exercice.js";
 
 const { data } = defineProps({
@@ -43,7 +42,8 @@ const excuseTypeStore = useExcuseTypeStore();
 const absences = computed(() => exerciceStore.absences);
 const exercices = computed(() => exerciceStore.liste);
 const categories = computed(() => exerciceCategorieStore.liste);
-const sapeurs = computed(() => sapeurStore.liste.filter((s) => s.statut_sapeur === STATUT.ACTIF));
+// Tous les sapeurs, y compris ceux qui ont quitté le SIS : leurs absences restent à revoir
+const sapeurs = computed(() => sapeurStore.liste);
 const activeExerciceComptableId = computed(() => exerciceComptableStore.activeId);
 const excuseTypes = computed(() => excuseTypeStore.liste);
 const localites = computed(() => localiteStore.liste);
