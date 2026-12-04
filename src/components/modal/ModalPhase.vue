@@ -24,7 +24,12 @@ const form = reactive({
   ...data,
 });
 
-const listePhaseType = computed(() => phaseTypeStore.liste);
+const listePhaseType = computed(() =>
+  phaseTypeStore.liste.map((phaseType) => ({
+    ...phaseType,
+    designation: phaseType.designation.charAt(0).toUpperCase() + phaseType.designation.slice(1),
+  })),
+);
 
 const min = toDateTimeLocalValue(data.min);
 

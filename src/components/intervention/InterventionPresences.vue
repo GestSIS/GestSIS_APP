@@ -232,7 +232,7 @@ const sommeHeures = (liste) => {
 
 const totalHeures = computed(() => sommeHeures(presences.value));
 
-// Totaux par type (1 Intervention, 2 Entretien, 3 Piquet), à partir des quarts d'heure de la grille
+// Totaux par type (1 Intervention, 2 Rétablissement, 3 Piquet), à partir des quarts d'heure de la grille
 const heuresParType = computed(() => {
   const res = { 1: 0, 2: 0, 3: 0 };
   Object.values(computedPresences.value).forEach((quarts) => {
@@ -292,7 +292,7 @@ const heuresParSapeur = computed(() => {
       <template #body>
         <div class="mb-2">
           <span class="badge bg-secondary me-2">Intervention</span>
-          <span class="badge bg-primary me-2">Entretien</span>
+          <span class="badge bg-primary me-2">Rétablissement</span>
           <span class="badge bg-success me-2">Piquet</span>
         </div>
         <div ref="wrapper" class="overflow-x-scroll overflow-y-visible position-relative">

@@ -29,14 +29,18 @@ watchEffect(async () => {
 
 const interData = computed(() => interventionStore.active.data);
 const phases = computed(() =>
-  interventionStore.active.phases.map((p) => ({
-    ...p,
-    date_heure:
-      p?.debut === null
-        ? `${interventionStore.active.data?.date_debut} ${interventionStore.active.data?.heure_debut}`
-        : p?.debut.slice(0, 16),
-    designation: phaseTypeStore.liste.find((phase) => phase.id == p.phase_type_id)?.designation,
-  })),
+  interventionStore.active.phases.map((p) => {
+    const designation =
+      phaseTypeStore.liste.find((phase) => phase.id == p.phase_type_id)?.designation ?? "";
+    return {
+      ...p,
+      date_heure:
+        p?.debut === null
+          ? `${interventionStore.active.data?.date_debut} ${interventionStore.active.data?.heure_debut}`
+          : p?.debut.slice(0, 16),
+      designation: designation.charAt(0).toUpperCase() + designation.slice(1),
+    };
+  }),
 );
 // TODO: Check si intervention pas déjà imputé
 const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION);
