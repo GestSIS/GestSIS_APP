@@ -1,3 +1,6 @@
+import { parseDate } from "./formatters.js";
+import { toLocalIsoDate } from "./index.js";
+
 // Statuts d'un exercice (GestSIS_API/app/Domaine/Business/ExerciceBusiness.php
 // EXERCICE_STATUT_*), centralisés pour un affichage cohérent (libellé + couleur
 // de badge) dans tous les écrans qui en montrent un (exercice/, comptabilite/).
@@ -27,3 +30,16 @@ export const exerciceStatutOptions = Object.entries(exerciceStatuts).map(([id, s
   id: Number(id),
   designation: s.label,
 }));
+
+// Raison affichée à la place du statut d'une excuse quand il n'y a rien à revoir, null sinon.
+// Suit la liste des absences à revoir de l'API (ExerciceController::absences).
+// presence est null pour un sapeur sans ligne de présence (fiche de travail seule).
+export function noReviewReason(exercice, presence, amendable) {
+  if (exercice.statut == EXERCICE_STATUT.ANNULE) return "Annulé";
+  const date = parseDate(exercice.date);
+  if (date && toLocalIsoDate(date) > toLocalIsoDate()) return "À venir";
+  if (!presence || presence.present || presence.remplace) return null;
+  if (!presence.convoque) return "Non convoqué";
+  if (!amendable) return "Non amendable";
+  return null;
+}

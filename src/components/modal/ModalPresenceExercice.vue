@@ -12,7 +12,7 @@ import { useHasPermission } from "../../composables/useHasPermission.js";
 import { useExerciceStore } from "../../stores/exercice/Exercice.js";
 import { exportFileName } from "../../tools/index.js";
 import { useSubmit } from "../../composables/useSubmit.js";
-import { EXERCICE_STATUT } from "../../tools/exercice.js";
+import { EXERCICE_STATUT, noReviewReason } from "../../tools/exercice.js";
 import { formatTime } from "../../tools/formatters.js";
 
 const localiteStore = useLocaliteStore();
@@ -76,7 +76,9 @@ const canEditPresence = (exercice) => {
 };
 const savePresence = async (sapeur) => {
   try {
-    await exerciceStore.editPresenceExercice(sapeur?.presence?.id, sapeur);
+    const presence = await exerciceStore.editPresenceExercice(sapeur?.presence?.id, sapeur);
+    // La modale est recréée après une excuse : elle relit les présences du store
+    sapeurStore.updateExercicePresence(presence);
     notify.success("Modifications enregistrées");
   } catch (err) {
     notify.alert(err?.message || "Erreur lors de l'enregistrement");
@@ -101,16 +103,11 @@ const detailExcuse = (sapeur) => {
   showModal({
     component: "ModalExcuse",
     data: sapeur,
-    callback: (presence) => {
+    callback: async (presence) => {
       if (presence !== null && presence !== undefined) {
         presence.present = 0;
         presence.remplace = 0;
-        savePresence(presence);
-        presences.value = [
-          ...(presences.value?.map((p) =>
-            parseInt(p.id) == parseInt(presence.id) ? presence : p,
-          ) ?? []),
-        ];
+        await savePresence(presence);
       }
       showModal({
         component: "ModalPresenceExercice",
@@ -131,9 +128,6 @@ const addExcuse = (sapeur) => {
         presence.absent = 1;
         presence.remplace = 0;
         await savePresence(presence);
-        presences.value = presences.value.map((p) =>
-          parseInt(p.id) == parseInt(presence.id) ? presence : p,
-        );
       }
       showModal({
         component: "ModalPresenceExercice",
@@ -151,11 +145,12 @@ const removeExcuse = async (sapeur) => {
       "Attention, la suppression d'une excuse est irréversible ! Toutes les données relatives à celle-ci seront supprimées définitivement.",
     )
   ) {
-    await submit(
+    const { ok, data: presence } = await submit(
       () => exerciceStore.removeExcuse(sapeur?.presence?.exercice_id, sapeur?.presence?.sapeur_id),
       "Erreur lors de la suppression de l'excuse.",
       "Excuse supprimée.",
     );
+    if (ok) sapeurStore.updateExercicePresence(presence);
   }
 
   showModal({
@@ -325,7 +320,12 @@ const close = async () => {
             </td>
             <td class="text-center">
               <span
-                v-if="!e.present && !e.remplace"
+                v-if="noReviewReason(e, e, e.amendable)"
+                class="badge rounded-pill text-bg-info border"
+                >{{ noReviewReason(e, e, e.amendable) }}</span
+              >
+              <span
+                v-else-if="!e.present && !e.remplace"
                 class="badge rounded-pill"
                 :class="{
                   'text-bg-danger': e.excuse_statut == -2,

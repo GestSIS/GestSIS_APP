@@ -225,6 +225,11 @@ const formatPresenceClass = (presence) => {
   if (presence.excuse_statut == 1 || presence.present || presence.remplace) {
     return "text-bg-success";
   }
+  // Pas d'amende possible : rien à traiter
+  const exercice = indexedExercices.value.get(presence.exercice_id);
+  if (!categories.value.find((c) => c.id == exercice?.exercice_categorie_id)?.amendable) {
+    return "text-bg-success";
+  }
   if (presence.excuse_statut == -2) {
     return "text-bg-danger";
   }

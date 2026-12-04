@@ -61,6 +61,8 @@ const exercices = computed(() =>
       localite: localiteStore.liste.find((l) => l.id == e.localite_id)?.designation,
       categorie: exerciceCategorieStore.liste.find((c) => c.id == e.exercice_categorie_id)
         ?.designation,
+      amendable: exerciceCategorieStore.liste.find((c) => c.id == e.exercice_categorie_id)
+        ?.amendable,
     }))
     .sort((e1, e2) => e1.date?.localeCompare(e2.date)),
 );
@@ -158,9 +160,9 @@ const fields = [
               v-if="rowData.excuse_type_id && rowData.excuse_type_id !== true"
               class="badge rounded-pill text-bg-primary"
               :class="{
-                'text-bg-danger': rowData.excuse_statut == -1,
-                'text-bg-secondary': rowData.excuse_statut == 0,
-                'text-bg-success': rowData.excuse_statut == 1,
+                'text-bg-danger': rowData.amendable && rowData.excuse_statut == -1,
+                'text-bg-secondary': rowData.amendable && rowData.excuse_statut == 0,
+                'text-bg-success': !rowData.amendable || rowData.excuse_statut == 1,
               }"
               >{{ rowData?.excuse }}</span
             >

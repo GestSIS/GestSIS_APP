@@ -13,7 +13,7 @@ import { useModalStore } from "../../stores/common/Modal.js";
 import ExerciceService from "../../services/ExerciceService";
 import permissions from "/src/composables/permissions.js";
 import { useHasPermission } from "../../composables/useHasPermission.js";
-import { EXERCICE_STATUT, exerciceStatut } from "../../tools/exercice.js";
+import { EXERCICE_STATUT, exerciceStatut, noReviewReason } from "../../tools/exercice.js";
 import { exportFileName } from "../../tools/index.js";
 import { useDownload } from "../../composables/useDownload.js";
 import { useSubmit } from "../../composables/useSubmit.js";
@@ -97,6 +97,11 @@ const canValidate = computed(() => {
 });
 
 const statutActuel = computed(() => exerciceStatut(activeExerciceData.value.statut));
+const amendable = computed(
+  () =>
+    exerciceCategorieStore.liste.find((c) => c.id == activeExerciceData.value.exercice_categorie_id)
+      ?.amendable,
+);
 
 // Le bouton Valider n'est utile que pour un exercice en cours de saisie
 // (1 = A saisir) ou déjà complet (2 = En attente de validation) : une fois
@@ -620,7 +625,13 @@ const statuts = [
 
             <template #statut="{ rowData: sap }">
               <span
-                v-if="sap.absent"
+                v-if="sap.absent && noReviewReason(activeExerciceData, sap, amendable)"
+                class="badge rounded-pill text-bg-info border"
+                @click="detailExcuse(sap)"
+                >{{ noReviewReason(activeExerciceData, sap, amendable) }}</span
+              >
+              <span
+                v-else-if="sap.absent"
                 class="badge rounded-pill text-bg-primary"
                 :class="{
                   'text-bg-danger': sap.excuse_statut == -2,

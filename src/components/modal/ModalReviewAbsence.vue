@@ -11,8 +11,8 @@ import { useExcuseTypeStore } from "../../stores/exercice/ExcuseType.js";
 import { useModalStore } from "../../stores/common/Modal.js";
 import ExerciceService from "../../services/ExerciceService";
 import SapeurService from "../../services/SapeurService";
-import { exportFileName, toLocalIsoDate } from "../../tools/index.js";
-import { EXERCICE_STATUT } from "../../tools/exercice.js";
+import { exportFileName } from "../../tools/index.js";
+import { EXERCICE_STATUT, noReviewReason } from "../../tools/exercice.js";
 import { formatDateTime } from "../../tools/formatters.js";
 
 const { data } = defineProps({
@@ -51,16 +51,6 @@ const localites = computed(() => localiteStore.liste);
 const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 
-const today = toLocalIsoDate();
-// Raison affichée à la place du statut quand il n'y a rien à revoir
-const statutInfo = (e, categorie) => {
-  if (e.statut == EXERCICE_STATUT.ANNULE) return "Annulé";
-  if (e.date > today) return "À venir";
-  if (!e.presence || e.presence.present || e.presence.remplace) return null;
-  if (!e.presence.convoque) return "Non convoqué";
-  if (!categorie?.amendable) return "Non amendable";
-  return null;
-};
 const computedData = computed(() => {
   const absenceIds = new Set(computedAbsences.value.map((a) => a.id));
   return activeSapeurExercices.value
@@ -71,7 +61,7 @@ const computedData = computed(() => {
         ...e,
         presence_id: e.presence?.id,
         reviewable: absenceIds.has(e.presence?.id),
-        statut_info: statutInfo(e, categorie),
+        statut_info: noReviewReason(e, e.presence, categorie?.amendable),
         excuse: excuseTypes.value.find((t) => t.id == e.excuse_type_id)?.designation,
         localite: localites.value.find((l) => l.id == e.localite_id)?.designation,
         categorie: categorie?.designation,

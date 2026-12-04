@@ -90,6 +90,7 @@ const prochainesConvocations = computed(() =>
         ...exercice.presence,
         ...exercice,
         categorie: exercice.categorie?.designation,
+        amendable: exercice.categorie?.amendable,
         localite: localiteStore.liste.find((l) => l.id == exercice.localite_id)?.designation,
         sis_key: sisKey,
         sis_nom: authStore.organisations.find((s) => s.org_key === sisKey)?.nom,
@@ -264,7 +265,10 @@ const formatDateCourte = (date) =>
     : "";
 
 // Ajouté mais pas convoqué : simple information, mis en évidence pour ne pas le confondre avec une convocation.
-const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
+const onRowClass = (rowData) => {
+  if (rowData.statut == EXERCICE_STATUT.ANNULE) return "table-danger";
+  return rowData.convoque ? "" : "table-warning";
+};
 </script>
 
 <template>
@@ -339,16 +343,19 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
               no-data="Aucun exercice à venir"
             >
               <template #pour-info="{ rowData }">
-                <span v-if="!rowData.convoque" class="badge text-bg-warning">Pour info</span>
+                <span v-if="rowData.statut == EXERCICE_STATUT.ANNULE" class="badge text-bg-danger"
+                  >Annulé</span
+                >
+                <span v-else-if="!rowData.convoque" class="badge text-bg-warning">Pour info</span>
               </template>
               <template #excuse="{ rowData }">
                 <span
                   v-if="rowData.excuse_type_id"
                   class="badge rounded-pill text-bg-primary"
                   :class="{
-                    'text-bg-danger': rowData.excuse_statut == -1,
-                    'text-bg-secondary': rowData.excuse_statut == 0,
-                    'text-bg-success': rowData.excuse_statut == 1,
+                    'text-bg-danger': rowData.amendable && rowData.excuse_statut == -1,
+                    'text-bg-secondary': rowData.amendable && rowData.excuse_statut == 0,
+                    'text-bg-success': !rowData.amendable || rowData.excuse_statut == 1,
                   }"
                   >{{ rowData.excuse }}</span
                 >
@@ -411,7 +418,12 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                   <span v-if="exercice.categorie" class="badge text-bg-secondary">{{
                     exercice.categorie
                   }}</span>
-                  <span v-if="!exercice.convoque" class="badge text-bg-warning ms-2 mb-2"
+                  <span
+                    v-if="exercice.statut == EXERCICE_STATUT.ANNULE"
+                    class="badge text-bg-danger ms-2 mb-2"
+                    >Annulé</span
+                  >
+                  <span v-else-if="!exercice.convoque" class="badge text-bg-warning ms-2 mb-2"
                     >Pour info</span
                   >
                   <div
@@ -463,9 +475,9 @@ const onRowClass = (rowData) => (rowData.convoque ? "" : "table-warning");
                           v-if="exercice.excuse_type_id"
                           class="badge rounded-pill text-bg-primary"
                           :class="{
-                            'text-bg-danger': exercice.excuse_statut == -1,
-                            'text-bg-secondary': exercice.excuse_statut == 0,
-                            'text-bg-success': exercice.excuse_statut == 1,
+                            'text-bg-danger': exercice.amendable && exercice.excuse_statut == -1,
+                            'text-bg-secondary': exercice.amendable && exercice.excuse_statut == 0,
+                            'text-bg-success': !exercice.amendable || exercice.excuse_statut == 1,
                           }"
                           >{{ exercice.excuse }}</span
                         >
