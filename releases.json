@@ -6,7 +6,8 @@
       "app": "GestSIS APP",
       "changes": [
         "SMS, annulation d'un SMS planifié depuis la liste des SMS",
-        "Exercices, les SMS planifiés des personnes retirées d'un exercice peuvent être annulés"
+        "Exercices, les SMS planifiés des personnes retirées d'un exercice peuvent être annulés",
+        "Absences, amélioration de la fenêtre de revue des absences"
       ]
     },
     {

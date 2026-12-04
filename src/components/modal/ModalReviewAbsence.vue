@@ -11,7 +11,7 @@ import { useExcuseTypeStore } from "../../stores/exercice/ExcuseType.js";
 import { useModalStore } from "../../stores/common/Modal.js";
 import ExerciceService from "../../services/ExerciceService";
 import SapeurService from "../../services/SapeurService";
-import { exportFileName } from "../../tools/index.js";
+import { exportFileName, toLocalIsoDate } from "../../tools/index.js";
 import { STATUT } from "../../tools/sapeur.js";
 
 const { data } = defineProps({
@@ -50,15 +50,31 @@ const localites = computed(() => localiteStore.liste);
 const notify = useNotification();
 const { isSubmitting, submit } = useSubmit();
 
+const today = toLocalIsoDate();
+// Raison affichée à la place du statut quand il n'y a rien à revoir
+const statutInfo = (e, categorie) => {
+  if (e.date > today) return "À venir";
+  if (e.presence.present || e.presence.remplace) return null;
+  if (!e.presence.convoque) return "Non convoqué";
+  if (!categorie?.amendable) return "Non amendable";
+  return null;
+};
 const computedData = computed(() => {
+  const absenceIds = new Set(computedAbsences.value.map((a) => a.id));
   return activeSapeurExercices.value
-    ?.map((e) => ({
-      ...e.presence,
-      ...e,
-      excuse: excuseTypes.value.find((t) => t.id == e.excuse_type_id)?.designation,
-      localite: localites.value.find((l) => l.id == e.localite_id)?.designation,
-      categorie: categories.value.find((c) => c.id == e.exercice_categorie_id)?.designation,
-    }))
+    ?.map((e) => {
+      const categorie = categories.value.find((c) => c.id == e.exercice_categorie_id);
+      return {
+        ...e.presence,
+        ...e,
+        presence_id: e.presence.id,
+        reviewable: absenceIds.has(e.presence.id),
+        statut_info: statutInfo(e, categorie),
+        excuse: excuseTypes.value.find((t) => t.id == e.excuse_type_id)?.designation,
+        localite: localites.value.find((l) => l.id == e.localite_id)?.designation,
+        categorie: categorie?.designation,
+      };
+    })
     ?.sort((e1, e2) => e1.date?.localeCompare(e2.date));
 });
 const activeExercice = computed(() => {
@@ -147,6 +163,12 @@ const previousAbsence = () => {
     activeSapeurId.value = form.value.sapeur_id;
   }
 };
+const selectAbsence = (row) => {
+  const absence = computedAbsences.value.find((a) => a.id == row?.presence_id);
+  if (absence) {
+    form.value = { ...absence };
+  }
+};
 const downloadJustificatif = (exercice) => {
   const sapeur = sapeurStore.liste.find((s) => s.id == exercice.sapeur_id);
   const date = exercices.value.find((e) => e.id == exercice.exercice_id)?.date;
@@ -157,7 +179,8 @@ const downloadJustificatif = (exercice) => {
   ).catch((err) => notify.alert(err?.message ?? "Erreur lors du chargement du justificatif"));
 };
 const rowClass = (rowData) => {
-  return rowData.id == form.value.exercice_id ? "table-primary" : "";
+  if (rowData.id == form.value.exercice_id) return "table-primary";
+  return rowData.reviewable ? "" : "not-reviewable";
 };
 
 const fields = [
@@ -302,9 +325,12 @@ const fields = [
             :loading="loading"
             :fields="fields"
             :data="computedData"
-            :selectable="false"
+            selectable
+            row-selected-class=""
             :row-class="rowClass"
+            class="review-table"
             no-data="Aucun exercice pour ce sapeur"
+            @selected="selectAbsence"
           >
             <template #excuse="{ value, rowData }">
               <div class="text-center">
@@ -324,15 +350,21 @@ const fields = [
                   aria-label="Télécharger le justificatif"
                   type="button"
                   class="btn"
-                  @click="downloadJustificatif(rowData)"
+                  @click.stop="downloadJustificatif(rowData)"
                 >
                   <font-awesome-icon :icon="['far', 'file-pdf']" />
                 </button>
               </div>
             </template>
-            <template #statut="{ value }">
+            <template #statut="{ value, rowData }">
               <div class="text-center">
                 <span
+                  v-if="!rowData.reviewable && rowData.statut_info"
+                  class="badge rounded-pill text-bg-info border"
+                  >{{ rowData.statut_info }}</span
+                >
+                <span
+                  v-else-if="rowData.reviewable"
                   class="badge rounded-pill"
                   :class="{
                     'text-bg-danger': value == -2,
@@ -401,3 +433,10 @@ const fields = [
     </div>
   </div>
 </template>
+
+<style scoped>
+/* Lignes sans absence à revoir : pas de curseur main, le clic ne fait rien */
+.review-table :deep(tr.not-reviewable) {
+  cursor: default;
+}
+</style>

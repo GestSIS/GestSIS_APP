@@ -78,7 +78,7 @@ const review = () => showModal({ component: "ModalReviewAbsence", size: 2 });
 const reviewAbsence = (absence) =>
   showModal({
     component: "ModalReviewAbsence",
-    size: 2,
+    size: 3,
     data: absence,
   });
 
