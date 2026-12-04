@@ -319,7 +319,7 @@ const fields = [
             </button>
           </div>
         </div>
-        <div class="col-9">
+        <div class="col-9 overflow-y-auto review-table-scroll">
           <base-table
             ref="table"
             :loading="loading"
@@ -384,7 +384,7 @@ const fields = [
               </div>
             </template>
             <template #foot>
-              <tr>
+              <tr class="sticky-bottom">
                 <th colspan="4">Total</th>
                 <th class="text-center">
                   {{ computedData.reduce((acc, e) => acc + (e.convoque ? 1 : 0), 0) }}
@@ -438,5 +438,17 @@ const fields = [
 /* Lignes sans absence à revoir : pas de curseur main, le clic ne fait rien */
 .review-table :deep(tr.not-reviewable) {
   cursor: default;
+}
+
+/* Seul le tableau défile, le formulaire de gauche reste en place */
+.review-table-scroll {
+  max-height: calc(100vh - 14rem);
+}
+
+/* L'en-tête est rendu par base-table : pas de classe sticky-top possible */
+.review-table :deep(thead) {
+  position: sticky;
+  top: 0;
+  z-index: 1;
 }
 </style>
