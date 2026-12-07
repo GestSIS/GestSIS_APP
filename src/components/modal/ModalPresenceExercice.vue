@@ -159,6 +159,27 @@ const removeExcuse = async (sapeur) => {
     callback,
   });
 };
+const removePresence = async (presence) => {
+  if (
+    await confirm(
+      "Voulez-vous vraiment supprimer cette présence ?",
+      "Le sapeur sera retiré de l'exercice, ainsi que son excuse éventuelle.",
+    )
+  ) {
+    const { ok } = await submit(
+      () => ExerciceService.removeSapeurs(presence.exercice_id, { sapeurs: [presence.sapeur_id] }),
+      "Erreur lors de la suppression de la présence.",
+      "Présence supprimée.",
+    );
+    if (ok) sapeurStore.removeExercicePresence(presence.presence.id);
+  }
+
+  showModal({
+    component: "ModalPresenceExercice",
+    size: 2,
+    callback,
+  });
+};
 const downloadJustificatif = (presence) => {
   ExerciceService.downloadExcuseJustificatif(
     presence.exercice_id,
@@ -343,7 +364,7 @@ const close = async () => {
                 }}</span
               >
             </td>
-            <td>
+            <td class="text-nowrap">
               <router-link v-slot="{ navigate }" :to="'/exercices/' + e.exercice_id" custom>
                 <button
                   type="button"
@@ -359,6 +380,17 @@ const close = async () => {
                   <font-awesome-icon :icon="['far', 'edit']" />
                 </button>
               </router-link>
+              <button
+                v-if="canEditPresence(e)"
+                aria-label="Supprimer la présence"
+                title="supprimer"
+                type="button"
+                class="btn btn-outline-danger border-0"
+                :disabled="isSubmitting"
+                @click="removePresence(e)"
+              >
+                <font-awesome-icon :icon="['far', 'trash-alt']" />
+              </button>
             </td>
           </tr>
         </tbody>

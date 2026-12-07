@@ -286,5 +286,8 @@ export const useSapeurStore = defineStore("sapeur", {
         s?.presence?.id == presence?.id ? { ...s, presence } : s,
       );
     },
+    removeExercicePresence(presenceId) {
+      this.active.exercices = this.active.exercices.filter((s) => s?.presence?.id != presenceId);
+    },
   },
 });
