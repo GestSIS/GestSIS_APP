@@ -74,7 +74,7 @@ const filteredLocalites = computed(() => {
 
 const { showModal } = useModalStore();
 
-const review = () => showModal({ component: "ModalReviewAbsence", size: 2 });
+const review = () => showModal({ component: "ModalReviewAbsence", size: 3 });
 const reviewAbsence = (absence) =>
   showModal({
     component: "ModalReviewAbsence",
