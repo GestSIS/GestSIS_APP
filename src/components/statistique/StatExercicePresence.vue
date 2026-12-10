@@ -9,7 +9,7 @@ import { useExcuseTypeStore } from "../../stores/exercice/ExcuseType.js";
 import { useExerciceComptableStore } from "../../stores/comptabilite/ExerciceComptable.js";
 import { useStatistiqueStore } from "../../stores/statistique/Statistique.js";
 import { exportFileName } from "../../tools/index.js";
-import { EXERCICE_STATUT } from "../../tools/exercice.js";
+import { EXERCICE_STATUT, noReviewReason } from "../../tools/exercice.js";
 
 const sapeurStore = useSapeurStore();
 const fonctionStore = useFonctionStore();
@@ -105,25 +105,99 @@ const displayExercice = computed(() => {
   );
 });
 
+// Colonnes récapitulatives : celles du groupe « Présence » ne se chevauchent pas,
+// celles du groupe « Absences » répartissent par statut les absences à revoir
+const summaryColumns = [
+  { key: "convoque", label: "Nb Cvq", description: "Nombre convoqué" },
+  { key: "present", label: "Pré", description: "Nombre présent", group: "Présence" },
+  { key: "remplace", label: "Rpl", description: "Nombre remplacé", group: "Présence" },
+  { key: "excuse", label: "Exc", description: "Nombre excusé", group: "Présence" },
+  {
+    key: "absent",
+    label: "Abs",
+    description: "Nombre absent (non excusé)",
+    group: "Présence",
+  },
+  { key: "nonRenseigne", label: "N/R", description: "Nombre non renseigné", group: "Présence" },
+  {
+    key: "aTraiter",
+    label: "Atr",
+    statut: "A traiter",
+    description: "Absences à traiter",
+    group: "Absences",
+    badgeClass: "text-bg-secondary",
+  },
+  {
+    key: "acceptee",
+    label: "Ok",
+    statut: "Acceptée",
+    description: "Absences acceptées",
+    group: "Absences",
+    badgeClass: "text-bg-success",
+  },
+  {
+    key: "refusee",
+    label: "Ref",
+    statut: "Refusée",
+    description: "Absences refusées",
+    group: "Absences",
+    badgeClass: "text-bg-warning",
+  },
+  {
+    key: "amendee",
+    label: "Amd",
+    statut: "Amendée",
+    description: "Absences amendées",
+    group: "Absences",
+    badgeClass: "text-bg-danger",
+  },
+];
+const statutColumns = summaryColumns.filter((c) => c.badgeClass);
+const summaryGroups = summaryColumns.reduce((groups, c) => {
+  const last = groups.at(-1);
+  if (last && last.label === c.group) {
+    last.span++;
+  } else {
+    groups.push({ label: c.group, span: 1 });
+  }
+  return groups;
+}, []);
+const excuseStatutKeys = { [-2]: "amendee", [-1]: "refusee", 0: "aTraiter", 1: "acceptee" };
+
+// Une seule catégorie par ligne, dans le même ordre de priorité que la grille
+const presenceType = (p) => {
+  if (p.present) return "present";
+  if (p.remplace) return "remplace";
+  if (p.excuse_type_id) return "excuse";
+  if (p.absent) return "absent";
+  return "nonRenseigne";
+};
+
+// Absence à revoir : même règle que la liste des absences (tools/exercice.js)
+const isToReview = (p) => {
+  const exercice = indexedExercices.value.get(p.exercice_id);
+  const amendable = categories.value.find(
+    (c) => c.id == exercice?.exercice_categorie_id,
+  )?.amendable;
+  return !!exercice && !noReviewReason(exercice, p, amendable);
+};
+
 const computeStats = (presences) => {
-  const stats = presences
-    .map((p) => [
-      p.convoque ? 1 : 0,
-      p.present ? 1 : 0,
-      p.absent ? 1 : 0,
-      p.remplace ? 1 : 0,
-      p.excuse_type_id ? 1 : 0,
-      p.excuse_statut === -2 ? 1 : 0,
-    ])
-    .reduce((accumulator, p) => accumulator.map((v, i) => v + p[i]), [0, 0, 0, 0, 0, 0]);
-  return {
-    convoque: stats[0],
-    present: stats[1],
-    absent: stats[2],
-    remplace: stats[3],
-    excuse: stats[4],
-    amende: stats[5],
-  };
+  const stats = Object.fromEntries(summaryColumns.map((c) => [c.key, 0]));
+  presences.forEach((p) => {
+    const type = presenceType(p);
+    if (p.convoque) stats.convoque++;
+    // Non convoqué (pour information) : seule sa présence compte, pas son absence
+    if (!p.convoque && type !== "present" && type !== "remplace") return;
+    stats[type]++;
+
+    // Statut compté seulement pour une absence à revoir
+    if ((type === "excuse" || type === "absent") && isToReview(p)) {
+      const key = excuseStatutKeys[p.excuse_statut];
+      if (key) stats[key]++;
+    }
+  });
+  return stats;
 };
 const computedData = computed(() => {
   const selectedLocaliteSapeur = new Set(selectedSapeurDe.value);
@@ -196,7 +270,18 @@ const formatPresence = (presence) => {
     const excuse = excuses.value.find((e) => e.id == presence.excuse_type_id);
     return excuse?.abreviation;
   }
-  return "✕";
+  if (presence.absent) {
+    return "✕";
+  }
+  return "–";
+};
+// La couleur du badge ne passe pas dans le CSV : le statut d'une absence à revoir est ajouté au texte
+const statutSuffix = (presence) => {
+  if (!isToReview(presence)) {
+    return "";
+  }
+  const statut = statutColumns.find((c) => c.key === excuseStatutKeys[presence.excuse_statut]);
+  return statut ? " – " + statut.statut : "";
 };
 const formatPresenceExport = (presence) => {
   if (!presence) {
@@ -214,9 +299,13 @@ const formatPresenceExport = (presence) => {
   }
   if (presence.excuse_type_id) {
     const excuse = excuses.value.find((e) => e.id == presence.excuse_type_id);
-    return prefix + excuse?.designation;
+    return prefix + excuse?.designation + statutSuffix(presence);
   }
-  return prefix + "-";
+  if (presence.absent) {
+    return prefix + "Absent" + statutSuffix(presence);
+  }
+  // Tiret demi-cadratin comme à l'écran : un "-" en début de cellule serait préfixé d'un ' par neutralizeFormula
+  return prefix + "–";
 };
 const formatPresenceClass = (presence) => {
   if (!presence) {
@@ -224,6 +313,10 @@ const formatPresenceClass = (presence) => {
   }
   if (presence.excuse_statut == 1 || presence.present || presence.remplace) {
     return "text-bg-success";
+  }
+  // Présence non renseignée : ni absence ni excuse à traiter
+  if (!presence.excuse_type_id && !presence.absent) {
+    return "text-bg-light";
   }
   // Pas d'amende possible : rien à traiter
   const exercice = indexedExercices.value.get(presence.exercice_id);
@@ -259,48 +352,28 @@ const toCvs = () => {
       "Localité",
       "Fonction",
       ...displayExercice.value.map((e) => e.designation),
-      "Nombre convoqué",
-      "Nombre présent",
-      "Nombre absent",
-      "Nombre remplacé",
-      "Nombre excusé",
-      "Nombre amende",
+      ...summaryColumns.map((c) => c.description),
     ],
     [
       "",
       "",
       "",
       ...displayExercice.value.map((e) => new Date(e.date).toLocaleDateString("fr-CH")),
-      "",
-      "",
-      "",
-      "",
-      "",
-      "",
+      ...summaryColumns.map(() => ""),
     ],
     ...computedData.value.map((s) => [
       s.nom_prenom,
       s.localite,
       s.fonction,
       ...s.presences.map((p) => formatPresenceExport(p)),
-      s.stats.convoque,
-      s.stats.present,
-      s.stats.absent,
-      s.stats.remplace,
-      s.stats.excuse,
-      s.stats.amende,
+      ...summaryColumns.map((c) => s.stats[c.key]),
     ]),
     [
       `Total : ${displayExercice.value.length}`,
       "",
       "",
       ...displayExercice.value.map(() => ""),
-      computedStats.value.convoque,
-      computedStats.value.present,
-      computedStats.value.absent,
-      computedStats.value.remplace,
-      computedStats.value.excuse,
-      computedStats.value.amende,
+      ...summaryColumns.map((c) => computedStats.value[c.key]),
     ],
   ];
   const csv = "\ufeff" + rows.map((row) => row.map(csvEscape).join(";")).join("\n");
@@ -360,24 +433,9 @@ const toCvs = () => {
           <div id="legend-container" class="d-flex mt-2">
             <div class="col-6">
               <table class="table table-sm">
-                <tr>
+                <tr v-for="c in statutColumns" :key="c.key">
                   <td>
-                    <span class="badge rounded-pill text-bg-danger">Amendée</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="badge rounded-pill text-bg-warning">Refusée</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="badge rounded-pill text-bg-secondary">A traiter</span>
-                  </td>
-                </tr>
-                <tr>
-                  <td>
-                    <span class="badge rounded-pill text-bg-success">Acceptée</span>
+                    <span class="badge rounded-pill" :class="c.badgeClass">{{ c.label }}</span>
                   </td>
                 </tr>
               </table>
@@ -402,6 +460,10 @@ const toCvs = () => {
                   <tr>
                     <td>✕</td>
                     <td>Absent (non excusé)</td>
+                  </tr>
+                  <tr>
+                    <td>–</td>
+                    <td>Non renseigné</td>
                   </tr>
                   <tr v-for="excuse in excuses" :key="excuse.id">
                     <td>{{ excuse.abreviation }}</td>
@@ -436,12 +498,14 @@ const toCvs = () => {
                       </span>
                     </div>
                   </th>
-                  <th></th>
-                  <th></th>
-                  <th></th>
-                  <th></th>
-                  <th></th>
-                  <th></th>
+                  <th
+                    v-for="(g, index) in summaryGroups"
+                    :key="index"
+                    :colspan="g.span"
+                    class="text-center align-bottom"
+                  >
+                    {{ g.label }}
+                  </th>
                 </tr>
               </thead>
               <thead class="table-bordered">
@@ -457,17 +521,24 @@ const toCvs = () => {
                   >
                     {{ new Date(e.date).toLocaleDateString("fr-CH").slice(0, 5) }}
                   </th>
-                  <th class="text-center">Nb Cvq</th>
-                  <th class="text-center">Nb Pre</th>
-                  <th class="text-center">Nb Abs</th>
-                  <th class="text-center">Nb Rpl</th>
-                  <th class="text-center">Nb Exc</th>
-                  <th class="text-center">Nb Ame</th>
+                  <th
+                    v-for="c in summaryColumns"
+                    :key="c.key"
+                    v-tooltip.bottom="c.description"
+                    class="text-center"
+                  >
+                    <span v-if="c.badgeClass" class="badge rounded-pill" :class="c.badgeClass">{{
+                      c.label
+                    }}</span>
+                    <template v-else>{{ c.label }}</template>
+                  </th>
                 </tr>
               </thead>
               <tbody>
                 <tr v-if="!computedData.length">
-                  <td :colspan="displayExercice.length + 9">Aucun sapeur à afficher</td>
+                  <td :colspan="displayExercice.length + 3 + summaryColumns.length">
+                    Aucun sapeur à afficher
+                  </td>
                 </tr>
                 <tr
                   v-for="s in computedData"
@@ -497,24 +568,18 @@ const toCvs = () => {
                       />{{ formatPresence(p) }}</span
                     >
                   </td>
-                  <td class="text-center">{{ s.stats.convoque }}</td>
-                  <td class="text-center">{{ s.stats.present }}</td>
-                  <td class="text-center">{{ s.stats.absent }}</td>
-                  <td class="text-center">{{ s.stats.remplace }}</td>
-                  <td class="text-center">{{ s.stats.excuse }}</td>
-                  <td class="text-center">{{ s.stats.amende }}</td>
+                  <td v-for="c in summaryColumns" :key="c.key" class="text-center">
+                    {{ s.stats[c.key] }}
+                  </td>
                 </tr>
               </tbody>
               <thead>
                 <tr>
                   <th colspan="3">Total : {{ displayExercice.length }}</th>
                   <th v-if="displayExercice.length" :colspan="displayExercice.length"></th>
-                  <th class="text-center">{{ computedStats.convoque }}</th>
-                  <th class="text-center">{{ computedStats.present }}</th>
-                  <th class="text-center">{{ computedStats.absent }}</th>
-                  <th class="text-center">{{ computedStats.remplace }}</th>
-                  <th class="text-center">{{ computedStats.excuse }}</th>
-                  <th class="text-center">{{ computedStats.amende }}</th>
+                  <th v-for="c in summaryColumns" :key="c.key" class="text-center">
+                    {{ computedStats[c.key] }}
+                  </th>
                 </tr>
               </thead>
             </table>

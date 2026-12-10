@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "date": "10.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Statistiques, présences aux exercices : colonnes récapitulatives par type de présence (présent, remplacé, excusé, absent, non renseigné) et par statut des absences (à traiter, acceptée, refusée, amendée)",
+        "Statistiques, présences aux exercices : l'export indique le statut de chaque absence à revoir"
+      ]
+    },
+    {
       "date": "04.12.2026",
       "version": "1.0",
       "app": "GestSIS APP",
