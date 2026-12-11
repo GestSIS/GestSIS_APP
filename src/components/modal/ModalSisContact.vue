@@ -71,9 +71,7 @@ const save = async () => {
       />
     </div>
     <div class="modal-footer">
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">
-        {{ form.id ? "Modifier" : "Ajouter" }}
-      </button>
+      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Ajouter</button>
       <button type="button" class="btn btn-outline-secondary" @click="close">Annuler</button>
     </div>
   </form>

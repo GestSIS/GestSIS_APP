@@ -80,7 +80,7 @@ const save = async () => {
 <template>
   <div>
     <div class="modal-header">
-      <h5 class="modal-title">Ajouter une mission</h5>
+      <h5 class="modal-title">{{ form.id ? "Modifier" : "Ajouter" }} une mission</h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
