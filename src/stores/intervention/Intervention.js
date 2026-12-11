@@ -183,7 +183,7 @@ export const useInterventionStore = defineStore("intervention", {
       const data = await InterventionService.editSapeurs(this.active.data.id, {
         sapeurs: [sapeur],
       });
-      this.active.sapeurs = this.active.sapeurs.map((s) => (s.id === sapeur.id ? sapeur : s));
+      this.active.sapeurs = data;
       return data;
     },
     async removePresence(sapeurId) {

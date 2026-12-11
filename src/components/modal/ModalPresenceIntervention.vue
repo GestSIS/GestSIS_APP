@@ -106,7 +106,7 @@ const save = async () => {
   <form @submit.prevent="save">
     <div class="modal-header">
       <h5 class="modal-title">
-        {{ editMode ? "Ajouter des présences" : "Modifier une présence" }}
+        {{ editMode ? "Modifier une présence" : "Ajouter des présences" }}
       </h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
