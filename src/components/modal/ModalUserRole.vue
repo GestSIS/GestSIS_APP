@@ -35,9 +35,7 @@ const save = async () => {
 <template>
   <form @submit.prevent="save">
     <div class="modal-header">
-      <h5 class="modal-title">
-        Modification des rôles de <em>{{ form.name }}</em>
-      </h5>
+      <h5 class="modal-title">Modification des rôles de <em>{{ form.name }}</em></h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">

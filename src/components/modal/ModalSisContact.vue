@@ -53,9 +53,7 @@ const save = async () => {
 <template>
   <form @submit.prevent="save">
     <div class="modal-header">
-      <h5 class="modal-title">
-        Ajouter un contact à la liste <em>{{ data?.designation }}</em>
-      </h5>
+      <h5 class="modal-title">Ajouter un contact à la liste <em>{{ data?.designation }}</em></h5>
       <button aria-label="Fermer" type="button" class="btn-close" @click="close"></button>
     </div>
     <div class="modal-body">

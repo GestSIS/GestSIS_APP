@@ -147,8 +147,8 @@ const fields = [
                 {
                   "-2": "Amendée",
                   "-1": "Refusée",
-                  "0": "A traiter",
-                  "1": "Validée",
+                  0: "A traiter",
+                  1: "Validée",
                 }[rowData.excuse_statut]
               }}</span
             >

@@ -358,8 +358,8 @@ const close = async () => {
                   {
                     "-2": "Amendée",
                     "-1": "Refusée",
-                    "0": "A traiter",
-                    "1": "Acceptée",
+                    0: "A traiter",
+                    1: "Acceptée",
                   }[e.excuse_statut.toString()]
                 }}</span
               >

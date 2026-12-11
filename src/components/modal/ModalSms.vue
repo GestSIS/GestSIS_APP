@@ -124,9 +124,7 @@ const fields = [
             :error="errors['message']"
             class="mb-3"
           />
-          <p>
-            Crédit : <span>{{ loadingCredit ? "chargement..." : credit }}</span>
-          </p>
+          <p>Crédit : <span>{{ loadingCredit ? "chargement..." : credit }}</span></p>
         </div>
       </div>
     </div>
