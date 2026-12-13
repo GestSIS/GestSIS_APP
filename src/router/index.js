@@ -1264,6 +1264,13 @@ const router = createRouter({
           component: () => import("/src/components/admin/AdminTwoFactor.vue"),
         },
         {
+          path: "stockage",
+          name: "admin-stockage",
+          meta: { title: "Stockage" },
+          beforeEnter: adminGuard(),
+          component: () => import("/src/components/admin/AdminStockage.vue"),
+        },
+        {
           path: "tokens",
           name: "admin-tokens",
           meta: { title: "Tokens" },

@@ -124,3 +124,16 @@ export const formatNumber = (value) => {
     minimumFractionDigits: 2,
   });
 };
+
+const BYTE_UNITS = ["byte", "kilobyte", "megabyte", "gigabyte", "terabyte"];
+
+/** « 84,2 Mo » (1 Mo = 1 000 000 octets) ; chaîne vide si vide. */
+export const formatBytes = (value) => {
+  if (value === null || value === undefined || value === "") return "";
+  const exponent = Math.min(Math.floor(Math.log10(Math.max(value, 1)) / 3), BYTE_UNITS.length - 1);
+  return new Intl.NumberFormat(LOCALE, {
+    style: "unit",
+    unit: BYTE_UNITS[exponent],
+    maximumFractionDigits: 1,
+  }).format(value / 1000 ** exponent);
+};

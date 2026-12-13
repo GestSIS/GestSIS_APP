@@ -8,6 +8,7 @@ export const useAdminStore = defineStore("admin", {
     users: [],
     contacts: {},
     params: {},
+    stockage: {},
     twoFactorPolicy: { enforcedAt: null },
     twoFactorStats: null,
   }),
@@ -48,6 +49,11 @@ export const useAdminStore = defineStore("admin", {
     async loadAllSisParams() {
       const data = await AdminService.getAllSisParams();
       this.params = data;
+      return data;
+    },
+    async loadAllSisStockage() {
+      const data = await AdminService.getAllSisStockage();
+      this.stockage = data;
       return data;
     },
     async editUser(user) {

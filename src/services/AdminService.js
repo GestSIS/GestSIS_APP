@@ -36,6 +36,9 @@ export default {
   getAllSisParams() {
     return Api.api().get("/sis-params-tous");
   },
+  getAllSisStockage() {
+    return Api.api().get("/sis-stockage-tous");
+  },
   getAllRoles() {
     return Api.auth().get("/admin/roles");
   },
