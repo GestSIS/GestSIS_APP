@@ -21,9 +21,7 @@ const fields = [
   ...(hasEditPermission.value ? [{ title: "Actions", slot: "actions" }] : []),
 ];
 
-const vehicules = computed(() =>
-  vehiculeStore.liste.filter((v) => v.supprime_le === null).sort((a, b) => a.tri - b.tri),
-);
+const vehicules = computed(() => vehiculeStore.liste.filter((v) => v.supprime_le === null));
 
 const { showModal } = useModalStore();
 const ajouter = () =>
