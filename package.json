@@ -18,10 +18,10 @@
     "@fortawesome/free-regular-svg-icons": "^7.3.1",
     "@fortawesome/free-solid-svg-icons": "^7.3.1",
     "@fortawesome/vue-fontawesome": "^3.3.3",
-    "@sentry/vue": "^11.24.0",
-    "@simplewebauthn/browser": "^14.0.0",
+    "@sentry/vue": "^11.27.0",
+    "@simplewebauthn/browser": "^14.2.0",
     "axios": "^1.22.0",
-    "bootstrap": "^5.3.8",
+    "bootstrap": "^5.3.9",
     "floating-vue": "^5.4.0",
     "jwt-decode": "^4.0.0",
     "nprogress": "^0.2.0",
@@ -29,16 +29,16 @@
     "qrcode": "^1.5.4",
     "vue": "^3.5.47",
     "vue-advanced-cropper": "^2.8.9",
-    "vue-router": "^5.6.1",
+    "vue-router": "^5.7.1",
     "vue3-select-component": "^1.0.1"
   },
   "devDependencies": {
-    "@sentry/vite-plugin": "^11.24.0",
+    "@sentry/vite-plugin": "^11.27.0",
     "@vitejs/plugin-vue": "^6.1.1",
-    "sass-embedded": "^1.108.2",
-    "vite": "npm:@voidzero-dev/vite-plus-core@8.4.0",
+    "sass-embedded": "^1.109.0",
+    "vite": "^npm:@voidzero-dev/vite-plus-core@8.4.0",
     "vite-plugin-vue-devtools": "^8.2.1",
-    "vite-plus": "1.9.0"
+    "vite-plus": "^1.10.0"
   },
   "devEngines": {
     "runtime": {
