@@ -1,6 +1,7 @@
 <script setup>
-import { computed, reactive } from "vue";
+import { computed, reactive, ref } from "vue";
 import { Select } from "vue3-select-component";
+import CreationCategorie from "../materiel/CreationCategorie.vue";
 import SelectCategorie from "../materiel/SelectCategorie.vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useUniteStore } from "../../stores/common/Unite.js";
@@ -39,6 +40,12 @@ const form = reactive({
   // Sans unité en heures ou en km, rien n'est présélectionné : le choix est à faire
   champ: { [UNITE_HEURE]: "heures_engagement", [UNITE_KM]: "km" }[data.type_unite_id],
 });
+
+const creationCategorie = ref(false);
+const selectCreatedCategorie = (id) => {
+  form.nouveau_type.materiel_categorie_id = id;
+  creationCategorie.value = false;
+};
 
 const cibles = [
   { value: "type", label: "Type existant" },
@@ -124,12 +131,23 @@ const save = async () => {
           :error="errors['nouveau_type.designation']"
           class="mb-3"
         />
-        <select-categorie
-          v-model="form.nouveau_type.materiel_categorie_id"
-          label="Catégorie"
-          :error="errors['nouveau_type.materiel_categorie_id']"
+        <creation-categorie
+          v-if="creationCategorie"
           class="mb-3"
+          @created="selectCreatedCategorie"
+          @cancel="creationCategorie = false"
         />
+        <div v-else class="mb-3">
+          <select-categorie
+            v-model="form.nouveau_type.materiel_categorie_id"
+            label="Catégorie"
+            :error="errors['nouveau_type.materiel_categorie_id']"
+          />
+          <button type="button" class="btn btn-sm btn-link px-0" @click="creationCategorie = true">
+            <font-awesome-icon :icon="['fas', 'plus']" />
+            Nouvelle catégorie
+          </button>
+        </div>
         <base-select
           v-model="form.nouveau_type.type_unite_id"
           label="Unité"
@@ -164,7 +182,14 @@ const save = async () => {
     </div>
     <div class="modal-footer">
       <button type="button" class="btn btn-secondary" @click="closeModal()">Fermer</button>
-      <button :disabled="isSubmitting" type="submit" class="btn btn-primary">Migrer</button>
+      <!-- Désactivé pendant la création d'une catégorie : Entrée ne doit pas lancer la migration -->
+      <button
+        :disabled="isSubmitting || (form.cible === 'nouveau_type' && creationCategorie)"
+        type="submit"
+        class="btn btn-primary"
+      >
+        Migrer
+      </button>
     </div>
   </form>
 </template>
