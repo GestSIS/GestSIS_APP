@@ -48,6 +48,21 @@ const supprimer = async (materiel) => {
   }
 };
 
+const supprimerLignes = async (materiel) => {
+  if (
+    await confirm(
+      `Retirer « ${materiel.designation} » des interventions ?`,
+      `${materiel.nb_lignes} ligne(s), quantité totale ${materiel.quantite}, seront supprimées définitivement, y compris dans les interventions imputées. Le matériel lui-même reste dans la liste.`,
+    )
+  ) {
+    await submit(
+      () => migrationStore.supprimerLignes(materiel.id),
+      "Erreur lors de la suppression des lignes",
+      "Lignes supprimées.",
+    );
+  }
+};
+
 const statuts = { 0: "Vide", 1: "Saisie", 2: "Validée", 3: "Imputée" };
 
 const fieldsMateriels = [
@@ -110,6 +125,16 @@ const fieldsTypes = [
             >
               <font-awesome-icon :icon="['far', 'trash-alt']" />
               Supprimer
+            </button>
+            <button
+              v-else
+              type="button"
+              class="btn btn-sm btn-outline-danger ms-2"
+              :disabled="isSubmitting"
+              @click="supprimerLignes(rowData)"
+            >
+              <font-awesome-icon :icon="['far', 'trash-alt']" />
+              Supprimer les lignes
             </button>
           </template>
           <template #detail-row="{ rowData }">
