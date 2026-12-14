@@ -2,6 +2,17 @@
   "releases": [
     {
       "date": "14.12.2026",
+      "version": "1.0",
+      "app": "GestSIS Mobile 2.7.0",
+      "changes": [
+        "Interventions, le matériel engagé se choisit parmi les types du module matériel marqués « Disponible en intervention »",
+        "Interventions, saisie des heures d'utilisation pour le matériel qui le demande (par exemple une motopompe)",
+        "Interventions, amélioration des contrôles lors de la saisie des heures de présence",
+        "Après la mise à jour, synchroniser l'application pour obtenir la liste du matériel"
+      ]
+    },
+    {
+      "date": "14.12.2026",
       "version": "3.0",
       "app": "GestSIS APP",
       "changes": [

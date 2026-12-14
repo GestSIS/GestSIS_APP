@@ -11,7 +11,7 @@ updates:
       interval: "weekly"
     # Délai avant de proposer une nouvelle version (équivalent du minimumReleaseAge de pnpm)
     cooldown:
-      default-days: 3
+      default-days: 1
     groups:
       dependencies:
         applies-to: "version-updates"
@@ -23,4 +23,4 @@ updates:
       interval: "weekly"
     # Délai avant de proposer une nouvelle version (équivalent du minimumReleaseAge de pnpm)
     cooldown:
-      default-days: 3
+      default-days: 1
