@@ -41,6 +41,16 @@ const update = (elem) =>
 const dupliquerEnfants = (elem) =>
   showModal({ component: "ModalDupliquerEmplacementsEnfants", data: { ...elem } });
 const remove = async (elem) => {
+  // L'API refuse de supprimer l'emplacement d'un véhicule : c'est le véhicule qu'on supprime,
+  // ce qui désactive son emplacement.
+  if (elem.article) {
+    showModal({
+      component: "ModalSuppressionArticle",
+      data: { articles: [elem.article] },
+      callback: () => emplacementStore.fetchEmplacements(),
+    });
+    return;
+  }
   if (
     await confirm(
       `Voulez-vous vraiment supprimer cet emplacement ?`,
@@ -126,6 +136,7 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
             <font-awesome-icon :icon="['far', 'edit']" />
           </button>
           <button
+            v-if="!rowData.article?.supprime_le"
             aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
