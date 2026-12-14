@@ -1,4 +1,4 @@
-import { indexedData, toLocalIsoDate } from "./index.js";
+import { toLocalIsoDate } from "./index.js";
 import { formatDate } from "./formatters.js";
 
 // Un article qui est lui-même un emplacement (ex: véhicule) n'a pas son propre
@@ -6,17 +6,6 @@ import { formatDate } from "./formatters.js";
 // représente.
 export const emplacementIdPourArticle = (article) =>
   article?.emplacement_representee?.parent_id ?? article?.emplacement_id ?? null;
-
-// Tri alphabétique sur le chemin complet (parents compris) : un enfant suit toujours son
-// parent. Les nombres sont comparés par valeur (« Lot 2 » avant « Lot 10 »).
-export const sortByPath = (liste) => {
-  const indexed = indexedData(liste);
-  const path = (item) => (item ? [...path(indexed[item.parent_id]), item.designation] : []);
-  return liste
-    .map((item) => ({ item, path: path(item).join(" > ") }))
-    .sort((a, b) => a.path.localeCompare(b.path, undefined, { numeric: true }))
-    .map(({ item }) => item);
-};
 
 /** Étape de chemin pour CheminEmplacement : désignation, couleur, hangar ou véhicule. */
 export const etapeEmplacement = (emplacement, designation = emplacement?.designation) => ({

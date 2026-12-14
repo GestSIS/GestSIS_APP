@@ -10,6 +10,9 @@ export default {
   updateCategorie(categorie) {
     return Api.api().put(`/materiel-categories/${categorie.id}`, categorie);
   },
+  moveCategorie(categorieId, tri) {
+    return Api.api().put(`/materiel-categories/${categorieId}/tri`, { tri });
+  },
   removeCategorie(categorieId) {
     return Api.api().delete(`/materiel-categories/${categorieId}`);
   },

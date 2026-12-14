@@ -6,7 +6,8 @@
       "app": "GestSIS APP",
       "changes": [
         "Interventions, heures d'engagement et km pour chaque véhicule engagé",
-        "Interventions, le rapport PDF indique la quantité et l'unité du matériel"
+        "Interventions, le rapport PDF indique la quantité et l'unité du matériel",
+        "Matériel, l'ordre des catégories se modifie avec des flèches dans la configuration"
       ]
     },
     {

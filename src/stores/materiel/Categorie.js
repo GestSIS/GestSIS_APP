@@ -1,32 +1,35 @@
 import MaterielCategorieService from "../../services/materiel/CategorieService.js";
 import { defineStore } from "pinia";
-import { sortByPath } from "../../tools/materiel.js";
 
 export const useMaterielCategorieStore = defineStore("materielCategorie", {
   state: () => ({
     liste: [],
   }),
+  // L'API renvoie les catégories dans l'ordre d'affichage. Chaque changement peut en renuméroter
+  // d'autres : la liste est alors rechargée.
   actions: {
-    async fetchMaterielCategories() {
-      if (this.liste.length > 0) {
+    async fetchMaterielCategories(force = false) {
+      if (this.liste.length > 0 && !force) {
         return;
       }
-      const data = await MaterielCategorieService.getCategories();
-      this.liste = sortByPath(data);
+      this.liste = await MaterielCategorieService.getCategories();
     },
     async addMaterielCategorie(categorie) {
       const data = await MaterielCategorieService.addCategorie(categorie);
-      this.liste = sortByPath([...this.liste, data]);
+      await this.fetchMaterielCategories(true);
       return data;
     },
     async updateMaterielCategorie(categorie) {
       const data = await MaterielCategorieService.updateCategorie(categorie);
-      this.liste = sortByPath(this.liste.map((m) => (m.id === data.id ? data : m)));
+      await this.fetchMaterielCategories(true);
       return data;
+    },
+    async moveMaterielCategorie(categorieId, tri) {
+      this.liste = await MaterielCategorieService.moveCategorie(categorieId, tri);
     },
     async removeMaterielCategorie(categorieId) {
       const data = await MaterielCategorieService.removeCategorie(categorieId);
-      this.liste = this.liste.filter((m) => m.id != categorieId);
+      await this.fetchMaterielCategories(true);
       return data;
     },
   },

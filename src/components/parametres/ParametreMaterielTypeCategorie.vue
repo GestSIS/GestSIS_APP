@@ -32,9 +32,11 @@ const computedData = computed(() => {
   let data = [];
 
   const recursive = (categories, level) => {
-    categories.forEach((c) => {
+    categories.forEach((c, index) => {
       data.push({
         ...c,
+        triPrecedent: categories[index - 1]?.tri,
+        triSuivant: categories[index + 1]?.tri,
         globalId: "c" + c.id,
         parentGlobalId: c.parent_id ? "c" + c.parent_id : null,
         estCategorie: true,
@@ -97,6 +99,12 @@ const update = (elem) =>
     component: elem.estCategorie ? "ModalMaterielCategorie" : "ModalMaterielType",
     data: { ...elem },
   });
+
+const move = (categorie, tri) =>
+  submit(
+    () => categorieStore.moveMaterielCategorie(categorie.id, tri),
+    "Erreur lors du déplacement de la catégorie",
+  );
 
 const remove = async (elem) => {
   const designation = elem.estCategorie ? "cette catégorie" : "ce type";
@@ -184,6 +192,26 @@ const fields = [
           </template>
         </template>
         <template #actions="{ rowData }">
+          <template v-if="rowData.estCategorie">
+            <button
+              aria-label="Monter"
+              :disabled="isSubmitting || !rowData.triPrecedent"
+              type="button"
+              class="btn btn-outline-primary border-0"
+              @click="move(rowData, rowData.triPrecedent)"
+            >
+              <font-awesome-icon :icon="['fas', 'arrow-up']" />
+            </button>
+            <button
+              aria-label="Descendre"
+              :disabled="isSubmitting || !rowData.triSuivant"
+              type="button"
+              class="btn btn-outline-primary border-0"
+              @click="move(rowData, rowData.triSuivant)"
+            >
+              <font-awesome-icon :icon="['fas', 'arrow-down']" />
+            </button>
+          </template>
           <button
             aria-label="Modifier"
             type="button"
