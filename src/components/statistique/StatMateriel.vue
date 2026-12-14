@@ -32,6 +32,10 @@ const fields = [
     title: "Unité",
     key: "unite_abreviation",
   },
+  {
+    title: "Heures d'utilisation",
+    key: "heures",
+  },
 ];
 
 // Une ligne de statistique porte soit un type de matériel, soit un ancien matériel
@@ -40,6 +44,7 @@ const materielsUtilises = computed(() =>
     ...m,
     id: m.materiel_type_id ? `type-${m.materiel_type_id}` : `materiel-${m.materiel_id}`,
     quantite: parseFloat(m.nb),
+    heures: m.heures === null ? null : parseFloat(m.heures),
   })),
 );
 const materielsInutilises = computed(() => {

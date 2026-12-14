@@ -5,7 +5,6 @@ import { useMaterielTypeStore } from "../../stores/materiel/Type.js";
 import { useTuyauDiametreStore } from "../../stores/materiel/TuyauDiametre.js";
 import { useBatterieTypeStore } from "../../stores/materiel/BatterieType.js";
 import { useModalStore } from "../../stores/common/Modal.js";
-import { useUniteStore } from "../../stores/common/Unite.js";
 import SelectCategorie from "../materiel/SelectCategorie.vue";
 import { useSubmit } from "../../composables/useSubmit.js";
 
@@ -31,7 +30,7 @@ const activeItem = ref({
   est_perimable: false,
   statut: true,
   disponible_intervention: false,
-  type_unite_id: 1,
+  a_heures_utilisation: false,
   ...data,
   tuyau: data?.tuyau ?? {
     separement: true,
@@ -42,13 +41,8 @@ const activeItem = ref({
 const typeStore = useMaterielTypeStore();
 const diametreStore = useTuyauDiametreStore();
 const batterieStore = useBatterieTypeStore();
-const uniteStore = useUniteStore();
 
-await Promise.all([
-  diametreStore.fetchTuyauDiametres(),
-  batterieStore.fetchBatterieTypes(),
-  uniteStore.fetchUnites(),
-]);
+await Promise.all([diametreStore.fetchTuyauDiametres(), batterieStore.fetchBatterieTypes()]);
 
 // Véhicules (3) et hangars (4) ne sont jamais du matériel d'intervention
 const estMaterielIntervention = computed(() => ![3, 4].includes(activeItem.value.type));
@@ -105,16 +99,6 @@ const save = async () => {
             v-model="activeItem.materiel_categorie_id"
             :error="errors['materiel_categorie_id']"
             label="Catégorie"
-            class="mb-3"
-          />
-          <base-select
-            v-if="estMaterielIntervention"
-            v-model="activeItem.type_unite_id"
-            :error="errors['type_unite_id']"
-            label="Unité"
-            display-key="unite"
-            :options="uniteStore.liste"
-            required
             class="mb-3"
           />
           <base-input
@@ -177,6 +161,12 @@ const save = async () => {
               v-model="activeItem.disponible_intervention"
               class="mb-0"
               label="Disponible en intervention"
+            />
+            <base-checkbox
+              v-if="estMaterielIntervention && activeItem.disponible_intervention"
+              v-model="activeItem.a_heures_utilisation"
+              class="mb-0"
+              label="Saisir les heures d'utilisation en intervention"
             />
           </fieldset>
           <template v-if="activeItem.type === 1">

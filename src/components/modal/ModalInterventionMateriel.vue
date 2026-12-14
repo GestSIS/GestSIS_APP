@@ -21,6 +21,9 @@ const form = reactive({
   ...data,
 });
 
+// Les heures déjà saisies restent visibles si le type ne les demande plus
+const showHours = data?.a_heures_utilisation || data?.heures_utilisation != null;
+
 // Ne proposer que les matériels pas encore attribués à l'intervention
 const listeMateriels = computed(() => {
   const dejaAttribues = new Set(interventionStore.active.materiels.map((m) => m.materiel_id));
@@ -30,6 +33,9 @@ const listeMateriels = computed(() => {
 const { closeModal } = useModalStore();
 
 const save = async () => {
+  if (form.heures_utilisation === "") {
+    form.heures_utilisation = null;
+  }
   const { ok } = await submit(() =>
     form.id
       ? interventionStore.editInterventionMateriel(form)
@@ -71,6 +77,16 @@ const save = async () => {
         min="1"
         required
         :error="errors['materiels.0.quantite']"
+        class="mb-3"
+      />
+      <base-input
+        v-if="showHours"
+        v-model="form.heures_utilisation"
+        label="Heures d'utilisation (total)"
+        type="number"
+        min="0"
+        step="0.01"
+        :error="errors['materiels.0.heures_utilisation']"
         class="mb-3"
       />
     </div>

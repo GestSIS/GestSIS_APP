@@ -4,12 +4,10 @@ import { Select } from "vue3-select-component";
 import CreationCategorie from "../materiel/CreationCategorie.vue";
 import SelectCategorie from "../materiel/SelectCategorie.vue";
 import { useModalStore } from "../../stores/common/Modal.js";
-import { useUniteStore } from "../../stores/common/Unite.js";
 import { useMaterielMigrationStore } from "../../stores/intervention/MaterielMigration.js";
 import { useVehiculeStore } from "../../stores/intervention/Vehicule.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 
-const UNITE_PIECE = 1;
 const UNITE_HEURE = 2;
 const UNITE_KM = 4;
 
@@ -22,19 +20,19 @@ const { data } = defineProps({
 });
 
 const migrationStore = useMaterielMigrationStore();
-const uniteStore = useUniteStore();
 const vehiculeStore = useVehiculeStore();
 
-await Promise.all([uniteStore.fetchUnites(), vehiculeStore.fetchVehicules()]);
+await vehiculeStore.fetchVehicules();
 
 const { errors, isSubmitting, submit } = useSubmit();
 const form = reactive({
   cible: "type",
+  // Un matériel en heures peut en réalité compter des éléments : le choix est à faire
+  champ_materiel: data.type_unite_id === UNITE_HEURE ? undefined : "quantite",
   materiel_type_id: null,
   nouveau_type: {
     designation: data.designation,
     materiel_categorie_id: null,
-    type_unite_id: data.type_unite_id ?? UNITE_PIECE,
   },
   vehicule_id: null,
   // Sans unité en heures ou en km, rien n'est présélectionné : le choix est à faire
@@ -61,6 +59,13 @@ const types = computed(() =>
 );
 
 const libelleVehicule = (v) => `${v.designation}${v.supprime_le ? " (supprimé)" : ""}`;
+const champsMateriel = [
+  { value: "quantite", label: "Un nombre d'éléments" },
+  {
+    value: "heures_utilisation",
+    label: "Des heures d'utilisation (la quantité est mise à 1 par intervention)",
+  },
+];
 const champs = [
   { value: "heures_engagement", label: "Heures d'engagement" },
   { value: "km", label: "Km" },
@@ -71,8 +76,16 @@ const { closeModal } = useModalStore();
 
 const migrer = () =>
   ({
-    type: () => migrationStore.migrer(data.id, { materiel_type_id: form.materiel_type_id }),
-    nouveau_type: () => migrationStore.migrer(data.id, { nouveau_type: form.nouveau_type }),
+    type: () =>
+      migrationStore.migrer(data.id, {
+        materiel_type_id: form.materiel_type_id,
+        champ: form.champ_materiel,
+      }),
+    nouveau_type: () =>
+      migrationStore.migrer(data.id, {
+        nouveau_type: form.nouveau_type,
+        champ: form.champ_materiel,
+      }),
     vehicule: () =>
       migrationStore.migrerVersVehicule(data.id, {
         vehicule_id: form.vehicule_id,
@@ -148,15 +161,6 @@ const save = async () => {
             Nouvelle catégorie
           </button>
         </div>
-        <base-select
-          v-model="form.nouveau_type.type_unite_id"
-          label="Unité"
-          display-key="unite"
-          :options="uniteStore.liste"
-          required
-          :error="errors['nouveau_type.type_unite_id']"
-          class="mb-3"
-        />
       </template>
 
       <template v-else>
@@ -177,6 +181,15 @@ const save = async () => {
           class="mb-3"
         />
       </template>
+
+      <base-radio
+        v-if="form.cible !== 'vehicule'"
+        v-model="form.champ_materiel"
+        label="Les quantités du matériel sont"
+        :options="champsMateriel"
+        required
+        class="mb-3"
+      />
 
       <p class="text-danger mb-0">Cette action est définitive.</p>
     </div>

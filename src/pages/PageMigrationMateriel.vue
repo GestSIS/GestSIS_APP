@@ -67,10 +67,11 @@ const fieldsInterventions = [
 const fieldsTypes = [
   { title: "Désignation", key: "designation" },
   { title: "Catégorie", key: "categorie" },
-  { title: "Unité", key: "unite" },
   { title: "Disponible", key: "disponible_intervention", type: Boolean },
+  { title: "Saisie des heures", key: "a_heures_utilisation", type: Boolean },
   { title: "Lignes", key: "nb_lignes" },
   { title: "Quantité totale", key: "quantite" },
+  { title: "Heures totales", key: "heures_utilisation" },
 ];
 </script>
 
@@ -84,12 +85,6 @@ const fieldsTypes = [
             Lignes à migrer : {{ nbLignes }}, pour {{ restants.length }} matériel(s) sur
             {{ migrationStore.materiels.length }}.
           </strong>
-        </p>
-        <p class="mb-2">
-          Une unité erronée se corrige dans
-          <router-link :to="{ name: 'param-intervention-materiel' }">
-            la configuration du matériel</router-link
-          >, ou en migrant vers un nouveau type.
         </p>
         <base-checkbox v-model="afficherTout" switch label="Afficher les matériels sans ligne" />
       </template>

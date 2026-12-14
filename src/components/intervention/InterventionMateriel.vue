@@ -1,5 +1,5 @@
 <script setup>
-import { ref, watchEffect } from "vue";
+import { computed, ref, watchEffect } from "vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useHasPermission } from "../../composables/useHasPermission.js";
 import permissions from "/src/composables/permissions.js";
@@ -55,12 +55,19 @@ const supprimerMateriel = async (materielId) => {
   }
 };
 
-const fields = [
+// Colonne affichée seulement si un matériel de l'intervention a des heures
+const showHours = computed(() =>
+  interventionStore.active.materiels?.some(
+    (m) => m.a_heures_utilisation || m.heures_utilisation != null,
+  ),
+);
+const fields = computed(() => [
   { title: "Matériel", key: "designation" },
   { title: "Quantité", key: "quantite" },
   { title: "Unité", key: "unite_abreviation" },
+  ...(showHours.value ? [{ title: "Heures d'utilisation", key: "heures_utilisation" }] : []),
   { title: "Actions", slot: "actions" },
-];
+]);
 </script>
 
 <template>
