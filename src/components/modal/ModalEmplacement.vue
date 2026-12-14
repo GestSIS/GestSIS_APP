@@ -56,6 +56,7 @@ const save = async () => {
         label="Emplacement parent"
         :emplacement-id-to-ignore="form.id"
         :emplacement-racine="true"
+        :filtre="(e) => !!e.statut || e.id === form.parent_id"
         class="mb-3"
       />
       <select-couleur v-model="form.couleur_id" label="Couleur" class="mb-3" />

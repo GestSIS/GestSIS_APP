@@ -2,15 +2,24 @@
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useEmplacementStore } from "../../stores/materiel/Emplacement.js";
 
+const { data } = defineProps({
+  data: {
+    type: Object,
+    default: () => {},
+  },
+});
+
 const { showModal, closeModal } = useModalStore();
 const emplacementStore = useEmplacementStore();
 
-const choisirHangar = () => showModal({ component: "ModalHangar", data: {} });
-const choisirEmplacement = () => showModal({ component: "ModalEmplacement", data: {} });
+const parent_id = data?.parent_id ?? null;
+
+const choisirHangar = () => showModal({ component: "ModalHangar", data: { parent_id } });
+const choisirEmplacement = () => showModal({ component: "ModalEmplacement", data: { parent_id } });
 const choisirVehicule = () =>
   showModal({
     component: "ModalArticle",
-    data: { vehiculeUniquement: true },
+    data: { vehiculeUniquement: true, emplacement_representee: { parent_id } },
     // La création d'un véhicule crée son emplacement représenté côté serveur sans
     // passer par emplacementStore.addEmplacement, d'où le rafraîchissement manuel.
     callback: () => emplacementStore.fetchEmplacements(),

@@ -133,10 +133,15 @@ const lignesVisibles = computed(() =>
 );
 
 const { showModal } = useModalStore();
+// L'emplacement sélectionné est proposé comme parent, sauf s'il est inactif.
 const ajoutEmplacement = () =>
   showModal({
     component: "ModalChoixTypeEmplacement",
-    data: {},
+    data: {
+      parent_id: indexedEmplacements.value[selectedEmplacementId.value]?.statut
+        ? selectedEmplacementId.value
+        : null,
+    },
   });
 </script>
 

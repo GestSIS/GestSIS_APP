@@ -249,6 +249,7 @@ const save = async () => {
               v-model="form.emplacementRepresentee.parent_id"
               :emplacement-id-to-ignore="form.emplacementRepresentee.id ?? -1"
               :emplacement-racine="true"
+              :filtre="(e) => !!e.statut || e.id === form.emplacementRepresentee.parent_id"
               label="Où sera garé ce véhicule"
               class="mb-3"
             />

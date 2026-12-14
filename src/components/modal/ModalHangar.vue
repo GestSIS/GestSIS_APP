@@ -76,6 +76,7 @@ const save = async () => {
             label="Emplacement parent"
             :emplacement-id-to-ignore="form.id ?? -1"
             :emplacement-racine="true"
+            :filtre="(e) => !!e.statut || e.id === form.parent_id"
             class="col-6"
           />
         </div>
