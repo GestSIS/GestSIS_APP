@@ -195,7 +195,7 @@ const save = async () => {
                 class="mb-0"
                 :options="[
                   { id: true, designation: 'Séparément' },
-                  { id: false, designation: 'Dévidoire' },
+                  { id: false, designation: 'Dévidoir' },
                 ]"
                 :required="true"
               />
