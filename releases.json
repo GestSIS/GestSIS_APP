@@ -13,9 +13,10 @@
     },
     {
       "date": "14.12.2026",
-      "version": "3.0",
+      "version": "4.0",
       "app": "GestSIS APP",
       "changes": [
+        "Publipostage, boutons pour écrire un email ou un SMS aux sapeurs sélectionnés",
         "Interventions, heures d'engagement et km pour chaque véhicule engagé",
         "Interventions, le matériel engagé se choisit parmi les types du module matériel marqués « Disponible en intervention »",
         "Interventions, saisie des heures d'utilisation pour le matériel qui le demande (par exemple une motopompe)",

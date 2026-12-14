@@ -1,16 +1,29 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useSapeurStore } from "../stores/sapeur/Sapeur";
 import { useModalStore } from "../stores/common/Modal";
 import ExerciceComptable from "/src/components/exercice_comptable/ExerciceComptable.vue";
 import PublipostageService from "/src/services/PublipostageService.js";
+import SapeurService from "../services/SapeurService.js";
+import permissions from "../composables/permissions.js";
 import { useDownload } from "../composables/useDownload.js";
+import { useHasPermission } from "../composables/useHasPermission.js";
+import { useNotification } from "../composables/useNotification.js";
+import { useSubmit } from "../composables/useSubmit.js";
+import { STATUT } from "../tools/sapeur.js";
 
 const { download } = useDownload();
 
-useSapeurStore().fetchSapeurs();
+const sapeurStore = useSapeurStore();
+sapeurStore.fetchSapeurs();
 
 const sapeurIds = ref([]);
+// Sans sélection : les sapeurs actifs, comme le fichier Excel
+const sapeurs = computed(() =>
+  sapeurStore.liste.filter((s) =>
+    sapeurIds.value.length > 0 ? sapeurIds.value.includes(s.id) : s.statut_sapeur === STATUT.ACTIF,
+  ),
+);
 
 const publipostage = () =>
   download(
@@ -18,7 +31,39 @@ const publipostage = () =>
     "Erreur lors de la génération du fichier Excel.",
   );
 
+const notify = useNotification();
+const email = () => {
+  const emails = sapeurs.value.map((s) => s.email).filter((e) => e);
+  if (emails.length < sapeurs.value.length) {
+    notify.alert(`${sapeurs.value.length - emails.length} personne(s) sans adresse email`);
+  }
+  if (emails.length > 0) {
+    const link = document.createElement("a");
+    link.href = "mailto:?bcc=" + emails.join(", ");
+    link.click();
+  }
+};
+
 const { showModal } = useModalStore();
+
+const hasSmsEnvoiePermission = useHasPermission(permissions.SMS.ENVOIE);
+const { isSubmitting, submit } = useSubmit();
+const sms = async () => {
+  const { ok, data: telephones } = await submit(
+    () => SapeurService.getSapeursTelephones(),
+    "Erreur lors de la récupération des téléphones.",
+  );
+  if (ok) {
+    showModal({
+      component: "ModalSms",
+      size: 1,
+      data: sapeurs.value.map((s) => ({
+        ...s,
+        telephones: telephones.find((t) => t.id === s.id)?.telephones ?? [],
+      })),
+    });
+  }
+};
 
 const resetSelection = () => (sapeurIds.value = []);
 const select = () => {
@@ -77,6 +122,17 @@ const select = () => {
         </base-input>
         <button class="btn btn-primary mb-2" @click="publipostage">
           <font-awesome-icon :icon="['fas', 'download']" /> Fichier Excel
+        </button>
+        <button class="btn btn-primary mb-2 ms-2" @click="email">
+          <font-awesome-icon :icon="['fas', 'envelope']" /> Email
+        </button>
+        <button
+          v-if="hasSmsEnvoiePermission"
+          class="btn btn-primary mb-2 ms-2"
+          :disabled="isSubmitting"
+          @click="sms"
+        >
+          <font-awesome-icon :icon="['fas', 'comment-sms']" /> SMS
         </button>
       </template>
     </base-card>
