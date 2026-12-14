@@ -19,9 +19,6 @@ await Promise.all([
   categorieStore.fetchMaterielCategories(),
 ]);
 
-const categories = computed(() =>
-  categorieStore.liste.slice().sort((a, b) => a.designation.localeCompare(b.designation)),
-);
 const indexedCouleurs = computed(() => indexedData(couleurStore.liste));
 const indexedTypes = computed(() =>
   groupedByData(
@@ -61,7 +58,7 @@ const computedData = computed(() => {
   };
 
   recursive(
-    categories.value.filter((c) => !c.parent_id),
+    categorieStore.liste.filter((c) => !c.parent_id),
     0,
   );
   return data;

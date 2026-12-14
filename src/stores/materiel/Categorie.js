@@ -1,5 +1,6 @@
 import MaterielCategorieService from "../../services/materiel/CategorieService.js";
 import { defineStore } from "pinia";
+import { sortByPath } from "../../tools/materiel.js";
 
 export const useMaterielCategorieStore = defineStore("materielCategorie", {
   state: () => ({
@@ -11,16 +12,16 @@ export const useMaterielCategorieStore = defineStore("materielCategorie", {
         return;
       }
       const data = await MaterielCategorieService.getCategories();
-      this.liste = data.slice(0).sort((t1, t2) => t1.designation.localeCompare(t2.designation));
+      this.liste = sortByPath(data);
     },
     async addMaterielCategorie(categorie) {
       const data = await MaterielCategorieService.addCategorie(categorie);
-      this.liste = [...this.liste, data];
+      this.liste = sortByPath([...this.liste, data]);
       return data;
     },
     async updateMaterielCategorie(categorie) {
       const data = await MaterielCategorieService.updateCategorie(categorie);
-      this.liste = this.liste.map((m) => (m.id === data.id ? data : m));
+      this.liste = sortByPath(this.liste.map((m) => (m.id === data.id ? data : m)));
       return data;
     },
     async removeMaterielCategorie(categorieId) {

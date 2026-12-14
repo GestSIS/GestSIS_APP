@@ -59,16 +59,10 @@ const linearCategories = (categorieId) => {
 
 const filtre = ref("");
 
-// Types groupés par catégorie (triées par ordre alphabétique du chemin complet), filtrés par la recherche
+// Types groupés par catégorie (déjà triées par le store), filtrés par la recherche
 // (utilisée par la liste desktop ; en mobile `filtre` reste vide et c'est la
 // recherche intégrée du select qui filtre les options).
 const categoriesAvecTypes = computed(() => {
-  const path = (c) =>
-    linearCategories(c.id)
-      .map((parent) => parent.designation)
-      .join(" > ");
-  const sortedCategories = [...categorieStore.liste].sort((a, b) => path(a).localeCompare(path(b)));
-
   const groupedTypesByCategorieId = groupedByData(
     typeStore.liste.filter((t) =>
       t.designation.toLowerCase().includes(filtre.value.toLowerCase().trim(" ")),
@@ -76,7 +70,7 @@ const categoriesAvecTypes = computed(() => {
     "materiel_categorie_id",
   );
 
-  return sortedCategories
+  return categorieStore.liste
     .map((c) => ({
       categorie: c,
       types: (groupedTypesByCategorieId[c.id] ?? []).map((t) => ({

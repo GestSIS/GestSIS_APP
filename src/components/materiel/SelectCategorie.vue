@@ -59,7 +59,6 @@ const categories = computed(() => {
         label: ids.map((id) => indexedCategories.value[id].designation).join(" "),
       };
     })
-    .sort((a, b) => a.tri - b.tri)
     .filter((c) => c.id !== categorieIdToIgnore && !c.categories.includes(categorieIdToIgnore));
 });
 
