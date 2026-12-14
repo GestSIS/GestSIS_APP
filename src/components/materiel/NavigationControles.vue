@@ -102,7 +102,12 @@ const selectedControleId = computed({
 
   <!-- Desktop : liste complète avec recherche externe. -->
   <div class="d-none d-md-block">
-    <base-input v-model="filtre" placeholder="Chercher..." aria-label="Chercher..." class="mb-2">
+    <base-input
+      v-model="filtre"
+      placeholder="Chercher..."
+      aria-label="Chercher..."
+      class="position-sticky top-0 z-3 bg-body pb-2"
+    >
       <template #prepend>
         <router-link
           v-if="hasConfigPermission"

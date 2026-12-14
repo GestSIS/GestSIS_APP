@@ -59,11 +59,15 @@ const linearCategories = (categorieId) => {
 
 const filtre = ref("");
 
-// Types groupés par catégorie (triées par `tri`), filtrés par la recherche
+// Types groupés par catégorie (triées par ordre alphabétique du chemin complet), filtrés par la recherche
 // (utilisée par la liste desktop ; en mobile `filtre` reste vide et c'est la
 // recherche intégrée du select qui filtre les options).
 const categoriesAvecTypes = computed(() => {
-  const sortedCategories = [...categorieStore.liste].sort((a, b) => a.tri - b.tri);
+  const path = (c) =>
+    linearCategories(c.id)
+      .map((parent) => parent.designation)
+      .join(" > ");
+  const sortedCategories = [...categorieStore.liste].sort((a, b) => path(a).localeCompare(path(b)));
 
   const groupedTypesByCategorieId = groupedByData(
     typeStore.liste.filter((t) =>
@@ -157,7 +161,12 @@ const selectedTypeId = computed({
 
   <!-- Desktop : liste complète avec recherche externe. -->
   <div class="d-none d-md-block">
-    <base-input v-model="filtre" placeholder="Chercher..." aria-label="Chercher..." class="mb-2">
+    <base-input
+      v-model="filtre"
+      placeholder="Chercher..."
+      aria-label="Chercher..."
+      class="position-sticky top-0 z-3 bg-body pb-2"
+    >
       <template #prepend>
         <router-link
           v-if="hasConfigPermission"
