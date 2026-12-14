@@ -27,8 +27,7 @@ await vehiculeStore.fetchVehicules();
 const { errors, isSubmitting, submit } = useSubmit();
 const form = reactive({
   cible: "type",
-  // Un matériel en heures peut en réalité compter des éléments : le choix est à faire
-  champ_materiel: data.type_unite_id === UNITE_HEURE ? undefined : "quantite",
+  champ_materiel: data.type_unite_id === UNITE_HEURE ? "heures_utilisation" : "quantite",
   materiel_type_id: null,
   nouveau_type: {
     designation: data.designation,
