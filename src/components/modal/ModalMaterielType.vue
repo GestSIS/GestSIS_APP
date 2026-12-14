@@ -1,10 +1,11 @@
 <script setup>
-import { ref } from "vue";
+import { computed, ref } from "vue";
 import { useNotification } from "../../composables/useNotification.js";
 import { useMaterielTypeStore } from "../../stores/materiel/Type.js";
 import { useTuyauDiametreStore } from "../../stores/materiel/TuyauDiametre.js";
 import { useBatterieTypeStore } from "../../stores/materiel/BatterieType.js";
 import { useModalStore } from "../../stores/common/Modal.js";
+import { useUniteStore } from "../../stores/common/Unite.js";
 import SelectCategorie from "../materiel/SelectCategorie.vue";
 import { useSubmit } from "../../composables/useSubmit.js";
 
@@ -29,6 +30,8 @@ const activeItem = ref({
   a_batterie: false,
   est_perimable: false,
   statut: true,
+  disponible_intervention: false,
+  type_unite_id: 1,
   ...data,
   tuyau: data?.tuyau ?? {
     separement: true,
@@ -39,8 +42,16 @@ const activeItem = ref({
 const typeStore = useMaterielTypeStore();
 const diametreStore = useTuyauDiametreStore();
 const batterieStore = useBatterieTypeStore();
+const uniteStore = useUniteStore();
 
-await Promise.all([diametreStore.fetchTuyauDiametres(), batterieStore.fetchBatterieTypes()]);
+await Promise.all([
+  diametreStore.fetchTuyauDiametres(),
+  batterieStore.fetchBatterieTypes(),
+  uniteStore.fetchUnites(),
+]);
+
+// Véhicules (3) et hangars (4) ne sont jamais du matériel d'intervention
+const estMaterielIntervention = computed(() => ![3, 4].includes(activeItem.value.type));
 
 const { closeModal, resize } = useModalStore();
 resize(1);
@@ -94,6 +105,16 @@ const save = async () => {
             v-model="activeItem.materiel_categorie_id"
             :error="errors['materiel_categorie_id']"
             label="Catégorie"
+            class="mb-3"
+          />
+          <base-select
+            v-if="estMaterielIntervention"
+            v-model="activeItem.type_unite_id"
+            :error="errors['type_unite_id']"
+            label="Unité"
+            display-key="unite"
+            :options="uniteStore.liste"
+            required
             class="mb-3"
           />
           <base-input
@@ -151,6 +172,12 @@ const save = async () => {
               class="mb-3"
             />
             <base-checkbox v-model="activeItem.est_perimable" class="mb-0" label="Est périmable" />
+            <base-checkbox
+              v-if="estMaterielIntervention"
+              v-model="activeItem.disponible_intervention"
+              class="mb-0"
+              label="Disponible en intervention"
+            />
           </fieldset>
           <template v-if="activeItem.type === 1">
             <legend class="w-auto px-2 fs-6 mb-2">Tuyau</legend>

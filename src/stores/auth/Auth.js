@@ -35,6 +35,7 @@ import { useControleMedicalStore } from "../controleMedical/ControleMedical";
 import { useInterventionStore } from "../intervention/Intervention";
 import { useInterventionTraitementStore } from "../intervention/InterventionTraitement";
 import { useMaterielStore } from "../intervention/Materiel";
+import { useMaterielMigrationStore } from "../intervention/MaterielMigration";
 import { useMissionStore } from "../intervention/Mission";
 import { usePhaseTypeStore } from "../intervention/PhaseType";
 import { useStatFederalStore } from "../intervention/StatFederal";
@@ -667,6 +668,7 @@ export const useAuthStore = defineStore("auth", {
       useInterventionStore().$reset();
       useInterventionTraitementStore().$reset();
       useMaterielStore().$reset();
+      useMaterielMigrationStore().$reset();
       useMissionStore().$reset();
       usePhaseTypeStore().$reset();
       useStatFederalStore().$reset();

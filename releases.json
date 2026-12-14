@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "date": "14.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Interventions, heures d'engagement et km pour chaque véhicule engagé",
+        "Interventions, le rapport PDF indique la quantité et l'unité du matériel"
+      ]
+    },
+    {
       "date": "10.12.2026",
       "version": "1.0",
       "app": "GestSIS APP",

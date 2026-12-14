@@ -1,5 +1,5 @@
 <script setup>
-import { computed, ref, watchEffect } from "vue";
+import { ref, watchEffect } from "vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useHasPermission } from "../../composables/useHasPermission.js";
 import permissions from "/src/composables/permissions.js";
@@ -10,6 +10,7 @@ import { useSubmit } from "../../composables/useSubmit.js";
 const interventionStore = useInterventionStore();
 const materielStore = useMaterielStore();
 
+// Liste proposée à l'ajout (ModalInterventionMateriel)
 await materielStore.fetchMateriels();
 
 const { id } = defineProps({
@@ -26,13 +27,6 @@ watchEffect(async () => {
   loading.value = false;
 });
 
-const activeMateriels = computed(() =>
-  interventionStore.active.materiels.map((m) => ({
-    ...m,
-    designation: materielStore.liste?.find((mat) => mat.id == m.materiel_id)?.designation,
-  })),
-);
-
 const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION);
 
 const { confirm, showModal } = useModalStore();
@@ -43,7 +37,7 @@ const newMateriel = () => showModal("ModalInterventionMateriel");
 const editMateriel = (materielId) =>
   showModal({
     component: "ModalInterventionMateriel",
-    data: activeMateriels.value.find((m) => m.id == materielId),
+    data: interventionStore.active.materiels.find((m) => m.id == materielId),
   });
 
 const supprimerMateriel = async (materielId) => {
@@ -64,6 +58,7 @@ const supprimerMateriel = async (materielId) => {
 const fields = [
   { title: "Matériel", key: "designation" },
   { title: "Quantité", key: "quantite" },
+  { title: "Unité", key: "unite_abreviation" },
   { title: "Actions", slot: "actions" },
 ];
 </script>
@@ -80,7 +75,7 @@ const fields = [
         <base-table
           :loading="loading"
           :fields="fields"
-          :data="activeMateriels"
+          :data="interventionStore.active.materiels"
           :selectable="true"
           no-data="Aucun matériel consommable ou en prêt"
         >

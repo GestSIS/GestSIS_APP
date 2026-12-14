@@ -28,24 +28,31 @@ const fields = [
     title: "Quantité utilisé",
     key: "quantite",
   },
+  {
+    title: "Unité",
+    key: "unite_abreviation",
+  },
 ];
 
-const materiels = computed(() => materielStore.liste);
-const materielsIntervention = computed(() => statistiqueStore.materiels);
-const occurences = computed(() => {
-  return materielsIntervention.value.reduce(
-    (prev, { materiel_id, nb }) => (
-      (prev[materiel_id] = (prev[materiel_id] ?? 0) + parseFloat(nb)),
-      prev
-    ),
-    {},
-  );
+// Une ligne de statistique porte soit un type de matériel, soit un ancien matériel
+const materielsUtilises = computed(() =>
+  statistiqueStore.materiels.map((m) => ({
+    ...m,
+    id: m.materiel_type_id ? `type-${m.materiel_type_id}` : `materiel-${m.materiel_id}`,
+    quantite: parseFloat(m.nb),
+  })),
+);
+const materielsInutilises = computed(() => {
+  const utilises = new Set(statistiqueStore.materiels.map((m) => m.materiel_id));
+  return materielStore.liste
+    .filter((m) => !utilises.has(m.id))
+    .map((m) => ({ id: `materiel-${m.id}`, designation: m.designation, quantite: 0 }));
 });
-const filteredMateriel = computed(() => {
-  return materiels.value
-    .filter((e) => allMateriels.value || occurences.value[e.id])
-    .map((e) => ({ ...e, quantite: occurences.value[e.id] ?? 0 }));
-});
+const materiels = computed(() =>
+  [...materielsUtilises.value, ...(allMateriels.value ? materielsInutilises.value : [])].sort(
+    (a, b) => a.designation.localeCompare(b.designation),
+  ),
+);
 </script>
 
 <template>
@@ -63,7 +70,7 @@ const filteredMateriel = computed(() => {
         <base-table
           :loading="loading"
           :fields="fields"
-          :data="filteredMateriel"
+          :data="materiels"
           no-data="Aucun matériel utilisé"
           :selectable="true"
         />

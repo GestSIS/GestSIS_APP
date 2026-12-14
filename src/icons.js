@@ -75,6 +75,7 @@ import {
   faLocationDot,
   faUpRightFromSquare,
   faLink,
+  faRightLeft,
 } from "@fortawesome/free-solid-svg-icons";
 
 import { faGripfire, faGithub, faGooglePlay } from "@fortawesome/free-brands-svg-icons";
@@ -100,6 +101,7 @@ import {
 } from "@fortawesome/free-regular-svg-icons";
 
 library.add(
+  faRightLeft,
   faLink,
   faLocationDot,
   faUpRightFromSquare,

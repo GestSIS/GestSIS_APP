@@ -75,6 +75,9 @@ export default {
       vehicules: vehiculesData,
     });
   },
+  editVehicules(interventionId, vehicules) {
+    return Api.api().put("/interventions/" + interventionId + "/vehicules", { vehicules });
+  },
   removeVehicules(interventionId, vehiculesId) {
     return Api.api().delete("/interventions/" + interventionId + "/vehicules", {
       data: { vehicules: vehiculesId },

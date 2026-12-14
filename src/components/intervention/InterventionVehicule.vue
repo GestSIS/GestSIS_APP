@@ -19,7 +19,18 @@ const { id } = defineProps({
 });
 
 const selected = ref({});
+// Heures et km en cours de saisie, par vehicule_id
+const engagements = ref({});
 const loading = ref(true);
+
+const syncEngagements = () => {
+  engagements.value = Object.fromEntries(
+    interventionStore.active.vehicules.map(({ id, vehicule_id, heures_engagement, km }) => [
+      vehicule_id,
+      { id, heures_engagement, km },
+    ]),
+  );
+};
 
 watchEffect(async () => {
   loading.value = true;
@@ -27,6 +38,7 @@ watchEffect(async () => {
   selected.value = Object.fromEntries(
     interventionStore.active.vehicules.map((v) => [v.vehicule_id, true]),
   );
+  syncEngagements();
   loading.value = false;
 });
 
@@ -55,6 +67,26 @@ const editVehicule = async (vehiculeId) => {
     // Rien n'a été enregistré : la case revient à son état précédent.
     selected.value[vehiculeId] = !present;
   }
+  syncEngagements();
+};
+
+// Pendant l'envoi les champs sont en lecture seule et non désactivés, pour garder le focus.
+const editEngagement = async (vehiculeId) => {
+  const { id: engagementId, heures_engagement, km } = engagements.value[vehiculeId];
+  await submit(
+    () =>
+      interventionStore.editInterventionVehicules(id, [
+        {
+          id: engagementId,
+          heures_engagement: heures_engagement === "" ? null : heures_engagement,
+          km: km === "" ? null : km,
+        },
+      ]),
+    "Erreur lors de l'enregistrement",
+    "Modifications enregistrées",
+  );
+  // En cas d'échec, les champs reviennent aux valeurs enregistrées.
+  syncEngagements();
 };
 
 const fields = [
@@ -68,6 +100,8 @@ const fields = [
     slot: "check",
     columnClass: "ps-4",
   },
+  { title: "Utilisation", slot: "heures" },
+  { title: "Déplacement", slot: "km" },
 ];
 </script>
 
@@ -88,6 +122,36 @@ const fields = [
               :disabled="!hasEditPermission || isSubmitting"
               @change="editVehicule(rowData.id)"
             />
+          </template>
+          <template #heures="{ rowData }">
+            <base-input
+              v-if="engagements[rowData.id]"
+              v-model="engagements[rowData.id].heures_engagement"
+              :aria-label="`Heures d'engagement de ${rowData.designation}`"
+              type="number"
+              min="0"
+              step="0.25"
+              :disabled="!hasEditPermission"
+              :readonly="isSubmitting"
+              @change="editEngagement(rowData.id)"
+            >
+              <template #append-text> h </template>
+            </base-input>
+          </template>
+          <template #km="{ rowData }">
+            <base-input
+              v-if="engagements[rowData.id]"
+              v-model="engagements[rowData.id].km"
+              :aria-label="`Km de ${rowData.designation}`"
+              type="number"
+              min="0"
+              step="0.1"
+              :disabled="!hasEditPermission"
+              :readonly="isSubmitting"
+              @change="editEngagement(rowData.id)"
+            >
+              <template #append-text> km </template>
+            </base-input>
           </template>
         </base-table>
       </template>

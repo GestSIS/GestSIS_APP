@@ -27,6 +27,14 @@ const adminGuard = () => async (to, from) => {
   }
 };
 
+// Administrateur GestSIS, y compris pendant l'usurpation d'un compte
+const adminOrImpersonatingGuard = () => async () => {
+  const authStore = useAuthStore();
+  if (!authStore.admin && !authStore.impersonating) {
+    return { name: "accueil" };
+  }
+};
+
 const permissionGuard =
   (...perms) =>
   async (to, from) => {
@@ -1218,6 +1226,14 @@ const router = createRouter({
       meta: { title: "Alarmes" },
       beforeEnter: adminGuard(),
       component: () => import("/src/pages/PageAlarmes.vue"),
+    },
+    {
+      // Temporaire et sans lien depuis l'application : à ouvrir directement par son URL
+      path: "/migration-materiel",
+      name: "migration-materiel",
+      meta: { title: "Migration du matériel" },
+      beforeEnter: [adminOrImpersonatingGuard(), permissionGuard(permissions.INTERVENTION.CONFIG)],
+      component: () => import("/src/pages/PageMigrationMateriel.vue"),
     },
     {
       path: "/admin",

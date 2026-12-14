@@ -121,9 +121,16 @@ export const useInterventionStore = defineStore("intervention", {
       this.active.vehicules = data;
       return data;
     },
+    async editInterventionVehicules(interventionId, vehicules) {
+      const data = await InterventionService.editVehicules(interventionId, vehicules);
+      this.active.vehicules = data;
+      return data;
+    },
     async removeInterventionVehicules(interventionId, vehiculeIds) {
       const data = await InterventionService.removeVehicules(interventionId, vehiculeIds);
-      this.active.vehicules = this.active.vehicules.filter((p) => !vehiculeIds.includes(p.id));
+      this.active.vehicules = this.active.vehicules.filter(
+        (p) => !vehiculeIds.includes(p.vehicule_id),
+      );
       return data;
     },
     // Quittances

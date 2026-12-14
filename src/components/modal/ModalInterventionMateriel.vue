@@ -21,12 +21,8 @@ const form = reactive({
   ...data,
 });
 
+// Ne proposer que les matériels pas encore attribués à l'intervention
 const listeMateriels = computed(() => {
-  // En modification le choix du matériel est verrouillé : liste complète pour que le matériel courant reste affiché
-  if (form.id) {
-    return materielStore.liste;
-  }
-  // En ajout, ne proposer que les matériels pas encore attribués à l'intervention
   const dejaAttribues = new Set(interventionStore.active.materiels.map((m) => m.materiel_id));
   return materielStore.liste.filter((m) => !dejaAttribues.has(m.id));
 });
@@ -52,13 +48,20 @@ const save = async () => {
       <button aria-label="Fermer" type="button" class="btn-close" @click="closeModal()"></button>
     </div>
     <div class="modal-body">
+      <base-input
+        v-if="form.id"
+        :model-value="form.designation"
+        label="Matériel"
+        disabled
+        class="mb-3"
+      />
       <base-select
+        v-else
         v-model="form.materiel_id"
         class="mb-3"
         :error="errors['materiels.0.materiel_id']"
         label="Matériel"
         :options="listeMateriels"
-        :disabled="!!form.id"
         required
       />
       <base-input
