@@ -1,89 +1,82 @@
 <script setup>
 import { useMaterielStore } from "../../stores/intervention/Materiel.js";
-import { useUniteStore } from "../../stores/common/Unite.js";
+import { useMaterielTypeStore } from "../../stores/materiel/Type.js";
 import { useModalStore } from "../../stores/common/Modal.js";
-import { computed } from "vue";
+import { useHasPermission } from "../../composables/useHasPermission.js";
 import { useSubmit } from "../../composables/useSubmit.js";
+import permissions from "../../composables/permissions.js";
 
 const materielStore = useMaterielStore();
-const uniteStore = useUniteStore();
-
+const typeStore = useMaterielTypeStore();
 await materielStore.fetchMateriels();
 
+const hasEditPermission = useHasPermission(permissions.MATERIEL.CONFIG);
+
 const fields = [
-  { title: "Tri", key: "tri" },
-  { title: "Actif", key: "statut", type: Boolean },
   { title: "Désignation", key: "designation" },
-  { title: "Prix de forfait", key: "forfait" },
-  { title: "Prix de l'unité", key: "unite" },
-  { title: "Type d'unité", key: "type_unite" },
-  { title: "Actions", slot: "actions" },
+  { title: "Catégorie", key: "categorie" },
+  { title: "Saisie des heures", key: "a_heures_utilisation", type: Boolean },
+  ...(hasEditPermission.value ? [{ title: "Actions", slot: "actions" }] : []),
 ];
 
-const listeMateriel = computed(() =>
-  materielStore.liste
-    .map((m) => ({
-      ...m,
-      type_unite: uniteStore.liste.find((u) => u.id == m.type_unite_id)?.unite ?? "-",
-    }))
-    .sort((a, b) => a.tri - b.tri),
-);
-
-const { showModal, confirm } = useModalStore();
+const { showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
-const ajoutMateriel = () => showModal({ component: "ModalMaterielIntervention", data: {} });
-const updateMateriel = (materiel) =>
-  showModal({
-    component: "ModalMaterielIntervention",
-    data: { ...materiel },
-  });
-const deleteMateriel = async (materiel) => {
-  if (
-    await confirm(
-      "Voulez-vous vraiment supprimer ce matériel ?",
-      "Attention, la suppression d'un matériel est irréversible !",
-    )
-  ) {
-    await submit(
-      () => materielStore.removeMateriel(materiel.id),
-      "Erreur lors de la suppression",
-      "Matériel supprimé.",
-    );
+
+// Types complets : la liste ci-dessus n'a qu'une partie des champs, et le store des types ne se
+// recharge plus une fois qu'un type y a été ajouté
+const openType = async (getData) => {
+  const { ok } = await submit(
+    () => typeStore.fetchMaterielTypes(),
+    "Erreur lors du chargement des types de matériel",
+  );
+  if (ok) {
+    showModal({
+      component: "ModalMaterielType",
+      data: getData(),
+      callback: () => materielStore.fetchMateriels(),
+    });
   }
 };
+const ajouter = () => openType(() => ({ disponible_intervention: true }));
+const modifier = ({ id }) =>
+  openType(() => ({ ...typeStore.liste.find((type) => type.id === id) }));
 </script>
 
 <template>
-  <base-card title="Matériel consommable et en prêt">
+  <base-card title="Matériel disponible en intervention">
     <template #header>
-      <button type="button" class="btn btn-primary" @click="ajoutMateriel()">
-        Ajouter du matériel
+      <button
+        v-if="hasEditPermission"
+        :disabled="isSubmitting"
+        type="button"
+        class="btn btn-primary btn-sm"
+        @click="ajouter"
+      >
+        Ajouter
       </button>
+    </template>
+    <template #body>
+      <p class="mb-0">
+        Pour proposer un type de matériel existant, cocher « Disponible en intervention » dans la
+        configuration du module matériel.
+      </p>
     </template>
     <template #body-table>
       <base-table
-        :data="listeMateriel"
+        :data="materielStore.liste"
         :fields="fields"
-        no-data="Aucun materiel"
+        no-data="Aucun matériel disponible en intervention"
         :selectable="true"
       >
         <template #actions="{ rowData }">
           <button
             aria-label="Modifier"
-            type="button"
-            class="btn btn-outline-primary border-0"
-            @click="updateMateriel(rowData)"
-          >
-            <font-awesome-icon :icon="['far', 'edit']" />
-          </button>
-          <button
-            aria-label="Supprimer"
             :disabled="isSubmitting"
             type="button"
-            class="btn btn-outline-danger border-0"
-            @click="deleteMateriel(rowData)"
+            class="btn btn-outline-primary border-0"
+            @click="modifier(rowData)"
           >
-            <font-awesome-icon :icon="['far', 'trash-alt']" />
+            <font-awesome-icon :icon="['far', 'edit']" />
           </button>
         </template>
       </base-table>

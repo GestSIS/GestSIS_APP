@@ -21,6 +21,10 @@ export const useMaterielMigrationStore = defineStore("materielMigration", {
       await MaterielMigrationService.migrerVersVehicule(materielId, cible);
       await this.fetchMigration();
     },
+    async supprimer(materielId) {
+      await MaterielMigrationService.supprimer(materielId);
+      await this.fetchMigration();
+    },
     async supprimerLignes(materielId) {
       await MaterielMigrationService.supprimerLignes(materielId);
       await this.fetchMigration();

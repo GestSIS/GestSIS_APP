@@ -1,16 +1,8 @@
 import Api from "/src/http/Request";
 
 export default {
+  // Types de matériel disponibles en intervention
   getMateriels() {
-    return Api.api().get("/materiels");
-  },
-  addMateriel(materiel) {
-    return Api.api().post("/materiels", materiel);
-  },
-  updateMateriel(materiel) {
-    return Api.api().put(`/materiels/${materiel.id}`, materiel);
-  },
-  removeMateriel(materiel_id) {
-    return Api.api().delete(`/materiels/${materiel_id}`);
+    return Api.api().get("/materiel-types-intervention");
   },
 };

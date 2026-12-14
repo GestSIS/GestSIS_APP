@@ -25,8 +25,8 @@ watchEffect(async () => {
 <template>
   <div class="row">
     <div class="col-xs-12 col-lg-6">
-      <intervention-ancien-materiel :loading="loading" />
       <intervention-materiel :loading="loading" />
+      <intervention-ancien-materiel />
     </div>
     <intervention-vehicule :id="id" />
   </div>

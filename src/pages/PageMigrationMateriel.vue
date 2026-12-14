@@ -2,14 +2,12 @@
 import { computed, ref } from "vue";
 import { useAuthStore } from "../stores/auth/Auth.js";
 import { useModalStore } from "../stores/common/Modal.js";
-import { useMaterielStore } from "../stores/intervention/Materiel.js";
 import { useMaterielMigrationStore } from "../stores/intervention/MaterielMigration.js";
 import { useSubmit } from "../composables/useSubmit.js";
 
 // Page temporaire, sans lien depuis l'application : disparaît avec l'ancien matériel d'intervention
 const authStore = useAuthStore();
 const migrationStore = useMaterielMigrationStore();
-const materielStore = useMaterielStore();
 const { showModal, confirm } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 
@@ -38,10 +36,7 @@ const supprimer = async (materiel) => {
     )
   ) {
     await submit(
-      async () => {
-        await materielStore.removeMateriel(materiel.id);
-        await migrationStore.fetchMigration();
-      },
+      () => migrationStore.supprimer(materiel.id),
       "Erreur lors de la suppression",
       "Matériel supprimé.",
     );

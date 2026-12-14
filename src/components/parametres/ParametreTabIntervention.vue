@@ -1,44 +1,36 @@
 <script setup>
 import { useVehiculeStore } from "../../stores/intervention/Vehicule.js";
-import { useMaterielStore } from "../../stores/intervention/Materiel.js";
 import { useMissionStore } from "../../stores/intervention/Mission.js";
 import { useStatFederalStore } from "../../stores/intervention/StatFederal.js";
 import { useStatInterventionStore } from "../../stores/intervention/StatIntervention.js";
 import { useTypeInterventionStore } from "../../stores/intervention/TypeIntervention.js";
 import { useInterventionTraitementStore } from "../../stores/intervention/InterventionTraitement.js";
-import { useUniteStore } from "../../stores/common/Unite.js";
 import { useTelephoneStore } from "../../stores/sapeur/Telephone.js";
 
 const vehiculeStore = useVehiculeStore();
-const materielStore = useMaterielStore();
 const missionStore = useMissionStore();
 const statFederalStore = useStatFederalStore();
 const statInterventionStore = useStatInterventionStore();
 const typeInterventionStore = useTypeInterventionStore();
 const traitementStore = useInterventionTraitementStore();
-const uniteStore = useUniteStore();
 const telephoneStore = useTelephoneStore();
 
 const loadVehicule = vehiculeStore.fetchVehicules();
-const loadMateriel = materielStore.fetchMateriels();
 const loadMission = missionStore.fetchMissions();
 const loadAppel = telephoneStore.fetchTelephones();
 const loadStatFederal = statFederalStore.fetchStatFederals();
 const loadStatIntervention = statInterventionStore.fetchStatInterventions();
 const loadTypeIntervention = typeInterventionStore.fetchTypeInterventions();
 const loadTraitement = traitementStore.fetchTraitements();
-const loadUnite = uniteStore.fetchUnites();
 
 await Promise.all([
   loadVehicule,
-  loadMateriel,
   loadMission,
   loadAppel,
   loadStatFederal,
   loadStatIntervention,
   loadTypeIntervention,
   loadTraitement,
-  loadUnite,
 ]);
 </script>
 

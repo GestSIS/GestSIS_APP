@@ -21,19 +21,24 @@ const form = reactive({
   ...data,
 });
 
-// Les heures déjà saisies restent visibles si le type ne les demande plus
-const showHours = data?.a_heures_utilisation || data?.heures_utilisation != null;
+// À l'ajout, selon le type choisi ; en modification, les heures déjà saisies restent visibles
+// même si le type ne les demande plus
+const showHours = computed(() =>
+  form.id
+    ? data.a_heures_utilisation || data.heures_utilisation != null
+    : materielStore.liste.find((m) => m.id === form.materiel_type_id)?.a_heures_utilisation,
+);
 
 // Ne proposer que les matériels pas encore attribués à l'intervention
 const listeMateriels = computed(() => {
-  const dejaAttribues = new Set(interventionStore.active.materiels.map((m) => m.materiel_id));
+  const dejaAttribues = new Set(interventionStore.active.materiels.map((m) => m.materiel_type_id));
   return materielStore.liste.filter((m) => !dejaAttribues.has(m.id));
 });
 
 const { closeModal } = useModalStore();
 
 const save = async () => {
-  if (form.heures_utilisation === "") {
+  if (form.heures_utilisation === "" || !showHours.value) {
     form.heures_utilisation = null;
   }
   const { ok } = await submit(() =>
@@ -63,9 +68,9 @@ const save = async () => {
       />
       <base-select
         v-else
-        v-model="form.materiel_id"
+        v-model="form.materiel_type_id"
         class="mb-3"
-        :error="errors['materiels.0.materiel_id']"
+        :error="errors['materiels.0.materiel_type_id']"
         label="Matériel"
         :options="listeMateriels"
         required

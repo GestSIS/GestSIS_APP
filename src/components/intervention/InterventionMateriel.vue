@@ -1,5 +1,9 @@
 <script setup>
 import { computed } from "vue";
+import { useModalStore } from "../../stores/common/Modal.js";
+import { useHasPermission } from "../../composables/useHasPermission.js";
+import permissions from "../../composables/permissions.js";
+import { useMaterielStore } from "../../stores/intervention/Materiel.js";
 import { useInterventionStore } from "../../stores/intervention/Intervention.js";
 import InterventionMaterielActions from "./InterventionMaterielActions.vue";
 
@@ -9,6 +13,13 @@ defineProps({
 });
 
 const interventionStore = useInterventionStore();
+const materielStore = useMaterielStore();
+
+// Liste proposée à l'ajout (ModalInterventionMateriel)
+await materielStore.fetchMateriels();
+
+const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION);
+const { showModal } = useModalStore();
 
 const materiels = computed(() =>
   interventionStore.active.materiels.filter((m) => m.materiel_type_id),
@@ -28,6 +39,16 @@ const fields = computed(() => [
 
 <template>
   <base-card title="Matériel consommable et en prêt">
+    <template #header>
+      <button
+        v-if="hasEditPermission"
+        type="button"
+        class="btn btn-primary"
+        @click="showModal('ModalInterventionMateriel')"
+      >
+        Ajouter du matériel
+      </button>
+    </template>
     <template #body-table>
       <base-table
         :loading="loading"

@@ -48,10 +48,10 @@ const materielsUtilises = computed(() =>
   })),
 );
 const materielsInutilises = computed(() => {
-  const utilises = new Set(statistiqueStore.materiels.map((m) => m.materiel_id));
+  const utilises = new Set(statistiqueStore.materiels.map((m) => m.materiel_type_id));
   return materielStore.liste
     .filter((m) => !utilises.has(m.id))
-    .map((m) => ({ id: `materiel-${m.id}`, designation: m.designation, quantite: 0 }));
+    .map((m) => ({ id: `type-${m.id}`, designation: m.designation, quantite: 0 }));
 });
 const materiels = computed(() =>
   [...materielsUtilises.value, ...(allMateriels.value ? materielsInutilises.value : [])].sort(

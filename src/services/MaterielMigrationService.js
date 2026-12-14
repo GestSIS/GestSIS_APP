@@ -11,6 +11,9 @@ export default {
   migrerVersVehicule(materielId, cible) {
     return Api.api().post(`/materiels/${materielId}/migrer-vehicule`, cible);
   },
+  supprimer(materielId) {
+    return Api.api().delete(`/materiels/${materielId}`);
+  },
   supprimerLignes(materielId) {
     return Api.api().delete(`/materiels/${materielId}/lignes`);
   },
