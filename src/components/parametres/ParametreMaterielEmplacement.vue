@@ -3,6 +3,7 @@ import { computed, ref } from "vue";
 import { groupedByData, indexedData } from "../../tools/index.js";
 import { useCouleurStore } from "../../stores/materiel/Couleur";
 import TagCouleur from "../materiel/TagCouleur.vue";
+import BoutonsOrdre from "./BoutonsOrdre.vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useEmplacementStore } from "../../stores/materiel/Emplacement";
 import { useSubmit } from "../../composables/useSubmit.js";
@@ -19,8 +20,13 @@ const emplacementsGroupedByParent = computed(() => groupedByData(emplacements.va
 
 const computedData = computed(() => {
   const recursive = (parent_id, level = 0) => {
-    return [...(emplacementsGroupedByParent.value[parent_id] ?? [])].flatMap((elem) => [
-      { ...elem, level },
+    return (emplacementsGroupedByParent.value[parent_id] ?? []).flatMap((elem, index, siblings) => [
+      {
+        ...elem,
+        level,
+        triPrecedent: siblings[index - 1]?.tri,
+        triSuivant: siblings[index + 1]?.tri,
+      },
       ...recursive(elem.id, level + 1),
     ]);
   };
@@ -40,6 +46,12 @@ const update = (elem) =>
   });
 const dupliquerEnfants = (elem) =>
   showModal({ component: "ModalDupliquerEmplacementsEnfants", data: { ...elem } });
+const move = (elem, tri) =>
+  submit(
+    () => emplacementStore.moveEmplacement(elem.id, tri),
+    "Erreur lors du déplacement de l'emplacement",
+  );
+
 const remove = async (elem) => {
   // L'API refuse de supprimer l'emplacement d'un véhicule : c'est le véhicule qu'on supprime,
   // ce qui désactive son emplacement.
@@ -127,6 +139,12 @@ const rowClass = (dataItem) => (emplacementVisible.value[dataItem.id] ? "" : "d-
           {{ indexedCouleurs[rowData.couleur_id]?.nom }}
         </template>
         <template #actions="{ rowData }">
+          <boutons-ordre
+            :tri-precedent="rowData.triPrecedent"
+            :tri-suivant="rowData.triSuivant"
+            :disabled="isSubmitting"
+            @move="(tri) => move(rowData, tri)"
+          />
           <button
             aria-label="Modifier"
             type="button"

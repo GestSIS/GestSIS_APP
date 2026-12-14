@@ -5,6 +5,7 @@ import { useCouleurStore } from "../../stores/materiel/Couleur";
 import { useEmplacementStore } from "../../stores/materiel/Emplacement";
 import { useLocaliteStore } from "../../stores/common/Localite.js";
 import TagCouleur from "../materiel/TagCouleur.vue";
+import BoutonsOrdre from "./BoutonsOrdre.vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 
@@ -21,7 +22,19 @@ await Promise.all([
 const indexedCouleurs = computed(() => indexedData(couleurStore.liste));
 const indexedLocalites = computed(() => indexedData(localiteStore.liste));
 
-const hangars = computed(() => emplacementStore.liste.filter((e) => e.hangar != null));
+// Un hangar se déplace parmi les hangars du même emplacement parent
+const hangars = computed(() => {
+  const liste = emplacementStore.liste.filter((e) => e.hangar != null);
+  return liste.map((h) => {
+    const siblings = liste.filter((e) => e.parent_id === h.parent_id);
+    const index = siblings.indexOf(h);
+    return {
+      ...h,
+      triPrecedent: siblings[index - 1]?.tri,
+      triSuivant: siblings[index + 1]?.tri,
+    };
+  });
+});
 
 const { confirm, showModal } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
@@ -32,6 +45,12 @@ const update = (elem) =>
     component: "ModalHangar",
     data: { ...elem },
   });
+const move = (elem, tri) =>
+  submit(
+    () => emplacementStore.moveEmplacement(elem.id, tri),
+    "Erreur lors du déplacement du hangar",
+  );
+
 const remove = async (elem) => {
   if (
     await confirm(
@@ -74,6 +93,12 @@ const fields = [
           {{ indexedLocalites[rowData.hangar.localite_id]?.designation }}
         </template>
         <template #actions="{ rowData }">
+          <boutons-ordre
+            :tri-precedent="rowData.triPrecedent"
+            :tri-suivant="rowData.triSuivant"
+            :disabled="isSubmitting"
+            @move="(tri) => move(rowData, tri)"
+          />
           <button
             aria-label="Modifier"
             type="button"

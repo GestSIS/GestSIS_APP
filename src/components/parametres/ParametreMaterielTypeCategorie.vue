@@ -5,6 +5,7 @@ import { computed, ref } from "vue";
 import { groupedByData, indexedData } from "../../tools/index.js";
 import { useCouleurStore } from "../../stores/materiel/Couleur";
 import TagCouleur from "../materiel/TagCouleur.vue";
+import BoutonsOrdre from "./BoutonsOrdre.vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 import { useNotification } from "../../composables/useNotification.js";
@@ -192,26 +193,13 @@ const fields = [
           </template>
         </template>
         <template #actions="{ rowData }">
-          <template v-if="rowData.estCategorie">
-            <button
-              aria-label="Monter"
-              :disabled="isSubmitting || !rowData.triPrecedent"
-              type="button"
-              class="btn btn-outline-primary border-0"
-              @click="move(rowData, rowData.triPrecedent)"
-            >
-              <font-awesome-icon :icon="['fas', 'arrow-up']" />
-            </button>
-            <button
-              aria-label="Descendre"
-              :disabled="isSubmitting || !rowData.triSuivant"
-              type="button"
-              class="btn btn-outline-primary border-0"
-              @click="move(rowData, rowData.triSuivant)"
-            >
-              <font-awesome-icon :icon="['fas', 'arrow-down']" />
-            </button>
-          </template>
+          <boutons-ordre
+            v-if="rowData.estCategorie"
+            :tri-precedent="rowData.triPrecedent"
+            :tri-suivant="rowData.triSuivant"
+            :disabled="isSubmitting"
+            @move="(tri) => move(rowData, tri)"
+          />
           <button
             aria-label="Modifier"
             type="button"

@@ -10,6 +10,9 @@ export default {
   updateEmplacement(emplacement) {
     return Api.api().put(`/emplacements/${emplacement.id}`, emplacement);
   },
+  moveEmplacement(emplacementId, tri) {
+    return Api.api().put(`/emplacements/${emplacementId}/tri`, { tri });
+  },
   removeEmplacement(emplacementId) {
     return Api.api().delete(`/emplacements/${emplacementId}`);
   },

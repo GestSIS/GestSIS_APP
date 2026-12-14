@@ -61,8 +61,7 @@ const computedData = computed(() => {
 // Liste à plat pour le select mobile (recherche intégrée sur le libellé
 // complet, même approche que SelectEmplacement.vue), mais dans l'ordre de
 // l'arbre : un emplacement racine, puis récursivement tous ses enfants,
-// avant de passer à la racine suivante (même parcours que `computedData`,
-// pas un simple tri par `tri` qui mélangerait les branches).
+// avant de passer à la racine suivante (même parcours que `computedData`).
 const emplacementsOptions = computed(() => {
   const ancestorsAndSelf = (id) => [
     ...(indexedEmplacements.value[id]?.parent_id > 0
@@ -72,9 +71,10 @@ const emplacementsOptions = computed(() => {
   ];
 
   const recursive = (parentId) =>
-    [...(emplacementsGroupedByParent.value[parentId] ?? [])]
-      .sort((a, b) => a.tri - b.tri)
-      .flatMap((elem) => [elem, ...recursive(elem.id)]);
+    (emplacementsGroupedByParent.value[parentId] ?? []).flatMap((elem) => [
+      elem,
+      ...recursive(elem.id),
+    ]);
 
   return recursive(null)
     .filter((e) => e.statut)

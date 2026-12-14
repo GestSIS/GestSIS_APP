@@ -5,27 +5,32 @@ export const useEmplacementStore = defineStore("emplacement", {
   state: () => ({
     liste: [],
   }),
+  // L'API renvoie les emplacements dans l'ordre d'affichage. Chaque changement peut en renuméroter
+  // d'autres : la liste est alors rechargée.
   actions: {
     async fetchEmplacements() {
       this.liste = await EmplacementService.getEmplacements();
     },
     async addEmplacement(emplacement) {
       const data = await EmplacementService.addEmplacement(emplacement);
-      this.liste.push(data);
+      await this.fetchEmplacements();
       return data;
     },
     async updateEmplacement(emplacement) {
       const data = await EmplacementService.updateEmplacement(emplacement);
-      this.liste = this.liste.map((e) => (e.id === data.id ? data : e));
+      await this.fetchEmplacements();
       return data;
+    },
+    async moveEmplacement(emplacementId, tri) {
+      this.liste = await EmplacementService.moveEmplacement(emplacementId, tri);
     },
     async removeEmplacement(emplacementId) {
       await EmplacementService.removeEmplacement(emplacementId);
-      this.liste = this.liste.filter((e) => e.id !== emplacementId);
+      await this.fetchEmplacements();
     },
     async dupliquerEnfants(emplacementId, cibleId) {
       const data = await EmplacementService.dupliquerEnfants(emplacementId, cibleId);
-      this.liste.push(...data);
+      await this.fetchEmplacements();
       return data;
     },
   },

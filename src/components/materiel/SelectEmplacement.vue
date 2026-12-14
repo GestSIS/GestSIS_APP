@@ -81,7 +81,6 @@ const emplacements = computed(() => {
           label: ids.map((id) => indexedEmplacements.value[id].designation).join(" "),
         };
       })
-      .sort((a, b) => a.tri - b.tri)
       .filter(
         (c) =>
           c.id !== emplacementIdToIgnore &&

@@ -38,9 +38,7 @@ const arbre = computed(() => {
     "parent_id",
   );
   const parcourir = (parentId, niveau) =>
-    [...(parParent[parentId] ?? [])]
-      .sort((a, b) => a.tri - b.tri)
-      .flatMap((e) => [{ ...e, niveau }, ...parcourir(e.id, niveau + 1)]);
+    (parParent[parentId] ?? []).flatMap((e) => [{ ...e, niveau }, ...parcourir(e.id, niveau + 1)]);
   return parcourir(null, 0);
 });
 

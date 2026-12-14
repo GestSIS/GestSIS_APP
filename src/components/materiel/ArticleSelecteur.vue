@@ -69,17 +69,15 @@ const emplacements = computed(() => {
       id,
     ];
   };
-  return emplacementStore.liste
-    .map((e) => {
-      const ids = recursive(e.id);
-      return {
-        ...e,
-        value: e.id,
-        emplacements: ids,
-        label: ids.map((id) => indexedEmplacements.value[id].designation).join(" "),
-      };
-    })
-    .sort((a, b) => a.tri - b.tri);
+  return emplacementStore.liste.map((e) => {
+    const ids = recursive(e.id);
+    return {
+      ...e,
+      value: e.id,
+      emplacements: ids,
+      label: ids.map((id) => indexedEmplacements.value[id].designation).join(" "),
+    };
+  });
 });
 
 // types des articles disponible
