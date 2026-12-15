@@ -57,6 +57,7 @@ const fields = [
   { title: "email", key: "email" },
   { title: "admin", key: "admin", type: Boolean },
   { title: "2FA", key: "two_factor_enabled", type: Boolean },
+  { title: "2FA activé le", key: "two_factor_enabled_at", type: Date },
   { title: "sapeur", key: "sapeur", slot: "liste" },
   { title: "created_at", key: "created_at", type: Date },
   { title: "email_verified_at", key: "email_verified_at", type: Date },

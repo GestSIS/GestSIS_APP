@@ -257,7 +257,9 @@ const fieldsSapeurs = [
           <div class="mb-3">
             <label>2FA</label>
             <div>
-              <span v-if="user.two_factor_enabled" class="badge bg-success">Activé</span>
+              <span v-if="user.two_factor_enabled" class="badge bg-success">
+                Activé le {{ formatDate(user.two_factor_enabled_at) }}
+              </span>
               <span v-else class="badge bg-secondary">Désactivé</span>
               <span v-if="twoFactorExemptionActive" class="badge bg-info ms-1">
                 Exempté<template v-if="user.two_factor_exempt_until">
