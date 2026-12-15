@@ -32,7 +32,7 @@ const showHours = computed(() =>
 const fields = computed(() => [
   { title: "Matériel", key: "designation" },
   { title: "Quantité", key: "quantite" },
-  ...(showHours.value ? [{ title: "Heures d'utilisation", key: "heures_utilisation" }] : []),
+  ...(showHours.value ? [{ title: "Utilisation [h]", key: "heures_utilisation" }] : []),
   { title: "Actions", slot: "actions" },
 ]);
 </script>

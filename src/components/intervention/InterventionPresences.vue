@@ -405,7 +405,7 @@ const heuresParSapeur = computed(() => {
                     Intervention {{ heuresParType[1].toFixed(2) }} h
                   </span>
                   <span class="badge bg-primary me-2">
-                    Entretien {{ heuresParType[2].toFixed(2) }} h
+                    Rétablissement {{ heuresParType[2].toFixed(2) }} h
                   </span>
                   <span class="badge bg-success">Piquet {{ heuresParType[3].toFixed(2) }} h</span>
                 </th>
