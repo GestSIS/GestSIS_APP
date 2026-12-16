@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "date": "16.12.2026",
+      "version": "4.0",
+      "app": "GestSIS APP",
+      "changes": ["Documentation, nouvelle version du site"]
+    },
+    {
       "date": "14.12.2026",
       "version": "1.0",
       "app": "GestSIS Mobile 2.7.0",
