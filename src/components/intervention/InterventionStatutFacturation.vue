@@ -6,6 +6,7 @@ import { useSubmit } from "../../composables/useSubmit.js";
 import { useInterventionStore } from "../../stores/intervention/Intervention.js";
 import {
   INTERVENTION_FACTURATION_STATUT,
+  interventionFacturationChoix,
   interventionFacturationStatut,
 } from "../../tools/intervention.js";
 
@@ -22,19 +23,15 @@ const hasPermission = useHasPermission([
   permissions.FACTURE.MODIFICATION,
 ]);
 
-const { A_FACTURER, NON_FACTURE, FACTUREE } = INTERVENTION_FACTURATION_STATUT;
 const computedData = computed(() => {
   const { label, badgeClass } = interventionFacturationStatut(intervention.statut_facturation);
   return {
     // Affiché à côté du statut de l'intervention, d'où la précision
     status: { label: `Facturation : ${label}`, badgeClass },
     // Une fois la facture émise, la décision ne change plus
-    modifiable: hasPermission.value && intervention.statut_facturation !== FACTUREE,
-    choix: [A_FACTURER, NON_FACTURE].map((statut) => ({
-      statut,
-      label: interventionFacturationStatut(statut).label,
-      active: statut === intervention.statut_facturation,
-    })),
+    modifiable:
+      hasPermission.value &&
+      intervention.statut_facturation !== INTERVENTION_FACTURATION_STATUT.FACTUREE,
   };
 });
 
@@ -59,15 +56,15 @@ const choisir = (statut) => {
     menu-class="dropdown-menu-end"
   >
     <button
-      v-for="c in computedData.choix"
-      :key="c.statut"
+      v-for="c in interventionFacturationChoix"
+      :key="c.id"
       type="button"
       class="dropdown-item"
-      :class="{ active: c.active }"
-      :disabled="isSubmitting || c.active"
-      @click="choisir(c.statut)"
+      :class="{ active: c.id === intervention.statut_facturation }"
+      :disabled="isSubmitting || c.id === intervention.statut_facturation"
+      @click="choisir(c.id)"
     >
-      {{ c.label }}
+      {{ c.designation }}
     </button>
   </base-dropdown>
   <status-badge v-else :status="computedData.status" />

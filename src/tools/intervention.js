@@ -36,6 +36,13 @@ const interventionFacturationStatuts = {
   [INTERVENTION_FACTURATION_STATUT.FACTUREE]: { label: "Facturée", badgeClass: "text-bg-success" },
 };
 
+// Statuts que l'on peut choisir ; « Facturée » vient de l'émission de la facture
+export const interventionFacturationChoix = [
+  INTERVENTION_FACTURATION_STATUT.A_CHOISIR,
+  INTERVENTION_FACTURATION_STATUT.A_FACTURER,
+  INTERVENTION_FACTURATION_STATUT.NON_FACTURE,
+].map((id) => ({ id, designation: interventionFacturationStatuts[id].label }));
+
 export function interventionStatut(statut) {
   return interventionStatuts[statut] ?? { label: "Inconnu", badgeClass: "text-bg-secondary" };
 }
