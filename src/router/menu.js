@@ -74,6 +74,13 @@ const links = [
     permission: permissions.COMPTABILITE.LECTURE,
   },
   {
+    to: { name: "factures" },
+    icon: ["fas", "file-invoice-dollar"],
+    nom: "Facturation",
+    permissions: [permissions.FACTURE.LECTURE, permissions.COMPTABILITE.LECTURE],
+    active: (route) => route.name.startsWith("facture"),
+  },
+  {
     to: { name: "publipostage" },
     icon: "envelope",
     nom: "Publipostage",
@@ -130,6 +137,7 @@ const links = [
       permissions.CONTROLE_MEDICAL.CONFIG,
       permissions.COURS.CONFIG,
       permissions.EXERCICE.CONFIG,
+      permissions.FACTURE.CONFIG,
       permissions.FICHE_TRAVAIL.CONFIG,
       permissions.INTERVENTION.CONFIG,
       permissions.MATERIEL.CONFIG,

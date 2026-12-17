@@ -98,7 +98,7 @@ const absenceStatuts = [
   { id: -2, designation: "Amendé" },
   { id: -1, designation: "Refusé" },
   { id: 0, designation: "A traiter" },
-  { id: -1, designation: "Accepté" },
+  { id: 1, designation: "Accepté" },
 ];
 const fieldsBase = [
   { title: "Date", key: "date", type: Date },

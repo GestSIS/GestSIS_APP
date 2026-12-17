@@ -6,6 +6,11 @@ export default {
       params: { exercice_comptable_id: exerciceComptableId },
     });
   },
+  getInterventionsAFacturer(exerciceComptableId) {
+    return Api.api().get("/interventions-a-facturer", {
+      params: { exercice_comptable_id: exerciceComptableId },
+    });
+  },
   getIntervention(interventionId) {
     return Api.api().get("/interventions/" + interventionId);
   },
@@ -36,6 +41,9 @@ export default {
   getJalons(interventionId) {
     return Api.api().get("/interventions/" + interventionId + "/jalons");
   },
+  getFactures(interventionId) {
+    return Api.api().get("/interventions/" + interventionId + "/factures");
+  },
   createIntervention(interventionData) {
     return Api.api().post("/interventions", interventionData);
   },
@@ -47,6 +55,11 @@ export default {
   },
   devaliderIntervention(interventionId) {
     return Api.api().post("/interventions/" + interventionId + "/devalider");
+  },
+  updateStatutFacturation(interventionId, statutFacturation) {
+    return Api.api().put(`/interventions/${interventionId}/statut-facturation`, {
+      statut_facturation: statutFacturation,
+    });
   },
   saveIntervention(interventionId, interventionData) {
     return Api.api().put("/interventions/" + interventionId, interventionData);

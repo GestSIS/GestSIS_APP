@@ -28,6 +28,7 @@ const modules = [
   { designation: "Ecriture divers", module: 0, lien: null },
   { designation: "Amende", module: 5, lien: null },
   { designation: "Cours", module: 7, lien: null },
+  { designation: "Facturation", module: 9, lien: null },
   { designation: "Avs", module: 4, lien: null },
   // {designation: 'REMBOURSEMENT', module: 8, lien: null},
 ];

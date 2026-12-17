@@ -63,7 +63,7 @@ const events = computed(() => {
       description: m.resume,
       responsable: m.sapeur,
       type: "mission",
-      colorClass: m.fin ? "mission-ended" : "mission-running",
+      badgeClass: m.fin ? "bg-success" : "bg-warning",
       action: missionAction,
     });
 
@@ -74,7 +74,7 @@ const events = computed(() => {
         title: "Fin " + m.titre,
         description: m.resume,
         type: "mission",
-        colorClass: "mission-ended",
+        badgeClass: "bg-success",
         action: missionAction,
       });
     }
@@ -88,7 +88,7 @@ const events = computed(() => {
     title: a.nom,
     description: a.commentaire,
     type: "appel",
-    colorClass: "appel",
+    badgeClass: "bg-primary",
     action: appelAction,
   }));
 
@@ -99,7 +99,7 @@ const events = computed(() => {
     description: j.description,
     responsable: j.sapeur,
     type: "jalon",
-    colorClass: "jalon",
+    badgeClass: "bg-info",
     action: jalonAction,
   }));
 
@@ -114,7 +114,6 @@ const events = computed(() => {
     title: "Debut de l'intervention",
     description: chefIntervention ? "Chef d'intervention : " + chefIntervention?.nom_prenom : "",
     type: "start",
-    colorClass: "default",
     action: () => {},
   };
 
@@ -134,7 +133,6 @@ const events = computed(() => {
     title: "Fin de l'intervention",
     description: "Durée : " + dureeFormatee,
     type: "end",
-    colorClass: "default",
     action: () => {},
   };
 
@@ -336,30 +334,21 @@ const fieldsJalons = [
 <template>
   <div class="container-fluid">
     <div class="row">
-      <div class="col-sm-12 col-md-4 col-xl-4 ps-0">
-        <ul class="timeline">
-          <li v-for="e in events" :key="e.i" class="timeline-item">
-            <div class="timeline-badge" :class="e.colorClass">
-              <font-awesome-icon :icon="icon(e.type)" />
-              <i class="glyphicon glyphicon-edit"></i>
-            </div>
-            <div class="timeline-panel" @click="e.action(e.id)">
-              <div class="timeline-heading">
-                <h5 class="timeline-title">{{ e.title }}</h5>
-                <div class="timeline-panel-controls">
-                  <div class="controls"></div>
-                  <div class="timestamp">
-                    <small class="text-muted">{{ formatTime(e.date) }}</small>
-                  </div>
-                </div>
-              </div>
-              <div class="timeline-body small">
-                <p v-if="e.responsable">{{ e.responsable }}</p>
-                <p v-if="e.description">{{ e.description }}</p>
-              </div>
-            </div>
-          </li>
-        </ul>
+      <div class="col-sm-12 col-md-4 col-xl-4">
+        <base-timeline>
+          <base-timeline-item
+            v-for="e in events"
+            :key="e.i"
+            :title="e.title"
+            :date="formatTime(e.date)"
+            :icon="icon(e.type)"
+            :badge-class="e.badgeClass"
+            @click="e.action(e.id)"
+          >
+            <p v-if="e.responsable" class="mb-0">{{ e.responsable }}</p>
+            <p v-if="e.description" class="mb-0">{{ e.description }}</p>
+          </base-timeline-item>
+        </base-timeline>
       </div>
       <div class="col-sm-12 col-md-8 col-xl-8">
         <base-card title="Appels">
@@ -494,141 +483,3 @@ const fieldsJalons = [
     </div>
   </div>
 </template>
-
-<style scoped>
-.timeline {
-  list-style: none;
-  padding: 20px 0 0;
-  position: relative;
-  margin-bottom: 0;
-}
-
-.timeline:before {
-  background-color: #eee;
-  bottom: 0;
-  content: " ";
-  left: 50px;
-  margin-left: -1.5px;
-  position: absolute;
-  top: 0;
-  width: 3px;
-  margin-bottom: 50px;
-  margin-top: 50px;
-}
-
-.timeline > li {
-  margin-bottom: 20px;
-  position: relative;
-}
-
-.timeline > li:before,
-.timeline > li:after {
-  content: " ";
-  display: table;
-}
-
-.timeline > li:after {
-  clear: both;
-}
-
-.timeline-panel {
-  border-radius: 2px;
-  border: 1px solid #d4d4d4;
-  box-shadow: 0 1px 2px rgba(100, 100, 100, 0.2);
-  margin-left: 100px;
-  padding: 10px;
-  position: relative;
-}
-
-.timeline-panel-controls {
-  position: absolute;
-  right: 8px;
-  top: 5px;
-}
-
-.timestamp {
-  display: inline-block;
-}
-
-.controls {
-  display: inline-block;
-  padding-right: 5px;
-  border-right: 1px solid #aaa;
-}
-
-.controls + .timestamp {
-  padding-left: 5px;
-}
-
-.timeline-badge {
-  background-color: #999;
-  border-radius: 50%;
-  color: #fff;
-  font-size: 1.4em;
-  height: 50px;
-  left: 50px;
-  line-height: 52px;
-  margin-left: -25px;
-  position: absolute;
-  text-align: center;
-  top: 6px;
-  width: 50px;
-  z-index: 100;
-}
-
-.timeline-badge + .timeline-panel:before {
-  border-bottom: 15px solid transparent;
-  border-left: 0 solid #ccc;
-  border-right: 15px solid #ccc;
-  border-top: 15px solid transparent;
-  content: " ";
-  display: inline-block;
-  position: absolute;
-  left: -15px;
-  right: auto;
-  top: 16px;
-}
-
-.timeline-badge + .timeline-panel:after {
-  border-bottom: 14px solid transparent;
-  border-left: 0 solid #fff;
-  border-right: 14px solid #fff;
-  border-top: 14px solid transparent;
-  content: " ";
-  display: inline-block;
-  position: absolute;
-  left: -14px;
-  right: auto;
-  top: 17px;
-}
-
-.timeline-badge.mission-ended {
-  background-color: var(--bs-success) !important;
-}
-
-.timeline-badge.mission-running {
-  background-color: var(--bs-warning) !important;
-}
-
-.timeline-badge.appel {
-  background-color: var(--bs-primary) !important;
-}
-
-.timeline-badge.jalon {
-  background-color: var(--bs-info) !important;
-}
-
-.timeline-title {
-  margin-top: 0;
-  color: inherit;
-}
-
-.timeline-body > p,
-.timeline-body > ul {
-  margin-bottom: 0;
-}
-
-.timeline-body > p + p {
-  margin-top: 5px;
-}
-</style>

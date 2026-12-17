@@ -60,6 +60,11 @@ export default {
     MODIFICATION: "controle_medical.modification",
     CONFIG: "controle_medical.config",
   },
+  FACTURE: {
+    LECTURE: "facture.lecture",
+    MODIFICATION: "facture.modification",
+    CONFIG: "facture.config",
+  },
   MATERIEL: {
     LECTURE: "materiel.lecture",
     MODIFICATION: "materiel.modification",

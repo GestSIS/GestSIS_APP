@@ -29,6 +29,10 @@ import { useAbsenceParamStore } from "../absence/AbsenceParam";
 import { useConvocationParamStore } from "../exercice/ConvocationParam";
 import { useSisParamStore } from "../params/SisParam";
 import { useExcuseParamStore } from "../exercice/ExcuseParam";
+import { useFacturationParamStore } from "../facturation/FacturationParam";
+import { useFactureStore } from "../facturation/Facture";
+import { useInterventionFacturationStore } from "../facturation/InterventionFacturation";
+import { useTarifGrilleStore } from "../facturation/TarifGrille";
 import { useMedecinStore } from "../controleMedical/Medecin";
 import { useControleMedicalTypeStore } from "../controleMedical/ControleMedicalType";
 import { useControleMedicalStore } from "../controleMedical/ControleMedical";
@@ -688,6 +692,12 @@ export const useAuthStore = defineStore("auth", {
       useExerciceComptableStore().$reset();
       useImputationStore().$reset();
       useDecompteStore().$reset();
+
+      // Reset facturation stores
+      useFacturationParamStore().$reset();
+      useFactureStore().$reset();
+      useInterventionFacturationStore().$reset();
+      useTarifGrilleStore().$reset();
 
       // Reset sapeur stores
       useSapeurStore().$reset();

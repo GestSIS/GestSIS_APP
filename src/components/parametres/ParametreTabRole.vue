@@ -20,6 +20,7 @@ const moduleMapping = (key) => {
     sis: "Config générale",
     materiel: "Matériel",
     fiche_travail: "Fiche de travail",
+    facture: "Facturation",
   };
   return mapping[key] ?? key;
 };

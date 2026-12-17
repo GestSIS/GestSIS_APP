@@ -5,7 +5,9 @@ import { useRoute, useRouter } from "vue-router";
 import { useInterventionStore } from "../stores/intervention/Intervention.js";
 import { useExerciceComptableStore } from "../stores/comptabilite/ExerciceComptable.js";
 import { interventionStatut } from "../tools/intervention.js";
+import permissions from "../composables/permissions.js";
 import { useValidationIntervention } from "../composables/useValidationIntervention.js";
+import InterventionStatutFacturation from "../components/intervention/InterventionStatutFacturation.vue";
 
 const interventionStore = useInterventionStore();
 const exerciceComptableStore = useExerciceComptableStore();
@@ -56,6 +58,10 @@ const { showValiderButton, showDevaliderButton, validerIntervention, devaliderIn
         </base-breadcrumb>
       </div>
       <div class="col-sm-6 d-flex justify-content-end align-items-center gap-2">
+        <intervention-statut-facturation
+          v-if="!newMode && activeInterventionData.id"
+          :intervention="activeInterventionData"
+        />
         <status-badge v-if="!newMode" :status="interventionStatut(activeInterventionData.statut)" />
         <button
           v-if="!newMode && showValiderButton"
@@ -96,6 +102,11 @@ const { showValiderButton, showDevaliderButton, validerIntervention, devaliderIn
             {
               to: { name: 'intervention-materiel-vehicule' },
               texte: 'Matériels et Véhicules',
+            },
+            {
+              to: { name: 'intervention-facturation' },
+              texte: 'Facturation',
+              permission: permissions.FACTURE.LECTURE,
             },
           ]"
         />

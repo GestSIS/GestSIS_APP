@@ -17,7 +17,11 @@ const interventionStore = useInterventionStore();
 const loading = ref(true);
 watchEffect(async () => {
   loading.value = true;
-  await interventionStore.fetchInterventionMateriels(id);
+  // L'intervention elle-même sert à l'en-tête de la page (titre et statuts)
+  await Promise.all([
+    interventionStore.fetchIntervention(id),
+    interventionStore.fetchInterventionMateriels(id),
+  ]);
   loading.value = false;
 });
 </script>

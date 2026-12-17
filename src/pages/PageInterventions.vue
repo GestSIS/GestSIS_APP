@@ -12,7 +12,11 @@ import { useInterventionStore } from "../stores/intervention/Intervention.js";
 import { useInterventionTraitementStore } from "../stores/intervention/InterventionTraitement.js";
 import { useStatFederalStore } from "../stores/intervention/StatFederal.js";
 import { useTypeInterventionStore } from "../stores/intervention/TypeIntervention.js";
-import { INTERVENTION_STATUT, interventionStatut } from "../tools/intervention.js";
+import {
+  INTERVENTION_STATUT,
+  interventionStatut,
+  interventionFacturationStatut,
+} from "../tools/intervention.js";
 import { useSubmit } from "../composables/useSubmit.js";
 
 const sapeurStore = useSapeurStore();
@@ -165,6 +169,13 @@ const fields = [
     title: "Statut",
     key: "statut",
     slot: "statut",
+    titleClass: "text-center",
+    columnClass: "text-center",
+  },
+  {
+    title: "Facturation",
+    key: "statut_facturation",
+    slot: "facturation",
     titleClass: "text-center",
     columnClass: "text-center",
   },
@@ -325,6 +336,9 @@ const fields = [
               >
                 <template #statut="{ value }">
                   <status-badge :status="interventionStatut(value)" />
+                </template>
+                <template #facturation="{ value }">
+                  <status-badge :status="interventionFacturationStatut(value)" />
                 </template>
                 <template #actions="{ rowData }">
                   <router-link

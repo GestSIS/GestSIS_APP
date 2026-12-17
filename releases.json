@@ -1,6 +1,20 @@
 {
   "releases": [
     {
+      "date": "17.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Facturation, nouveau module pour facturer les interventions : préparation, émission, paiement, rappels et annulation",
+        "Facturation, calcul au forfait ou selon une grille de tarifs pour le personnel, les véhicules, le matériel et les travaux",
+        "Facturation, PDF de la facture et des rappels avec bulletin de versement QR",
+        "Facturation, liste des factures et des interventions à facturer par exercice comptable",
+        "Facturation, paramètres et grilles de tarifs dans la configuration",
+        "Interventions, choix de facturer ou non chaque intervention",
+        "Rôles, nouveaux droits de lecture, de modification et de configuration de la facturation"
+      ]
+    },
+    {
       "date": "16.12.2026",
       "version": "4.0",
       "app": "GestSIS APP",

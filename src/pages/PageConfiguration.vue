@@ -57,6 +57,12 @@ const routes = [
     exact: false,
   },
   {
+    to: { name: "param-facturation" },
+    texte: "Facturation",
+    permission: permissions.FACTURE.CONFIG,
+    exact: false,
+  },
+  {
     to: { name: "param-controle-medical" },
     texte: "Contrôles médicaux",
     permission: permissions.CONTROLE_MEDICAL.CONFIG,

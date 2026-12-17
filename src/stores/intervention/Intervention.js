@@ -4,6 +4,7 @@ import InterventionService from "../../services/InterventionService.js";
 export const useInterventionStore = defineStore("intervention", {
   state: () => ({
     liste: [],
+    aFacturer: [],
     active: {
       id: 0,
       sapeurs: [],
@@ -21,6 +22,9 @@ export const useInterventionStore = defineStore("intervention", {
   actions: {
     async fetchInterventions(exerciceComptableId) {
       this.liste = await InterventionService.getInterventions(exerciceComptableId);
+    },
+    async fetchInterventionsAFacturer(exerciceComptableId) {
+      this.aFacturer = await InterventionService.getInterventionsAFacturer(exerciceComptableId);
     },
     async fetchIntervention(id) {
       this.active.data = await InterventionService.getIntervention(id);
@@ -79,6 +83,14 @@ export const useInterventionStore = defineStore("intervention", {
     async devaliderIntervention(id) {
       const data = await InterventionService.devaliderIntervention(id);
       this.majStatut(id, data);
+      return data;
+    },
+    async updateStatutFacturation(id, statutFacturation) {
+      const data = await InterventionService.updateStatutFacturation(id, statutFacturation);
+      this.liste = this.liste.map((i) => (i.id === data.id ? data : i));
+      if (this.active.data?.id === data.id) {
+        this.active.data = data;
+      }
       return data;
     },
     majStatut(id, statut) {

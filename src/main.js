@@ -35,6 +35,8 @@ import BaseTable from "/src/components/table/BaseTable.vue";
 import BaseNavigationTab from "/src/components/base/BaseNavigationTab.vue";
 import BaseCard from "/src/components/base/BaseCard.vue";
 import StatusBadge from "/src/components/base/StatusBadge.vue";
+import BaseTimeline from "/src/components/base/BaseTimeline.vue";
+import BaseTimelineItem from "/src/components/base/BaseTimelineItem.vue";
 
 const pinia = createPinia();
 const app = createApp(App);
@@ -124,6 +126,8 @@ app
   .component("BaseCard", BaseCard)
   .component("BaseNavigationTab", BaseNavigationTab)
   .component("StatusBadge", StatusBadge)
+  .component("BaseTimeline", BaseTimeline)
+  .component("BaseTimelineItem", BaseTimelineItem)
   .component("DefaultLayout", Default)
   .component("EmptyLayout", Empty)
   .component("NoSidebarLayout", NoSidebar)

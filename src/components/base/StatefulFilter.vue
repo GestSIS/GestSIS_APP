@@ -29,7 +29,7 @@ const savedFilters = useLocalStorage(() => `${sisKey.value}-${id}`, {});
 const filteredData = computed(() => {
   return data.filter(
     Object.entries(filters.value)
-      .filter(([, val]) => val >= 0 || typeof val === "function")
+      .filter(([, val]) => Number.isFinite(val) || typeof val === "function")
       .map(([key, value]) => {
         if (typeof value == "function") {
           return (x) => value(x[key]);
