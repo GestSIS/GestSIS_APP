@@ -18,12 +18,17 @@ concurrency:
 jobs:
   build:
     runs-on: ubuntu-latest
+    # SENTRY_AUTH_TOKEN n'existe que dans l'environnement « sentry » (limité à main) : seuls
+    # les builds de main envoient les sourcemaps ; ailleurs le plugin Sentry se désactive sans token
+    environment: ${{ github.event_name != 'pull_request' && github.ref == 'refs/heads/main' && 'sentry' || '' }}
 
     steps:
-      - uses: actions/checkout@v7
+      - uses: actions/checkout@v7.0.1
+        with:
+          persist-credentials: false
 
       # Installe pnpm (packageManager) et Node (devEngines.runtime), puis lance pnpm install
-      - uses: pnpm/setup@v3
+      - uses: pnpm/setup@v3.2.0
         with:
           cache: true
 
@@ -40,23 +45,49 @@ jobs:
           VITE_SENTRY_RELEASE=$GITHUB_SHA
           END
         env:
-          VITE_API_ENDPOINT: ${{ secrets.VITE_API_ENDPOINT }}
-          VITE_AUTH_ENDPOINT: ${{ secrets.VITE_AUTH_ENDPOINT }}
-          VITE_DOC_ENDPOINT: ${{ secrets.VITE_DOC_ENDPOINT }}
-          VITE_SENTRY_DSN: ${{ secrets.VITE_SENTRY_DSN }}
+          VITE_API_ENDPOINT: ${{ vars.VITE_API_ENDPOINT }}
+          VITE_AUTH_ENDPOINT: ${{ vars.VITE_AUTH_ENDPOINT }}
+          VITE_DOC_ENDPOINT: ${{ vars.VITE_DOC_ENDPOINT }}
+          VITE_SENTRY_DSN: ${{ vars.VITE_SENTRY_DSN }}
 
       - name: build
         run: pnpm build
         env:
-          SENTRY_ORG: ${{ secrets.SENTRY_ORG }}
-          SENTRY_PROJECT: ${{ secrets.SENTRY_PROJECT }}
+          SENTRY_ORG: ${{ vars.SENTRY_ORG }}
+          SENTRY_PROJECT: ${{ vars.SENTRY_PROJECT }}
           SENTRY_AUTH_TOKEN: ${{ secrets.SENTRY_AUTH_TOKEN }}
-          SENTRY_URL: ${{ secrets.SENTRY_URL }}
+          SENTRY_URL: ${{ vars.SENTRY_URL }}
           SENTRY_RELEASE: ${{ github.sha }}
           SENTRY_DISABLE_UPDATE_CHECK: "1"
 
-      - name: Configure SSH
+      - name: Upload build
         if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+        uses: actions/upload-artifact@v7.0.2
+        with:
+          name: dist
+          path: dist/
+          # public/.well-known/assetlinks.json (passkeys Android) est un dossier caché
+          include-hidden-files: true
+          retention-days: 1
+          if-no-files-found: error
+
+  # Job séparé : la clé SSH donne accès à toutes les apps du serveur, elle ne doit jamais
+  # se trouver sur un runner où du code de dépendances (pnpm install / build) a tourné
+  deploy:
+    needs: build
+    if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    environment: production
+    permissions: {}
+
+    steps:
+      - name: Download build
+        uses: actions/download-artifact@v8.0.2
+        with:
+          name: dist
+          path: dist/
+
+      - name: Configure SSH
         run: |
           mkdir -p ~/.ssh/
           echo "$SSH_KEY" > ~/.ssh/staging.key
@@ -75,11 +106,10 @@ jobs:
             UserKnownHostsFile ~/.ssh/known_hosts
           END
         env:
-          SSH_USER: ${{ secrets.STAGING_SSH_USER }}
+          SSH_USER: ${{ vars.STAGING_SSH_USER }}
           SSH_KEY: ${{ secrets.STAGING_SSH_KEY }}
-          SSH_HOST: ${{ secrets.STAGING_SSH_HOST }}
-          KNOWN_HOSTS: ${{ secrets.STAGING_KNOWN_HOSTS }}
+          SSH_HOST: ${{ vars.STAGING_SSH_HOST }}
+          KNOWN_HOSTS: ${{ vars.STAGING_KNOWN_HOSTS }}
 
       - name: Deploy build
-        if: github.event_name != 'pull_request' && github.ref == 'refs/heads/main'
         run: rsync -rtz --delete --timeout 30 -e ssh dist/ staging:app.gestsis.ch

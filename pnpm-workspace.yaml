@@ -2,6 +2,9 @@ allowBuilds:
   "@parcel/watcher": false
   vue-demi: false
 
+# 1 jour (en minutes)
+minimumReleaseAge: 1440
+
 trustPolicy: no-downgrade
 
 update:
