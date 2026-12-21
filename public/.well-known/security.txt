@@ -1,0 +1,6 @@
+# TODO: renew Expires before 2027-12-01 (must stay less than one year ahead)
+Contact: https://github.com/GestSIS/GestSIS_APP/security/advisories/new
+Expires: 2027-12-01T00:00:00Z
+Preferred-Languages: fr, en
+Canonical: https://app.gestsis.ch/.well-known/security.txt
+Policy: https://github.com/GestSIS/.github/blob/main/SECURITY.md
