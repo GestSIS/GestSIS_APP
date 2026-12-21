@@ -118,6 +118,15 @@ const fonctionnalites = [
           <font-awesome-icon :icon="['brands', 'github']" class="me-1" />
           Voir sur GitHub
         </a>
+        <a
+          v-if="DOC_URL"
+          :href="`${DOC_URL}/decouvrir/`"
+          target="_blank"
+          class="btn btn-outline-secondary me-2"
+        >
+          <font-awesome-icon :icon="['fas', 'magnifying-glass']" class="me-1" />
+          Découvrir les fonctionnalités
+        </a>
         <a v-if="DOC_URL" :href="DOC_URL" target="_blank" class="btn btn-outline-secondary">
           <font-awesome-icon :icon="['far', 'question-circle']" class="me-1" />
           Documentation
