@@ -152,9 +152,9 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         <legend class="fs-6 mb-0">Données sapeur</legend>
         <base-checkbox v-model="form.sapeur_data_access" label="Accéder à mes données de sapeur" />
         <div class="form-text">
-          En lecture seule : informations personnelles (n° AVS, IBAN, adresse), exercices,
-          interventions, absences, matériel, décomptes, certificats de salaire et contrôles
-          médicaux.
+          Consulter vos informations personnelles (n° AVS, IBAN, adresse), exercices, interventions,
+          matériel, décomptes, certificats de salaire et contrôles médicaux, et gérer vos absences
+          et vos excuses.
         </div>
         <div class="invalid-feedback" :class="{ 'd-block': errors['sapeur_data_access'] }">
           {{ errors["sapeur_data_access"] }}
