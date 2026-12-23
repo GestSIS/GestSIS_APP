@@ -45,6 +45,7 @@ const categories = computed(() => exerciceCategorieStore.liste);
 const localites = computed(() =>
   localiteStore.liste.slice().sort((a, b) => a.designation?.localeCompare(b.designation)),
 );
+const hasPresencePermission = useHasPermission(permissions.EXERCICE.PRESENCE);
 const hasValidationPermission = useHasPermission(permissions.EXERCICE.VALIDATION);
 
 const computedData = computed(() => {
@@ -154,6 +155,7 @@ const fieldsBase = [
         <base-card title="Actions" body-class="d-grid gap-2">
           <template #body>
             <button
+              v-if="hasPresencePermission || hasValidationPermission"
               class="btn btn-outline-primary"
               :disabled="!computedData.length"
               @click="review"

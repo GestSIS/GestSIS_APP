@@ -339,7 +339,7 @@ const fields = [
                   >{{ excuseTypes.find((e) => e.id == rowData?.excuse_type_id)?.designation }}</span
                 >
                 <button
-                  v-if="rowData.justificatif_filename != ''"
+                  v-if="rowData.justificatif_filename"
                   aria-label="Télécharger le justificatif"
                   type="button"
                   class="btn"
