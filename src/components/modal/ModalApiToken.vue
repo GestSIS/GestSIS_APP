@@ -27,6 +27,7 @@ const { errors, isSubmitting, submit } = useSubmit();
 const form = reactive({
   expires_in_days: 30,
   permission_ids: [],
+  sapeur_data_access: false,
   organisation_ids: [],
   password: "",
   code: "",
@@ -145,6 +146,18 @@ const copyToClipboard = (text) => copy(text, "Jeton copié dans le presse-papier
         />
         <div class="invalid-feedback" :class="{ 'd-block': errors['permission_ids'] }">
           {{ errors["permission_ids"] }}
+        </div>
+      </fieldset>
+      <fieldset class="mb-3">
+        <legend class="fs-6 mb-0">Données sapeur</legend>
+        <base-checkbox v-model="form.sapeur_data_access" label="Accéder à mes données de sapeur" />
+        <div class="form-text">
+          En lecture seule : informations personnelles (n° AVS, IBAN, adresse), exercices,
+          interventions, absences, matériel, décomptes, certificats de salaire et contrôles
+          médicaux.
+        </div>
+        <div class="invalid-feedback" :class="{ 'd-block': errors['sapeur_data_access'] }">
+          {{ errors["sapeur_data_access"] }}
         </div>
       </fieldset>
       <p class="text-body-secondary small mb-2">

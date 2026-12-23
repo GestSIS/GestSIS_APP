@@ -252,6 +252,7 @@ const sessionFields = [
 const fields = [
   { title: "Nom", key: "name" },
   { title: "Description", key: "description" },
+  { title: "Données sapeur", key: "sapeur_data_access", type: Boolean },
   { title: "Créé le", key: "created_at", type: Date },
   { title: "Dernière utilisation", key: "last_used_at", type: "datetime" },
   { title: "Expire le", key: "expires_at", type: Date },

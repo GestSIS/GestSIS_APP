@@ -1,6 +1,12 @@
 {
   "releases": [
     {
+      "date": "23.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": ["Jetons d'API, choix de donner ou non accès à ses données de sapeur"]
+    },
+    {
       "date": "17.12.2026",
       "version": "1.0",
       "app": "GestSIS APP",
