@@ -6,6 +6,7 @@ import { useModalStore } from "../../stores/common/Modal.js";
 import { useSapeurStore } from "../../stores/sapeur/Sapeur.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 import { NATURE_MUTATION } from "../../tools/sapeur.js";
+import { formatAvs } from "../../tools/formatters.js";
 
 const { callback } = defineProps({
   callback: {
@@ -100,7 +101,13 @@ const save = async () => {
           <base-input v-model="form.no_rue" label="N°" :error="errors['no_rue']" />
         </div>
       </div>
-      <base-input v-model="form.no_avs" label="N° AVS" :error="errors['no_avs']" class="mb-3" />
+      <base-input
+        v-model="form.no_avs"
+        label="N° AVS"
+        :error="errors['no_avs']"
+        class="mb-3"
+        @blur="form.no_avs = formatAvs(form.no_avs)"
+      />
       <div class="mb-3 row">
         <div class="col-6">
           <base-input v-model="form.email" label="Email" type="email" :error="errors['email']">

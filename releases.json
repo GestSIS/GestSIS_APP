@@ -1,6 +1,15 @@
 {
   "releases": [
     {
+      "date": "24.12.2026",
+      "version": "1.0",
+      "app": "GestSIS APP",
+      "changes": [
+        "Sapeurs, un triangle orange dans la liste signale un IBAN manquant ou invalide",
+        "Sapeurs, mise en forme automatique de l'IBAN, du n° AVS et des numéros de téléphone"
+      ]
+    },
+    {
       "date": "23.12.2026",
       "version": "1.0",
       "app": "GestSIS APP",

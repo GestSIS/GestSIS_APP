@@ -1,21 +1,23 @@
 // Formate un numéro avec son indicatif : « 078 536 32 12 » → « +41 78 536 32 12 ».
-// L'indicatif par défaut est ajouté si la personne ne l'a pas saisi (« 00 » vaut « + »).
-// Seuls les numéros suisses complets sont espacés ; les autres sont rendus compacts (+33612345678).
-export const formatPhoneNumber = (numero, defaultCountryCode = "+41") => {
+// L'indicatif suisse est ajouté si la personne ne l'a pas saisi (« 00 » vaut « + »).
+// Seuls les numéros suisses complets sont espacés ; les étrangers sont rendus compacts (+33612345678).
+// Comme côté API (Telephone::format), une valeur qui n'est pas clairement un seul numéro complet
+// (texte, numéro court, deux numéros) est laissée telle quelle.
+export const formatPhoneNumber = (numero) => {
   if (!numero) return "";
   const saisie = numero.toString().trim();
-  const chiffres = saisie.replace(/\D/g, "");
-  if (chiffres === "") return saisie;
+  if (!/^[\d\s+()./-]+$/.test(saisie)) return saisie;
 
+  const chiffres = saisie.replace(/\D/g, "");
   let numStr;
   if (saisie.startsWith("+")) {
     numStr = "+" + chiffres;
   } else if (chiffres.startsWith("00")) {
     numStr = "+" + chiffres.slice(2);
   } else if (chiffres.startsWith("0")) {
-    numStr = defaultCountryCode + chiffres.slice(1);
+    numStr = "+41" + chiffres.slice(1);
   } else {
-    numStr = defaultCountryCode + chiffres;
+    numStr = "+41" + chiffres;
   }
 
   // « +41 (0)78 … » : le 0 national ne doit pas suivre l'indicatif
@@ -23,10 +25,10 @@ export const formatPhoneNumber = (numero, defaultCountryCode = "+41") => {
     numStr = "+41" + numStr.slice(4);
   }
 
-  if (numStr.startsWith("+41") && numStr.length === 12) {
-    numStr = `${numStr.slice(0, 3)} ${numStr.slice(3, 5)} ${numStr.slice(5, 8)} ${numStr.slice(8, 10)} ${numStr.slice(10, 12)}`;
+  if (/^\+41\d{9}$/.test(numStr)) {
+    return `${numStr.slice(0, 3)} ${numStr.slice(3, 5)} ${numStr.slice(5, 8)} ${numStr.slice(8, 10)} ${numStr.slice(10, 12)}`;
   }
-  return numStr;
+  return /^\+(?!41)\d{9,15}$/.test(numStr) ? numStr : saisie;
 };
 
 // Formate un numéro AVS au format officiel 756.XXXX.XXXX.XX.

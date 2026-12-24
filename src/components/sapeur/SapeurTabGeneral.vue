@@ -13,6 +13,7 @@ import SapeurTelephones from "/src/components/sapeur/SapeurTelephones.vue";
 import { useHasPermission } from "../../composables/useHasPermission.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 import { STATUT } from "../../tools/sapeur.js";
+import { formatAvs } from "../../tools/formatters.js";
 
 const sapeurStore = useSapeurStore();
 const fonctionStore = useFonctionStore();
@@ -208,6 +209,7 @@ const editPhoto = () =>
               <div class="col-6">
                 <base-input
                   v-model="activeSapeur.no_avs"
+                  @blur="activeSapeur.no_avs = formatAvs(activeSapeur.no_avs)"
                   label="N° AVS"
                   :readonly="!hasEditPermission"
                   :error="errors['no_avs']"

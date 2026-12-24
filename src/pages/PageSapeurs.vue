@@ -212,8 +212,8 @@ const telephonesEnTete = computed(() => {
     .map((t) => ({
       id: t.id,
       numero: formatPhoneNumber(t.numero),
-      // Lien tel: sans espaces
-      href: `tel:${formatPhoneNumber(t.numero).replace(/\s/g, "")}`,
+      // Lien tel: sans espaces ni texte
+      href: `tel:${formatPhoneNumber(t.numero).replace(/[^\d+]/g, "")}`,
       type: baseDataStore.telephoneTypes.find((tt) => tt.id == t.telephone_type_id)?.type,
     }));
 });

@@ -178,7 +178,7 @@ const vcard = (sapeurs) => {
   }
 };
 
-const telHref = (numero) => "tel:" + formatPhoneNumber(numero).replaceAll(" ", "");
+const telHref = (numero) => "tel:" + formatPhoneNumber(numero).replace(/[^\d+]/g, "");
 
 // Slot instead of type Boolean, which BaseTable renders before any slot; the formatter
 // keeps the column in the CSV export with the same vrai/faux values
