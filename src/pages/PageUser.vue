@@ -19,8 +19,13 @@ const loading = ref(false);
 const { showModal, confirm } = useModalStore();
 const { isSubmitting, submit } = useSubmit();
 
-const ajouter = () =>
+const ajouter = () => {
+  if (!isTwoFactorEnabled.value) {
+    notify.warning("Activez la double authentification pour pouvoir créer un jeton d'API");
+    return;
+  }
   showModal({ component: "ModalApiToken", data: { totpActive: isTotpEnabled.value } });
+};
 
 const authStore = useAuthStore();
 Promise.all([authStore.loadApiToken(), authStore.fetchPermissions()])
@@ -394,22 +399,12 @@ const fields = [
 
         <base-card title="Jetons d'APIs" v-if="tab == 'api-tokens'">
           <template #header>
-            <button
-              class="btn btn-outline-primary"
-              :disabled="!isTwoFactorEnabled"
-              @click="ajouter"
-            >
-              Ajouter
-            </button>
+            <button class="btn btn-outline-primary" @click="ajouter">Ajouter</button>
           </template>
           <template #default>
             <p class="text-body-secondary px-3 pt-3 mb-0">
               Des jetons pour accéder à l'API de GestSIS depuis un script ou une intégration externe
               — pas pour se connecter à l'application elle-même.
-            </p>
-            <p v-if="!isTwoFactorEnabled" class="text-body-secondary px-3 pt-2 mb-0">
-              Activez la double authentification (onglet « Double authentification ») pour pouvoir
-              créer un jeton.
             </p>
             <div class="card-body table-responsive p-0">
               <base-table
