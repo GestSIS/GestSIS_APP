@@ -227,20 +227,12 @@ const saveLogo = async () => {
             </div>
           </div>
           <div class="row mb-3">
-            <div class="col-6">
+            <div class="col-12">
               <base-input
                 v-model="sisParam.iban"
                 label="Iban"
                 :disabled="!hasConfigGeneralPermission"
                 :error="errors['iban']"
-              />
-            </div>
-            <div class="col-6">
-              <base-input
-                v-model="sisParam.bic"
-                label="BIC"
-                :disabled="!hasConfigGeneralPermission"
-                :error="errors['bic']"
               />
             </div>
           </div>

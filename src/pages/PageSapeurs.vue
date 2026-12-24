@@ -111,6 +111,23 @@ const chargementSapeur = computed(
     sapeurStore.active.data?.id != sapeurStore.active.id,
 );
 
+// Ni sapeur ni civil actif, sans compter les recrues (aucune mutation)
+const estInactif = (s) =>
+  s.statut_sapeur !== STATUT.ACTIF &&
+  s.statut_civil !== STATUT.ACTIF &&
+  (s.statut_sapeur === STATUT.INACTIF || s.statut_civil === STATUT.INACTIF);
+
+// Texte du triangle orange, vide si rien ne manque
+const messageAlerte = (s) => {
+  if (estInactif(s)) return "";
+  const elements = [];
+  if (s.iban_statut === 0) elements.push("IBAN");
+  if (s.avs_statut === 0) elements.push("N° AVS");
+  return elements.length > 0
+    ? `${elements.join(" et ")} manquant${elements.length > 1 ? "s" : ""} ou invalide${elements.length > 1 ? "s" : ""}`
+    : "";
+};
+
 // Onglets selon les statuts : tous pour qui est ou a été sapeur (historique compris),
 // ceux des civils pour un civil uniquement, ceux des recrues sinon
 const routeAutorisee = (s, r) => {
@@ -488,8 +505,8 @@ const deleteSapeur = async () => {
                     icon="person-circle-plus"
                   />
                   <font-awesome-icon
-                    v-if="sapeur.iban_statut === 0"
-                    v-tooltip.bottom="'IBAN manquant ou invalide'"
+                    v-if="messageAlerte(sapeur)"
+                    v-tooltip.bottom="messageAlerte(sapeur)"
                     :icon="['fas', 'triangle-exclamation']"
                     class="text-warning"
                   />
