@@ -20,7 +20,8 @@ const computedData = computed(() => {
   const unites = indexedData(uniteStore.liste);
   return {
     unites,
-    montants: positions.value.map((p) => formatNumber(Math.round(p.quantite * p.prix * 100) / 100)),
+    // Arrondi aux 5 centimes, comme les lignes de la facture
+    montants: positions.value.map((p) => formatNumber(Math.round(p.quantite * p.prix * 20) / 20)),
   };
 });
 
