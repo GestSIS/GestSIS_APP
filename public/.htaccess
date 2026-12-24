@@ -1,3 +1,7 @@
 <IfModule mod_headers.c>
     Header always set Strict-Transport-Security "max-age=31536000"
+
+    # Mode observation : les écarts s'affichent dans la console du navigateur, rien n'est bloqué.
+    # Pour activer : renommer l'en-tête en Content-Security-Policy.
+    Header always set Content-Security-Policy-Report-Only "default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://apis.gestsis.ch; connect-src 'self' blob: https://apis.gestsis.ch https://auth.gestsis.ch; frame-src 'self' blob:; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'self'"
 </IfModule>
