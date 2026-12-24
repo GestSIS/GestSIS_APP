@@ -487,6 +487,12 @@ const deleteSapeur = async () => {
                     "
                     icon="person-circle-plus"
                   />
+                  <font-awesome-icon
+                    v-if="sapeur.iban_statut === 0"
+                    v-tooltip.bottom="'IBAN manquant ou invalide'"
+                    :icon="['fas', 'triangle-exclamation']"
+                    class="text-warning"
+                  />
                 </a>
               </router-link>
               <li v-if="filteredSapeurs.length === 0" class="list-group-item">

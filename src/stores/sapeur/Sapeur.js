@@ -38,16 +38,7 @@ export const useSapeurStore = defineStore("sapeur", {
         this.active.telephones = telephones;
       }
       this.liste = this.liste.map((s) =>
-        s.id == data.id
-          ? {
-              ...s,
-              fonction_id: data.fonction_id,
-              nom: data.nom,
-              prenom: data.prenom,
-              nom_prenom: `${data.nom} ${data.prenom}`,
-              date_naissance: data.date_naissance,
-            }
-          : s,
+        s.id == data.id ? { ...s, ...data, nom_prenom: `${data.nom} ${data.prenom}` } : s,
       );
       return data;
     },
@@ -112,16 +103,7 @@ export const useSapeurStore = defineStore("sapeur", {
       const data = await SapeurService.saveSapeur(this.active.data.id, payload || this.active.data);
       this.active.data = data;
       this.liste = this.liste.map((s) =>
-        s.id == data.id
-          ? {
-              ...s,
-              fonction_id: data.fonction_id,
-              nom: data.nom,
-              prenom: data.prenom,
-              nom_prenom: `${data.nom} ${data.prenom}`,
-              date_naissance: data.date_naissance,
-            }
-          : s,
+        s.id == data.id ? { ...s, ...data, nom_prenom: `${data.nom} ${data.prenom}` } : s,
       );
       return data;
     },
