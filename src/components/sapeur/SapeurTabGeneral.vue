@@ -129,7 +129,7 @@ const editPhoto = () =>
   showModal({
     component: "ModalPhotoSapeur",
     size: 1,
-    data: photo.value,
+    data: photo.value ?? "", // null serait remplacé par {} dans le store
     callback: (data) => {
       if (!data) {
         return;

@@ -8,8 +8,8 @@ import "vue-advanced-cropper/dist/style.css";
 
 const { callback, data } = defineProps({
   data: {
-    type: [Object, String],
-    default: null,
+    type: String,
+    default: "",
   },
   callback: {
     type: Function,
