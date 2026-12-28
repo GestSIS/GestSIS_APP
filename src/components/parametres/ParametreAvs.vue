@@ -20,6 +20,9 @@ const { errors, isSubmitting, submit } = useSubmit();
 const params = ref({
   taux_avs: null,
   taux_ac: null,
+  taux_af: null,
+  taux_formation_professionnelle: null,
+  taux_frais_administration: null,
   franchise_avs: null,
   franchise_imposition: null,
   franchise_imposition_cantonale: null,
@@ -64,6 +67,52 @@ const save = async () => {
               Taux AC<font-awesome-icon
                 v-tooltip.bottom="{
                   content: 'Taux disponible dans le memento AC 2.08',
+                  html: true,
+                }"
+                class="ms-1"
+                :icon="['far', 'question-circle']"
+              />
+            </template>
+          </base-input>
+          <base-input v-model="params.taux_af" :error="errors['taux_af']" class="mb-3">
+            <template #label>
+              Taux allocations familiales<font-awesome-icon
+                v-tooltip.bottom="{
+                  content:
+                    'À charge de l\'employeur, sur le salaire soumis à l\'AVS. Y inclure les autres contributions cantonales sur les salaires (ex. Vaud : accueil de jour, PC Famille).',
+                  html: true,
+                }"
+                class="ms-1"
+                :icon="['far', 'question-circle']"
+              />
+            </template>
+          </base-input>
+          <base-input
+            v-model="params.taux_formation_professionnelle"
+            :error="errors['taux_formation_professionnelle']"
+            class="mb-3"
+          >
+            <template #label>
+              Taux formation professionnelle<font-awesome-icon
+                v-tooltip.bottom="{
+                  content: 'Ex. Jura : Fonds de soutien à la formation professionnelle (FSFP).',
+                  html: true,
+                }"
+                class="ms-1"
+                :icon="['far', 'question-circle']"
+              />
+            </template>
+          </base-input>
+          <base-input
+            v-model="params.taux_frais_administration"
+            :error="errors['taux_frais_administration']"
+            class="mb-3"
+          >
+            <template #label>
+              Taux frais d'administration AVS<font-awesome-icon
+                v-tooltip.bottom="{
+                  content:
+                    'Calculé sur les cotisations AVS/AI/APG (pas sur le salaire), selon votre caisse de compensation.',
                   html: true,
                 }"
                 class="ms-1"

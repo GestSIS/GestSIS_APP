@@ -2,11 +2,12 @@
   "releases": [
     {
       "date": "28.12.2026",
-      "version": "2.0",
+      "version": "3.0",
       "app": "GestSIS APP",
       "changes": [
         "Statistiques, impression du formulaire ECA Jura (statistiques sapeurs-pompiers) prérempli pour l'année sélectionnée",
-        "Paramètres, nouveau groupe de grades « Instructeur » et nouveau grade « Capitaine instructeur » à attribuer aux personnes concernées"
+        "Paramètres, nouveau groupe de grades « Instructeur » et nouveau grade « Capitaine instructeur » à attribuer aux personnes concernées",
+        "Comptabilité, les décomptes calculent les cotisations patronales (allocations familiales, formation professionnelle, frais d'administration AVS) selon les taux configurés dans les cotisations sociales"
       ]
     },
     {

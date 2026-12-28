@@ -12,6 +12,7 @@ import DecompteService from "/src/services/DecompteService.js";
 import GenericDetailsRow from "../table/GenericDetailsRow.vue";
 import permissions from "../../composables/permissions.js";
 import { useHasPermission } from "../../composables/useHasPermission.js";
+import { formatNumber } from "../../tools/formatters.js";
 import { exportFileName } from "../../tools/index.js";
 import { useDownload } from "../../composables/useDownload.js";
 import { useSubmit } from "../../composables/useSubmit.js";
@@ -46,9 +47,20 @@ const hasEditPermission = useHasPermission(permissions.COMPTABILITE.MODIFICATION
 const computedData = computed(() =>
   decomptes.value.map((d) => ({
     ...d,
+    cotisationsPatronales:
+      Number(d.af_total) +
+      Number(d.formation_professionnelle_total) +
+      Number(d.frais_administration_avs_total),
     getData: () => DecompteService.getEcritures(d.id),
   })),
 );
+
+const cotisationsPatronalesDetail = (decompte) =>
+  [
+    `Allocations familiales : ${formatNumber(decompte.af_total)}`,
+    `Formation professionnelle : ${formatNumber(decompte.formation_professionnelle_total)}`,
+    `Frais d'administration AVS : ${formatNumber(decompte.frais_administration_avs_total)}`,
+  ].join("\n");
 
 const notify = useNotification();
 const { confirm, showModal } = useModalStore();
@@ -264,6 +276,15 @@ const fields = [
     columnClass: "text-end",
   },
   {
+    title: "Cotisations patronales",
+    key: "cotisationsPatronales",
+    slot: "cotisationsPatronales",
+    // Montant brut pour l'export CSV, la mise en forme est faite dans le slot
+    formatter: (value) => value.toFixed(2),
+    titleClass: "text-center",
+    columnClass: "text-end",
+  },
+  {
     title: "Total",
     key: "total",
     type: Number,
@@ -372,6 +393,11 @@ const fields = [
           >
             <template #detail-row="{ rowData }">
               <generic-details-row :options="detailRowOptions" :row-data="rowData" />
+            </template>
+            <template #cotisationsPatronales="{ rowData }">
+              <span :title="cotisationsPatronalesDetail(rowData)">
+                {{ formatNumber(rowData.cotisationsPatronales) }}
+              </span>
             </template>
             <template #actions="{ rowData }">
               <!-- <button aria-label="Modifier" type="button" class="btn btn-outline-primary border-0">
