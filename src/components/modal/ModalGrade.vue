@@ -3,6 +3,7 @@ import { reactive } from "vue";
 import { useModalStore } from "../../stores/common/Modal.js";
 import { useGradeStore } from "../../stores/sapeur/Grade.js";
 import { useSubmit } from "../../composables/useSubmit.js";
+import { gradeGroupes } from "../../tools/grade.js";
 
 const { data } = defineProps({
   data: {
@@ -57,11 +58,7 @@ const save = async () => {
         class="mb-3"
         :error="errors['groupe']"
         label="Groupe"
-        :options="[
-          { id: 1, designation: 'Officier' },
-          { id: 2, designation: 'Sous-Officier' },
-          { id: 3, designation: 'Sapeur' },
-        ]"
+        :options="gradeGroupes"
       />
     </div>
     <div class="modal-footer">

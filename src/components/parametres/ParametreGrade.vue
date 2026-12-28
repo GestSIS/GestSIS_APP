@@ -3,6 +3,7 @@ import { useModalStore } from "../../stores/common/Modal.js";
 import { useGradeStore } from "../../stores/sapeur/Grade.js";
 import { computed } from "vue";
 import { useSubmit } from "../../composables/useSubmit.js";
+import { gradeGroupes } from "../../tools/grade.js";
 
 const gradeStore = useGradeStore();
 await gradeStore.fetchGrades();
@@ -19,11 +20,7 @@ const listeGrade = computed(() =>
   gradeStore.liste
     .map((g) => ({
       ...g,
-      groupeDesignation: {
-        1: "Officier",
-        2: "Sous-Officier",
-        3: "Sapeur",
-      }[g?.groupe ?? 0],
+      groupeDesignation: gradeGroupes.find((groupe) => groupe.id === g.groupe)?.designation,
     }))
     .sort((a, b) => b.tri - a.tri),
 );

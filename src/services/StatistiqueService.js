@@ -1,6 +1,9 @@
 import Api from "/src/http/Request";
 
 export default {
+  downloadFormulaireEca(exercieComptableId, filename) {
+    return Api.apiFileDownload(filename).get(`/statistiques/${exercieComptableId}/formulaire-eca`);
+  },
   getStatCivilite(exercieComptableId) {
     return Api.api().get(`/statistiques/${exercieComptableId}/civilite`);
   },
