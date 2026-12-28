@@ -3,7 +3,7 @@ import { useModalStore } from "../../stores/common/Modal.js";
 import { useInterventionStore } from "../../stores/intervention/Intervention.js";
 import { useSubmit } from "../../composables/useSubmit.js";
 
-// materiel : ligne de matériel de l'intervention, ancien matériel ou type
+// materiel : ligne de matériel de l'intervention
 const { materiel } = defineProps({
   materiel: {
     type: Object,

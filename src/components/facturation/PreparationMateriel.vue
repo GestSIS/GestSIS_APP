@@ -54,7 +54,6 @@ const computedData = computed(() => {
       section: TARIF_SECTION.VEHICULE,
       colonnes: colonnesVehicule,
       action: "updateVehicule",
-      facturable: true,
       lignes: facturationStore.lignes.filter((l) => l.intervention_vehicule_id === v.id),
     })),
     ...facturationStore.materiels.map((m) => ({
@@ -64,8 +63,6 @@ const computedData = computed(() => {
       section: TARIF_SECTION.MATERIEL,
       colonnes: colonnesMateriel,
       action: "updateMateriel",
-      // Les lignes de l'ancienne liste de matériel n'ont pas de type
-      facturable: m.materiel_type_id !== null,
       lignes: facturationStore.lignes.filter((l) => l.intervention_materiel_id === m.id),
     })),
   ];
@@ -162,7 +159,6 @@ const updateFacturation = ({ data, action, colonne }, facturation) =>
         <template #tarif="{ rowData }">
           <template v-if="!rowData.isPrix">
             <base-select
-              v-if="rowData.facturable"
               :model-value="rowData.data.tarif_id"
               :aria-label="`Tarif de ${rowData.designation}`"
               base-option="Non facturé"
@@ -171,9 +167,6 @@ const updateFacturation = ({ data, action, colonne }, facturation) =>
               :disabled="!hasEditPermission"
               @update:model-value="(tarifId) => updateTarif(rowData, tarifId)"
             />
-            <span v-else class="small text-body-secondary">
-              Ancienne liste de matériel, non facturable
-            </span>
           </template>
         </template>
         <template #facturation="{ rowData }">

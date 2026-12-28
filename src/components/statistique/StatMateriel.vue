@@ -29,20 +29,15 @@ const fields = [
     key: "quantite",
   },
   {
-    title: "Unité",
-    key: "unite_abreviation",
-  },
-  {
     title: "Heures d'utilisation",
     key: "heures",
   },
 ];
 
-// Une ligne de statistique porte soit un type de matériel, soit un ancien matériel
 const materielsUtilises = computed(() =>
   statistiqueStore.materiels.map((m) => ({
     ...m,
-    id: m.materiel_type_id ? `type-${m.materiel_type_id}` : `materiel-${m.materiel_id}`,
+    id: m.materiel_type_id,
     quantite: parseFloat(m.nb),
     heures: m.heures === null ? null : parseFloat(m.heures),
   })),
@@ -51,7 +46,7 @@ const materielsInutilises = computed(() => {
   const utilises = new Set(statistiqueStore.materiels.map((m) => m.materiel_type_id));
   return materielStore.liste
     .filter((m) => !utilises.has(m.id))
-    .map((m) => ({ id: `type-${m.id}`, designation: m.designation, quantite: 0 }));
+    .map((m) => ({ id: m.id, designation: m.designation, quantite: 0 }));
 });
 const materiels = computed(() =>
   [...materielsUtilises.value, ...(allMateriels.value ? materielsInutilises.value : [])].sort(

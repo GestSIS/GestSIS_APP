@@ -21,9 +21,7 @@ await materielStore.fetchMateriels();
 const hasEditPermission = useHasPermission(permissions.INTERVENTION.MODIFICATION);
 const { showModal } = useModalStore();
 
-const materiels = computed(() =>
-  interventionStore.active.materiels.filter((m) => m.materiel_type_id),
-);
+const materiels = computed(() => interventionStore.active.materiels);
 
 // Colonne affichée seulement si un matériel de l'intervention a des heures
 const showHours = computed(() =>
