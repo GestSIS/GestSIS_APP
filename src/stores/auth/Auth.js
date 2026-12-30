@@ -78,6 +78,7 @@ export const useAuthStore = defineStore("auth", {
     validated: false,
     sapeurId: null,
     refreshTokenPromise: null,
+    logoutPromise: null,
     permissions: [],
     roles: [],
     apiTokens: [],
@@ -302,7 +303,18 @@ export const useAuthStore = defineStore("auth", {
     // Redirige ensuite vers /login avant de vider les stores : si on les vidait avec
     // la page encore montée, ses watchers relanceraient leurs requêtes sans Sis-Key
     // (401 « Sis non sélectionné » non intercepté, voir GESTSIS_APP-50).
+    // Les appels simultanés partagent la même déconnexion : un second router.push
+    // annulerait le premier, dont l'attente se terminerait avant le changement de page
+    // (stores vidés sous la page encore montée).
     async logout(redirect) {
+      if (!this.logoutPromise) {
+        this.logoutPromise = this.executeLogout(redirect).finally(() => {
+          this.logoutPromise = null;
+        });
+      }
+      return this.logoutPromise;
+    },
+    async executeLogout(redirect) {
       const refreshToken = TokenService.getRefreshToken();
       if (refreshToken) {
         AuthService.logout(refreshToken).catch(() => {});

@@ -1463,12 +1463,9 @@ window.addEventListener("storage", (event) => {
   // révoqué côté serveur) : les autres onglets doivent s'aligner plutôt que
   // de continuer avec un état qui n'existe plus. Le stockage local est déjà
   // nettoyé par l'onglet à l'origine du logout() ; on ne fait ici que purger
-  // l'état en mémoire de celui-ci et le renvoyer vers /login.
-  const authStore = useAuthStore();
-  authStore.logout();
-  if (router.currentRoute.value.name !== "login") {
-    router.push({ name: "login" }).catch(() => {});
-  }
+  // l'état en mémoire de celui-ci et le renvoyer vers /login (redirection faite par
+  // logout() : ne pas en relancer une ici, elle annulerait la sienne).
+  useAuthStore().logout();
 });
 
 export default router;

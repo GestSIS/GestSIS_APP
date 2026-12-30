@@ -57,7 +57,7 @@ const exercices = computed(() =>
     .map((e) => ({
       ...e.presence,
       ...e,
-      excuse: excuseTypeStore.liste.find((t) => t.id == e.presence.excuse_type_id)?.designation,
+      excuse: excuseTypeStore.liste.find((t) => t.id == e.presence?.excuse_type_id)?.designation,
       localite: localiteStore.liste.find((l) => l.id == e.localite_id)?.designation,
       categorie: exerciceCategorieStore.liste.find((c) => c.id == e.exercice_categorie_id)
         ?.designation,
